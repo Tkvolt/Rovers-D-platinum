@@ -245,6 +245,9 @@ window.ROS_I18N.en = {
     "noWebglFailures": "The 3D globe is not available on this device. Failures are listed in the collection below.",
     "dataNoteFailures": "Failure years and coordinates come from data/failures.json; every record links to its sources. If a failure happened at launch, in cruise or in orbit, there is no marker on the globe.",
     "markerNoteFailures": "A marker shows the impact or landing site given by the record’s source. If the impact or landing point is unknown (for example, a failure at launch, in cruise or in orbit), there is no marker on the globe and the collection says “location unknown”.",
+    "legendLabel": "Globe markers",
+    "legendSolved": "Solved failure: you found its cause in the investigation",
+    "legendUnsolved": "Unsolved failure: the cause has not been found yet",
     "failureUnsolved": "Unsolved failure",
     "openInvestigation": "open the investigation card",
     "placeUnknown": "location unknown",
@@ -333,7 +336,9 @@ window.ROS_I18N.en = {
       "latEffect": "At {lat}° latitude a solar panel at noon gives {pct} % of the power it would give at the equator.",
       "nearest": "Nearest real spacecraft: {name}, about {km} km away.",
       "nearestNone": "There are no spacecraft with known coordinates nearby.",
-      "elevationPending": "Elevation and slope are not taken into account yet: the elevation map is not connected.",
+      "elevationPending": "The elevation map is loading: the site elevation and slope will appear in a few seconds.",
+      "elevationFailed": "The elevation map did not load, so the site elevation and slope are not included in the calculation.",
+      "loadingMap": "Loading the elevation map…",
       "globeLabel": "3D globe for choosing a landing site. A click or tap chooses a point; arrow keys rotate the globe. You can also type the coordinates in the fields next to it.",
       "globeHint": "Click the globe to choose a point, or type the coordinates. Stars are your saved missions; the crosshair is the chosen point.",
       "noWebgl": "The 3D globe is not available on this device: type the coordinates as numbers.",
@@ -476,6 +481,8 @@ window.ROS_I18N.en = {
       "deleteConfirm": "Delete your account and all data in the cloud? This cannot be undone.",
       "deleted": "Your account and cloud data have been deleted.",
       "working": "Just a moment…",
+      "checkingEmail": "Checking the email address…",
+      "emailHint": "Use a real email address: we will send a link to it. You cannot sign in until you open that link.",
       "hello": "You are signed in as {nickname} ({email}).",
       "syncing": "Checking your progress against the cloud…",
       "syncOk": "Progress saved in the cloud.",
@@ -499,6 +506,8 @@ window.ROS_I18N.en = {
         "weakPassword": "The password is too simple or too short: use at least 8 characters.",
         "samePassword": "The new password is the same as the old one. Choose a different one.",
         "badEmail": "Check the email address: it seems to contain a mistake.",
+        "noDomain": "This email does not exist: check the part after “@” (for example, gmail.com or outlook.com).",
+        "noMail": "Email cannot be delivered to this address: the domain after “@” does not accept mail. Check the address.",
         "emailRate": "Too many emails have been sent. Wait an hour and try again.",
         "rate": "Too many attempts in a row. Wait a little and try again.",
         "signupDisabled": "Sign-up is currently turned off by the site team.",
@@ -716,6 +725,8 @@ window.ROS_I18N.en = {
       "credit": "Source:",
       "diagram": "Diagram",
       "creditTeam": "file provided by the project team; authorship to be confirmed",
+      "license": "Licence:",
+      "filePage": "file on Wikimedia Commons",
       "exhibit": "Museum exhibit",
       "illustration": "Illustration"
     },
@@ -1157,8 +1168,8 @@ window.ROS_I18N.en = {
     "m3": "Akhmet Kurmankeldi",
     "m3role": "Analyst",
     "m4": "Aissultan Seyitbattal",
-    "m4role": "Analyst",
+    "m4role": "Designer",
     "m6": "Nurdaulet Faizolda",
-    "m6role": "Designer"
+    "m6role": "Analyst"
   }
 };

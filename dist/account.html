@@ -6,18 +6,18 @@
   <title data-i18n="accountPage.meta.title">Профиль — Rovers of Solar System</title>
   <meta name="description" data-i18n-attr="content:accountPage.meta.description" content="Твоё звание, значки и миссии: прогресс по викторине, расследованиям аварий, машине времени и конструктору.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="i18n/ru.js" defer></script>
-  <script src="i18n/kk.js" defer></script>
-  <script src="i18n/en.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261128-7">
+  <script src="i18n/ru.js?v=20261128-7" defer></script>
+  <script src="i18n/kk.js?v=20261128-7" defer></script>
+  <script src="i18n/en.js?v=20261128-7" defer></script>
+  <script src="js/main.js?v=20261128-7" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js" defer></script>
-  <script src="js/progress.js" defer></script>
-  <script src="js/name-filter.js" defer></script>
-  <script src="js/config.js" defer></script>
-  <script src="js/cloud.js" defer></script>
-  <script src="js/account.js" defer></script>
+  <script src="js/body-globe.js?v=20261128-7" defer></script>
+  <script src="js/progress.js?v=20261128-7" defer></script>
+  <script src="js/name-filter.js?v=20261128-7" defer></script>
+  <script src="js/config.js?v=20261128-7" defer></script>
+  <script src="js/cloud.js?v=20261128-7" defer></script>
+  <script src="js/account.js?v=20261128-7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -130,7 +130,8 @@
                   </div>
                   <div class="field">
                     <label for="signup-email" data-i18n="accountPage.auth.email">Электронная почта</label>
-                    <input id="signup-email" name="email" type="email" autocomplete="email" required>
+                    <input id="signup-email" name="email" type="email" autocomplete="email" required aria-describedby="signup-email-hint">
+                    <p id="signup-email-hint" class="hint" data-i18n="accountPage.auth.emailHint">Нужна настоящая почта: на неё придёт письмо со ссылкой. Пока не нажмёшь ссылку, войти не получится.</p>
                   </div>
                   <div class="field">
                     <label for="signup-password" data-i18n="accountPage.auth.password">Пароль</label>

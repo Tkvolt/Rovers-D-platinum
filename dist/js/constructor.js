@@ -275,6 +275,8 @@
         }
         state.body = id;
         err.textContent = '';
+        // Карта высот весит около 2 МБ: начинаем загрузку заранее, пока собирается аппарат.
+        loadGrid(id);
       }));
     section.appendChild(element('p', 'ctor-source', t('constructorPage.body.source', 'Источник констант: справочные страницы NASA NSSDCA (Mars Fact Sheet, Moon Fact Sheet). Бюджет массы — условное значение модели.')));
     section.appendChild(err);
@@ -445,14 +447,28 @@
   var grids = {};
   var overlays = {};
 
+  // Состояние карты высот по телам: 'loading', 'ready' или 'failed'.
+  var gridState = {};
+  var GRID_TIMEOUT_MS = 20000;
+
   function loadGrid(bodyName) {
     if (!window.ROS_ELEVATION) {
+      gridState[bodyName] = 'failed';
       return Promise.resolve(null);
     }
-    return window.ROS_ELEVATION.load(bodyName).then(function (grid) {
+    if (!gridState[bodyName]) {
+      gridState[bodyName] = 'loading';
+    }
+    var request = window.ROS_ELEVATION.load(bodyName).then(function (grid) {
       grids[bodyName] = grid;
+      gridState[bodyName] = grid ? 'ready' : 'failed';
       return grid;
     });
+    // На медленной сети не задерживаем расчёт дольше 20 с: он пойдёт без высоты и уклона.
+    var timeout = new Promise(function (resolve) {
+      setTimeout(function () { resolve(grids[bodyName] || null); }, GRID_TIMEOUT_MS);
+    });
+    return Promise.race([request, timeout]);
   }
 
   function siteGlobe(bodyName, onPick) {
@@ -616,7 +632,7 @@
       applyLayer(current);
       mapNote.textContent = grid
         ? fill(t('constructorPage.site.mapSource', 'Карта высот: {name}, NASA PDS Geosciences Node.'), { name: t('constructorPage.site.mapName.' + state.body, '') })
-        : t('constructorPage.site.elevationPending', '');
+        : t(gridState[state.body] === 'failed' ? 'constructorPage.site.elevationFailed' : 'constructorPage.site.elevationPending', '');
     }
 
     function applyLayer(id) {
@@ -642,8 +658,8 @@
     lonInput.addEventListener('input', update);
     renderLayers();
     update();
-    loadGrid(state.body).then(function (grid) {
-      if (grid && section.isConnected) {
+    loadGrid(state.body).then(function () {
+      if (section.isConnected) {
         renderLayers();
         update();
       }
@@ -653,7 +669,7 @@
     }
 
     formCol.appendChild(err);
-    section.appendChild(actions(function () {
+    section.appendChild(actions(function (event) {
       var c = read();
       if (!validCoords(c.lat, c.lon)) {
         err.textContent = t('constructorPage.errors.coords', 'Введи широту от −90 до 90 и долготу от −180 до 180.');
@@ -661,6 +677,12 @@
       }
       state.lat = c.lat;
       state.lon = c.lon;
+      var button = event.currentTarget;
+      if (gridState[state.body] === 'loading') {
+        // Видно, что расчёт ждёт карту высот, а не завис.
+        button.disabled = true;
+        button.textContent = t('constructorPage.site.loadingMap', 'Загружаю карту высот…');
+      }
       loadGrid(state.body).then(function () { go(step + 1); });
     }, t('constructorPage.nav.calculate', 'Рассчитать')));
     return section;

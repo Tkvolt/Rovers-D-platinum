@@ -386,16 +386,22 @@
         "height": 1524,
         "kind": "exhibit",
         "caption": {
-          "ru": "Станция типа «Луна-9» в музейной экспозиции — это макет или копия, а не снимок с Луны.",
-          "kk": "«Луна-9» типті станция мұражай экспозициясында — бұл Айдан түсірілген сурет емес, макет немесе көшірме.",
-          "en": "A Luna 9-type station on display in a museum. It is a model or replica, not a picture taken on the Moon."
+          "ru": "Копия станции «Луна-9» в Государственном музее истории космонавтики имени К. Э. Циолковского (Калуга). Это не снимок с Луны.",
+          "kk": "«Луна-9» станциясының көшірмесі, К. Э. Циолковский атындағы Мемлекеттік ғарышнама тарихы мұражайы (Калуга). Бұл Айдан түсірілген сурет емес.",
+          "en": "A replica of Luna 9 at the Tsiolkovsky State Museum of the History of Cosmonautics (Kaluga). It is not a picture taken on the Moon."
         },
         "alt": {
           "ru": "Белый аппарат сложной формы с надписью «СССР» стоит на опорной раме в музейном зале.",
           "kk": "«СССР» деген жазуы бар күрделі пішінді ақ аппарат мұражай залында тірек рамада тұр.",
           "en": "A white spacecraft of complex shape marked \"СССР\" stands on a support frame in a museum hall."
         },
-        "credit": "team"
+        "credit": {
+          "author": "Stolbovsky",
+          "source": { "title": "Wikimedia Commons: Luna 9 Space Probe.jpg (2022)", "url": "https://commons.wikimedia.org/wiki/File:Luna_9_Space_Probe.jpg" },
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Luna_9_Space_Probe.jpg"
+        }
       }
     },
     {
@@ -545,16 +551,22 @@
         "height": 720,
         "kind": "exhibit",
         "caption": {
-          "ru": "Луноход в музейной экспозиции: восьмиколёсное шасси и откинутая крышка с солнечной батареей.",
-          "kk": "Мұражай экспозициясындағы луноход: сегіз дөңгелекті шасси және күн батареясы бар ашық қақпақ.",
-          "en": "A Lunokhod on display in a museum: the eight-wheeled chassis and the open lid with the solar panel."
+          "ru": "Макет «Лунохода-1» в Мемориальном музее космонавтики (Москва): восьмиколёсное шасси и открытая крышка с солнечной батареей.",
+          "kk": "«Луноход-1» макеті, Ғарышнама мемориалдық мұражайы (Мәскеу): сегіз дөңгелекті шасси және күн батареясы бар ашық қақпақ.",
+          "en": "A mock-up of Lunokhod 1 at the Memorial Museum of Cosmonautics (Moscow): the eight-wheeled chassis and the open lid with the solar panel."
         },
         "alt": {
           "ru": "Серебристый восьмиколёсный луноход с поднятой круглой крышкой, покрытой солнечными элементами.",
           "kk": "Күн элементтерімен жабылған дөңгелек қақпағы көтерілген сегіз дөңгелекті күміс түсті луноход.",
           "en": "A silver eight-wheeled lunar rover with a raised round lid covered in solar cells."
         },
-        "credit": "team"
+        "credit": {
+          "author": "Petar Milošević",
+          "source": { "title": "Wikimedia Commons: Soviet moonrover.JPG (2009)", "url": "https://commons.wikimedia.org/wiki/File:Soviet_moonrover.JPG" },
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Soviet_moonrover.JPG"
+        }
       }
     },
     {
@@ -753,16 +765,22 @@
         "height": 723,
         "kind": "exhibit",
         "caption": {
-          "ru": "Луноход в музейной экспозиции: спереди видны телекамеры, сзади — откинутая крышка с солнечной батареей.",
-          "kk": "Мұражай экспозициясындағы луноход: алдында телекамералар, артында күн батареясы бар ашық қақпақ көрінеді.",
-          "en": "A Lunokhod on display in a museum: TV cameras at the front, the open solar-panel lid at the back."
+          "ru": "Модель «Лунохода-2» на выставке «Russia in Space» (аэропорт Франкфурта, 2002): телекамеры спереди, открытая крышка с солнечной батареей сзади.",
+          "kk": "«Луноход-2» моделі «Russia in Space» көрмесінде (Франкфурт әуежайы, 2002): алдында телекамералар, артында күн батареясы бар ашық қақпақ.",
+          "en": "A model of Lunokhod 2 at the “Russia in Space” exhibition (Frankfurt Airport, 2002): TV cameras at the front, the open solar-panel lid at the back."
         },
         "alt": {
           "ru": "Луноход с камерами и антеннами на макете лунной поверхности; за ним поднята круглая крышка с солнечными элементами.",
           "kk": "Ай бетінің макетіндегі камералары мен антенналары бар луноход; артында күн элементтері бар дөңгелек қақпақ көтерілген.",
           "en": "A lunar rover with cameras and antennas on a mock lunar surface, with a round solar-cell lid raised behind it."
         },
-        "credit": "team"
+        "credit": {
+          "author": "HPH (de.wikipedia.org)",
+          "source": { "title": "Wikimedia Commons: Lunokhod-2 model.jpg (2002)", "url": "https://commons.wikimedia.org/wiki/File:Lunokhod-2_model.jpg" },
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Lunokhod-2_model.jpg"
+        }
       }
     },
     {
@@ -898,7 +916,13 @@
           "kk": "Екі ашық күн панелі мен Қытай туы бар ровер Айдың сұр тасты бетінде; дөңгелек іздері көрінеді.",
           "en": "A rover with two open solar panels and a Chinese flag on the grey, rocky lunar surface; wheel tracks are visible."
         },
-        "credit": "team"
+        "credit": {
+          "author": "Institute of High Energy Physics, Chinese Academy of Sciences",
+          "source": { "title": "National Science Review, 4(6): 934–942 (2017)", "url": "https://doi.org/10.1093/nsr/nwx141" },
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg"
+        }
       }
     },
     {
@@ -1039,7 +1063,14 @@
           "kk": "Күн панелі мен камера діңгегі бар ровер Айдың сұр бетінде; артында дөңгелек іздері.",
           "en": "A rover with a solar panel and a camera mast on the grey lunar surface, with wheel tracks behind it."
         },
-        "credit": "team"
+        "credit": {
+          "author": "CNSA",
+          "source": { "title": "IAU, iau1901a — Panorama of the Landing Site of Chang’e-4 (15.02.2019)", "url": "https://web.archive.org/web/20201027095547/https://www.iau.org/public/images/detail/iau1901a/" },
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Yutu-2.jpg",
+          "note": { "ru": "Фрагмент панорамы места посадки «Чанъэ-4».", "kk": "«Чанъэ-4» қону орны панорамасының бөлігі.", "en": "A crop of the Chang’e 4 landing-site panorama." }
+        }
       }
     },
     {
@@ -1159,16 +1190,22 @@
         "height": 640,
         "kind": "photo",
         "caption": {
-          "ru": "Посадочный модуль Vikram с ровером Pragyan на выдвинутом трапе. Снимок сделан на Земле, во время подготовки аппарата.",
-          "kk": "Шығарылған трапта Pragyan роверi бар Vikram қону модулі. Сурет Жерде, аппаратты дайындау кезінде түсірілген.",
-          "en": "The Vikram lander with the Pragyan rover on its extended ramp. Photographed on Earth while the spacecraft was being prepared."
+          "ru": "Посадочный модуль Vikram с ровером Прагьян на выдвинутом трапе — аппараты миссии «Чандраян-2» (2019), сфотографированные на Земле при подготовке. Ровер «Чандраян-3» носит то же имя, но на снимке не он.",
+          "kk": "Трапта Прагьян ровері бар Vikram қону модулі — «Чандраян-2» миссиясының аппараттары (2019), Жерде дайындық кезінде түсірілген. «Чандраян-3» роверінің аты да осындай, бірақ суретте ол емес.",
+          "en": "The Vikram lander with the Pragyan rover on its extended ramp — the Chandrayaan-2 spacecraft (2019), photographed on Earth during preparation. The Chandrayaan-3 rover has the same name, but it is not the one shown here."
         },
         "alt": {
           "ru": "Посадочный модуль в золотистой теплоизоляции стоит в чистом помещении; по наклонному трапу спереди должен съехать небольшой ровер.",
           "kk": "Алтын түсті жылу оқшаулағыштағы қону модулі таза бөлмеде тұр; алдыңғы көлбеу трап арқылы шағын ровер түсуі керек.",
           "en": "A lander in gold thermal insulation stands in a clean room; a small rover is meant to roll down the sloping ramp at the front."
         },
-        "credit": "team"
+        "credit": {
+          "author": "ISRO",
+          "source": { "title": "ISRO: Chandrayaan-2 Gallery (2019)", "url": "https://web.archive.org/web/20191121103531/https://www.isro.gov.in/chandrayaan2-gallery" },
+          "license": "GODL-India",
+          "license_url": "https://data.gov.in/government-open-data-license-india",
+          "file_page": "https://commons.wikimedia.org/wiki/File:GSLV_Mk_III_M1,_Chandrayaan-2_-_Pragyan_rover_mounted_on_the_ramp_of_Vikram_lander.jpg"
+        }
       }
     },
     {
@@ -1574,16 +1611,22 @@
         "height": 333,
         "kind": "exhibit",
         "caption": {
-          "ru": "Станция типа «Марс-3» в музейной экспозиции — это макет или копия, а не снимок в космосе.",
-          "kk": "«Марс-3» типті станция мұражай экспозициясында — бұл ғарышта түсірілген сурет емес, макет немесе көшірме.",
-          "en": "A Mars 3-type station on display in a museum. It is a model or replica, not a picture taken in space."
+          "ru": "Копия станции «Марс-3» в Государственном музее истории космонавтики имени К. Э. Циолковского (Калуга). Это не снимок из космоса.",
+          "kk": "«Марс-3» станциясының көшірмесі, К. Э. Циолковский атындағы Мемлекеттік ғарышнама тарихы мұражайы (Калуга). Бұл ғарыштан түсірілген сурет емес.",
+          "en": "A replica of Mars 3 at the Tsiolkovsky State Museum of the History of Cosmonautics (Kaluga). It is not a picture taken in space."
         },
         "alt": {
           "ru": "Большой аппарат с круглой параболической антенной и двумя прямоугольными солнечными панелями на подиуме в музейном зале.",
           "kk": "Дөңгелек параболалық антеннасы және екі тікбұрышты күн панелі бар үлкен аппарат мұражай залындағы подиумда.",
           "en": "A large spacecraft with a round dish antenna and two rectangular solar panels on a platform in a museum hall."
         },
-        "credit": "team"
+        "credit": {
+          "author": "Stolbovsky",
+          "source": { "title": "Wikimedia Commons: Mars 3 Space Probe 2.jpg (2022)", "url": "https://commons.wikimedia.org/wiki/File:Mars_3_Space_Probe_2.jpg" },
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Mars_3_Space_Probe_2.jpg"
+        }
       }
     },
     {
@@ -1715,16 +1758,21 @@
         "height": 754,
         "kind": "photo",
         "caption": {
-          "ru": "Космический аппарат программы Viking (снимок сделан на Земле): орбитальный модуль, сверху — защитная оболочка, внутри которой находится посадочный аппарат.",
-          "kk": "Viking бағдарламасының ғарыш аппараты (сурет Жерде түсірілген): орбиталық модуль, үстінде — ішінде қону аппараты бар қорғаныш қабық.",
-          "en": "A Viking spacecraft, photographed on Earth: the orbiter, with the protective shell holding the lander on top."
+          "ru": "Аппарат программы Viking на Земле: орбитальный блок, сверху — защитная оболочка с посадочным аппаратом. NASA подписывает этот снимок как Viking 1.",
+          "kk": "Viking бағдарламасының аппараты Жерде: орбиталық блок, үстінде — қону аппараты бар қорғаныс қабығы. NASA бұл суретті Viking 1 деп белгілейді.",
+          "en": "A Viking spacecraft on Earth: the orbiter, with the protective shell holding the lander on top. NASA labels this picture as Viking 1."
         },
         "alt": {
           "ru": "Аппарат с солнечными панелями, тарелкой антенны и белым куполом сверху на чёрном фоне.",
           "kk": "Қара фондағы күн панельдері, антенна табағы және үстінде ақ күмбезі бар аппарат.",
           "en": "A spacecraft with solar panels, a dish antenna and a white dome on top against a black background."
         },
-        "credit": "team"
+        "credit": {
+          "author": "NASA",
+          "source": { "title": "NASA: Viking 1 Spacecraft (2008)", "url": "https://www.nasa.gov/image-article/viking-1-spacecraft/" },
+          "license": { "ru": "общественное достояние", "kk": "қоғамдық игілік", "en": "public domain" },
+          "file_page": "https://commons.wikimedia.org/wiki/File:Viking_spacecraft.jpg"
+        }
       }
     },
     {
@@ -1848,7 +1896,17 @@
           "kk": "Сурет: үш тірекке тұрған, екі дөңгелек күн панелі мен манипуляторы бар қону аппараты қызғылт жазықта.",
           "en": "Drawing: a three-legged lander with two round solar panels and a robotic arm on a reddish plain."
         },
-        "credit": "team"
+        "credit": {
+          "author": "NASA/JPL/Corby Waste",
+          "source": { "title": "Wikimedia Commons: Phoenix Lander small.jpg", "url": "https://commons.wikimedia.org/wiki/File:Phoenix_Lander_small.jpg" },
+          "license": { "ru": "общественное достояние", "kk": "қоғамдық игілік", "en": "public domain" },
+          "file_page": "https://commons.wikimedia.org/wiki/File:Phoenix_Lander_small.jpg",
+          "note": {
+            "ru": "Автор указан по данным Wikimedia Commons: исходная страница сайта миссии Phoenix (Университет Аризоны) сохранилась в веб-архиве без подписи.",
+            "kk": "Авторы Wikimedia Commons деректері бойынша көрсетілген: Phoenix миссиясы сайтының (Аризона университеті) бастапқы беті веб-мұрағатта қолтаңбасыз сақталған.",
+            "en": "Author as given on Wikimedia Commons: the original page on the Phoenix mission site (University of Arizona) survives in the web archive without a credit line."
+          }
+        }
       }
     },
     {
@@ -1968,13 +2026,23 @@
         "width": 960,
         "height": 960,
         "kind": "photo",
-        "caption": { "ru": "Автопортрет ровера Curiosity на поверхности Марса.", "kk": "Curiosity роверінің Марс бетіндегі автопортреті.", "en": "A self-portrait of the Curiosity rover on the surface of Mars." },
+        "caption": {
+          "ru": "Автопортрет Curiosity в месте «Рокнест» в кратере Гейл, 31 октября 2012 года: мозаика из 55 снимков камеры MAHLI на манипуляторе.",
+          "kk": "Curiosity автопортреті, Гейл кратеріндегі «Рокнест» орны, 2012 жылғы 31 қазан: манипулятордағы MAHLI камерасының 55 суретінен құралған мозаика.",
+          "en": "A self-portrait of Curiosity at “Rocknest” in Gale Crater, 31 October 2012: a mosaic of 55 images from the MAHLI camera on its arm."
+        },
         "alt": {
           "ru": "Шестиколёсный ровер с мачтой камер на рыжем песке; вдали — гора, на песке — следы колёс.",
           "kk": "Камера діңгегі бар алты дөңгелекті ровер қызғылт құмда; алыста — тау, құмда — дөңгелек іздері.",
           "en": "A six-wheeled rover with a camera mast on reddish sand, with a mountain in the distance and wheel tracks in the sand."
         },
-        "credit": "team"
+        "credit": {
+          "author": "NASA/JPL-Caltech/MSSS",
+          "source": { "title": "NASA Photojournal: PIA16239 (2012)", "url": "https://science.nasa.gov/photojournal/high-resolution-self-portrait-by-curiosity-rover-arm-camera/" },
+          "license": { "ru": "общественное достояние", "kk": "қоғамдық игілік", "en": "public domain" },
+          "file_page": "https://commons.wikimedia.org/wiki/File:PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera_square.jpg",
+          "note": { "ru": "Квадратная обрезка: Julian Herzog.", "kk": "Шаршы етіп қию: Julian Herzog.", "en": "Square crop: Julian Herzog." }
+        }
       }
     },
     {
@@ -2073,16 +2141,21 @@
         "height": 333,
         "kind": "photo",
         "caption": {
-          "ru": "Perseverance в чистом помещении на Земле во время подготовки; рядом инженеры в защитных костюмах.",
-          "kk": "Perseverance Жердегі таза бөлмеде дайындық кезінде; жанында қорғаныш киімдегі инженерлер.",
-          "en": "Perseverance in a clean room on Earth during preparation, with engineers in protective suits nearby."
+          "ru": "Первая проверка езды Perseverance (тогда — ровер Mars 2020) в чистой комнате JPL 17 декабря 2019 года; рядом инженеры в защитных костюмах.",
+          "kk": "Perseverance-тің (ол кезде — Mars 2020 ровері) JPL таза бөлмесіндегі алғашқы жүру сынағы, 2019 жылғы 17 желтоқсан; жанында қорғаныс киіміндегі инженерлер.",
+          "en": "Perseverance (then the Mars 2020 rover) on its first driving test in a JPL clean room on 17 December 2019, with engineers in protective suits nearby."
         },
         "alt": {
           "ru": "Шестиколёсный ровер с мачтой камер и манипулятором на подставке в светлом зале; справа стоят люди в белых костюмах.",
           "kk": "Камера діңгегі мен манипуляторы бар алты дөңгелекті ровер жарық залдағы тұғырда; оң жақта ақ киімді адамдар тұр.",
           "en": "A six-wheeled rover with a camera mast and robotic arm on a stand in a bright hall; people in white suits stand on the right."
         },
-        "credit": "team"
+        "credit": {
+          "author": "NASA/JPL-Caltech",
+          "source": { "title": "NASA Photojournal: PIA23499 (2019)", "url": "https://science.nasa.gov/photojournal/mars-2020-rover-is-roving/" },
+          "license": { "ru": "общественное достояние", "kk": "қоғамдық игілік", "en": "public domain" },
+          "file_page": "https://commons.wikimedia.org/wiki/File:PIA23499-Mars2020Rover-FirstTestDrive-20191217a.jpg"
+        }
       }
     },
     {
@@ -2223,7 +2296,14 @@
           "kk": "Күн панельдері ашық, камера діңгегі бар ровер қызғылт топырақта тұр; оң жақта — түсу траптары бар қону платформасы.",
           "en": "A rover with open solar panels and a camera mast on reddish ground; on the right is the landing platform with its ramps."
         },
-        "credit": "team"
+        "credit": {
+          "author": "CNSA",
+          "source": { "title": "China News Service (中国新闻社), YouTube, 2021", "url": "https://www.youtube.com/watch?v=BnrwZVJ_VAQ" },
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Zhurong-with-lander-selfie-flat.jpg",
+          "note": { "ru": "Кадр из видео; снимок сделан отделяемой камерой миссии «Тяньвэнь-1».", "kk": "Бейнеден алынған кадр; суретті «Тяньвэнь-1» миссиясының бөлінетін камерасы түсірген.", "en": "A frame from the video; the picture was taken by the Tianwen-1 deployable camera." }
+        }
       }
     }
   ]

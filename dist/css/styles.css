@@ -1284,6 +1284,11 @@ main:focus { outline: none; }
 }
 
 .body-globe-marker[hidden] { display: none; }
+
+/* Легенда значков аварий под глобусами машины времени (js/time-machine.js) */
+.tm-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--color-text-muted); }
+.tm-legend-item { display: flex; align-items: center; gap: var(--space-2); }
+.tm-legend-item .body-globe-icon { flex: none; }
 .body-globe-marker:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -6px; border-radius: 50%; }
 
 .body-globe-dot {

@@ -29,6 +29,28 @@
 
   function noop() {}
 
+  // Значки аварий — ромбы, чтобы отличаться от круглых отметок аппаратов формой.
+  // 'failure' — авария (ромб с крестом); 'failure-solved' — раскрытая в расследовании
+  // (зелёный ромб с галочкой); 'failure-unsolved' — ещё не раскрытая (серый ромб со знаком «?»).
+  // Раскрытые и нераскрытые различаются и знаком внутри, а не только цветом.
+  function failureIcon(kind) {
+    var start = '<svg class="body-globe-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">';
+    if (kind === 'failure') {
+      return start + '<path d="M8 1l7 7-7 7-7-7z" fill="#e07a4f" stroke="#05070f" stroke-width="1.2"/>' +
+        '<path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#05070f" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    }
+    if (kind === 'failure-solved') {
+      return start + '<path d="M8 1l7 7-7 7-7-7z" fill="#5fd38d" stroke="#05070f" stroke-width="1.2"/>' +
+        '<path d="M5 8.2l2.1 2.1L11.2 6" fill="none" stroke="#05070f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    if (kind === 'failure-unsolved') {
+      return start + '<path d="M8 1l7 7-7 7-7-7z" fill="#9aa3b5" stroke="#05070f" stroke-width="1.2"/>' +
+        '<path d="M6.3 6.4a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.9.7-.9 1.3" fill="none" stroke="#05070f" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<circle cx="8" cy="11.2" r=".9" fill="#05070f"/></svg>';
+    }
+    return '';
+  }
+
   function createStub(container, message) {
     container.classList.add('is-fallback');
     var note = document.createElement('p');
@@ -149,13 +171,7 @@
         return '<svg class="body-globe-icon" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false">' +
           '<circle cx="8" cy="8" r="5" fill="none" stroke="#ffe08a" stroke-width="2"/><path d="M8 0.5v4M8 11.5v4M0.5 8h4M11.5 8h4" stroke="#ffe08a" stroke-width="2"/></svg>';
       }
-      if (kind === 'failure') {
-        // Авария: ромб с крестом — отличается от круглых отметок аппаратов формой, а не только цветом.
-        return '<svg class="body-globe-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">' +
-          '<path d="M8 1l7 7-7 7-7-7z" fill="#e07a4f" stroke="#05070f" stroke-width="1.2"/>' +
-          '<path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#05070f" stroke-width="1.6" stroke-linecap="round"/></svg>';
-      }
-      return '<span class="body-globe-dot" aria-hidden="true"></span>';
+      return failureIcon(kind) || '<span class="body-globe-dot" aria-hidden="true"></span>';
     }
 
     function setMarkers(list) {
@@ -477,5 +493,5 @@
     };
   }
 
-  window.ROS_BodyGlobe = { create: create };
+  window.ROS_BodyGlobe = { create: create, failureIcon: failureIcon };
 })();

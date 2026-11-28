@@ -246,6 +246,21 @@
       globesBox.appendChild(figure);
     });
     root.appendChild(globesBox);
+    // Легенда значков: раскрытые аварии видны на глобусе отдельно от нераскрытых.
+    if (src.markerKind === 'failure' && window.ROS_BodyGlobe && window.ROS_BodyGlobe.failureIcon) {
+      var legend = element('ul', 'tm-legend');
+      legend.setAttribute('aria-label', t('timeMachine.legendLabel', 'Значки на глобусах'));
+      legend.setAttribute('data-i18n-attr', 'aria-label:timeMachine.legendLabel');
+      [['failure-solved', 'timeMachine.legendSolved', 'Раскрытая авария: ты выяснил причину в расследовании'],
+        ['failure-unsolved', 'timeMachine.legendUnsolved', 'Нераскрытая авария: причина ещё не найдена']].forEach(function (row) {
+        var li = element('li', 'tm-legend-item');
+        li.innerHTML = window.ROS_BodyGlobe.failureIcon(row[0]);
+        li.appendChild(i18n('span', '', row[1], row[2]));
+        legend.appendChild(li);
+      });
+      root.appendChild(legend);
+      legend.hidden = !use3D;
+    }
     var no3D = i18n('p', 'notice tm-no3d', 'timeMachine.no3d', '3D-глобусы отключены: устройство не поддерживает WebGL или работает в экономном режиме. Ползунок, счётчик и коллекция работают как обычно.');
     no3D.hidden = use3D;
     root.appendChild(no3D);
@@ -438,12 +453,20 @@
       return true;
     }
 
+    // Раскрытые в расследовании аварии отмечены на глобусе отдельным значком (js/body-globe.js).
+    function markerKindOf(item) {
+      if (src.markerKind !== 'failure') {
+        return src.markerKind;
+      }
+      return src.isSolved(item) ? 'failure-solved' : 'failure-unsolved';
+    }
+
     function markerList(body) {
       var list = [];
       items.forEach(function (item) {
         if (item.body === body && isOpen(item) && hasCoords(item)) {
           list.push({
-            id: src.markerId(item), lat: item.lat, lon: item.lon, kind: src.markerKind,
+            id: src.markerId(item), lat: item.lat, lon: item.lon, kind: markerKindOf(item),
             label: t('timeMachine.failureMarker', 'Авария') + ': ' + labelText(item) + ' — ' + src.markerAction(),
             onClick: function () { src.onMarker(item); }
           });

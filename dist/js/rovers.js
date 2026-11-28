@@ -799,10 +799,42 @@
     var caption = document.createElement('figcaption');
     caption.appendChild(element('span', 'badge badge-image', t('roversPage.image.' + image.kind, image.kind)));
     caption.appendChild(document.createTextNode(' ' + localName(image.caption) + ' '));
-    caption.appendChild(element('span', 'image-credit', t('roversPage.image.credit', 'Источник:') + ' ' +
-      t('roversPage.image.creditTeam', 'файл предоставлен командой проекта; авторство уточняется')));
+    caption.appendChild(imageCredit(image.credit));
     figure.appendChild(caption);
     return figure;
+  }
+
+  function externalLink(text, url) {
+    var a = element('a', 'ext-link');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.appendChild(document.createTextNode(text));
+    a.appendChild(element('span', 'visually-hidden', t('common.newTab', ' (откроется в новой вкладке)')));
+    return a;
+  }
+
+  // Подпись источника: автор, первоисточник, лицензия и страница файла (поле image.credit).
+  function imageCredit(credit) {
+    var span = element('span', 'image-credit', t('roversPage.image.credit', 'Источник:') + ' ');
+    if (!credit || typeof credit !== 'object') {
+      span.appendChild(document.createTextNode(t('roversPage.image.creditTeam', 'файл предоставлен командой проекта; авторство уточняется')));
+      return span;
+    }
+    span.appendChild(document.createTextNode(credit.author + ', '));
+    span.appendChild(externalLink(credit.source.title, credit.source.url));
+    span.appendChild(document.createTextNode('. ' + t('roversPage.image.license', 'Лицензия:') + ' '));
+    var license = typeof credit.license === 'string' ? credit.license : localName(credit.license);
+    span.appendChild(credit.license_url ? externalLink(license, credit.license_url) : document.createTextNode(license));
+    if (credit.file_page && credit.file_page !== credit.source.url) {
+      span.appendChild(document.createTextNode('; '));
+      span.appendChild(externalLink(t('roversPage.image.filePage', 'файл на Wikimedia Commons'), credit.file_page));
+    }
+    span.appendChild(document.createTextNode('.'));
+    if (credit.note) {
+      span.appendChild(document.createTextNode(' ' + localName(credit.note)));
+    }
+    return span;
   }
 
   function heading(key, fallback) {

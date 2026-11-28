@@ -70,7 +70,7 @@
       "options": [
         { "ru": "Viking 1", "kk": "Viking 1", "en": "Viking 1" },
         { "ru": "Mars Pathfinder", "kk": "Mars Pathfinder", "en": "Mars Pathfinder" },
-        { "ru": "Mars 2020", "kk": "Mars 2020", "en": "Mars 2020" }
+        { "ru": "Mars Science Laboratory", "kk": "Mars Science Laboratory", "en": "Mars Science Laboratory" }
       ],
       "correct": 1,
       "explanation": { "ru": "Sojourner — ровер миссии Mars Pathfinder. Посадка 4 июля 1997 года, начало работы на поверхности 6 июля.", "kk": "Sojourner — Mars Pathfinder ровері. Қону 1997 жылғы 4 шілдеде, беттегі жұмыс 6 шілдеде басталды.", "en": "Sojourner is the Mars Pathfinder rover. Landing on 4 July 1997, surface operations from 6 July." },
@@ -103,8 +103,8 @@
       "question": { "ru": "Какой путь проехал ровер Spirit?", "kk": "Spirit ровері қанша жол жүрді?", "en": "How far did the Spirit rover drive?" },
       "options": [
         { "ru": "7,73 км", "kk": "7,73 км", "en": "7.73 km" },
-        { "ru": "180 м", "kk": "180 м", "en": "180 m" },
-        { "ru": "40 см", "kk": "40 см", "en": "40 cm" }
+        { "ru": "1,9 км", "kk": "1,9 км", "en": "1.9 km" },
+        { "ru": "27,8 км", "kk": "27,8 км", "en": "27.8 km" }
       ],
       "correct": 0,
       "explanation": { "ru": "По записи NSSDCA Spirit за 6 лет и 2 месяца проехал 7,73 км. С мая 2009 года он не мог двигаться.", "kk": "NSSDCA жазбасы бойынша Spirit 6 жыл 2 айда 7,73 км жүрді. 2009 жылғы мамырдан бастап қозғала алмады.", "en": "The NSSDCA record says Spirit drove 7.73 km in 6 years and 2 months. From May 2009 it could not move." },
@@ -187,9 +187,9 @@
       "level": "hard",
       "question": { "ru": "Откуда на сайте взяты числовые координаты InSight?", "kk": "Сайттағы InSight сандық координаттары қайдан?", "en": "Where do InSight's numeric coordinates on this site come from?" },
       "options": [
-        { "ru": "Из записи NSSDCA 2018-042A", "kk": "NSSDCA 2018-042A жазбасынан", "en": "The NSSDCA record 2018-042A" },
+        { "ru": "Из записи NSSDCA 2018-042A о посадке InSight", "kk": "InSight қонуы туралы NSSDCA 2018-042A жазбасынан", "en": "The NSSDCA record 2018-042A on the InSight landing" },
         { "ru": "Из статьи Golombek et al., 2020, Nature Communications", "kk": "Golombek et al., 2020, Nature Communications мақаласынан", "en": "Golombek et al., 2020, Nature Communications" },
-        { "ru": "Координаты на сайте не показаны", "kk": "Координаттар сайтта көрсетілмеген", "en": "The coordinates are not shown" }
+        { "ru": "Ниоткуда: координаты InSight на сайте не показаны", "kk": "Ешқайдан: InSight координаттары сайтта көрсетілмеген", "en": "Nowhere: the site does not show InSight’s coordinates" }
       ],
       "correct": 1,
       "explanation": { "ru": "В NSSDCA чисел нет. Статья указывает 4,502384° с. ш., 135,623447° в. д. и высоту −2613,426 м относительно геоида MOLA, система IAU 2000.", "kk": "NSSDCA-да сандар жоқ. Мақала 4,502384° с. е., 135,623447° ш. б. және MOLA геоидына қатысты −2613,426 м биіктікті көрсетеді, IAU 2000 жүйесі.", "en": "The NSSDCA record has no numbers. The paper gives 4.502384° N, 135.623447° E and an elevation of −2,613.426 m relative to the MOLA geoid, in the IAU 2000 system." },
@@ -204,9 +204,9 @@
       "level": "hard",
       "question": { "ru": "Что показывает отметка Ingenuity на модели Марса?", "kk": "Марс модельіндегі Ingenuity белгісі нені көрсетеді?", "en": "What does the Ingenuity marker on the Mars model show?" },
       "options": [
-        { "ru": "Первую площадку Wright Brothers Field", "kk": "Алғашқы Wright Brothers Field алаңын", "en": "Wright Brothers Field, the first airfield" },
+        { "ru": "Первую площадку Wright Brothers Field, откуда был первый полёт", "kk": "Алғашқы ұшу болған Wright Brothers Field алаңын", "en": "Wright Brothers Field, where the first flight took place" },
         { "ru": "Конец 72-го полёта на Airfield Chi по файлу маршрута NASA", "kk": "NASA бағыт файлы бойынша Airfield Chi-дегі 72-ұшудың соңын", "en": "The end of flight 72 at Airfield Chi from the NASA flight-path file" },
-        { "ru": "Место посадки InSight", "kk": "InSight қону орнын", "en": "The InSight landing site" }
+        { "ru": "Место посадки аппарата InSight на равнине Элизий", "kk": "InSight аппаратының Элизий жазығындағы қону орнын", "en": "The landing site of the InSight lander on Elysium Planitia" }
       ],
       "correct": 1,
       "explanation": { "ru": "Файл маршрута NASA даёт конец полёта 72 от 18 января 2024 года: около 18,4973° с. ш. и 77,3225° в. д. на площадке Airfield Chi. Это реконструкция маршрута, округлённая на сайте. Первая площадка в том же файле — 18,4449° с. ш., 77,4510° в. д.", "kk": "NASA бағыт файлы 2024 жылғы 18 қаңтардағы 72-ұшудың соңын береді: Airfield Chi алаңында шамамен 18,4973° с. е. және 77,3225° ш. б. Сайт бұл нүктені дөңгелектеп көрсетеді. Бұл маршрут реконструкциясы. Сол файлдағы алғашқы алаң — 18,4449° с. е., 77,4510° ш. б.", "en": "The NASA flight-path file gives the end of flight 72 on 18 January 2024: about 18.4973° N, 77.3225° E at Airfield Chi. The site shows that point rounded. It is a route reconstruction. The first airfield in the same file is 18.4449° N, 77.4510° E." },
@@ -237,10 +237,10 @@
       "ref_id": "apollo-11",
       "question": { "ru": "Что лунный модуль Eagle доставил на Луну, кроме экипажа?", "kk": "Eagle ай модулі экипаждан басқа Айға не жеткізді?", "en": "Apart from the crew, what did the Lunar Module Eagle bring to the Moon?" },
       "options": [
-        { "ru": "Комплект научных приборов EASEP с сейсмометром и детектором лунной пыли", "kk": "Сейсмометрі және ай шаңы детекторы бар EASEP ғылыми аспаптар жиынтығын", "en": "The EASEP science package with a seismometer and a lunar dust detector" },
-        { "ru": "Луноход LRV", "kk": "LRV ай автомобилін", "en": "The LRV lunar rover" },
+        { "ru": "Приборы EASEP: сейсмометр и детектор лунной пыли", "kk": "EASEP аспаптарын: сейсмометр мен ай шаңы детекторын", "en": "The EASEP instruments: a seismometer and a dust detector" },
+        { "ru": "Луноход LRV для поездок по Морю Спокойствия", "kk": "Тыныштық теңізімен жүруге арналған LRV ай автомобилін", "en": "An LRV rover for drives across the Sea of Tranquility" },
         { "ru": "Радиоизотопный генератор SNAP-27 для комплекса ALSEP", "kk": "ALSEP кешеніне арналған SNAP-27 радиоизотоптық генераторын", "en": "The SNAP-27 radioisotope generator for the ALSEP package" },
-        { "ru": "Экспериментальный вертолёт", "kk": "Эксперименттік тікұшақты", "en": "An experimental helicopter" }
+        { "ru": "Экспериментальный вертолёт для разведки местности", "kk": "Жерді барлауға арналған эксперименттік тікұшақты", "en": "An experimental helicopter for scouting the terrain" }
       ],
       "correct": 0,
       "explanation": { "ru": "Eagle доставил на поверхность комплект приборов EASEP, в том числе сейсмометр и детектор лунной пыли. Генератор SNAP-27 питал комплекс ALSEP миссии Apollo 12, а луноходы LRV появились начиная с Apollo 15.", "kk": "Eagle бетке EASEP аспаптар жиынтығын, соның ішінде сейсмометр мен ай шаңы детекторын жеткізді. SNAP-27 генераторы Apollo 12 миссиясының ALSEP кешенін қоректендірді, ал LRV ай автомобильдері Apollo 15-тен бастап пайда болды.", "en": "Eagle brought the EASEP instrument package to the surface, including a seismometer and a lunar dust detector. The SNAP-27 generator powered the Apollo 12 ALSEP, and the LRV rovers first appeared on Apollo 15." },
@@ -255,9 +255,9 @@
       "question": { "ru": "Откуда получала энергию центральная станция комплекса ALSEP?", "kk": "ALSEP кешенінің орталық станциясы энергияны қайдан алды?", "en": "Where did the ALSEP central station get its power?" },
       "options": [
         { "ru": "От радиоизотопного генератора SNAP-27", "kk": "SNAP-27 радиоизотоптық генераторынан", "en": "From the SNAP-27 radioisotope generator" },
-        { "ru": "От солнечных батарей", "kk": "Күн батареяларынан", "en": "From solar panels" },
+        { "ru": "От солнечных батарей на крыше станции", "kk": "Станция төбесіндегі күн батареяларынан", "en": "From solar panels on top of the station" },
         { "ru": "От аккумуляторов лунного модуля", "kk": "Ай модулінің аккумуляторларынан", "en": "From the lunar module batteries" },
-        { "ru": "От лунохода LRV", "kk": "LRV ай автомобилінен", "en": "From the LRV rover" }
+        { "ru": "От кабеля, протянутого к лунному модулю", "kk": "Ай модуліне тартылған кабельден", "en": "From a cable run to the lunar module" }
       ],
       "correct": 0,
       "explanation": { "ru": "Шесть приборов ALSEP были подключены к центральной станции, которая получала питание от радиоизотопного генератора SNAP-27 и передавала данные на Землю. Приборы отключили 30 сентября 1977 года.", "kk": "ALSEP-тің алты аспабы орталық станцияға қосылған. Станция SNAP-27 радиоизотоптық генераторынан қоректеніп, деректерді Жерге жіберді. Аспаптар 1977 жылғы 30 қыркүйекте өшірілді.", "en": "The six ALSEP instruments were connected to a central station powered by the SNAP-27 radioisotope generator, which sent the data to Earth. The instruments were switched off on 30 September 1977." },
@@ -271,10 +271,10 @@
       "ref_id": "apollo-15",
       "question": { "ru": "Что луноход LRV-1 дал экипажу Apollo 15?", "kk": "LRV-1 ай автомобилі Apollo 15 экипажына не берді?", "en": "What did the LRV-1 rover give the Apollo 15 crew?" },
       "options": [
-        { "ru": "Возможность проехать 27,8 км и удаляться от лунного модуля до 5 км", "kk": "27,8 км жүріп өтуге және ай модулінен 5 км-ге дейін алыстауға мүмкіндік", "en": "The ability to drive 27.8 km and travel up to 5 km from the lunar module" },
+        { "ru": "Возможность проехать 27,8 км и уехать от модуля на 5 км", "kk": "27,8 км жүріп, модульден 5 км алыстау мүмкіндігін", "en": "The chance to drive 27.8 km and range 5 km from the module" },
         { "ru": "Возможность вернуться на орбиту без лунного модуля", "kk": "Ай модулінсіз орбитаға қайту мүмкіндігі", "en": "The ability to return to orbit without the lunar module" },
-        { "ru": "Управление с Земли без участия астронавтов", "kk": "Астронавттардың қатысуынсыз Жерден басқару", "en": "Remote control from Earth without the astronauts" },
-        { "ru": "Защиту от пыли вместо скафандров", "kk": "Скафандрдың орнына шаңнан қорғаныс", "en": "Dust protection instead of spacesuits" }
+        { "ru": "Возможность управлять им с Земли без астронавтов", "kk": "Оны астронавттарсыз Жерден басқару мүмкіндігін", "en": "The chance to steer it from Earth without astronauts" },
+        { "ru": "Защиту от пыли, чтобы ходить без скафандров", "kk": "Скафандрсыз жүру үшін шаңнан қорғанысты", "en": "Dust protection so they could walk without spacesuits" }
       ],
       "correct": 0,
       "explanation": { "ru": "LRV-1 — первый лунный автомобиль, им управляли сами астронавты. За три поездки он проехал 27,8 км и удалялся от лунного модуля на расстояние до 5,0 км.", "kk": "LRV-1 — алғашқы ай автомобилі, оны астронавттардың өздері басқарды. Үш сапарда ол 27,8 км жүріп өтіп, ай модулінен 5,0 км-ге дейін алыстады.", "en": "LRV-1 was the first lunar car, driven by the astronauts themselves. Over three traverses it covered 27.8 km and went up to 5.0 km from the lunar module." },
@@ -289,9 +289,9 @@
       "question": { "ru": "Какой источник энергии был у луноходов LRV?", "kk": "LRV ай автомобильдерінің энергия көзі қандай болды?", "en": "What was the power source of the LRV rovers?" },
       "options": [
         { "ru": "Две неперезаряжаемые серебряно-цинковые батареи", "kk": "Қайта зарядталмайтын екі күміс-мырыш батареясы", "en": "Two non-rechargeable silver-zinc batteries" },
-        { "ru": "Солнечные панели", "kk": "Күн панельдері", "en": "Solar panels" },
-        { "ru": "Радиоизотопный генератор", "kk": "Радиоизотоптық генератор", "en": "A radioisotope generator" },
-        { "ru": "Топливные элементы лунного модуля", "kk": "Ай модулінің отын элементтері", "en": "The lunar module fuel cells" }
+        { "ru": "Солнечные панели на раскладном капоте", "kk": "Жиналмалы қақпақтағы күн панельдері", "en": "Solar panels on a folding hood" },
+        { "ru": "Радиоизотопный генератор под сиденьями", "kk": "Орындықтар астындағы радиоизотоптық генератор", "en": "A radioisotope generator under the seats" },
+        { "ru": "Топливные элементы, заправленные от лунного модуля", "kk": "Ай модулінен толтырылған отын элементтері", "en": "Fuel cells filled up from the lunar module" }
       ],
       "correct": 0,
       "explanation": { "ru": "По данным карточек LRV, каждый луноход питали две неперезаряжаемые серебряно-цинковые батареи по 36 В.", "kk": "LRV карточкаларының деректері бойынша әр ай автомобилін 36 В-тық қайта зарядталмайтын екі күміс-мырыш батареясы қоректендірді.", "en": "According to the LRV cards, each rover was powered by two non-rechargeable 36-volt silver-zinc batteries." },
@@ -322,10 +322,10 @@
       "ref_id": "luna-9",
       "question": { "ru": "Почему точное место посадки Луны-9 до сих пор неизвестно?", "kk": "Неліктен Луна-9-дың нақты қону орны әлі белгісіз?", "en": "Why is the exact landing site of Luna 9 still unknown?" },
       "options": [
-        { "ru": "Координаты взяты из сообщения 1966 года, а на снимках LRO в этой точке аппарата нет", "kk": "Координаттар 1966 жылғы хабардан алынған, ал LRO суреттерінде бұл нүктеде аппарат жоқ", "en": "The coordinates come from a 1966 report, and LRO images show no lander at that point" },
-        { "ru": "Аппарат утонул в лунной пыли", "kk": "Аппарат ай шаңына батып кетті", "en": "The lander sank into lunar dust" },
-        { "ru": "Луна-9 так и не долетела до Луны", "kk": "Луна-9 Айға жетпей қалды", "en": "Luna 9 never reached the Moon" },
-        { "ru": "Место посадки засекречено", "kk": "Қону орны құпия", "en": "The landing site is classified" }
+        { "ru": "Координаты взяты из сообщения 1966 года, а LRO там аппарат не нашёл", "kk": "Координаттар 1966 жылғы хабардан, ал LRO онда аппаратты таппады", "en": "The coordinates come from a 1966 report, and LRO found no lander there" },
+        { "ru": "Аппарат погрузился в лунную пыль, и его не видно на снимках", "kk": "Аппарат ай шаңына батып, суреттерде көрінбейді", "en": "The lander sank into lunar dust and cannot be seen in images" },
+        { "ru": "Луна-9 не долетела до Луны, поэтому места посадки нет", "kk": "Луна-9 Айға мүлде жетпеді, сондықтан қону орны жоқ", "en": "Luna 9 never reached the Moon, so there is no landing site" },
+        { "ru": "Место посадки до сих пор засекречено в архивах", "kk": "Қону орны мұрағаттарда әлі күнге дейін құпия болып келеді", "en": "The landing site is still classified in the archives" }
       ],
       "correct": 0,
       "explanation": { "ru": "По таблице NSSDCA, координаты Луны-9 взяты из первого сообщения «Правды» в 1966 году. На снимках LRO аппарата там нет, и настоящее место, вероятно, не ближе 10 км. При этом Луна-9 первой пережила посадку на Луну и передала снимки с поверхности.", "kk": "NSSDCA кестесі бойынша Луна-9 координаттары 1966 жылғы «Правда» газетінің алғашқы хабарынан алынған. LRO суреттерінде аппарат онда жоқ, ал нақты орны кемінде 10 км қашықта болуы мүмкін. Сонымен бірге Луна-9 Айға қонудан алғаш аман қалып, оның бетінен суреттер жіберді.", "en": "According to the NSSDCA table, Luna 9's coordinates come from the first Pravda report in 1966. LRO images show no lander there, and the real site is probably at least 10 km away. Luna 9 was still the first to survive a landing on the Moon and send pictures from its surface." },
@@ -339,10 +339,10 @@
       "ref_id": "lunokhod-1",
       "question": { "ru": "Как Луноход-1 переживал холодные лунные ночи?", "kk": "Луноход-1 суық ай түндерінен қалай аман өтті?", "en": "How did Lunokhod 1 survive the cold lunar nights?" },
       "options": [
-        { "ru": "Стоял на месте и грелся радиоизотопным нагревателем на полонии-210", "kk": "Бір орында тұрып, полоний-210 радиоизотоптық жылытқышымен жылынды", "en": "It parked and kept warm with a polonium-210 radioisotope heater" },
-        { "ru": "Продолжал ездить на солнечной энергии", "kk": "Күн энергиясымен жүруін жалғастырды", "en": "It kept driving on solar power" },
+        { "ru": "Стоял и грелся радиоизотопным нагревателем на полонии-210", "kk": "Тұрып, полоний-210 радиоизотоптық жылытқышымен жылынды", "en": "It parked and kept warm with a polonium-210 heater" },
+        { "ru": "Продолжал ездить на энергии, запасённой за день", "kk": "Күндіз жиналған энергиямен жүруін жалғастырды", "en": "It kept driving on energy stored during the day" },
         { "ru": "Его на ночь возвращали в посадочную платформу", "kk": "Түнге оны қону платформасына қайтаратын", "en": "It was driven back into the lander for the night" },
-        { "ru": "Его согревали лампы с Земли", "kk": "Оны Жерден шамдар жылытатын", "en": "Lamps on Earth kept it warm" }
+        { "ru": "Его согревали лучи прожекторов, направленных с Земли", "kk": "Оны Жерден бағытталған прожектор сәулелері жылытты", "en": "Searchlights aimed from Earth kept it warm" }
       ],
       "correct": 0,
       "explanation": { "ru": "Днём Луноход-1 работал на солнечной энергии, а ночью стоял и согревался радиоизотопным нагревателем на полонии-210. Так он проработал 11 лунных дней вместо трёх по плану и проехал около 10 км.", "kk": "Күндіз Луноход-1 күн энергиясымен жұмыс істеп, түнде тұрып, полоний-210 радиоизотоптық жылытқышымен жылынды. Осылайша ол жоспардағы үш ай күнінің орнына 11 ай күні жұмыс істеп, шамамен 10 км жүрді.", "en": "By day Lunokhod 1 ran on solar power; at night it parked and kept warm with a polonium-210 radioisotope heater. That way it worked for 11 lunar days instead of the planned three and drove about 10 km." },
@@ -356,9 +356,9 @@
       "ref_id": "lunokhod-2",
       "question": { "ru": "Почему Луноход-2 перестал работать?", "kk": "Луноход-2 неге жұмысын тоқтатты?", "en": "Why did Lunokhod 2 stop working?" },
       "options": [
-        { "ru": "Грунт попал на радиаторы, и после открытия крышки луноход перегрелся", "kk": "Топырақ радиаторларға түсіп, қақпақ ашылғаннан кейін луноход қызып кетті", "en": "Soil fell onto the radiators, and after the lid reopened the rover overheated" },
-        { "ru": "У него кончилось топливо", "kk": "Оның отыны таусылды", "en": "It ran out of fuel" },
-        { "ru": "Он упал в глубокую трещину", "kk": "Ол терең жарыққа құлады", "en": "It fell into a deep crack" },
+        { "ru": "Грунт попал на радиаторы, и луноход перегрелся", "kk": "Топырақ радиаторларға түсіп, луноход қызып кетті", "en": "Soil got onto its radiators and the rover overheated" },
+        { "ru": "У него кончилось топливо для двигателей колёс", "kk": "Дөңгелек қозғалтқыштарының отыны таусылды", "en": "It ran out of fuel for its wheel motors" },
+        { "ru": "Он сорвался в глубокую трещину на дне кратера", "kk": "Ол кратер түбіндегі терең жарыққа құлады", "en": "It slid into a deep crack on a crater floor" },
         { "ru": "Его выключили после окончания программы", "kk": "Бағдарлама аяқталғаннан кейін оны өшірді", "en": "It was switched off at the end of its programme" }
       ],
       "correct": 0,
@@ -373,10 +373,10 @@
       "ref_id": "yutu",
       "question": { "ru": "Что случилось с луноходом Юйту через полтора месяца после посадки?", "kk": "Қонғаннан кейін бір жарым айдан соң Юйту луноходымен не болды?", "en": "What happened to the Yutu rover a month and a half after landing?" },
       "options": [
-        { "ru": "Механическая неисправность оставила его на месте, но часть приборов продолжала работать", "kk": "Механикалық ақау оны орнында қалдырды, бірақ кейбір құралдары жұмыс істей берді", "en": "A mechanical failure left it stuck, but some instruments kept working" },
-        { "ru": "Он упал в кратер и разбился", "kk": "Ол кратерге құлап, қирады", "en": "It fell into a crater and broke" },
-        { "ru": "Его вернули на Землю", "kk": "Оны Жерге қайтарды", "en": "It was brought back to Earth" },
-        { "ru": "Он уехал на обратную сторону Луны", "kk": "Ол Айдың арғы жағына кетіп қалды", "en": "It drove to the far side of the Moon" }
+        { "ru": "Из-за поломки механики встал, но часть приборов работала", "kk": "Механикасы бұзылып тоқтады, бірақ кейбір құралдары жұмыс істеді", "en": "A mechanical fault stopped it, but some instruments kept working" },
+        { "ru": "Он съехал в кратер и разбился о камни на дне", "kk": "Ол кратерге сырғып түсіп, түбіндегі тастарға соғылып қирады", "en": "It slid into a crater and smashed on the rocks below" },
+        { "ru": "Его вернули на Землю вместе с образцами грунта", "kk": "Оны топырақ үлгілерімен бірге Жерге қайтарды", "en": "It was brought back to Earth with soil samples" },
+        { "ru": "Он уехал на обратную сторону Луны, и связь пропала", "kk": "Ол Айдың арғы жағына кетіп, байланыс үзілді", "en": "It drove to the far side of the Moon and lost contact" }
       ],
       "correct": 0,
       "explanation": { "ru": "По данным LROC, Юйту проехал около 100 м (по расчёту NASA — 114 м), после чего механическая неисправность оставила его на месте. Он продолжал работать неподвижно, и часть приборов действовала.", "kk": "LROC деректері бойынша Юйту шамамен 100 м жүрді (NASA есебі бойынша — 114 м), содан кейін механикалық ақау оны орнында қалдырды. Ол қозғалмай жұмыс істеуін жалғастырып, кейбір құралдары жұмыс істеді.", "en": "According to LROC, Yutu drove about 100 m (114 m by NASA's count) before a mechanical failure left it stuck in place. It kept working without moving, with several instruments still functioning." },
@@ -390,10 +390,10 @@
       "ref_id": "yutu-2",
       "question": { "ru": "Что особенного нашёл спектрометр Юйту-2 на обратной стороне Луны?", "kk": "Юйту-2 спектрометрі Айдың арғы жағынан ерекше не тапты?", "en": "What special finding did Yutu-2's spectrometer make on the far side of the Moon?" },
       "options": [
-        { "ru": "Оливин и пироксен, которые, вероятно, пришли из лунной мантии", "kk": "Ай мантиясынан шыққан болуы ықтимал оливин мен пироксен", "en": "Olivine and pyroxene that probably came from the lunar mantle" },
-        { "ru": "Жидкую воду под поверхностью", "kk": "Беттің астындағы сұйық суды", "en": "Liquid water below the surface" },
-        { "ru": "Следы древних микробов", "kk": "Ежелгі микробтардың іздерін", "en": "Traces of ancient microbes" },
-        { "ru": "Метеорит с Марса", "kk": "Марстан келген метеоритті", "en": "A meteorite from Mars" }
+        { "ru": "Оливин и пироксен, вероятно пришедшие из мантии Луны", "kk": "Ай мантиясынан шыққан болуы ықтимал оливин мен пироксен", "en": "Olivine and pyroxene that probably came from the mantle" },
+        { "ru": "Жидкую воду в трещинах под поверхностью", "kk": "Беттің астындағы жарықтардағы сұйық суды", "en": "Liquid water in cracks below the surface" },
+        { "ru": "Следы древних микробов в лунном грунте", "kk": "Ай топырағындағы ежелгі микробтардың іздерін", "en": "Traces of ancient microbes in the lunar soil" },
+        { "ru": "Кусок марсианского метеорита в кратере фон Карман", "kk": "Фон Карман кратеріндегі Марс метеоритінің бөлігін", "en": "A piece of a Martian meteorite in von Kármán crater" }
       ],
       "correct": 0,
       "explanation": { "ru": "CNSA: по данным спектрометра Юйту-2 в грунте нашли оливин и пироксен, которые, по оценке учёных, очень вероятно пришли из мантии. Это вывод учёных, опубликованный в Nature, а не прямое наблюдение мантии.", "kk": "CNSA: Юйту-2 спектрометрінің деректері бойынша топырақтан оливин мен пироксен табылды, ғалымдардың бағалауынша олар мантиядан шыққан болуы өте ықтимал. Бұл мантияны тікелей бақылау емес, Nature журналында жарияланған ғалымдардың қорытындысы.", "en": "CNSA: Yutu-2's spectrometer found olivine and pyroxene in the soil that scientists consider very likely to come from the mantle. This is a scientific conclusion published in Nature, not a direct observation of the mantle." },
@@ -407,10 +407,10 @@
       "ref_id": "pragyan",
       "question": { "ru": "Что изучали приборы APXS и LIBS на луноходе Прагьян?", "kk": "Прагьян луноходындағы APXS және LIBS құралдары нені зерттеді?", "en": "What did the APXS and LIBS instruments on the Pragyan rover study?" },
       "options": [
-        { "ru": "Элементный состав грунта рядом с местом посадки", "kk": "Қону орнының жанындағы топырақтың элементтік құрамын", "en": "The elemental composition of the soil near the landing site" },
-        { "ru": "Сейсмическую активность Луны", "kk": "Айдың сейсмикалық белсенділігін", "en": "Moonquakes" },
-        { "ru": "Атмосферу Земли с Луны", "kk": "Айдан Жер атмосферасын", "en": "Earth's atmosphere from the Moon" },
-        { "ru": "Подповерхностный лёд радаром", "kk": "Радармен жер асты мұзын", "en": "Subsurface ice with radar" }
+        { "ru": "Элементный состав грунта рядом с местом посадки", "kk": "Қону орнының жанындағы топырақтың элементтік құрамын", "en": "The elements in the soil near the landing site" },
+        { "ru": "Лунотрясения и сейсмическую активность Луны", "kk": "Ай сілкіністері мен Айдың сейсмикалық белсенділігін", "en": "Moonquakes and the Moon’s seismic activity" },
+        { "ru": "Атмосферу Земли, наблюдая её с поверхности Луны", "kk": "Жер атмосферасын Ай бетінен бақылап", "en": "Earth’s atmosphere, watched from the lunar surface" },
+        { "ru": "Лёд под поверхностью с помощью радара", "kk": "Радар көмегімен беттің астындағы мұзды", "en": "Ice below the surface using radar" }
       ],
       "correct": 0,
       "explanation": { "ru": "ISRO: приборы лунохода APXS и LIBS измеряли элементный состав грунта и пород у места посадки. Прагьян проехал около 101 м, а данные миссии открыты для учёных в августе 2024 года.", "kk": "ISRO: луноходтың APXS және LIBS құралдары қону орнының жанындағы топырақ пен жыныстардың элементтік құрамын өлшеді. Прагьян шамамен 101 м жүрді, ал миссия деректері 2024 жылғы тамызда ғалымдарға ашылды.", "en": "ISRO: the rover's APXS and LIBS instruments measured the elemental composition of soil and rocks near the landing site. Pragyan drove about 101 m, and the mission data were released to scientists in August 2024." },
@@ -424,10 +424,10 @@
       "ref_id": "viking-1",
       "question": { "ru": "Какой эксперимент посадочного аппарата Viking 1, по данным NSSDCA, не сработал штатно?", "kk": "NSSDCA деректері бойынша Viking 1 қону аппаратының қай эксперименті қалыпты жұмыс істемеді?", "en": "According to NSSDCA, which experiment on the Viking 1 lander did not work as planned?" },
       "options": [
-        { "ru": "Сейсмометр", "kk": "Сейсмометр", "en": "The seismometer" },
-        { "ru": "Биологический эксперимент", "kk": "Биологиялық эксперимент", "en": "The biology experiment" },
-        { "ru": "Панорамные камеры", "kk": "Панорамалық камералар", "en": "The panoramic cameras" },
-        { "ru": "Метеорологическая штанга", "kk": "Метеорологиялық штанга", "en": "The meteorology boom" }
+        { "ru": "Сейсмометр для регистрации марсотрясений", "kk": "Марс сілкіністерін тіркейтін сейсмометр", "en": "The seismometer for detecting marsquakes" },
+        { "ru": "Биологический эксперимент по поиску жизни", "kk": "Тіршілікті іздеуге арналған биологиялық эксперимент", "en": "The biology experiment searching for life" },
+        { "ru": "Панорамные камеры для съёмки местности", "kk": "Жерді түсіруге арналған панорамалық камералар", "en": "The panoramic cameras imaging the site" },
+        { "ru": "Метеорологическая штанга с датчиками", "kk": "Датчиктері бар метеорологиялық штанга", "en": "The meteorology boom with its sensors" }
       ],
       "correct": 0,
       "explanation": { "ru": "Viking 1 Lander нёс камеры, манипулятор, метеоштангу, биологический эксперимент и спектрометры. Все эксперименты работали штатно, кроме сейсмометра.", "kk": "Viking 1 Lander камераларды, манипуляторды, метеоштанганы, биологиялық экспериментті және спектрометрлерді алып жүрді. Сейсмометрден басқа эксперименттердің бәрі қалыпты жұмыс істеді.", "en": "Viking 1 Lander carried cameras, a sampling arm, a meteorology boom, a biology experiment and spectrometers. All experiments worked as planned except the seismometer." },
@@ -458,10 +458,10 @@
       "ref_id": "spirit",
       "question": { "ru": "Почему ровер Spirit с 2009 года не мог двигаться?", "kk": "Spirit роверы 2009 жылдан бастап неге қозғала алмады?", "en": "Why could the Spirit rover no longer move from 2009?" },
       "options": [
-        { "ru": "Застрял в песке", "kk": "Құмға батып қалды", "en": "It got stuck in sand" },
-        { "ru": "Повредил колёса при посадке", "kk": "Қону кезінде дөңгелектерін зақымдады", "en": "It damaged its wheels during landing" },
+        { "ru": "Колёса застряли в рыхлом песке", "kk": "Дөңгелектері борпылдақ құмға батып қалды", "en": "Its wheels got stuck in soft sand" },
+        { "ru": "Повредил колёса ещё при посадке", "kk": "Қону кезінде-ақ дөңгелектерін зақымдады", "en": "It damaged its wheels on landing" },
         { "ru": "Разрядился радиоизотопный генератор", "kk": "Радиоизотоптық генераторы таусылды", "en": "Its radioisotope generator ran down" },
-        { "ru": "Его остановили, чтобы освободить место Opportunity", "kk": "Opportunity-ге орын босату үшін тоқтатылды", "en": "It was stopped to make room for Opportunity" }
+        { "ru": "Его остановили ради Opportunity", "kk": "Оны Opportunity үшін тоқтатты", "en": "It was stopped in favour of Opportunity" }
       ],
       "correct": 0,
       "explanation": { "ru": "Spirit работал в кратере Гусева и в 2009 году застрял в песке. Энергию ему давали солнечные батареи, а не радиоизотопный генератор. Всего он проехал 7,73 км.", "kk": "Spirit Гусев кратерінде жұмыс істеп, 2009 жылы құмға батып қалды. Оған энергияны радиоизотоптық генератор емес, күн батареялары берді. Барлығы 7,73 км жол жүрді.", "en": "Spirit worked in Gusev crater and got stuck in sand in 2009. It was powered by solar panels, not a radioisotope generator. In total it drove 7.73 km." },
@@ -492,10 +492,10 @@
       "ref_id": "insight",
       "question": { "ru": "Чем InSight отличался от роверов Spirit и Opportunity?", "kk": "InSight Spirit және Opportunity роверлерінен немен ерекшеленді?", "en": "How was InSight different from the Spirit and Opportunity rovers?" },
       "options": [
-        { "ru": "Это неподвижный посадочный аппарат для изучения недр Марса", "kk": "Бұл Марстың ішкі құрылысын зерттейтін қозғалмайтын қону аппараты", "en": "It was a stationary lander built to study the interior of Mars" },
-        { "ru": "Он умел летать", "kk": "Ол ұша алатын", "en": "It could fly" },
-        { "ru": "Им управляли астронавты на месте", "kk": "Оны орнында астронавттар басқарды", "en": "It was operated by astronauts on site" },
-        { "ru": "Он работал на Луне", "kk": "Ол Айда жұмыс істеді", "en": "It worked on the Moon" }
+        { "ru": "Это неподвижная станция для изучения недр Марса", "kk": "Бұл Марстың ішкі құрылысын зерттейтін қозғалмайтын станция", "en": "A stationary lander for studying Mars’s interior" },
+        { "ru": "Он умел летать и перелетать между площадками", "kk": "Ол ұша алатын және алаңдар арасында ұшып өтетін", "en": "It could fly and hop between landing spots" },
+        { "ru": "Им управляли астронавты, прилетевшие на Марс", "kk": "Оны Марсқа ұшып келген астронавттар басқарды", "en": "It was driven by astronauts who flew to Mars" },
+        { "ru": "Он работал на Луне, а не на равнинах Марса", "kk": "Ол Марста емес, Айдың жазықтарында жұмыс істеді", "en": "It worked on the Moon rather than on Mars" }
       ],
       "correct": 0,
       "explanation": { "ru": "InSight — неподвижный посадочный аппарат на равнине Элизий. Его главные приборы — сейсмометр SEIS и тепловой зонд HP3, а задача миссии — изучить недра Марса.", "kk": "InSight — Элизий жазығындағы қозғалмайтын қону аппараты. Оның негізгі аспаптары — SEIS сейсмометрі және HP3 жылу зонды, ал миссияның міндеті — Марстың ішкі құрылысын зерттеу.", "en": "InSight was a stationary lander in Elysium Planitia. Its main instruments were the SEIS seismometer and the HP3 heat probe, and the mission's goal was to study the interior of Mars." },
@@ -509,9 +509,9 @@
       "ref_id": "ingenuity",
       "question": { "ru": "Почему Ingenuity перестал летать в 2024 году?", "kk": "Ingenuity 2024 жылы неге ұшуды тоқтатты?", "en": "Why did Ingenuity stop flying in 2024?" },
       "options": [
-        { "ru": "При посадке в 72-м полёте повредил лопасти", "kk": "72-ұшуда қону кезінде қалақтарын зақымдады", "en": "It damaged its rotor blades on landing during its 72nd flight" },
-        { "ru": "Закончился запас топлива", "kk": "Отын қоры таусылды", "en": "It ran out of fuel" },
-        { "ru": "Его забрал ровер Perseverance", "kk": "Оны Perseverance роверы алып кетті", "en": "The Perseverance rover picked it up" },
+        { "ru": "При посадке в 72-м полёте повредил лопасти", "kk": "72-ұшуда қону кезінде қалақтарын зақымдады", "en": "It broke its rotor blades landing on flight 72" },
+        { "ru": "Закончился запас топлива для двигателей", "kk": "Қозғалтқыштарға арналған отын қоры таусылды", "en": "It ran out of fuel for its engines" },
+        { "ru": "Его забрал и увёз с собой ровер Perseverance", "kk": "Оны Perseverance роверы алып, өзімен әкетті", "en": "The Perseverance rover picked it up and took it along" },
         { "ru": "Миссию закрыли после первого полёта", "kk": "Миссия алғашқы ұшудан кейін жабылды", "en": "The mission ended after the first flight" }
       ],
       "correct": 0,
@@ -526,9 +526,9 @@
       "ref_id": "mars-3",
       "question": { "ru": "Почему посадку Марса-3 называют лишь частично успешной?", "kk": "Неліктен Марс-3-тің қонуы ішінара ғана сәтті деп аталады?", "en": "Why is the Mars 3 landing called only partly successful?" },
       "options": [
-        { "ru": "Он мягко сел и начал передачу, но замолчал примерно через 20 секунд", "kk": "Ол жұмсақ қонып, хабар жібере бастады, бірақ шамамен 20 секундтан кейін үнсіз қалды", "en": "It landed softly and began transmitting, but went silent after about 20 seconds" },
-        { "ru": "Он разбился при посадке", "kk": "Ол қону кезінде қирады", "en": "It crashed on landing" },
-        { "ru": "Он сел на Фобос вместо Марса", "kk": "Ол Марстың орнына Фобосқа қонды", "en": "It landed on Phobos instead of Mars" },
+        { "ru": "Сел мягко, но замолчал примерно через 20 секунд", "kk": "Жұмсақ қонды, бірақ 20 секундтан кейін үнсіз қалды", "en": "It landed softly but fell silent after 20 seconds" },
+        { "ru": "Парашют не раскрылся, и аппарат разбился", "kk": "Парашют ашылмай, аппарат бетке соғылып қирады", "en": "The parachute failed and the lander crashed" },
+        { "ru": "Он сел на спутник Фобос вместо Марса", "kk": "Ол Марстың орнына Фобос серігіне қонды", "en": "It landed on the moon Phobos instead of Mars" },
         { "ru": "Он работал месяц, но не передал снимков", "kk": "Ол бір ай жұмыс істеді, бірақ сурет жібермеді", "en": "It worked for a month but sent no pictures" }
       ],
       "correct": 0,
@@ -560,8 +560,8 @@
       "ref_id": "phoenix",
       "question": { "ru": "Почему Phoenix перестал работать в ноябре 2008 года?", "kk": "Phoenix 2008 жылғы қарашада неге жұмысын тоқтатты?", "en": "Why did Phoenix stop working in November 2008?" },
       "options": [
-        { "ru": "С концом полярного лета солнечной энергии стало не хватать", "kk": "Полярлық жаз біткенде күн энергиясы жетпей қалды", "en": "As the polar summer ended there was not enough solar energy" },
-        { "ru": "Его разбил метеорит", "kk": "Оны метеорит қиратты", "en": "A meteorite destroyed it" },
+        { "ru": "С концом лета солнечной энергии не хватило", "kk": "Жаз біткенде күн энергиясы жетпей қалды", "en": "When summer ended, solar power fell short" },
+        { "ru": "Его разбил упавший рядом метеорит", "kk": "Оны жанына құлаған метеорит қиратты", "en": "A meteorite that fell nearby wrecked it" },
         { "ru": "Кончилось топливо для двигателей", "kk": "Қозғалтқыштардың отыны таусылды", "en": "Its engine fuel ran out" },
         { "ru": "Его выключили, потому что задачи были выполнены", "kk": "Міндеттер орындалғандықтан оны өшірді", "en": "It was switched off because its tasks were done" }
       ],
@@ -578,8 +578,8 @@
       "question": { "ru": "Что показал анализ образца, который Curiosity просверлил в районе Йеллоунайф-Бей?", "kk": "Curiosity Йеллоунайф-Бей ауданында бұрғылаған үлгіні талдау нені көрсетті?", "en": "What did the analysis of the sample Curiosity drilled at Yellowknife Bay show?" },
       "options": [
         { "ru": "Древний Марс мог поддерживать жизнь микробов", "kk": "Ежелгі Марс микробтар тіршілігін қолдай алатын еді", "en": "Ancient Mars could have supported microbial life" },
-        { "ru": "В породе нашли живые микробы", "kk": "Жыныстан тірі микробтар табылды", "en": "Living microbes were found in the rock" },
-        { "ru": "На Марсе сейчас текут реки", "kk": "Марста қазір өзендер ағады", "en": "Rivers flow on Mars today" },
+        { "ru": "В просверлённой породе нашли живые микробы", "kk": "Бұрғыланған жыныстан тірі микробтар табылды", "en": "Living microbes were found in the drilled rock" },
+        { "ru": "На Марсе и сейчас текут реки и ручьи", "kk": "Марста қазір де өзендер мен бұлақтар ағады", "en": "Rivers and streams still flow on Mars today" },
         { "ru": "Порода оказалась метеоритом с Земли", "kk": "Жыныс Жерден келген метеорит болып шықты", "en": "The rock turned out to be a meteorite from Earth" }
       ],
       "correct": 0,
@@ -595,8 +595,8 @@
       "question": { "ru": "Зачем Perseverance оставляет на поверхности Марса образцы пород?", "kk": "Perseverance неге Марс бетінде тау жынысы үлгілерін қалдырады?", "en": "Why does Perseverance leave rock samples on the surface of Mars?" },
       "options": [
         { "ru": "Чтобы будущая миссия доставила их на Землю", "kk": "Болашақ миссия оларды Жерге жеткізуі үшін", "en": "So that a future mission can bring them to Earth" },
-        { "ru": "Чтобы отметить пройденный путь", "kk": "Жүріп өткен жолды белгілеу үшін", "en": "To mark the route it has driven" },
-        { "ru": "Чтобы облегчить ровер", "kk": "Роверді жеңілдету үшін", "en": "To make the rover lighter" },
+        { "ru": "Чтобы отметить пройденный путь", "kk": "Жүріп өткен жолды белгілеу үшін", "en": "To mark the route it has driven so far" },
+        { "ru": "Чтобы облегчить ровер", "kk": "Роверді жеңілдету үшін", "en": "To make the rover lighter on steep climbs" },
         { "ru": "Чтобы проверить, как пробирки переносят мороз", "kk": "Түтікшелердің аязға қалай шыдайтынын тексеру үшін", "en": "To test how the tubes survive the cold" }
       ],
       "correct": 0,
@@ -611,10 +611,10 @@
       "ref_id": "zhurong",
       "question": { "ru": "Почему ровер Чжужун, вероятно, так и не проснулся после спячки?", "kk": "Неліктен Чжужун роверы ұйқыдан кейін оянбаған болуы ықтимал?", "en": "Why did the Zhurong rover probably never wake up after hibernation?" },
       "options": [
-        { "ru": "Пыль на солнечных панелях не дала выработать достаточно энергии", "kk": "Күн панельдеріндегі шаң жеткілікті энергия өндіруге мүмкіндік бермеді", "en": "Dust on its solar panels kept them from producing enough energy" },
-        { "ru": "Он упал в кратер", "kk": "Ол кратерге құлады", "en": "It fell into a crater" },
-        { "ru": "Кончилось топливо", "kk": "Отын таусылды", "en": "It ran out of fuel" },
-        { "ru": "Его выключили по окончании программы", "kk": "Бағдарлама біткенде оны өшірді", "en": "It was switched off at the end of its programme" }
+        { "ru": "Пыль на панелях не дала набрать энергии", "kk": "Панельдегі шаң жеткілікті энергия бермеді", "en": "Dust on its panels kept it from gaining power" },
+        { "ru": "Он съехал в кратер и перевернулся", "kk": "Ол кратерге сырғып түсіп, аударылып қалды", "en": "It slid into a crater and overturned" },
+        { "ru": "Кончилось топливо для обогревателей", "kk": "Жылытқыштарға арналған отын таусылды", "en": "It ran out of fuel for its heaters" },
+        { "ru": "Его выключили по окончании программы", "kk": "Бағдарлама біткенде оны Жерден өшірді", "en": "It was switched off at the end of its programme" }
       ],
       "correct": 0,
       "explanation": { "ru": "NASA GISS: Чжужун перевели в спящий режим 18 мая 2022 года перед зимой. Весной 2023 года сообщили, что связь восстановить не удалось — вероятно, из-за пыли на солнечных панелях. До этого ровер проработал больше плановых 90 солов и проехал около 1,9 км.", "kk": "NASA GISS: Чжужун 2022 жылғы 18 мамырда қыс алдында ұйқы режиміне ауыстырылды. 2023 жылдың көктемінде байланысты қалпына келтіру мүмкін болмағаны хабарланды — күн панельдеріндегі шаңнан болуы ықтимал. Оған дейін ровер жоспарлы 90 солдан көп жұмыс істеп, шамамен 1,9 км жүрді.", "en": "NASA GISS: Zhurong was put into hibernation on 18 May 2022 before winter. In spring 2023 it was announced that contact could not be restored, probably because of dust on its solar panels. Before that the rover worked longer than its planned 90 sols and drove about 1.9 km." },
@@ -628,10 +628,10 @@
       "ref_id": "ranger-6",
       "question": { "ru": "Почему Ranger 6 попал в Луну точно в цель, но не передал ни одного снимка?", "kk": "Неліктен Ranger 6 Айға дәл тисе де, бірде-бір сурет жібермеді?", "en": "Why did Ranger 6 hit the Moon on target but return no pictures?" },
       "options": [
-        { "ru": "При старте система питания камер случайно включилась, и в ней произошёл пробой", "kk": "Ұшыру кезінде камералардың қорек жүйесі кездейсоқ қосылып, онда тесілу болды", "en": "During launch the camera power system switched on by accident and arced over" },
-        { "ru": "Камеры смотрели в другую сторону", "kk": "Камералар басқа жаққа қарады", "en": "The cameras were pointing the wrong way" },
-        { "ru": "На Луне была ночь", "kk": "Айда түн болды", "en": "It was night on the Moon" },
-        { "ru": "Солнечные батареи не раскрылись", "kk": "Күн батареялары ашылмады", "en": "The solar panels did not deploy" }
+        { "ru": "Питание камер случайно включилось при старте и было повреждено", "kk": "Камералардың қорегі ұшыруда кездейсоқ қосылып, зақымданды", "en": "The camera power switched on by accident at launch and was damaged" },
+        { "ru": "Камеры смотрели в другую сторону, а не на Луну", "kk": "Камералар Айға емес, басқа жаққа қарап тұрды", "en": "The cameras were pointing away from the Moon" },
+        { "ru": "В месте падения была ночь, и снимать было нечего", "kk": "Құлау орнында түн болып, түсіретін ештеңе болмады", "en": "It was night at the impact site, so there was nothing to see" },
+        { "ru": "Солнечные батареи не раскрылись, и камерам не хватило энергии", "kk": "Күн батареялары ашылмай, камераларға энергия жетпеді", "en": "The solar panels did not open, so the cameras lacked power" }
       ],
       "correct": 0,
       "explanation": { "ru": "По выводу комиссии (NSSDCA), вероятнее всего, через 2 минуты после старта система питания телекамер случайно включилась на 67 секунд и в ней произошёл дуговой пробой. Повреждение случилось при запуске, а проявилось у Луны.", "kk": "Комиссия қорытындысы бойынша (NSSDCA) ең ықтималы, ұшырудан 2 минуттан кейін телекамералардың қорек жүйесі кездейсоқ 67 секундқа қосылып, онда доғалық тесілу болды. Зақым ұшыруда болып, Айда білінді.", "en": "According to the review board (NSSDCA), most likely the TV power system switched on by accident for 67 seconds 2 minutes after launch and arced over. The damage happened at launch and showed up at the Moon." },
@@ -645,10 +645,10 @@
       "ref_id": "surveyor-2",
       "question": { "ru": "Почему Surveyor 2 не смог мягко сесть на Луну?", "kk": "Неліктен Surveyor 2 Айға жұмсақ қона алмады?", "en": "Why could Surveyor 2 not make a soft landing?" },
       "options": [
-        { "ru": "При коррекции курса не включился один из трёх двигателей, и аппарат закрутился", "kk": "Бағытты түзету кезінде үш қозғалтқыштың бірі қосылмай, аппарат айналып кетті", "en": "One of three engines failed to ignite during a course correction and the spacecraft began to spin" },
-        { "ru": "Он промахнулся мимо Луны", "kk": "Ол Айдан жаңылыс өтті", "en": "It missed the Moon" },
-        { "ru": "Его тормозной парашют не раскрылся", "kk": "Оның тежеу парашюты ашылмады", "en": "Its braking parachute did not open" },
-        { "ru": "Его сбила ракета", "kk": "Оны зымыран соқты", "en": "It was hit by its rocket" }
+        { "ru": "Один из трёх двигателей не включился, и аппарат закрутился", "kk": "Үш қозғалтқыштың бірі қосылмай, аппарат айналып кетті", "en": "One of three engines did not fire, and the spacecraft began to spin" },
+        { "ru": "Он промахнулся мимо Луны и улетел на орбиту вокруг Солнца", "kk": "Ол Айдан жаңылыс өтіп, Күнді айнала ұшып кетті", "en": "It missed the Moon and flew off into orbit around the Sun" },
+        { "ru": "Его тормозной парашют не раскрылся над поверхностью", "kk": "Оның тежеу парашюты бет үстінде ашылмады", "en": "Its braking parachute did not open above the surface" },
+        { "ru": "В него врезалась отработавшая ступень ракеты", "kk": "Оған зымыранның пайдаланылған сатысы соғылды", "en": "The spent rocket stage crashed into it" }
       ],
       "correct": 0,
       "explanation": { "ru": "NSSDCA: во время коррекции 21 сентября 1966 года верньерный двигатель № 3 не запустился; неравная тяга закрутила аппарат примерно на 1,22 оборота в секунду, и остановить вращение не удалось. На Луне нет атмосферы, поэтому парашюты там бесполезны.", "kk": "NSSDCA: 1966 жылғы 21 қыркүйектегі түзету кезінде № 3 верньерлік қозғалтқыш іске қосылмады; тең емес тарту күші аппаратты секундына шамамен 1,22 айналымға айналдырып, оны тоқтату мүмкін болмады. Айда атмосфера жоқ, сондықтан онда парашюттың пайдасы жоқ.", "en": "NSSDCA: during the 21 September 1966 course correction vernier engine no. 3 did not ignite; the unbalanced thrust spun the spacecraft at about 1.22 revolutions per second, and the spin could not be stopped. The Moon has no atmosphere, so parachutes are useless there." },
@@ -662,10 +662,10 @@
       "ref_id": "luna-15",
       "question": { "ru": "Чем знаменит момент падения Луны-15?", "kk": "Луна-15-тің құлау сәті немен белгілі?", "en": "What is notable about when Luna 15 crashed?" },
       "options": [
-        { "ru": "Она упала 21 июля 1969 года — в те же дни, когда на Луне был Apollo 11", "kk": "Ол 1969 жылғы 21 шілдеде — Apollo 11 Айда болған күндерде құлады", "en": "It crashed on 21 July 1969 — the same days Apollo 11 was on the Moon" },
-        { "ru": "Она упала прямо на модуль Apollo 11", "kk": "Ол дәл Apollo 11 модуліне құлады", "en": "It crashed right onto the Apollo 11 module" },
-        { "ru": "Она упала на обратной стороне Луны", "kk": "Ол Айдың арғы жағына құлады", "en": "It crashed on the far side of the Moon" },
-        { "ru": "Она упала через 10 лет после старта", "kk": "Ол ұшырудан 10 жыл өткен соң құлады", "en": "It crashed 10 years after launch" }
+        { "ru": "Упала 21 июля 1969 года, когда на Луне был Apollo 11", "kk": "21 шілде 1969 жылы, Apollo 11 Айда болғанда құлады", "en": "It crashed on 21 July 1969, while Apollo 11 was on the Moon" },
+        { "ru": "Упала прямо рядом с лунным модулем Apollo 11", "kk": "Apollo 11 ай модулінің дәл жанына құлады", "en": "It crashed right next to the Apollo 11 lunar module" },
+        { "ru": "Упала на обратной стороне Луны, вне связи с Землёй", "kk": "Жермен байланыссыз Айдың арғы жағына құлады", "en": "It crashed on the far side of the Moon, out of contact" },
+        { "ru": "Упала через 10 лет после старта, уже в 1979 году", "kk": "Ұшырудан 10 жыл өткен соң, 1979 жылы құлады", "en": "It crashed 10 years after launch, in 1979" }
       ],
       "correct": 0,
       "explanation": { "ru": "По истории NASA (Beyond Earth), Луна-15 стартовала 13 июля 1969 года, за три дня до Apollo 11. Модуль Apollo 11 сел 20 июля, а Луна-15 начала спуск 21 июля, примерно за 2 часа до старта астронавтов с Луны, и разбилась в Море Кризисов — вероятно, из-за неправильной ориентации при включении двигателя спуска.", "kk": "NASA тарихы бойынша (Beyond Earth) Луна-15 1969 жылғы 13 шілдеде, Apollo 11-ден үш күн бұрын ұшырылды. Apollo 11 модулі 20 шілдеде қонды, ал Луна-15 21 шілдеде, астронавттар Айдан ұшарға шамамен 2 сағат қалғанда түсуді бастап, Дағдарыстар теңізінде қирады — түсу қозғалтқышы қосылғанда дұрыс бағдарланбағаннан болуы ықтимал.", "en": "According to NASA's history (Beyond Earth), Luna 15 launched on 13 July 1969, three days before Apollo 11. The Apollo 11 module landed on 20 July, and Luna 15 began its descent on 21 July, about 2 hours before the astronauts lifted off from the Moon, and crashed in Mare Crisium, probably because of incorrect attitude when the descent engine fired." },
@@ -679,10 +679,10 @@
       "ref_id": "apollo-13",
       "question": { "ru": "Почему взорвался кислородный бак Apollo 13?", "kk": "Apollo 13 оттек багі неге жарылды?", "en": "Why did Apollo 13's oxygen tank explode?" },
       "options": [
-        { "ru": "Провода в баке повредили ещё на Земле, они замкнули, и изоляция загорелась в кислороде", "kk": "Бактағы сымдар Жердің өзінде зақымданып, тұйықталды, және оқшаулағыш оттекте жанып кетті", "en": "Wires in the tank were damaged on the ground, shorted, and the insulation caught fire in the oxygen" },
-        { "ru": "В корабль попал метеороид", "kk": "Кемеге метеороид соқтығысты", "en": "A meteoroid hit the spacecraft" },
-        { "ru": "Экипаж перепутал баки", "kk": "Экипаж бактарды шатастырды", "en": "The crew mixed up the tanks" },
-        { "ru": "Бак перегрелся от Солнца", "kk": "Бак Күннен қызып кетті", "en": "The tank overheated in sunlight" }
+        { "ru": "Провода повредили ещё на Земле, они замкнули, и изоляция загорелась", "kk": "Жерде зақымданған сымдар тұйықталып, оқшаулағыш жанды", "en": "Wires damaged on the ground shorted, and their insulation caught fire" },
+        { "ru": "В бак попал метеороид и пробил его стенку", "kk": "Бакқа метеороид тиіп, қабырғасын тесіп өтті", "en": "A meteoroid struck the tank and pierced its wall" },
+        { "ru": "Экипаж перепутал баки и перекачал кислород не туда", "kk": "Экипаж бактарды шатастырып, оттекті басқа жаққа айдады", "en": "The crew mixed up the tanks and pumped oxygen the wrong way" },
+        { "ru": "Бак перегрелся на солнце, потому что корабль не вращался", "kk": "Кеме айналмағандықтан, бак күнде қызып кетті", "en": "The tank overheated in sunlight because the ship was not rotating" }
       ],
       "correct": 0,
       "explanation": { "ru": "Комиссия Apollo 13: на Земле бак 8 часов грели от 65 вольт, хотя термовыключатели были рассчитаны на 28 вольт; изоляция проводов повредилась. В полёте при включении вентиляторов провода замкнули, тефлон загорелся, и бак взорвался. Экипаж вернулся на Землю.", "kk": "Apollo 13 комиссиясы: жерде бак 8 сағат 65 вольтпен қыздырылды, ал термоажыратқыштар 28 вольтқа есептелген; сымдардың оқшаулағышы зақымданды. Ұшуда желдеткіштер қосылғанда сымдар тұйықталып, тефлон жанып, бак жарылды. Экипаж Жерге оралды.", "en": "Apollo 13 Review Board: on the ground the tank was heated for 8 hours with 65 volts although its thermostatic switches were rated for 28 volts; the wire insulation was damaged. In flight, when the fans were switched on, the wires shorted, the Teflon caught fire and the tank exploded. The crew returned to Earth." },
@@ -696,10 +696,10 @@
       "ref_id": "mars-2",
       "question": { "ru": "Почему спускаемый аппарат Марс-2 вошёл в атмосферу слишком круто?", "kk": "Неліктен Марс-2 түсетін аппараты атмосфераға тым тік енді?", "en": "Why did the Mars 2 lander enter the atmosphere far too steeply?" },
       "options": [
-        { "ru": "Программа «исправляла» ошибку траектории, которой не было, и развернула аппарат неправильно", "kk": "Бағдарлама болмаған траектория қатесін «түзетіп», аппаратты дұрыс бұрмады", "en": "The software \"corrected\" a trajectory error that did not exist and turned the lander the wrong way" },
+        { "ru": "Программа «исправила» ошибку курса, которой не было", "kk": "Бағдарлама болмаған бағыт қатесін «түзетті»", "en": "Software “fixed” a course error that did not exist" },
         { "ru": "Спускаемый аппарат не отделился от орбитального", "kk": "Түсетін аппарат орбиталықтан бөлінбеді", "en": "The lander did not separate from the orbiter" },
-        { "ru": "У аппарата кончилось топливо в полёте", "kk": "Ұшу кезінде аппараттың отыны таусылды", "en": "The lander ran out of fuel in flight" },
-        { "ru": "Аппарат столкнулся с Фобосом", "kk": "Аппарат Фобоспен соқтығысты", "en": "The lander collided with Phobos" }
+        { "ru": "У аппарата кончилось топливо ещё в полёте к Марсу", "kk": "Марсқа ұшу кезінде-ақ аппараттың отыны таусылды", "en": "The lander ran out of fuel on the way to Mars" },
+        { "ru": "Аппарат задел Фобос и сбился с курса", "kk": "Аппарат Фобосқа тиіп, бағытынан ауытқыды", "en": "It clipped Phobos and was knocked off course" }
       ],
       "correct": 0,
       "explanation": { "ru": "По истории NASA (Beyond Earth), последняя коррекция курса 27 ноября 1971 года была очень точной, но бортовая программа заранее предполагала отклонение и развернула аппарат, чтобы его «исправить». Вход получился слишком крутым, парашют не раскрылся. NASA GISS называет другую, предположительную причину — пылевую бурю.", "kk": "NASA тарихы бойынша (Beyond Earth) 1971 жылғы 27 қарашадағы соңғы бағыт түзетуі өте дәл болды, бірақ борттық бағдарлама ауытқуды алдын ала болжап, оны «түзету» үшін аппаратты бұрды. Ену тым тік болып, парашют ашылмады. NASA GISS басқа, болжамды себепті — шаң дауылын атайды.", "en": "According to NASA's history (Beyond Earth), the final course correction on 27 November 1971 was very accurate, but the onboard program assumed a deviation and turned the lander to \"correct\" it. The entry was far too steep and the parachute never opened. NASA GISS gives a different, hypothetical cause: a dust storm." },
@@ -713,10 +713,10 @@
       "ref_id": "mars-6",
       "question": { "ru": "Что получили на Земле от Марса-6 во время спуска?", "kk": "Түсу кезінде Жерде Марс-6-дан не алынды?", "en": "What did Earth receive from Mars 6 during its descent?" },
       "options": [
-        { "ru": "Несколько минут данных, которые нельзя было прочитать, а затем связь пропала у поверхности", "kk": "Бірнеше минуттық оқылмайтын деректер, содан кейін байланыс беттің жанында үзілді", "en": "A few minutes of unreadable data, then contact was lost near the surface" },
-        { "ru": "Цветную панораму места посадки", "kk": "Қону орнының түрлі түсті панорамасын", "en": "A colour panorama of the landing site" },
-        { "ru": "Пробы грунта", "kk": "Топырақ сынамаларын", "en": "Soil samples" },
-        { "ru": "Ничего: аппарат не дошёл до атмосферы", "kk": "Ештеңе: аппарат атмосфераға жетпеді", "en": "Nothing: the lander never reached the atmosphere" }
+        { "ru": "Несколько минут нечитаемых данных, а у поверхности — тишина", "kk": "Бірнеше минуттық оқылмайтын деректер, ал беттің жанында — үнсіздік", "en": "A few minutes of unreadable data, then silence near the surface" },
+        { "ru": "Две цветные панорамы места посадки после касания", "kk": "Жанасудан кейін қону орнының екі түрлі түсті панорамасын", "en": "Two colour panoramas of the site after touchdown" },
+        { "ru": "Анализ проб грунта, взятых сразу после посадки", "kk": "Қонғаннан кейін бірден алынған топырақ сынамаларының талдауын", "en": "Analysis of soil samples taken just after landing" },
+        { "ru": "Ничего: аппарат промахнулся и не дошёл до атмосферы", "kk": "Ештеңе: аппарат жаңылыс өтіп, атмосфераға жетпеді", "en": "Nothing: the lander missed and never reached the atmosphere" }
       ],
       "correct": 0,
       "explanation": { "ru": "NASA GISS: при спуске 12 марта 1974 года пришло несколько минут нечитаемых данных, и передача прекратилась «в непосредственной близости от поверхности». Точная причина не установлена.", "kk": "NASA GISS: 1974 жылғы 12 наурызда түсу кезінде бірнеше минуттық оқылмайтын деректер келіп, хабар беру «беттің тікелей жанында» тоқтады. Нақты себебі анықталмаған.", "en": "NASA GISS: during descent on 12 March 1974 a few minutes of unreadable data arrived, and transmissions ceased \"in direct proximity to the surface\". The exact cause is not established." },
@@ -730,10 +730,10 @@
       "ref_id": "phobos-1",
       "question": { "ru": "Почему Фобос-1 остался без энергии?", "kk": "Фобос-1 неге энергиясыз қалды?", "en": "Why did Phobos 1 run out of power?" },
       "options": [
-        { "ru": "Ошибка в загруженной программе отключила двигатели ориентации, и панели отвернулись от Солнца", "kk": "Жүктелген бағдарламадағы қате бағдар қозғалтқыштарын өшіріп, панельдер Күннен бұрылып кетті", "en": "An error in uploaded software switched off the attitude thrusters and the panels turned away from the Sun" },
-        { "ru": "Солнечные панели оторвались при старте", "kk": "Күн панельдері ұшыру кезінде үзіліп түсті", "en": "The solar panels broke off at launch" },
-        { "ru": "Аппарат ушёл в тень Марса", "kk": "Аппарат Марстың көлеңкесіне кірді", "en": "The spacecraft went into Mars's shadow" },
-        { "ru": "Взорвался аккумулятор", "kk": "Аккумулятор жарылды", "en": "A battery exploded" }
+        { "ru": "Ошибочная программа отключила ориентацию, и панели ушли от Солнца", "kk": "Қате бағдарлама бағдарлауды өшіріп, панельдер Күннен бұрылды", "en": "A software error left the panels facing away from the Sun" },
+        { "ru": "Солнечные панели оторвались при старте ракеты с Байконура", "kk": "Байқоңырдан ұшыру кезінде күн панельдері үзіліп түсті", "en": "The solar panels broke off during launch from Baikonur" },
+        { "ru": "Аппарат надолго ушёл в тень Марса и замёрз", "kk": "Аппарат Марстың көлеңкесіне ұзақ кіріп, тоңып қалды", "en": "It spent too long in Mars’s shadow and froze" },
+        { "ru": "Перегрелся и взорвался один из аккумуляторов", "kk": "Аккумуляторлардың бірі қызып, жарылып кетті", "en": "One of its batteries overheated and exploded" }
       ],
       "correct": 0,
       "explanation": { "ru": "NSSDCA: программа, загруженная на борт 29–30 августа 1988 года, отключила двигатели ориентации. Аппарат потерял ориентацию на Солнце, солнечные батареи отвернулись, и аккумуляторы разрядились.", "kk": "NSSDCA: 1988 жылғы 29–30 тамызда бортқа жүктелген бағдарлама бағдар қозғалтқыштарын өшірді. Аппарат Күнге бағдарын жоғалтып, күн батареялары бұрылып, аккумуляторлар таусылды.", "en": "NSSDCA: software uploaded on 29–30 August 1988 switched off the attitude thrusters. The spacecraft lost its lock on the Sun, the solar arrays turned away and the batteries were drained." },
@@ -748,9 +748,9 @@
       "question": { "ru": "На каком этапе была потеряна связь с Фобосом-2?", "kk": "Фобос-2-мен байланыс қай кезеңде үзілді?", "en": "At what stage was contact with Phobos 2 lost?" },
       "options": [
         { "ru": "Уже на орбите Марса, незадолго до сближения с Фобосом", "kk": "Марс орбитасында, Фобоспен жақындасудан сәл бұрын", "en": "Already in Mars orbit, shortly before the approach to Phobos" },
-        { "ru": "Сразу после старта", "kk": "Ұшырудан кейін бірден", "en": "Right after launch" },
-        { "ru": "При посадке на Фобос", "kk": "Фобосқа қону кезінде", "en": "While landing on Phobos" },
-        { "ru": "В полёте к Марсу, на полпути", "kk": "Марсқа ұшу кезінде, жолдың жартысында", "en": "Halfway through the cruise to Mars" }
+        { "ru": "Сразу после старта, ещё на орбите вокруг Земли", "kk": "Ұшырудан кейін бірден, Жер орбитасында", "en": "Right after launch, while still in orbit around Earth" },
+        { "ru": "Уже при посадке модуля на поверхность Фобоса", "kk": "Модуль Фобос бетіне қонған кезде", "en": "As its module was landing on Phobos’s surface" },
+        { "ru": "В полёте к Марсу, примерно на полпути к цели", "kk": "Марсқа ұшу кезінде, жолдың шамамен жартысында", "en": "On the way to Mars, about halfway to the target" }
       ],
       "correct": 0,
       "explanation": { "ru": "NSSDCA: Фобос-2 нормально долетел и вышел на орбиту Марса, собирал данные о Солнце, Марсе и Фобосе. Незадолго до сближения с Фобосом до 50 м связь пропала; причиной назвали неисправность бортового компьютера.", "kk": "NSSDCA: Фобос-2 қалыпты ұшып, Марс орбитасына шықты, Күн, Марс және Фобос туралы деректер жинады. Фобосқа 50 м-ге дейін жақындаудан сәл бұрын байланыс үзілді; себебі борттық компьютердің ақауы деп аталды.", "en": "NSSDCA: Phobos 2 flew normally, entered Mars orbit and gathered data on the Sun, Mars and Phobos. Shortly before approaching within 50 m of Phobos contact was lost; the cause was given as an on-board computer malfunction." },
@@ -764,10 +764,10 @@
       "ref_id": "mars-observer",
       "question": { "ru": "Почему причину потери Mars Observer так и не установили точно?", "kk": "Неліктен Mars Observer-дің жоғалу себебі нақты анықталмады?", "en": "Why was the exact cause of Mars Observer's loss never established?" },
       "options": [
-        { "ru": "В момент отказа передатчик был специально выключен, и данных о нём нет", "kk": "Ақау кезінде таратқыш әдейі өшірілген болатын, сондықтан ол туралы деректер жоқ", "en": "The transmitter was deliberately switched off at the moment of failure, so there is no data" },
-        { "ru": "Аппарат не нашли на снимках", "kk": "Аппарат суреттерден табылмады", "en": "The spacecraft was not found in images" },
-        { "ru": "Расследование не проводили", "kk": "Тергеу жүргізілмеді", "en": "No investigation was held" },
-        { "ru": "Данные засекретили", "kk": "Деректер құпияланды", "en": "The data were classified" }
+        { "ru": "Передатчик в тот момент был специально выключен, и данных нет", "kk": "Ол кезде таратқыш әдейі өшірілген, сондықтан деректер жоқ", "en": "Its transmitter had been switched off on purpose" },
+        { "ru": "Обломки аппарата так и не нашли на снимках Марса", "kk": "Аппарат сынықтары Марс суреттерінен табылмады", "en": "Its wreckage was never found in images of Mars" },
+        { "ru": "Расследование не проводили, потому что миссию закрыли", "kk": "Миссия жабылғандықтан, тергеу жүргізілмеді", "en": "No investigation was held because the mission was cancelled" },
+        { "ru": "Все данные о полёте засекретили военные", "kk": "Ұшу туралы барлық деректерді әскерилер құпиялады", "en": "The military classified all flight data" }
       ],
       "correct": 0,
       "explanation": { "ru": "JPL: перед наддувом топливных баков передатчик выключили, чтобы защитить его от удара, и в момент отказа аппарат ничего не передавал. Комиссия назвала несколько возможных причин, а не одну.", "kk": "JPL: отын бактарына қысым берер алдында таратқышты соққыдан қорғау үшін өшірді, сондықтан ақау кезінде аппарат ештеңе жібермеді. Комиссия бір емес, бірнеше ықтимал себепті атады.", "en": "JPL: before the propellant tanks were pressurised, the transmitter was switched off to protect it from shock, so the spacecraft sent nothing at the moment of failure. The board named several possible causes, not one." },
@@ -781,8 +781,8 @@
       "ref_id": "mars-96",
       "question": { "ru": "Почему комиссия не смогла установить причину аварии Марса-96?", "kk": "Неліктен комиссия Марс-96 апатының себебін анықтай алмады?", "en": "Why could the board not determine the cause of the Mars 96 failure?" },
       "options": [
-        { "ru": "В критический момент аппарат был вне зоны видимости российских станций, и телеметрии не было", "kk": "Шешуші сәтте аппарат ресейлік станциялардың көру аймағынан тыс болып, телеметрия болмады", "en": "At the critical moment the spacecraft was out of range of Russian ground stations, so there was no telemetry" },
-        { "ru": "Обломки упали в океан и утонули", "kk": "Сынықтар мұхитқа құлап, батып кетті", "en": "The debris fell into the ocean and sank" },
+        { "ru": "Аппарат был вне видимости российских станций, и телеметрии нет", "kk": "Аппарат ресей станцияларына көрінбеді, телеметрия жоқ", "en": "Russian stations could not see it, so no telemetry came" },
+        { "ru": "Аппарат взорвался на старте, и всё сгорело", "kk": "Аппарат ұшыруда жарылып, бәрі жанып кетті", "en": "It exploded on the pad and everything burned" },
         { "ru": "Расследование прекратили из-за нехватки денег", "kk": "Тергеу қаражат жетпегендіктен тоқтатылды", "en": "The investigation was stopped for lack of money" },
         { "ru": "Аппарат долетел до Марса, и связь была слишком слабой", "kk": "Аппарат Марсқа жетті, бірақ байланыс тым әлсіз болды", "en": "The spacecraft reached Mars and the signal was too weak" }
       ],
@@ -798,10 +798,10 @@
       "ref_id": "nozomi",
       "question": { "ru": "Какая неожиданная деталь есть в истории аварии Nozomi?", "kk": "Nozomi апатының тарихында қандай күтпеген жайт бар?", "en": "What surprising detail is part of the Nozomi failure story?" },
       "options": [
-        { "ru": "Клапан, который не открылся до конца, поставили для безопасности после потери Mars Observer", "kk": "Толық ашылмаған клапан Mars Observer жоғалғаннан кейін қауіпсіздік үшін қойылған", "en": "The valve that did not open fully had been added for safety after the loss of Mars Observer" },
-        { "ru": "Аппарат случайно сел на Фобос", "kk": "Аппарат кездейсоқ Фобосқа қонды", "en": "The spacecraft accidentally landed on Phobos" },
-        { "ru": "Его сбила японская ракета", "kk": "Оны жапон зымыраны соқты", "en": "A Japanese rocket hit it" },
-        { "ru": "Он долетел до Венеры вместо Марса", "kk": "Ол Марстың орнына Шолпанға жетті", "en": "It reached Venus instead of Mars" }
+        { "ru": "Подвёл клапан, добавленный для безопасности после Mars Observer", "kk": "Mars Observer-ден кейін қауіпсіздік үшін қойылған клапан сәтсіз болды", "en": "A valve added for safety after Mars Observer’s loss failed" },
+        { "ru": "Аппарат случайно сел на Фобос вместо выхода на орбиту", "kk": "Аппарат орбитаға шығудың орнына кездейсоқ Фобосқа қонды", "en": "It accidentally landed on Phobos instead of entering orbit" },
+        { "ru": "В него попала ступень японской ракеты после старта", "kk": "Ұшырудан кейін оған жапон зымыранының сатысы соғылды", "en": "A Japanese rocket stage hit it after launch" },
+        { "ru": "Из-за ошибки навигации он улетел к Венере вместо Марса", "kk": "Навигация қатесінен ол Марстың орнына Шолпанға ұшып кетті", "en": "A navigation error sent it to Venus instead of Mars" }
       ],
       "correct": 0,
       "explanation": { "ru": "JAXA (2003): клапан выше по потоку от бака окислителя открылся не полностью; этот клапан добавили для безопасности после потери американского Mars Observer. Потом короткое замыкание в питании вывело из строя связь и обогрев, и выход на орбиту Марса стал невозможен.", "kk": "JAXA (2003): тотықтырғыш багінен жоғары тұрған клапан толық ашылмады; бұл клапан американдық Mars Observer жоғалғаннан кейін қауіпсіздік үшін қосылған. Кейін қорек жүйесіндегі қысқа тұйықталу байланыс пен жылытуды істен шығарып, Марс орбитасына шығу мүмкін болмады.", "en": "JAXA (2003): a valve upstream of the oxidiser tank did not open fully; this valve had been added for safety after the loss of the US Mars Observer. Later a power short circuit disabled communications and heating, and Mars orbit insertion became impossible." },
@@ -815,10 +815,10 @@
       "ref_id": "mars-climate-orbiter",
       "question": { "ru": "Какая ошибка погубила Mars Climate Orbiter?", "kk": "Mars Climate Orbiter-ді қандай қате жойды?", "en": "What error destroyed Mars Climate Orbiter?" },
       "options": [
-        { "ru": "Одна команда использовала английские единицы, другая — метрические, и ошибку не заметили", "kk": "Бір команда ағылшын бірліктерін, екіншісі метрлікті қолданды, ал қатені байқамады", "en": "One team used English units and the other metric, and no one caught the error" },
-        { "ru": "Отказал двигатель при выходе на орбиту", "kk": "Орбитаға шыққанда қозғалтқыш істен шықты", "en": "The engine failed during orbit insertion" },
-        { "ru": "Аппарат столкнулся с Фобосом", "kk": "Аппарат Фобоспен соқтығысты", "en": "The spacecraft hit Phobos" },
-        { "ru": "Сели батареи в полёте", "kk": "Ұшуда батареялар отырды", "en": "The batteries ran down in flight" }
+        { "ru": "Команды перепутали английские и метрические единицы", "kk": "Командалар ағылшын және метрлік бірліктерді шатастырды", "en": "The teams mixed up English and metric units" },
+        { "ru": "Отказал главный двигатель при выходе на орбиту Марса", "kk": "Марс орбитасына шыққанда басты қозғалтқыш істен шықты", "en": "The main engine failed during Mars orbit insertion" },
+        { "ru": "Аппарат столкнулся с Фобосом на подлёте к Марсу", "kk": "Марсқа жақындағанда аппарат Фобоспен соқтығысты", "en": "It collided with Phobos on approach to Mars" },
+        { "ru": "В полёте сели батареи, и компьютер отключился", "kk": "Ұшуда батареялар отырып, компьютер сөнді", "en": "Its batteries died in flight and the computer shut down" }
       ],
       "correct": 0,
       "explanation": { "ru": "NSSDCA и JPL: часть навигационных команд передали в английских единицах без перевода в метрические. Аппарат подошёл к Марсу на высоте около 57 км вместо 140–150 км и, вероятно, разрушился в атмосфере. NASA: проблемой была не сама ошибка, а то, что проверки её не нашли.", "kk": "NSSDCA мен JPL: навигациялық командалардың бір бөлігі метрлікке аударылмай, ағылшын бірліктерімен берілді. Аппарат Марсқа 140–150 км орнына шамамен 57 км биіктікте жақындап, атмосферада қираған болуы ықтимал. NASA: мәселе қатенің өзінде емес, тексерулердің оны таппағанында.", "en": "NSSDCA and JPL: some navigation commands were sent in English units without conversion to metric. The spacecraft approached Mars at about 57 km instead of 140–150 km and was probably destroyed in the atmosphere. NASA: the problem was not the error itself but that the checks failed to catch it." },
@@ -832,10 +832,10 @@
       "ref_id": "mars-polar-lander",
       "question": { "ru": "Какая причина потери Mars Polar Lander считается наиболее вероятной?", "kk": "Mars Polar Lander жоғалуының қай себебі ең ықтимал деп саналады?", "en": "What is considered the most probable cause of the loss of Mars Polar Lander?" },
       "options": [
-        { "ru": "Ложный сигнал касания при выпуске опор, из-за которого двигатели выключились слишком рано", "kk": "Тіректер шығарылғандағы жалған жанасу сигналы, соның кесірінен қозғалтқыштар тым ерте сөнді", "en": "A false touchdown signal when the legs deployed, which shut the engines off too early" },
-        { "ru": "Путаница единиц измерения", "kk": "Өлшем бірліктерінің шатасуы", "en": "A units mix-up" },
-        { "ru": "Разряд аккумуляторов в полёте", "kk": "Ұшуда аккумуляторлардың таусылуы", "en": "Batteries running down in flight" },
-        { "ru": "Столкновение с метеороидом", "kk": "Метеороидпен соқтығысу", "en": "A meteoroid collision" }
+        { "ru": "Ложный сигнал касания выключил двигатели слишком рано", "kk": "Жалған жанасу сигналы қозғалтқыштарды тым ерте сөндірді", "en": "A false touchdown signal shut the engines off too early" },
+        { "ru": "Путаница английских и метрических единиц", "kk": "Ағылшын және метрлік бірліктердің шатасуы", "en": "A mix-up of English and metric units" },
+        { "ru": "Аккумуляторы разрядились ещё в полёте к Марсу", "kk": "Аккумуляторлар Марсқа ұшу кезінде-ақ таусылды", "en": "Its batteries ran down on the way to Mars" },
+        { "ru": "Столкновение с метеороидом перед входом в атмосферу", "kk": "Атмосфераға кірер алдында метеороидпен соқтығысу", "en": "A meteoroid strike just before atmospheric entry" }
       ],
       "correct": 0,
       "explanation": { "ru": "Группа оценки NASA (2000): наиболее вероятно, при выпуске опор возникли ложные сигналы «касания», и двигатели выключились слишком рано. Телеметрии спуска не было, поэтому это вывод, а не наблюдение; группа подчеркнула, что телеметрия критических событий необходима.", "kk": "NASA бағалау тобы (2000): ең ықтималы, тіректер шығарылғанда жалған «жанасу» сигналдары пайда болып, қозғалтқыштар тым ерте сөнді. Түсу телеметриясы болмағандықтан, бұл бақылау емес, қорытынды; топ сыни оқиғалар телеметриясы қажет екенін атап өтті.", "en": "NASA's assessment team (2000): most probably, spurious \"touchdown\" signals arose when the legs deployed and the engines shut off too early. There was no descent telemetry, so this is a conclusion, not an observation; the team stressed that telemetry of critical events is necessary." },
@@ -849,10 +849,10 @@
       "ref_id": "beagle-2",
       "question": { "ru": "Почему от Beagle 2 так и не пришло ни одного сигнала, хотя он сел?", "kk": "Неліктен Beagle 2 қонса да, одан бірде-бір сигнал келмеді?", "en": "Why did Beagle 2 never send a signal even though it landed?" },
       "options": [
-        { "ru": "Раскрылись не все солнечные панели, и они закрыли антенну", "kk": "Күн панельдерінің бәрі ашылмай, антеннаны жауып қалды", "en": "Not all solar panels opened, and they covered the antenna" },
-        { "ru": "Он разбился при посадке", "kk": "Ол қону кезінде қирады", "en": "It crashed on landing" },
-        { "ru": "Mars Express уже покинул Марс", "kk": "Mars Express Марстан кетіп қалған", "en": "Mars Express had already left Mars" },
-        { "ru": "Его засыпала пылевая буря", "kk": "Оны шаң дауылы басып қалды", "en": "A dust storm buried it" }
+        { "ru": "Раскрылись не все солнечные панели, и они закрыли антенну", "kk": "Күн панельдерінің бәрі ашылмай, антеннаны жауып қалды", "en": "Not all panels opened, and they blocked the antenna" },
+        { "ru": "Он разбился, потому что не раскрылся парашют", "kk": "Парашюты ашылмағандықтан, ол қирады", "en": "It crashed because its parachute failed" },
+        { "ru": "Mars Express к тому времени уже улетел от Марса", "kk": "Ол кезде Mars Express Марстан ұшып кеткен еді", "en": "By then Mars Express had already left Mars" },
+        { "ru": "Его сразу после посадки засыпала пылевая буря", "kk": "Қонғаннан кейін бірден оны шаң дауылы басып қалды", "en": "A dust storm buried it right after landing" }
       ],
       "correct": 0,
       "explanation": { "ru": "ESA (2015): на снимках HiRISE аппарат частично раскрыт — открыты одна, две, максимум три из четырёх панелей. Антенна работала только при полном раскрытии, поэтому сигналов не было. Сам спуск и посадка прошли успешно.", "kk": "ESA (2015): HiRISE суреттерінде аппарат ішінара ашылған — төрт панельдің біреуі, екеуі, ең көбі үшеуі ашық. Антенна тек толық ашылғанда жұмыс істейтін, сондықтан сигнал болмады. Түсу мен қонудың өзі сәтті өтті.", "en": "ESA (2015): HiRISE images show the lander partially deployed, with one, two or at most three of four panels open. The antenna worked only when fully deployed, so there were no signals. The descent and landing themselves succeeded." },
@@ -866,10 +866,10 @@
       "ref_id": "phobos-grunt",
       "question": { "ru": "Что, по выводу комиссии Роскосмоса, вероятнее всего вызвало аварию Фобос-Грунта?", "kk": "Роскосмос комиссиясының қорытындысы бойынша Фобос-Грунт апатын ең ықтимал не тудырды?", "en": "According to the Roscosmos commission, what most likely caused the Phobos-Grunt failure?" },
       "options": [
-        { "ru": "Тяжёлые заряженные частицы вызвали сбой памяти, и оба полукомплекта компьютера перезапустились", "kk": "Ауыр зарядталған бөлшектер жадты бұзып, компьютердің екі жартылай жиынтығы да қайта іске қосылды", "en": "Heavy charged particles corrupted memory and both halves of the computer restarted" },
-        { "ru": "Не раскрылись солнечные батареи", "kk": "Күн батареялары ашылмады", "en": "The solar panels did not deploy" },
-        { "ru": "Взорвался топливный бак", "kk": "Отын багі жарылды", "en": "A fuel tank exploded" },
-        { "ru": "Ошибка оператора при отправке команды", "kk": "Команда жіберуде оператордың қатесі", "en": "An operator error when sending a command" }
+        { "ru": "Сбой памяти от заряженных частиц перезапустил компьютер", "kk": "Бөлшектерден болған жад ақауы компьютерді қайта қосты", "en": "Memory errors from charged particles made the computer restart" },
+        { "ru": "Не раскрылись солнечные батареи, и аппарат остался без энергии", "kk": "Күн батареялары ашылмай, аппарат энергиясыз қалды", "en": "Its solar panels did not open, leaving it without power" },
+        { "ru": "Взорвался топливный бак двигательной установки", "kk": "Қозғалтқыш қондырғысының отын багі жарылды", "en": "A fuel tank of its propulsion unit exploded" },
+        { "ru": "Оператор отправил на борт неверную команду", "kk": "Оператор бортқа қате команда жіберді", "en": "An operator sent a wrong command to the spacecraft" }
       ],
       "correct": 0,
       "explanation": { "ru": "Комиссия Роскосмоса (2012): причина — двойной перезапуск бортового вычислителя ЦВМ22; наиболее вероятная первопричина — сбой ОЗУ от тяжёлых заряженных частиц на втором витке. Аппарат не ушёл с орбиты Земли и в январе 2012 года вошёл в атмосферу.", "kk": "Роскосмос комиссиясы (2012): себебі — ЦВМ22 борттық есептегішінің қос қайта іске қосылуы; ең ықтимал алғашқы себеп — екінші айналымда ауыр зарядталған бөлшектерден жедел жадтың бұзылуы. Аппарат Жер орбитасынан кетпей, 2012 жылғы қаңтарда атмосфераға енді.", "en": "Roscosmos commission (2012): the cause was a double restart of the TsVM22 onboard computer; the most likely root cause was a RAM upset by heavy charged particles on the second orbit. The spacecraft never left Earth orbit and re-entered in January 2012." },
@@ -883,10 +883,10 @@
       "ref_id": "schiaparelli",
       "question": { "ru": "Почему Schiaparelli «решил», что уже сел, хотя был на высоте около 3,7 км?", "kk": "Неліктен Schiaparelli шамамен 3,7 км биіктікте болса да, қонып қойдым деп «шешті»?", "en": "Why did Schiaparelli \"decide\" it had landed while still about 3.7 km up?" },
       "options": [
-        { "ru": "Датчик вращения кратковременно зашкалил, и компьютер ошибся в оценке ориентации", "kk": "Айналу датчигі қысқа уақытқа шегінен асып, компьютер бағдарды бағалауда қателесті", "en": "Its rotation sensor briefly saturated and the computer misjudged its attitude" },
-        { "ru": "Не раскрылся парашют", "kk": "Парашют ашылмады", "en": "The parachute did not open" },
-        { "ru": "Пилот на Земле ошибся", "kk": "Жердегі ұшқыш қателесті", "en": "A pilot on Earth made a mistake" },
-        { "ru": "Отказал радар из-за пыли", "kk": "Шаңнан радар істен шықты", "en": "The radar failed because of dust" }
+        { "ru": "Датчик вращения ненадолго зашкалил, и компьютер ошибся", "kk": "Айналу датчигі біраз уақыт шегінен асып, компьютер қателесті", "en": "A rotation sensor maxed out and the computer got it wrong" },
+        { "ru": "Не раскрылся парашют, и аппарат падал без торможения", "kk": "Парашют ашылмай, аппарат тежеусіз құлады", "en": "The parachute failed and it fell without braking" },
+        { "ru": "Пилот на Земле отправил команду посадки слишком рано", "kk": "Жердегі ұшқыш қону командасын тым ерте жіберді", "en": "A pilot on Earth sent the landing command too early" },
+        { "ru": "Радар ослеп из-за пыльной бури и выдал ложную высоту", "kk": "Шаң дауылынан радар соқыр болып, жалған биіктік берді", "en": "Dust blinded the radar and it gave a false altitude" }
       ],
       "correct": 0,
       "explanation": { "ru": "ESA (2017): после раскрытия парашюта аппарат вращался сильнее ожидаемого, инерциальный блок кратковременно «зашкалил», и программа вычислила, что аппарат ниже поверхности. Парашют отстрелили, двигатели работали 3 с вместо 30, и аппарат упал примерно с 3,7 км.", "kk": "ESA (2017): парашют ашылғаннан кейін аппарат күтілгеннен қатты айналып, инерциялық блок қысқа уақытқа «шегінен асты», ал бағдарлама аппаратты беттен төмен деп есептеді. Парашют атылып, қозғалтқыштар 30 орнына 3 с жұмыс істеп, аппарат шамамен 3,7 км-ден құлады.", "en": "ESA (2017): after the parachute opened the lander spun faster than expected, the inertial unit briefly saturated, and the software calculated it was below the surface. The parachute was released, the thrusters fired for 3 s instead of 30, and the lander fell from about 3.7 km." },
@@ -900,10 +900,10 @@
       "ref_id": "beresheet",
       "question": { "ru": "Что произошло с Beresheet в конце спуска?", "kk": "Түсудің соңында Beresheet-пен не болды?", "en": "What happened to Beresheet at the end of its descent?" },
       "options": [
-        { "ru": "Отказал главный двигатель, и аппарат врезался в Луну на большой скорости", "kk": "Басты қозғалтқыш істен шығып, аппарат Айға үлкен жылдамдықпен соғылды", "en": "The main engine failed and the lander hit the Moon at high speed" },
-        { "ru": "Не раскрылся парашют", "kk": "Парашют ашылмады", "en": "The parachute did not open" },
-        { "ru": "Аппарат сел, но перевернулся", "kk": "Аппарат қонып, бірақ аударылып қалды", "en": "It landed but tipped over" },
-        { "ru": "Аппарат не смог выйти на орбиту Луны", "kk": "Аппарат Ай орбитасына шыға алмады", "en": "It could not enter lunar orbit" }
+        { "ru": "Отказал главный двигатель, и аппарат врезался в Луну", "kk": "Басты қозғалтқыш істен шығып, аппарат Айға соғылды", "en": "The main engine failed and the lander crashed into the Moon" },
+        { "ru": "Не раскрылся тормозной парашют над Морем Ясности", "kk": "Ашықтық теңізі үстінде тежеу парашюты ашылмады", "en": "Its braking parachute failed over the Sea of Serenity" },
+        { "ru": "Аппарат сел мягко, но перевернулся на камне", "kk": "Аппарат жұмсақ қонды, бірақ тасқа аударылып қалды", "en": "It landed softly but tipped over on a rock" },
+        { "ru": "Аппарат не смог выйти на орбиту Луны и пролетел мимо", "kk": "Аппарат Ай орбитасына шыға алмай, жанынан ұшып өтті", "en": "It failed to enter lunar orbit and flew past" }
       ],
       "correct": 0,
       "explanation": { "ru": "LROC: на позднем этапе спуска отказал главный двигатель, и Beresheet ударился о Море Ясности под углом меньше 10°, примерно на 1000 м/с быстрее расчётного. По предварительному расследованию SpaceIL, команда для исправления ошибки инерциального блока запустила цепочку сбоев, и двигатель выключился.", "kk": "LROC: түсудің кеш кезеңінде басты қозғалтқыш істен шығып, Beresheet Айқындық теңізіне 10°-тан кіші бұрышпен, есептегіден шамамен 1000 м/с жылдам соғылды. SpaceIL алдын ала тергеуі бойынша инерциялық блок қатесін түзететін команда іркілістер тізбегін іске қосып, қозғалтқыш сөнді.", "en": "LROC: late in the descent the main engine failed, and Beresheet hit Mare Serenitatis at under 10°, about 1,000 m/s faster than intended. According to SpaceIL's preliminary investigation, a command to fix an inertial unit error triggered a chain of failures that shut the engine down." },
@@ -917,10 +917,10 @@
       "ref_id": "chandrayaan-2-vikram",
       "question": { "ru": "Почему «Викрам» жёстко сел, хотя первый этап спуска прошёл штатно?", "kk": "Неліктен түсудің бірінші кезеңі қалыпты өтсе де, «Викрам» қатты қонды?", "en": "Why did Vikram hard-land even though the first descent phase went normally?" },
       "options": [
-        { "ru": "На втором этапе скорость погасили сильнее расчётной, и точное торможение началось вне расчётных условий", "kk": "Екінші кезеңде жылдамдық есептегіден көп сөндіріліп, дәл тежеу есептік шарттан тыс басталды", "en": "In the second phase speed was cut more than designed, so fine braking began outside its design conditions" },
-        { "ru": "Отказал главный двигатель на орбите", "kk": "Орбитада басты қозғалтқыш істен шықты", "en": "The main engine failed in orbit" },
+        { "ru": "На втором этапе скорость погасили сильнее расчётной", "kk": "Екінші кезеңде жылдамдық есептегіден көбірек азайды", "en": "In the second phase it slowed down more than planned" },
+        { "ru": "Ещё на орбите отказал главный двигатель модуля", "kk": "Орбитада-ақ модульдің басты қозғалтқышы істен шықты", "en": "The module’s main engine failed while still in orbit" },
         { "ru": "Аппарат промахнулся на десятки километров", "kk": "Аппарат ондаған шақырымға жаңылыс өтті", "en": "It missed by tens of kilometres" },
-        { "ru": "Подвёл парашют", "kk": "Парашют сәтсіз болды", "en": "The parachute failed" }
+        { "ru": "Не раскрылся тормозной парашют модуля", "kk": "Модульдің тежеу парашюты ашылмады", "en": "The module’s braking parachute did not open" }
       ],
       "correct": 0,
       "explanation": { "ru": "Правительство Индии (2019): первый этап спуска снизил скорость с 1683 до 146 м/с штатно, но на втором этапе снижение оказалось больше расчётного. Начальные условия точного торможения вышли за пределы, и «Викрам» жёстко сел в пределах 500 м от цели.", "kk": "Үндістан үкіметі (2019): түсудің бірінші кезеңі жылдамдықты 1683-тен 146 м/с-қа қалыпты төмендетті, бірақ екінші кезеңде төмендеу есептегіден көп болды. Дәл тежеудің бастапқы шарттары шектен шығып, «Викрам» нысанадан 500 м ішінде қатты қонды.", "en": "Government of India (2019): the first descent phase cut speed from 1,683 to 146 m/s normally, but in the second phase the reduction was more than designed. The initial conditions for fine braking were out of limits, and Vikram hard-landed within 500 m of the target." },
@@ -934,10 +934,10 @@
       "ref_id": "hakuto-r-m1",
       "question": { "ru": "Почему посадочный аппарат HAKUTO-R Mission 1 «думал», что уже сел, когда был на высоте около 5 км?", "kk": "Неліктен HAKUTO-R Mission 1 қону аппараты шамамен 5 км биіктікте болса да, қонып қойдым деп «ойлады»?", "en": "Why did the HAKUTO-R Mission 1 lander \"think\" it had landed while still about 5 km up?" },
       "options": [
-        { "ru": "Программа приняла реальный скачок высоты над краем кратера за ошибку датчика и перестала ему верить", "kk": "Бағдарлама кратер шетіндегі биіктіктің нақты секіруін датчик қатесі деп қабылдап, оған сенуді тоқтатты", "en": "The software took a real altitude jump over a crater rim for a sensor error and stopped trusting it" },
-        { "ru": "Отказал главный двигатель", "kk": "Басты қозғалтқыш істен шықты", "en": "The main engine failed" },
-        { "ru": "Перепутали единицы измерения", "kk": "Өлшем бірліктерін шатастырды", "en": "Units were mixed up" },
-        { "ru": "Кончилось топливо ещё на орбите", "kk": "Отын орбитада-ақ таусылды", "en": "Fuel ran out while still in orbit" }
+        { "ru": "Программа сочла реальный скачок высоты ошибкой датчика", "kk": "Бағдарлама нақты биіктік секіруін қате деп санады", "en": "The software treated a real altitude jump as a sensor error" },
+        { "ru": "Отказал главный двигатель в начале спуска", "kk": "Түсудің басында басты қозғалтқыш істен шықты", "en": "The main engine failed early in the descent" },
+        { "ru": "Инженеры перепутали метры и футы в программе", "kk": "Инженерлер бағдарламада метр мен футты шатастырды", "en": "Engineers mixed up metres and feet in the software" },
+        { "ru": "Топливо кончилось ещё на орбите вокруг Луны", "kk": "Отын Ай орбитасында жүргенде-ақ таусылып қалды", "en": "Fuel ran out while still orbiting the Moon" }
       ],
       "correct": 0,
       "explanation": { "ru": "ispace (2023): над обрывом высотой около 3 км на краю кратера датчик показал резкий рост высоты, а фильтр в программе отбросил эти данные как ошибочные. Аппарат снижался, пока не кончилось топливо, и упал. Свою роль сыграла смена места посадки после проектирования.", "kk": "ispace (2023): кратер шетіндегі биіктігі шамамен 3 км жартастың үстінде датчик биіктіктің күрт өсуін көрсетті, ал бағдарламадағы сүзгі бұл деректерді қате деп алып тастады. Аппарат отын біткенше төмендеп, құлады. Жобалаудан кейін қону орнының ауыстырылуы да рөл атқарды.", "en": "ispace (2023): over a cliff about 3 km high on a crater rim the sensor showed a sharp rise in altitude, and a filter in the software rejected these data as wrong. The lander descended until its fuel ran out and fell. Changing the landing site after the design was finished also played a part." },
@@ -951,10 +951,10 @@
       "ref_id": "luna-25",
       "question": { "ru": "Почему двигатель Луны-25 проработал 127 секунд вместо 84?", "kk": "Неліктен Луна-25 қозғалтқышы 84 секундтың орнына 127 секунд жұмыс істеді?", "en": "Why did Luna 25's engine fire for 127 seconds instead of 84?" },
       "options": [
-        { "ru": "Не включился блок акселерометров, и двигатель выключился только по таймеру", "kk": "Акселерометрлер блогы қосылмай, қозғалтқыш тек таймер бойынша сөнді", "en": "The accelerometer unit did not switch on, so the engine shut off only on a timer" },
-        { "ru": "Экипаж забыл выключить двигатель", "kk": "Экипаж қозғалтқышты өшіруді ұмытты", "en": "The crew forgot to switch the engine off" },
-        { "ru": "Двигатель заклинило из-за холода", "kk": "Қозғалтқыш суықтан кептеліп қалды", "en": "The engine jammed in the cold" },
-        { "ru": "Неправильно залили топливо", "kk": "Отын дұрыс құйылмады", "en": "The fuel was loaded incorrectly" }
+        { "ru": "Не включился блок акселерометров, и двигатель выключил таймер", "kk": "Акселерометрлер блогы қосылмай, қозғалтқышты таймер сөндірді", "en": "The accelerometers never started; a timer stopped the engine" },
+        { "ru": "Операторы на Земле забыли вовремя выключить двигатель", "kk": "Жердегі операторлар қозғалтқышты уақтылы өшіруді ұмытты", "en": "Operators on Earth forgot to shut the engine off in time" },
+        { "ru": "Клапан двигателя заклинило из-за сильного холода", "kk": "Қатты суықтан қозғалтқыш клапаны кептеліп қалды", "en": "An engine valve jammed in the extreme cold" },
+        { "ru": "На Земле залили неправильную смесь топлива", "kk": "Жерде отынның қате қоспасы құйылды", "en": "The wrong fuel mixture was loaded on Earth" }
       ],
       "correct": 0,
       "explanation": { "ru": "Роскосмос (2023): блок акселерометров прибора БИУС-Л не включился и передавал нули, поэтому момент набора нужной скорости не зафиксировали, и двигатель выключился по временной уставке. Станция ушла на нерасчётную орбиту и столкнулась с Луной. У Луны-25 не было экипажа.", "kk": "Роскосмос (2023): БИУС-Л құрылғысының акселерометрлер блогы қосылмай, нөлдер жіберді, сондықтан қажетті жылдамдыққа жеткен сәт тіркелмей, қозғалтқыш уақыт межесі бойынша сөнді. Станция есептелмеген орбитаға кетіп, Аймен соқтығысты. Луна-25-те экипаж болған жоқ.", "en": "Roscosmos (2023): the accelerometer unit in the BIUS-L instrument did not switch on and sent zeros, so the moment the required speed was reached was not detected and the engine shut off on a time limit. The station went into an off-design orbit and crashed into the Moon. Luna 25 had no crew." },
@@ -968,10 +968,10 @@
       "ref_id": "peregrine",
       "question": { "ru": "Почему Peregrine так и не долетел до Луны?", "kk": "Неліктен Peregrine Айға жетпеді?", "en": "Why did Peregrine never reach the Moon?" },
       "options": [
-        { "ru": "Клапан не закрылся герметично, гелий переполнил бак окислителя, и бак треснул", "kk": "Клапан тығыз жабылмай, гелий тотықтырғыш багін толтырып, бак жарылды", "en": "A valve failed to seal, helium over-pressurised the oxidiser tank, and the tank ruptured" },
-        { "ru": "Ракета взорвалась при старте", "kk": "Зымыран ұшыру кезінде жарылды", "en": "The rocket exploded at launch" },
-        { "ru": "Аппарат промахнулся из-за ошибки навигации", "kk": "Навигация қатесінен аппарат жаңылыс өтті", "en": "A navigation error made it miss" },
-        { "ru": "Отказала программа посадки", "kk": "Қону бағдарламасы істен шықты", "en": "The landing software failed" }
+        { "ru": "Подвёл клапан: гелий переполнил бак окислителя, и тот треснул", "kk": "Клапан сәтсіз болды: гелий тотықтырғыш багін толтырып, бак жарылды", "en": "A leaky valve over-pressurised the oxidiser tank, which burst" },
+        { "ru": "Ракета-носитель взорвалась через минуту после старта", "kk": "Тасымалдаушы зымыран ұшырудан бір минуттан кейін жарылды", "en": "The launch rocket exploded a minute after liftoff" },
+        { "ru": "Из-за ошибки навигации аппарат пролетел мимо Луны", "kk": "Навигация қатесінен аппарат Айдың жанынан ұшып өтті", "en": "A navigation error made it fly past the Moon" },
+        { "ru": "Отказала программа посадки у самой поверхности", "kk": "Беттің дәл жанында қону бағдарламасы істен шықты", "en": "The landing software failed just above the surface" }
       ],
       "correct": 0,
       "explanation": { "ru": "Совет Astrobotic: наиболее вероятно, гелиевый клапан PCV2 потерял герметичность из-за ослабшего от вибрации резьбового соединения. Бак окислителя треснул, и миссию завершили управляемым входом в атмосферу Земли, чтобы не оставлять обломков у Луны.", "kk": "Astrobotic кеңесі: ең ықтималы, PCV2 гелий клапаны дірілден босаған бұрандалы қосылыс салдарынан тығыздығын жоғалтты. Тотықтырғыш багі жарылып, Ай маңында сынықтар қалдырмау үшін миссия Жер атмосферасына басқарылатын кірумен аяқталды.", "en": "Astrobotic's board: most likely helium valve PCV2 lost its seal because of a threaded joint loosened by vibration. The oxidiser tank ruptured, and the mission was ended with a controlled re-entry into Earth's atmosphere to avoid leaving debris near the Moon." },
@@ -985,10 +985,10 @@
       "ref_id": "im-1-odysseus",
       "question": { "ru": "Почему Odysseus при посадке сломал опору и лёг на бок?", "kk": "Неліктен Odysseus қону кезінде тірегін сындырып, бүйірімен жатып қалды?", "en": "Why did Odysseus break a leg and tip over on landing?" },
       "options": [
-        { "ru": "Не работали лазерные дальномеры, и он сел слишком быстро и с боковой скоростью", "kk": "Лазерлік қашықтық өлшегіштер жұмыс істемей, ол тым жылдам және бүйірлік жылдамдықпен қонды", "en": "Its laser rangefinders were not working, so it landed too fast and moving sideways" },
-        { "ru": "Отказал главный двигатель", "kk": "Басты қозғалтқыш істен шықты", "en": "The main engine failed" },
-        { "ru": "Его сбил метеороид", "kk": "Оны метеороид соқты", "en": "A meteoroid knocked it over" },
-        { "ru": "Он сел в глубокий кратер", "kk": "Ол терең кратерге қонды", "en": "It landed in a deep crater" }
+        { "ru": "Без лазерных дальномеров он сел слишком быстро и вбок", "kk": "Лазерлік қашықтық өлшегіштерсіз ол тым жылдам әрі бүйірлеп қонды", "en": "With no laser rangefinders it came down too fast, sideways" },
+        { "ru": "Отказал главный двигатель за минуту до касания", "kk": "Жанасуға бір минут қалғанда басты қозғалтқыш істен шықты", "en": "The main engine failed a minute before touchdown" },
+        { "ru": "Сразу после посадки его опрокинул метеороид", "kk": "Қонғаннан кейін бірден оны метеороид аударып тастады", "en": "A meteoroid knocked it over right after landing" },
+        { "ru": "Его опоры сломались от сильного мороза на полюсе", "kk": "Полюстегі қатты аяздан оның тіректері сынып қалды", "en": "Its legs snapped in the extreme polar cold" }
       ],
       "correct": 0,
       "explanation": { "ru": "По словам руководителя Intuitive Machines (подкаст NASA): лазерные дальномеры не работали, посадка была на 3 м/с вместо 1 м/с и с боковой скоростью около 2 м/с, одна опора сломалась, и аппарат наклонился примерно на 30°. Он всё же передал данные всех приборов.", "kk": "Intuitive Machines басшысының айтуынша (NASA подкасты): лазерлік қашықтық өлшегіштер жұмыс істемеді, қону 1 м/с орнына 3 м/с жылдамдықпен және шамамен 2 м/с бүйірлік жылдамдықпен болды, бір тірек сынып, аппарат шамамен 30°-қа еңкейді. Соған қарамастан ол барлық құралдардың деректерін жіберді.", "en": "According to the head of Intuitive Machines (NASA podcast): the laser rangefinders were not working, touchdown was at 3 m/s instead of 1 m/s with about 2 m/s sideways, one leg broke and the lander leaned over about 30°. It still returned data from all payloads." },
@@ -1002,10 +1002,10 @@
       "ref_id": "im-2-athena",
       "question": { "ru": "Почему приборы IM-2 Athena не смогли полностью отработать на Луне?", "kk": "Неліктен IM-2 Athena құралдары Айда толық жұмыс істей алмады?", "en": "Why could IM-2 Athena's instruments not fully operate on the Moon?" },
       "options": [
-        { "ru": "Аппарат сел в кратер и оказался на боку, а аккумуляторы скоро разрядились", "kk": "Аппарат кратерге қонып, бүйірімен жатып қалды, ал аккумуляторлар көп ұзамай таусылды", "en": "The lander came down in a crater on its side, and its batteries soon ran down" },
-        { "ru": "Он разбился при посадке", "kk": "Ол қону кезінде қирады", "en": "It crashed on landing" },
-        { "ru": "Он не долетел до Луны", "kk": "Ол Айға жетпеді", "en": "It never reached the Moon" },
-        { "ru": "Его приборы отключили с Земли", "kk": "Оның құралдарын Жерден өшірді", "en": "Its instruments were switched off from Earth" }
+        { "ru": "Сел в кратер на бок, и аккумуляторы скоро разрядились", "kk": "Кратерге бүйірімен қонып, аккумуляторы тез таусылды", "en": "It landed on its side in a crater; its batteries soon died" },
+        { "ru": "Он разбился при посадке, и приборы сгорели", "kk": "Ол қону кезінде қирап, құралдары жанып кетті", "en": "It crashed on landing and its instruments burned" },
+        { "ru": "Он не долетел до Луны из-за отказа ракеты", "kk": "Зымыран істен шығып, ол Айға жетпеді", "en": "It never reached the Moon because the rocket failed" },
+        { "ru": "Его приборы повредила вибрация при старте ракеты", "kk": "Оның құралдарын зымыран ұшқандағы діріл зақымдады", "en": "Vibration during launch damaged its instruments" }
       ],
       "correct": 0,
       "explanation": { "ru": "NASA (2025): IM-2 сел внутри кратера, в стороне от цели у горы Мутон, и лежал на боку, поэтому бур и другие приборы не удалось полностью задействовать до разрядки аккумуляторов. По словам главы Intuitive Machines, на посадку повлияли неточные показания высотомера, низкое солнце и трудности с распознаванием кратеров.", "kk": "NASA (2025): IM-2 Мутон тауы маңындағы нысанадан шетте, кратер ішіне қонып, бүйірімен жатты, сондықтан аккумуляторлар таусылғанша бұрғы мен басқа құралдарды толық іске қосу мүмкін болмады. Intuitive Machines басшысының айтуынша, қонуға биіктік өлшегіштің дәл емес көрсеткіштері, аласа күн және кратерлерді тану қиындықтары әсер етті.", "en": "NASA (2025): IM-2 touched down inside a crater, away from its target near Mons Mouton, and lay on its side, so the drill and other instruments could not be fully operated before the batteries ran down. According to the head of Intuitive Machines, inaccurate altimeter readings, the low Sun and difficulty recognising craters affected the landing." },
@@ -1019,10 +1019,10 @@
       "ref_id": "hakuto-r-m2",
       "question": { "ru": "Что подвело аппарат RESILIENCE (HAKUTO-R Mission 2) при посадке?", "kk": "Қону кезінде RESILIENCE (HAKUTO-R Mission 2) аппаратын не сәтсіздікке ұшыратты?", "en": "What let the RESILIENCE lander (HAKUTO-R Mission 2) down during landing?" },
       "options": [
-        { "ru": "Лазерный дальномер слишком поздно начал выдавать правильные данные", "kk": "Лазерлік қашықтық өлшегіш дұрыс деректерді тым кеш бере бастады", "en": "The laser rangefinder was too late to give valid data" },
+        { "ru": "Лазерный дальномер слишком поздно дал верные данные", "kk": "Лазерлік қашықтық өлшегіш дұрыс деректерді тым кеш берді", "en": "The laser rangefinder gave valid data too late" },
         { "ru": "Программа приняла скачок высоты над кратером за ошибку", "kk": "Бағдарлама кратер үстіндегі биіктік секіруін қате деп қабылдады", "en": "The software took an altitude jump over a crater for an error" },
-        { "ru": "Отказала двигательная установка", "kk": "Қозғалтқыш қондырғысы істен шықты", "en": "The propulsion system failed" },
-        { "ru": "Сели аккумуляторы", "kk": "Аккумуляторлар таусылды", "en": "The batteries ran down" }
+        { "ru": "Отказала двигательная установка во время спуска", "kk": "Түсу кезінде қозғалтқыш қондырғысы істен шықты", "en": "The propulsion system failed during descent" },
+        { "ru": "Сели аккумуляторы, и компьютер отключился", "kk": "Аккумуляторлар отырып, компьютер сөнді", "en": "The batteries died and the computer shut down" }
       ],
       "correct": 0,
       "explanation": { "ru": "ispace (2025): правильные измерения дальномера пришли с опозданием, и аппарат не успел затормозить; программа, двигатели и питание были исправны. Вариант со скачком высоты над кратером — это причина аварии первой миссии, а не второй.", "kk": "ispace (2025): қашықтық өлшегіштің дұрыс өлшемдері кешігіп келіп, аппарат тежеп үлгермеді; бағдарлама, қозғалтқыштар және қорек жарамды болды. Кратер үстіндегі биіктік секіруі нұсқасы — екінші емес, бірінші миссия апатының себебі.", "en": "ispace (2025): valid rangefinder measurements arrived late and the lander could not slow down in time; the software, engines and power were fine. The altitude jump over a crater was the cause of the first mission's failure, not the second." },

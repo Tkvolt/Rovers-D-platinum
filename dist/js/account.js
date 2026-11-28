@@ -304,7 +304,9 @@
     over_request_rate_limit: 'rate',
     signup_disabled: 'signupDisabled',
     otp_expired: 'linkExpired',
-    not_configured: 'off'
+    not_configured: 'off',
+    email_no_domain: 'noDomain',
+    email_no_mail: 'noMail'
   };
 
   function errorKey(error) {
@@ -542,6 +544,55 @@
     return ok;
   }
 
+  // Есть ли у домена почты почтовый сервер (MX-запись DNS). Запрос идёт в Cloudflare DNS
+  // over HTTPS; отправляется только домен — часть адреса после «@», без имени ящика.
+  // Ответ: 'ok', 'missing' (домена нет), 'noMail' (домен не принимает почту) или 'unknown'
+  // (проверить не удалось — тогда регистрацию не блокируем). Существование самого ящика
+  // браузер проверить не может: его подтверждает письмо Supabase (включён Confirm email).
+  var DOMAIN_RE = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/;
+
+  function checkMailDomain(email) {
+    var domain = email.slice(email.lastIndexOf('@') + 1).toLowerCase();
+    if (!DOMAIN_RE.test(domain)) {
+      return Promise.resolve('missing');
+    }
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (controller) {
+        controller.abort();
+      }
+    }, 6000);
+    return fetch('https://cloudflare-dns.com/dns-query?type=MX&name=' + encodeURIComponent(domain), {
+      headers: { accept: 'application/dns-json' },
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      return response.ok ? response.json() : null;
+    }).then(function (dns) {
+      if (!dns) {
+        return 'unknown';
+      }
+      if (dns.Status === 3) {
+        return 'missing';
+      }
+      if (dns.Status !== 0) {
+        return 'unknown';
+      }
+      var mx = (dns.Answer || []).filter(function (record) { return record.type === 15; });
+      // Пустой ответ или «нулевая» MX-запись «0 .» (RFC 7505): домен почту не принимает.
+      if (!mx.length || mx.length === 1 && /^0\s+\.?$/.test(String(mx[0].data).trim())) {
+        return 'noMail';
+      }
+      return 'ok';
+    }).catch(function () {
+      return 'unknown';
+    }).then(function (result) {
+      clearTimeout(timer);
+      return result;
+    });
+  }
+
   function validPassword(form) {
     var input = form.elements.password;
     var ok = input.value.length >= 8 || form === forms.login && input.value.length > 0;
@@ -598,9 +649,18 @@
       return;
     }
     busy(form, true);
-    say('accountPage.auth.working');
+    say('accountPage.auth.checkingEmail');
     var email = value(form, 'email');
-    attachClient().then(function (sb) {
+    var emailInput = form.elements.email;
+    checkMailDomain(email).then(function (result) {
+      if (result === 'missing' || result === 'noMail') {
+        markInvalid(emailInput, true);
+        throw { code: result === 'missing' ? 'email_no_domain' : 'email_no_mail' };
+      }
+      markInvalid(emailInput, false);
+      say('accountPage.auth.working');
+      return attachClient();
+    }).then(function (sb) {
       return sb.auth.signUp({
         email: email,
         password: form.elements.password.value,
