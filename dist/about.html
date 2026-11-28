@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="aboutPage.metaTitle">О проекте — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:aboutPage.metaDescription" content="Образовательный проект о миссиях к Луне и Марсу, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/kk.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">Rovers of Solar System</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span><span data-i18n="nav.menu">Меню</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" aria-current="page" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="aboutPage.eyebrow">NASA Space Apps Challenge · World Space Olympiad: Inventors</p>
+        <h1 id="page-title" class="page-title" data-i18n="aboutPage.title">О проекте</h1>
+        <p class="disclaimer" data-i18n="aboutPage.disclaimer">Сайт — независимый образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Он не является официальным ресурсом NASA и не заявляет об одобрении агентства.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="goal-title">
+      <div class="container measure">
+        <h2 id="goal-title" data-i18n="aboutPage.goalTitle">Цель</h2>
+        <p data-i18n="aboutPage.goal">Rovers of Solar System помогает школьникам и подросткам разобраться, как автоматические аппараты изучают Луну и Марс, и проверить сведения по первоисточникам.</p>
+        <h2 id="audience-title" data-i18n="aboutPage.audienceTitle">Для кого сайт</h2>
+        <p data-i18n="aboutPage.audience">Для школьников, подростков и тех, кто начинает интересоваться астрономией без специальной подготовки. Сложный термин при первом упоминании коротко объясняется.</p>
+        <h2 id="value-title" data-i18n="aboutPage.valueTitle">Чем сайт полезен</h2>
+        <p data-i18n="aboutPage.value">Можно сравнить аппараты, увидеть места посадки на модели и на схеме, пройти события по времени и проверить себя в викторине. Рядом с фактом есть ссылка, по которой его можно открыть.</p>
+      </div>
+    </section>
+    <section class="section section-alt" aria-labelledby="sections-title">
+      <div class="container measure">
+        <h2 id="sections-title" data-i18n="aboutPage.sectionsTitle">Разделы</h2>
+        <p data-i18n="aboutPage.sections">Главная знакомит с проектом. Аварии — разбор неудачных миссий к Луне и Марсу. Роверы — карточки аппаратов и 3D-модели Земли, Луны и Марса. Викторина проверяет уже опубликованные сведения. Источники собирают архив, статью и подписи к картинкам.</p>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+        <h2 id="models-title" data-i18n="aboutPage.modelsTitle">3D-модели</h2>
+        <p data-i18n="aboutPage.models">Сцена собрана на Three.js. Поверхности — глобальные мозаики NASA. Размеры тел и расстояния между ними условные, звёздный фон декоративный. Отметки стоят только там, где есть опубликованные координаты.</p>
+        <h2 id="tech-title" data-i18n="aboutPage.techTitle">Технологии</h2>
+        <p data-i18n="aboutPage.tech">Статические страницы HTML, одна таблица стилей и несколько скриптов. Языки интерфейса — русский, казахский и английский. Подключены две библиотеки, обе лежат в проекте: Three.js для 3D-моделей и supabase-js для необязательного входа в аккаунт.</p>
+        <h2 id="method-title" data-i18n="aboutPage.methodTitle">Методология</h2>
+        <p data-i18n="aboutPage.method">Научные утверждения опираются на надёжные источники: космические агентства, компании — владельцы миссий, отчёты комиссий по авариям, научные статьи, материалы университетов, авторитетные энциклопедические издания. Расхождения между источниками записываются. Число, которого нет в источнике, не дописывается.</p>
+        <h2 id="limits-title" data-i18n="aboutPage.limitsTitle">Ограничения</h2>
+        <p data-i18n="aboutPage.limits">В каталоге 24 аппарата лунных и марсианских миссий; у 12 из них сведения ещё готовятся по записям NSSDCA. Общий каталог тел Солнечной системы и карта всей системы в проект не входят. У части фотографий авторство ещё уточняется. Отметка Ingenuity — округлённый конец 72-го полёта из файла маршрута NASA, а не орбитальная съёмка места аварии.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title" data-i18n="aboutPage.teamTitle">Команда</h2>
+        <article class="team-panel">
+          <figure class="team-logo">
+            <img src="img/teamlogo-img.jpeg" width="640" height="640" alt="Логотип команды D-Platinum Team" data-i18n-attr="alt:aboutPage.logoAlt">
+          </figure>
+          <div class="team-copy">
+            <p class="team-name" data-i18n="aboutPage.teamName">D-Platinum Team</p>
+            <p><span data-i18n="aboutPage.schoolLabel">Учебное заведение</span>: <span data-i18n="aboutPage.school">Nazarbayev Intellectual School, Almaty Medeu</span></p>
+            <p><span data-i18n="aboutPage.gradeLabel">Класс</span>: <span data-i18n="aboutPage.grade">9 класс</span></p>
+          </div>
+          <ul class="team-grid">
+            <li><p class="team-person" data-i18n="aboutPage.m1">Санжар Батырбек</p><p class="team-role" data-i18n="aboutPage.m1role">руководитель команды (Team Leader)</p></li>
+            <li><p class="team-person" data-i18n="aboutPage.m3">Ахмет Құрманкелді</p><p class="team-role" data-i18n="aboutPage.m3role">аналитик (Analyst)</p></li>
+            <li><p class="team-person" data-i18n="aboutPage.m4">Айсұлтан Сейітбаттал</p><p class="team-role" data-i18n="aboutPage.m4role">аналитик (Analyst)</p></li>
+            <li><p class="team-person" data-i18n="aboutPage.m6">Нурдаулет Файзолда</p><p class="team-role" data-i18n="aboutPage.m6role">дизайнер (Designer)</p></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" aria-current="page" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="quiz.metaTitle">Викторина — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:quiz.metaDescription" content="Викторина по выбранной теме — аппараты, аварии или смешанная — об исследовании Луны и Марса, с объяснениями и ссылками на материалы сайта.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/kk.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="quiz.eyebrow">Проверь себя</p>
+        <h1 id="page-title" class="page-title" data-i18n="quiz.title">Викторина</h1>
+        <p class="section-lead" data-i18n="quiz.lead">Выбери тему: аппараты, аварии или смешанную (пять плюс пять). В попытке до десяти случайных вопросов, после каждого ответа — объяснение и ссылка на подробности.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="page-title">
+      <div class="container quiz-layout">
+        <p id="quiz-note" class="notice quiz-note" data-i18n="quiz.transitional" hidden>Банк вопросов пополняется: пока команда проверяет вопросы про аварии и аппараты, часть вопросов взята из общего набора.</p>
+        <p id="quiz-error" class="notice notice-empty" role="alert" data-i18n="quiz.loadError" hidden>Не удалось загрузить вопросы. Обновите страницу или запустите сайт через веб-сервер (см. PUBLISH.md).</p>
+        <noscript>
+          <p class="notice" data-i18n="quiz.noscript">Викторина работает на JavaScript: вопросы загружаются из файла data/quiz.json. Включите JavaScript, чтобы пройти её.</p>
+        </noscript>
+        <div id="quiz-app" class="quiz-app" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

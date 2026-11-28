@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">Rovers of Solar System — исследуй Солнечную систему</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Научно-популярный образовательный сайт о Солнечной системе, космических миссиях и роботизированных исследовательских аппаратах для школьников и подростков.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/kk.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Образовательный проект о космосе</p>
+        <h1 id="hero-title" class="hero-title">Rovers of Solar System</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Исследуй планеты, их спутники и малые тела Солнечной системы. Узнавай о космических миссиях и роботизированных аппаратах, которые изучают другие миры, и о том, как учёные получают новые знания о космосе.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sections" data-i18n="hero.cta">Начать исследование</a>
+          <a class="btn btn-ghost" href="#science" data-i18n="hero.ctaSecondary">Откуда берутся данные</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sections" class="section" aria-labelledby="sections-title">
+      <div class="container">
+        <h2 id="sections-title" data-i18n="sections.title">Разделы сайта</h2>
+        <p class="section-lead" data-i18n="sections.lead">Выбери, с чего начать.</p>
+
+        <ul class="card-grid">
+          <li class="card">
+            <span class="card-icon icon-missions" aria-hidden="true"></span>
+            <h3 data-i18n="sections.failures.title">Аварии: миссии, которые пошли не так</h3>
+            <p data-i18n="sections.failures.text">Аварии миссий к Луне и Марсу: найди причину по хронологии и уликам, а потом сравни свою версию с выводом комиссии.</p>
+            <p class="card-status"><a class="card-link" href="failures.html" data-i18n="sections.openFailures">Открыть разбор аварий</a></p>
+          </li>
+          <li class="card">
+            <span class="card-icon icon-rovers" aria-hidden="true"></span>
+            <h3 data-i18n="sections.rovers.title">Роверы и исследовательские аппараты</h3>
+            <p data-i18n="sections.rovers.text">Как устроены роботизированные аппараты, какие задачи они решают и что узнали учёные благодаря их работе.</p>
+            <p class="card-status"><a class="card-link" href="rovers.html" data-i18n="sections.openRovers">Открыть раздел роверов</a></p>
+          </li>
+          <li class="card">
+            <span class="card-icon icon-timeline" aria-hidden="true"></span>
+            <h3 data-i18n="sections.constructor.title">Конструктор миссий</h3>
+            <p data-i18n="sections.constructor.text">Собери свой аппарат для Луны или Марса, выбери место посадки и узнай результат по упрощённой модели.</p>
+            <p class="card-status"><a class="card-link" href="constructor.html" data-i18n="sections.openConstructor">Открыть конструктор</a></p>
+          </li>
+          <li class="card">
+            <span class="card-icon icon-quiz" aria-hidden="true"></span>
+            <h3 data-i18n="sections.quiz.title">Викторина</h3>
+            <p data-i18n="sections.quiz.text">Проверь свои знания по материалам сайта и узнай объяснение каждого ответа.</p>
+            <p class="card-status"><a class="card-link" href="quiz.html" data-i18n="sections.openQuiz">Открыть викторину</a></p>
+          </li>
+          <li class="card">
+            <span class="card-icon icon-quiz" aria-hidden="true"></span>
+            <h3 data-i18n="sections.account.title">Профиль</h3>
+            <p data-i18n="sections.account.text">Твоё звание, значки и прогресс: викторина, раскрытые аварии, машина времени и миссии из конструктора.</p>
+            <p class="card-status"><a class="card-link" href="account.html" data-i18n="sections.openAccount">Открыть профиль</a></p>
+          </li>
+          <li class="card">
+            <span class="card-icon icon-missions" aria-hidden="true"></span>
+            <h3 data-i18n="sections.sources.title">Научные источники</h3>
+            <p data-i18n="sections.sources.text">Архив NSSDCA, использованные статьи и подписи к изображениям.</p>
+            <p class="card-status"><a class="card-link" href="sources.html" data-i18n="sections.openSources">Открыть источники</a></p>
+          </li>
+          <li class="card">
+            <span class="card-icon icon-rovers" aria-hidden="true"></span>
+            <h3 data-i18n="sections.about.title">О проекте</h3>
+            <p data-i18n="sections.about.text">Зачем сделан сайт, для кого он и как отбираются сведения.</p>
+            <p class="card-status"><a class="card-link" href="about.html" data-i18n="sections.openAbout">Открыть страницу о проекте</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="featured" class="section section-alt" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 id="featured-title" data-i18n="featured.title">Избранные миссии и роверы</h2>
+        <div class="notice">
+          <p data-i18n="featured.notice">На вкладке «Роверы» — карточки аппаратов на Луне и Марсе. Ниже — три примера со ссылками на карточки.</p>
+          <ul>
+            <li><a href="rovers.html#vehicle-eagle"><span data-i18n="featured.ex1">Apollo 11 — посадка лунного модуля Eagle 20 июля 1969 года.</span></a></li>
+            <li><a href="rovers.html#vehicle-viking1Lander"><span data-i18n="featured.ex2">Viking 1 — посадка на Марс 20 июля 1976 года.</span></a></li>
+            <li><a href="rovers.html#vehicle-insightLander"><span data-i18n="featured.ex3">InSight — посадка 26 ноября 2018 года; числовые координаты взяты из статьи, а не из NSSDCA.</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="section" aria-labelledby="science-title">
+      <div class="container">
+        <h2 id="science-title" data-i18n="science.title">Научная достоверность</h2>
+        <p class="section-lead" data-i18n="science.lead">Каждое научное утверждение на сайте опирается на надёжный источник. Сначала — официальные материалы космических агентств и компаний — владельцев миссий, затем отчёты комиссий по авариям, научные статьи, материалы университетов и авторитетные энциклопедические издания.</p>
+
+        <ol class="source-list">
+          <li class="source-item">
+            <h3 data-i18n="science.nssdca.title">Архив NASA NSSDCA</h3>
+            <p data-i18n="science.nssdca.text">Основной источник проекта — Координированный архив данных NASA по космическим наукам (NSSDCA). В нём собраны сведения о небесных телах, космических миссиях и аппаратах, а также результаты научных наблюдений.</p>
+            <p><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/" rel="noopener" target="_blank"><span data-i18n="science.nssdca.link">Перейти на сайт NSSDCA</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></p>
+          </li>
+          <li class="source-item">
+            <h3 data-i18n="science.articles.title">Другие проверяемые источники</h3>
+            <p data-i18n="science.articles.text">Кроме архива NASA, мы берём официальные материалы ESA, Роскосмоса, CNSA, ISRO, JAXA и компаний — владельцев миссий, отчёты комиссий по расследованию аварий, научные статьи, материалы университетов и научных институтов, авторитетные энциклопедические и научно-популярные издания. Блоги, форумы, соцсети и сайты без автора источниками не считаются. Из Википедии берётся только факт со ссылкой, и на сайте указывается сам первоисточник.</p>
+          </li>
+        </ol>
+
+        <p data-i18n="science.labels">Мы отдельно отмечаем, где показаны реальные измерения, а где — модели, схемы или художественные иллюстрации.</p>
+        <p data-i18n="science.exception">Координаты InSight взяты из статьи Golombek et al. (2020), потому что в NSSDCA этих чисел нет. Конец 72-го полёта Ingenuity взят из файла маршрута NASA и подписан как реконструкция, а не как орбитальная съёмка.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" data-i18n="about.title">О проекте</h2>
+        <p data-i18n="about.text">Rovers of Solar System создан в рамках международного конкурса NASA Space Apps Challenge и сейчас представлен на World Space Olympiad: Inventors. Наша цель — сделать изучение космоса доступным, увлекательным и научно достоверным для школьников и подростков.</p>
+        <p class="disclaimer" data-i18n="about.disclaimer">Сайт не является официальным ресурсом NASA.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

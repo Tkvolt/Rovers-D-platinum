@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="roversPage.meta.title">Роверы и исследовательские аппараты — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:roversPage.meta.description" content="Аппараты, работавшие на Луне и Марсе: конструкция, характеристики, приборы и результаты по данным архива NASA NSSDCA.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css?v=20261128-2">
+  <script src="i18n/ru.js?v=20261128" defer></script>
+  <script src="i18n/kk.js?v=20261128" defer></script>
+  <script src="i18n/en.js?v=20261128" defer></script>
+  <script src="data/videos.js?v=20261128-4" defer></script>
+  <script src="js/main.js?v=20261128" defer></script>
+  <script src="js/rovers.js?v=20261128-4" defer></script>
+  <script src="js/vendor/three.classic.min.js" defer></script>
+  <script src="js/globe.js?v=20261128" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js?v=20261128" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" aria-current="page" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-intro page-intro-compact" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow"><span data-i18n="roversPage.eyebrow">Аппараты</span></p>
+        <h1 id="page-title" class="page-title" data-i18n="roversPage.title">Роверы и исследовательские аппараты</h1>
+        <p class="section-lead"><span data-i18n="roversPage.lead">Выбери Землю, Луну или Марс на объёмной модели, найди отметки аппаратов и узнай, как они устроены и что успели сделать.</span></p>
+      </div>
+    </section>
+
+    <section class="globe-scene" id="globe-scene" aria-labelledby="scene-title" hidden>
+      <div class="container globe-head">
+        <h2 id="scene-title" class="scene-title"><span data-i18n="roversPage.scene.title">Земля, Луна и Марс в 3D</span></h2>
+        <p id="scene-hint" class="scene-hint"><span data-i18n="roversPage.scene.hint">Выбери небесное тело. Вращай модель мышью, пальцем или стрелками на клавиатуре, приближай колёсиком, жестом или клавишами «+» и «−».</span></p>
+      </div>
+      <div class="globe-stage" id="globe-stage" data-focus="overview">
+        <div class="globe-bar" role="group" aria-labelledby="globe-bodies-label">
+          <span id="globe-bodies-label" class="visually-hidden"><span data-i18n="roversPage.scene.bodies">Небесное тело</span></span>
+          <button type="button" class="globe-body-btn" data-body="overview" aria-pressed="false"><span data-i18n="roversPage.scene.overview">Общий вид</span></button>
+          <button type="button" class="globe-body-btn" data-body="earth" aria-pressed="false"><span data-i18n="roversPage.body.earth">Земля</span></button>
+          <button type="button" class="globe-body-btn" data-body="moon" aria-pressed="false"><span data-i18n="roversPage.body.moon">Луна</span></button>
+          <button type="button" class="globe-body-btn" data-body="mars" aria-pressed="false"><span data-i18n="roversPage.body.mars">Марс</span></button>
+        </div>
+        <div class="globe-viewport" id="globe-viewport" tabindex="0" aria-describedby="scene-hint"
+             aria-label="Интерактивная 3D-модель. Стрелки — вращение, клавиши «+» и «−» — масштаб." data-i18n-attr="aria-label:roversPage.scene.canvasLabel">
+          <div class="globe-sky" aria-hidden="true"></div>
+          <div class="globe-markers" id="globe-markers"></div>
+          <p class="globe-status" id="globe-status" role="status"><span data-i18n="roversPage.scene.loading">Загрузка 3D-модели…</span></p>
+        </div>
+        <aside class="globe-info" id="globe-info" aria-labelledby="globe-info-title" aria-live="polite" hidden></aside>
+        <div class="globe-controls" id="globe-controls" hidden>
+          <button type="button" class="globe-ctrl" data-action="zoom-in" aria-label="Приблизить" data-i18n-attr="aria-label:roversPage.scene.zoomIn"><span aria-hidden="true">+</span></button>
+          <button type="button" class="globe-ctrl" data-action="zoom-out" aria-label="Отдалить" data-i18n-attr="aria-label:roversPage.scene.zoomOut"><span aria-hidden="true">−</span></button>
+          <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="rotate" aria-pressed="true"><span data-i18n="roversPage.scene.pause">Остановить вращение</span></button>
+          <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="reset"><span data-i18n="roversPage.scene.reset">Сбросить вид</span></button>
+          <label class="globe-toggle"><input type="checkbox" id="globe-markers-toggle" checked> <span data-i18n="roversPage.scene.markers">Показывать отметки аппаратов</span></label>
+        </div>
+        <div class="globe-time" id="globe-time" hidden>
+          <label class="globe-time-label" for="globe-year"><span data-i18n="roversPage.time.label">Машина времени: год</span> <output id="globe-year-out" for="globe-year"></output></label>
+          <input type="range" id="globe-year" step="1" aria-describedby="globe-time-hint">
+          <button type="button" class="btn btn-ghost btn-small" id="globe-play" aria-pressed="false"><span data-i18n="roversPage.time.play">Воспроизвести</span></button>
+          <p class="hint globe-time-hint" id="globe-time-hint" data-i18n="roversPage.time.hint">Двигай ползунок: на Луне и Марсе остаются только аппараты, которые сели не позже выбранного года.</p>
+        </div>
+        <div class="globe-legend" id="globe-legend">
+          <p class="globe-legend-note" data-body="overview"><span data-i18n="roversPage.scene.overviewNote">Нажми на Луну или Марс, чтобы увидеть отметки аппаратов.</span></p>
+          <p class="globe-legend-note" data-body="earth" hidden><span data-i18n="roversPage.scene.earthNote">На Земле нет аппаратов из этого каталога: отсюда отправлялись все миссии. Места запуска на модели не отмечены.</span></p>
+          <div class="globe-legend-body" data-body="moon" hidden><h3 class="legend-title"><span data-i18n="roversPage.scene.legend">Аппараты на модели</span>: <span data-i18n="roversPage.body.moon">Луна</span></h3><p class="legend-hint"><span data-i18n="roversPage.scene.legendHint">Нажми на название, чтобы повернуть модель к месту посадки.</span></p><ol class="legend-list"><li><button type="button" class="legend-btn" data-id="surveyor3"><span class="map-num" aria-hidden="true">1</span> <span lang="en">Surveyor 3 Lander</span></button></li><li><button type="button" class="legend-btn" data-id="eagle"><span class="map-num" aria-hidden="true">2</span> <span lang="en">Lunar Module Eagle</span></button></li><li><button type="button" class="legend-btn" data-id="alsep"><span class="map-num" aria-hidden="true">3</span> <span lang="en">ALSEP</span></button></li><li><button type="button" class="legend-btn" data-id="lrv1"><span class="map-num" aria-hidden="true">4</span> <span lang="en">Lunar Roving Vehicle (LRV-1)</span></button></li><li><button type="button" class="legend-btn" data-id="lrv2"><span class="map-num" aria-hidden="true">5</span> <span lang="en">Lunar Roving Vehicle (LRV-2)</span></button></li><li><button type="button" class="legend-btn" data-id="lrv3"><span class="map-num" aria-hidden="true">6</span> <span lang="en">Lunar Roving Vehicle (LRV-3)</span></button></li></ol></div>
+          <div class="globe-legend-body" data-body="mars" hidden><h3 class="legend-title"><span data-i18n="roversPage.scene.legend">Аппараты на модели</span>: <span data-i18n="roversPage.body.mars">Марс</span></h3><p class="legend-hint"><span data-i18n="roversPage.scene.legendHint">Нажми на название, чтобы повернуть модель к месту посадки.</span></p><ol class="legend-list"><li><button type="button" class="legend-btn" data-id="viking1Lander"><span class="map-num" aria-hidden="true">1</span> <span lang="en">Viking 1 Lander</span></button></li><li><button type="button" class="legend-btn" data-id="sojourner"><span class="map-num" aria-hidden="true">2</span> <span lang="en">Sojourner</span></button></li><li><button type="button" class="legend-btn" data-id="spirit"><span class="map-num" aria-hidden="true">3</span> <span lang="en">Spirit</span></button></li><li><button type="button" class="legend-btn" data-id="opportunity"><span class="map-num" aria-hidden="true">4</span> <span lang="en">Opportunity</span></button></li><li><button type="button" class="legend-btn" data-id="insightLander"><span class="map-num" aria-hidden="true">5</span> <span lang="en">InSight Lander</span></button></li><li><button type="button" class="legend-btn" data-id="ingenuity"><span class="map-num" aria-hidden="true">6</span> <span lang="en">Ingenuity</span></button></li></ol></div>
+        </div>
+      </div>
+      <div class="container globe-notes">
+        <p><span data-i18n="roversPage.scene.disclaimer">Поверхность моделей — глобальные мозаики снимков NASA. Рельеф Луны визуально усилен, облака у Земли не показаны, размеры тел и расстояния между ними на сцене условные. Звёздный фон декоративный.</span></p>
+        <p><span data-i18n="roversPage.scene.markerNote">Отметки стоят по координатам мест посадки из NSSDCA. Для луноходов LRV и комплекса ALSEP отмечено место посадки лунного модуля их миссии; Surveyor 3 и ALSEP находятся в 180 м друг от друга и показаны одной отметкой.</span></p>
+        <p class="globe-credits-title"><span data-i18n="roversPage.scene.credits">Текстуры:</span></p>
+        <ul class="globe-credits"><li><span data-i18n="roversPage.body.earth">Земля</span>: <a class="ext-link" href="https://svs.gsfc.nasa.gov/2915" target="_blank" rel="noopener"><span lang="en">NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble Next Generation: Reto Stöckli (NASA/GSFC), NASA Earth Observatory</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li><li><span data-i18n="roversPage.body.moon">Луна</span>: <a class="ext-link" href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener"><span lang="en">NASA&#x27;s Scientific Visualization Studio, CGI Moon Kit (LRO LROC WAC, LOLA)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li><li><span data-i18n="roversPage.body.mars">Марс</span>: <a class="ext-link" href="https://science.nasa.gov/3d-resources/mars/" target="_blank" rel="noopener"><span lang="en">NASA/Jet Propulsion Laboratory &amp; Caltech (Viking images processed by USGS)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li></ul>
+      </div>
+    </section>
+
+    <div class="container explorer" id="explorer">
+      <div class="notice"><p><span data-i18n="roversPage.dataNote">Все характеристики и результаты взяты из архива NASA NSSDCA. Если сведения в архиве не найдены, они не указаны.</span></p></div>
+      <form id="vehicle-filters" class="filters filters-rovers" aria-labelledby="vehicle-filters-title" hidden>
+        <h2 id="vehicle-filters-title" class="filters-title"><span data-i18n="roversPage.filters.title">Поиск и фильтры</span></h2>
+        <div class="filter-field filter-search">
+          <label for="vehicle-search"><span data-i18n="roversPage.filters.search">Поиск по названию аппарата или миссии</span></label>
+          <input id="vehicle-search" name="search" type="search" autocomplete="off" aria-describedby="vehicle-search-hint">
+          <p id="vehicle-search-hint" class="hint"><span data-i18n="roversPage.filters.searchHint">Названия даны в официальном написании: например, Spirit, LRV, Apollo.</span></p>
+        </div>
+        <div class="filter-field">
+          <label for="vehicle-type"><span data-i18n="roversPage.filters.type">Тип аппарата</span></label>
+          <select id="vehicle-type" name="type">
+            <option value="all" data-i18n="roversPage.filters.allTypes">Все типы</option>
+<option value="crewedLander" data-i18n="missionsPage.type.crewedLander">Пилотируемый лунный модуль</option>
+<option value="sciencePackage" data-i18n="missionsPage.type.sciencePackage">Комплекс научных приборов</option>
+<option value="rover" data-i18n="missionsPage.type.rover">Ровер</option>
+<option value="lander" data-i18n="missionsPage.type.lander">Посадочный аппарат</option>
+<option value="helicopter" data-i18n="missionsPage.type.helicopter">Вертолёт</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="reset" class="btn btn-ghost"><span data-i18n="roversPage.filters.reset">Сбросить фильтры</span></button>
+        </div>
+      </form>
+      <p id="vehicle-count" class="results-count" role="status"></p>
+      <p id="vehicle-empty" class="notice notice-empty" hidden><span data-i18n="roversPage.results.empty">Нет аппаратов, которые подходят под выбранные фильтры. Измените условия или сбросьте фильтры.</span></p>
+
+      <section id="body-moon" class="body-panel" data-body="moon" aria-labelledby="body-title-moon">
+        <h2 id="body-title-moon" class="body-title"><span data-i18n="roversPage.body.moon">Луна</span></h2>
+        <div class="body-layout">
+          <figure class="site-map">
+            <figcaption class="site-map-title"><span data-i18n="roversPage.map.title">Места посадки</span></figcaption>
+            <svg class="site-map-svg" viewBox="0 0 560 440" role="img" aria-labelledby="map-title-moon">
+<title id="map-title-moon" data-i18n="roversPage.map.labelMoon">Схема мест посадки аппаратов на Луне</title>
+<rect class="map-frame" x="40" y="40" width="480" height="360" rx="6"/>
+<line class="map-grid" x1="40.0" y1="40" x2="40.0" y2="400"/>
+<text class="map-axis" x="40.0" y="422" text-anchor="middle" aria-hidden="true">-40°</text>
+<line class="map-grid" x1="100.0" y1="40" x2="100.0" y2="400"/>
+<text class="map-axis" x="100.0" y="422" text-anchor="middle" aria-hidden="true">-30°</text>
+<line class="map-grid" x1="160.0" y1="40" x2="160.0" y2="400"/>
+<text class="map-axis" x="160.0" y="422" text-anchor="middle" aria-hidden="true">-20°</text>
+<line class="map-grid" x1="220.0" y1="40" x2="220.0" y2="400"/>
+<text class="map-axis" x="220.0" y="422" text-anchor="middle" aria-hidden="true">-10°</text>
+<line class="map-grid map-grid-zero" x1="280.0" y1="40" x2="280.0" y2="400"/>
+<text class="map-axis" x="280.0" y="422" text-anchor="middle" aria-hidden="true">0°</text>
+<line class="map-grid" x1="340.0" y1="40" x2="340.0" y2="400"/>
+<text class="map-axis" x="340.0" y="422" text-anchor="middle" aria-hidden="true">10°</text>
+<line class="map-grid" x1="400.0" y1="40" x2="400.0" y2="400"/>
+<text class="map-axis" x="400.0" y="422" text-anchor="middle" aria-hidden="true">20°</text>
+<line class="map-grid" x1="460.0" y1="40" x2="460.0" y2="400"/>
+<text class="map-axis" x="460.0" y="422" text-anchor="middle" aria-hidden="true">30°</text>
+<line class="map-grid" x1="520.0" y1="40" x2="520.0" y2="400"/>
+<text class="map-axis" x="520.0" y="422" text-anchor="middle" aria-hidden="true">40°</text>
+<line class="map-grid" x1="40" y1="400.0" x2="520" y2="400.0"/>
+<text class="map-axis" x="32" y="404.0" text-anchor="end" aria-hidden="true">-30°</text>
+<line class="map-grid" x1="40" y1="340.0" x2="520" y2="340.0"/>
+<text class="map-axis" x="32" y="344.0" text-anchor="end" aria-hidden="true">-20°</text>
+<line class="map-grid" x1="40" y1="280.0" x2="520" y2="280.0"/>
+<text class="map-axis" x="32" y="284.0" text-anchor="end" aria-hidden="true">-10°</text>
+<line class="map-grid map-grid-zero" x1="40" y1="220.0" x2="520" y2="220.0"/>
+<text class="map-axis" x="32" y="224.0" text-anchor="end" aria-hidden="true">0°</text>
+<line class="map-grid" x1="40" y1="160.0" x2="520" y2="160.0"/>
+<text class="map-axis" x="32" y="164.0" text-anchor="end" aria-hidden="true">10°</text>
+<line class="map-grid" x1="40" y1="100.0" x2="520" y2="100.0"/>
+<text class="map-axis" x="32" y="104.0" text-anchor="end" aria-hidden="true">20°</text>
+<line class="map-grid" x1="40" y1="40.0" x2="520" y2="40.0"/>
+<text class="map-axis" x="32" y="44.0" text-anchor="end" aria-hidden="true">30°</text>
+<g class="map-site" data-site="1-3"><circle cx="139.5" cy="238.1" r="7"/><text x="149.5" y="229.1" text-anchor="start" aria-hidden="true">1, 3</text></g>
+<g class="map-site" data-site="2"><circle cx="420.8" cy="216.0" r="7"/><text x="430.8" y="207.0" text-anchor="start" aria-hidden="true">2</text></g>
+<g class="map-site" data-site="4"><circle cx="301.8" cy="63.2" r="7"/><text x="311.8" y="54.2" text-anchor="start" aria-hidden="true">4</text></g>
+<g class="map-site" data-site="5"><circle cx="373.0" cy="273.8" r="7"/><text x="383.0" y="264.8" text-anchor="start" aria-hidden="true">5</text></g>
+<g class="map-site" data-site="6"><circle cx="464.6" cy="98.9" r="7"/><text x="454.6" y="89.9" text-anchor="end" aria-hidden="true">6</text></g>
+</svg>
+            <p class="map-note"><span data-i18n="roversPage.map.note">Схема построена по координатам мест посадки из NSSDCA. Поверхность не изображена; сетка показывает широту и долготу в градусах.</span> <span data-i18n="roversPage.map.moonExtent">Показана область от 40° з. д. до 40° в. д. и от 30° ю. ш. до 30° с. ш.</span></p>
+            <p class="map-note"><span data-i18n="roversPage.map.siteNote">Для луноходов LRV и комплекса ALSEP показано место посадки лунного модуля их миссии.</span></p>
+            <ol class="map-legend"><li><span class="map-num" aria-hidden="true">1</span> <span lang="en">Surveyor 3 Lander</span> — <span data-i18n="roversPage.v.surveyor3.coords">3,02° ю. ш., 23,42° з. д.</span></li><li><span class="map-num" aria-hidden="true">2</span> <span lang="en">Lunar Module Eagle</span> — <span data-i18n="roversPage.v.eagle.coords">0,67° с. ш., 23,47° в. д.</span></li><li><span class="map-num" aria-hidden="true">3</span> <span lang="en">ALSEP</span> — <span data-i18n="roversPage.v.alsep.coords">3,01° ю. ш., 23,42° з. д.</span></li><li><span class="map-num" aria-hidden="true">4</span> <span lang="en">Lunar Roving Vehicle (LRV-1)</span> — <span data-i18n="roversPage.v.lrv1.coords">26,13° с. ш., 3,63° в. д.</span></li><li><span class="map-num" aria-hidden="true">5</span> <span lang="en">Lunar Roving Vehicle (LRV-2)</span> — <span data-i18n="roversPage.v.lrv2.coords">8,97° ю. ш., 15,50° в. д.</span></li><li><span class="map-num" aria-hidden="true">6</span> <span lang="en">Lunar Roving Vehicle (LRV-3)</span> — <span data-i18n="roversPage.v.lrv3.coords">20,19° с. ш., 30,77° в. д.</span></li></ol>
+            
+          </figure>
+          <div class="vehicle-area">
+            <h3 class="list-title"><span data-i18n="roversPage.list.title">Аппараты</span></h3>
+            <ul class="vehicle-list">
+<li class="vehicle-item" data-body="moon" data-type="lander" data-names="surveyor 3 lander surveyor 3" data-id="surveyor3" data-num="1" data-year="1967" data-lat="-3.0162" data-lon="-23.418">
+<article class="vehicle-card" id="vehicle-surveyor3" aria-labelledby="vehicle-title-surveyor3">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/surveyor-3-img.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Астронавт в скафандре осматривает аппарат Surveyor 3 на Луне; вдали на горизонте виден лунный модуль." data-i18n-attr="alt:roversPage.v.surveyor3.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.surveyor3.img1.caption">Астронавт экспедиции Apollo 12 у аппарата Surveyor 3; на горизонте — лунный модуль.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">1</span><span class="badge badge-type" data-i18n="missionsPage.type.lander">Посадочный аппарат</span></p>
+<h3 id="vehicle-title-surveyor3" class="vehicle-name" lang="en" tabindex="-1">Surveyor 3 Lander</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Surveyor 3</span> · <span class="vehicle-year">1967</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.surveyor3.short">Автоматическая посадочная станция, которая изучала лунный грунт перед пилотируемыми полётами.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.surveyor3.s.mass">296 кг при посадке (1026 кг при запуске)</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="surveyor3"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Surveyor 3 Lander</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="surveyor3"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Surveyor 3 Lander</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/surveyor-3-img.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Астронавт в скафандре осматривает аппарат Surveyor 3 на Луне; вдали на горизонте виден лунный модуль." data-i18n-attr="alt:roversPage.v.surveyor3.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.surveyor3.img1.caption">Астронавт экспедиции Apollo 12 у аппарата Surveyor 3; на горизонте — лунный модуль.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="1967-04-20">20 апреля 1967 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.lastContact">Последняя связь</dt><dd><time datetime="1967-05-04">4 мая 1967 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.surveyor3.coords">3,02° ю. ш., 23,42° з. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.surveyor3.design">Трёхногий посадочный аппарат высотой около 3 м. Энергию давала солнечная батарея, а пиковые нагрузки покрывали серебряно-цинковые аккумуляторы. Для запуска опоры складывались под носовым обтекателем ракеты.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.surveyor3.s.mass">296 кг при посадке (1026 кг при запуске)</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.surveyor3.s.power">Солнечная батарея до 85 Вт и серебряно-цинковые аккумуляторы</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.surveyor3.s.mobility">Три посадочные опоры; неподвижный аппарат</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.surveyor3.s.size">Высота около 3 м</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.surveyor3.i1">Обзорная телекамера</span></li>
+<li><span data-i18n="roversPage.v.surveyor3.i2">Ковш на выдвижной штанге для забора грунта</span></li>
+<li><span data-i18n="roversPage.v.surveyor3.i3">Приборы для изучения механических свойств грунта</span></li>
+<li><span data-i18n="roversPage.v.surveyor3.i4">Датчики температуры и радиолокационной отражательной способности</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.surveyor3.tasks">Получить снимки после посадки и данные о прочности лунного грунта, его отражательной способности для радиоволн и тепловых свойствах — чтобы подготовить пилотируемые посадки Apollo.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.surveyor3.results">Передал 6326 снимков и прокопал ковшом траншеи в грунте. В ноябре 1969 года экипаж Apollo 12 снял с аппарата около 10 кг деталей, в том числе телекамеру.</span></p>
+<div class="video-slot" data-vehicle="surveyor3" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">Surveyor 3 (1967-035A)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.surveyor3">Автоматическая миссия программы Surveyor, которая готовила пилотируемые посадки Apollo: аппараты проверяли, насколько прочен лунный грунт.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="moon" data-type="crewedLander" data-names="lunar module eagle apollo 11" data-id="eagle" data-num="2" data-year="1969" data-lat="0.67416" data-lon="23.47314">
+<article class="vehicle-card" id="vehicle-eagle" aria-labelledby="vehicle-title-eagle">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/apollo11-img.jpg" width="1273" height="1280" loading="lazy" decoding="async" alt="Лунный модуль Eagle стоит на поверхности Луны, рядом с ним астронавт в скафандре." data-i18n-attr="alt:roversPage.v.eagle.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.eagle.img1.caption">Лунный модуль Eagle на поверхности Луны.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span lang="en">NASA / NSSDCA, 1969-059C</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">2</span><span class="badge badge-type" data-i18n="missionsPage.type.crewedLander">Пилотируемый лунный модуль</span></p>
+<h3 id="vehicle-title-eagle" class="vehicle-name" lang="en" tabindex="-1">Lunar Module Eagle</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Apollo 11</span> · <span class="vehicle-year">1969</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.eagle.short">Лунный модуль, в котором два астронавта совершили первую посадку на Луну.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.eagle.s.mass">15 103 кг с топливом (обе ступени)</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="eagle"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Lunar Module Eagle</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="eagle"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Lunar Module Eagle</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/apollo11-img.jpg" width="1273" height="1280" loading="lazy" decoding="async" alt="Лунный модуль Eagle стоит на поверхности Луны, рядом с ним астронавт в скафандре." data-i18n-attr="alt:roversPage.v.eagle.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.eagle.img1.caption">Лунный модуль Eagle на поверхности Луны.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span lang="en">NASA / NSSDCA, 1969-059C</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="1969-07-20">20 июля 1969 г.</time></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.eagle.coords">0,67° с. ш., 23,47° в. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.eagle.design">Пилотируемый лунный модуль из двух ступеней: посадочной с дросселируемым двигателем и взлётной, которая вернула экипаж на окололунную орбиту.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.eagle.s.mass">15 103 кг с топливом (обе ступени)</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.eagle.s.size">Взлётная ступень высотой около 2,8 м; посадочная ступень шириной 4,2 м</span></dd></div>
+<div data-spec="engines"><dt><span data-i18n="roversPage.spec.engines">Двигатели</span></dt><dd><span data-i18n="roversPage.v.eagle.s.engines">Посадочный — тяга до ~45 000 Н; взлётный — ~15 000 Н</span></dd></div>
+<div data-spec="control"><dt><span data-i18n="roversPage.spec.control">Управление</span></dt><dd><span data-i18n="roversPage.v.eagle.s.control">Экипаж из двух астронавтов</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.eagle.i1">Пассивный сейсмометр (комплект EASEP)</span></li>
+<li><span data-i18n="roversPage.v.eagle.i2">Детектор лунной пыли (комплект EASEP)</span></li>
+<li><span data-i18n="roversPage.v.eagle.i3">Лазерный уголковый отражатель LRRR — установлен отдельно от блока EASEP</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.eagle.tasks">Доставить двух астронавтов с окололунной орбиты на поверхность Луны и вернуть их обратно.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.eagle.results">Первый пилотируемый аппарат, севший на Луну. Приборы EASEP передавали данные до 3 августа 1969 года, когда на месте посадки наступила ночь.</span></p>
+<div class="video-slot" data-vehicle="eagle" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">Apollo 11 Lunar Module / EASEP (1969-059C)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.apollo11">Первая пилотируемая посадка на Луну. Нил Армстронг и Эдвин Олдрин спустились на поверхность в лунном модуле Eagle.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="moon" data-type="sciencePackage" data-names="alsep apollo 12" data-id="alsep" data-num="3" data-year="1969" data-lat="-3.0128" data-lon="-23.4219">
+<article class="vehicle-card" id="vehicle-alsep" aria-labelledby="vehicle-title-alsep">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/alsep1-img.jpg" width="950" height="955" loading="lazy" decoding="async" alt="Лунный модуль Apollo 12 летит над поверхностью Луны с кратерами." data-i18n-attr="alt:roversPage.v.alsep.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.alsep.img1.caption">Лунный модуль Apollo 12 Intrepid над Луной. Сам комплекс ALSEP на этом снимке не виден.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span lang="en">NASA / NSSDCA, 1969-099C</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">3</span><span class="badge badge-type" data-i18n="missionsPage.type.sciencePackage">Комплекс научных приборов</span></p>
+<h3 id="vehicle-title-alsep" class="vehicle-name" lang="en" tabindex="-1">ALSEP</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Apollo 12</span> · <span class="vehicle-year">1969</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.alsep.short">Комплекс из шести приборов, который годами передавал данные с поверхности Луны.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.alsep.s.mass">Центральная станция — 25 кг, генератор — 17 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="alsep"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: ALSEP</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="alsep"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: ALSEP</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/alsep1-img.jpg" width="950" height="955" loading="lazy" decoding="async" alt="Лунный модуль Apollo 12 летит над поверхностью Луны с кратерами." data-i18n-attr="alt:roversPage.v.alsep.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.alsep.img1.caption">Лунный модуль Apollo 12 Intrepid над Луной. Сам комплекс ALSEP на этом снимке не виден.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span lang="en">NASA / NSSDCA, 1969-099C</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.deployed">Начало работы на поверхности</dt><dd><time datetime="1969-11-19">19 ноября 1969 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.shutdown">Отключение приборов</dt><dd><time datetime="1977-09-30">30 сентября 1977 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.alsep.coords">3,01° ю. ш., 23,42° з. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.alsep.design">Набор приборов, соединённых кабелями с центральной станцией. Станция массой 25 кг получала энергию от радиоизотопного генератора SNAP-27 и передавала данные на Землю.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.alsep.s.mass">Центральная станция — 25 кг, генератор — 17 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.alsep.s.power">Радиоизотопный генератор SNAP-27: около 70 Вт (63,5 Вт через год)</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.alsep.s.mobility">Неподвижный комплекс, установлен астронавтами</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.alsep.i1">Пассивный сейсмометр — сейсмическая активность и строение коры и недр Луны</span></li>
+<li><span data-i18n="roversPage.v.alsep.i2">Детектор надтепловых ионов — поток, состав и энергия медленных ионов</span></li>
+<li><span data-i18n="roversPage.v.alsep.i3">Ионизационный манометр с холодным катодом — разреженная атмосфера Луны</span></li>
+<li><span data-i18n="roversPage.v.alsep.i4">Детектор лунной пыли — накопление пыли и температура</span></li>
+<li><span data-i18n="roversPage.v.alsep.i5">Магнитометр — магнитное поле у поверхности Луны</span></li>
+<li><span data-i18n="roversPage.v.alsep.i6">Спектрометр солнечного ветра — электроны и протоны от Солнца</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.alsep.tasks">Долго и непрерывно измерять сейсмическую активность, магнитное поле, солнечный ветер, разреженную атмосферу и пыль у поверхности Луны.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.alsep.results">Центральную станцию включили 19 ноября 1969 года. Станции ALSEP были отключены 30 сентября 1977 года.</span></p>
+<div class="video-slot" data-vehicle="alsep" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">Apollo 12 Lunar Module / ALSEP (1969-099C)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.apollo12">Вторая пилотируемая посадка на Луну. Чарльз Конрад и Алан Бин сели в Океане Бурь, примерно в 180 м от аппарата Surveyor 3.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="moon" data-type="rover" data-names="lunar roving vehicle (lrv-1) apollo 15" data-id="lrv1" data-num="4" data-year="1971" data-lat="26.13239" data-lon="3.6333">
+<article class="vehicle-card" id="vehicle-lrv1" aria-labelledby="vehicle-title-lrv1">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/apollo15-img.jpg" width="512" height="480" loading="lazy" decoding="async" alt="Лунный модуль на равнине у подножия гор; на грунте видны колейные следы." data-i18n-attr="alt:roversPage.v.lrv1.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.lrv1.img1.caption">Место посадки Apollo 15 (по названию файла): лунный модуль и следы колёс. Сам луноход на снимке не виден.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">4</span><span class="badge badge-type" data-i18n="missionsPage.type.rover">Ровер</span></p>
+<h3 id="vehicle-title-lrv1" class="vehicle-name" lang="en" tabindex="-1">Lunar Roving Vehicle (LRV-1)</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Apollo 15</span> · <span class="vehicle-year">1971</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.lrv1.short">Первый лунный автомобиль: астронавты проехали на нём 27,8 км.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.lrv1.s.mass">210 кг; полезная нагрузка — ещё до 490 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="lrv1"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Lunar Roving Vehicle (LRV-1)</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="lrv1"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Lunar Roving Vehicle (LRV-1)</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/apollo15-img.jpg" width="512" height="480" loading="lazy" decoding="async" alt="Лунный модуль на равнине у подножия гор; на грунте видны колейные следы." data-i18n-attr="alt:roversPage.v.lrv1.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.lrv1.img1.caption">Место посадки Apollo 15 (по названию файла): лунный модуль и следы колёс. Сам луноход на снимке не виден.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="1971-07-30">30 июля 1971 г.</time></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.lrv1.coords">26,13° с. ш., 3,63° в. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.lrv1.design">Электрический автомобиль с рамой длиной 3,1 м и колёсной базой 2,3 м. Колёса диаметром 81,8 см имели шины из стальной сетки с титановыми накладками-шевронами, и у каждого колеса был свой электродвигатель. Направление и пройденный путь записывали курсовой гироскоп и одометр.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.lrv1.s.mass">210 кг; полезная нагрузка — ещё до 490 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.lrv1.s.power">Две неперезаряжаемые серебряно-цинковые батареи по 36 В</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.lrv1.s.mobility">Электродвигатель у каждого колеса; поворачивались обе пары колёс</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.lrv1.s.size">Длина 3,1 м, колёсная база 2,3 м, высота до 1,14 м</span></dd></div>
+<div data-spec="distance"><dt><span data-i18n="roversPage.spec.distance">Пройденное расстояние</span></dt><dd><span data-i18n="roversPage.v.lrv1.s.distance">27,8 км за 3 ч 2 мин езды</span></dd></div>
+<div data-spec="control"><dt><span data-i18n="roversPage.spec.control">Управление</span></dt><dd><span data-i18n="roversPage.v.lrv1.s.control">Управляли астронавты</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.lrv1.i1">Сетчатая параболическая антенна на мачте</span></li>
+<li><span data-i18n="roversPage.v.lrv1.i2">Курсовой гироскоп и одометр для навигации</span></li>
+<li><span data-i18n="roversPage.v.lrv1.i3">Розетка 36 В для блока ретрансляции связи или телекамеры</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.lrv1.tasks">Увеличить расстояние, на которое астронавты могли отойти от лунного модуля во время выходов на поверхность.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.lrv1.results">Первое использование такого аппарата. Три поездки, самая длинная — 12,5 км; наибольшее удаление от лунного модуля — 5,0 км.</span></p>
+<div class="video-slot" data-vehicle="lrv1" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.lrvAll">Общая страница о луноходах LRV миссий Apollo 15, 16 и 17</span>: <span lang="en">Apollo Lunar Roving Vehicle</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.mission">Запись миссии</span>: <span lang="en">Apollo 15 Lunar Module / ALSEP (1971-063C)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.apollo15">Пилотируемая посадка у подножия Апеннинских гор в районе Моря Дождей. Дэвид Скотт и Джеймс Ирвин совершили три выхода на поверхность и собрали 77,31 кг образцов.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="moon" data-type="rover" data-names="lunar roving vehicle (lrv-2) apollo 16" data-id="lrv2" data-num="5" data-year="1972" data-lat="-8.973" data-lon="15.5002">
+<article class="vehicle-card" id="vehicle-lrv2" aria-labelledby="vehicle-title-lrv2">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/apollo16-img.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Астронавт в прыжке у флага США на Луне; слева лунный модуль и луноход LRV." data-i18n-attr="alt:roversPage.v.lrv2.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.lrv2.img1.caption">Луноход LRV рядом с лунным модулем Apollo 16; на переднем плане — астронавт у флага.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">5</span><span class="badge badge-type" data-i18n="missionsPage.type.rover">Ровер</span></p>
+<h3 id="vehicle-title-lrv2" class="vehicle-name" lang="en" tabindex="-1">Lunar Roving Vehicle (LRV-2)</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Apollo 16</span> · <span class="vehicle-year">1972</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.lrv2.short">Лунный автомобиль Apollo 16: 26,7 км за три поездки.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.lrv2.s.mass">210 кг; полезная нагрузка — ещё до 490 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="lrv2"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Lunar Roving Vehicle (LRV-2)</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="lrv2"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Lunar Roving Vehicle (LRV-2)</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/apollo16-img.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Астронавт в прыжке у флага США на Луне; слева лунный модуль и луноход LRV." data-i18n-attr="alt:roversPage.v.lrv2.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.lrv2.img1.caption">Луноход LRV рядом с лунным модулем Apollo 16; на переднем плане — астронавт у флага.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="1972-04-21">21 апреля 1972 г.</time></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.lrv2.coords">8,97° ю. ш., 15,50° в. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.lrv2.design">Электрический автомобиль с рамой длиной 3,1 м и колёсной базой 2,3 м. Колёса диаметром 81,8 см имели шины из стальной сетки с титановыми накладками-шевронами, и у каждого колеса был свой электродвигатель. Направление и пройденный путь записывали курсовой гироскоп и одометр.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.lrv2.s.mass">210 кг; полезная нагрузка — ещё до 490 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.lrv2.s.power">Две неперезаряжаемые серебряно-цинковые батареи по 36 В</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.lrv2.s.mobility">Электродвигатель у каждого колеса; поворачивались обе пары колёс</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.lrv2.s.size">Длина 3,1 м, колёсная база 2,3 м, высота до 1,14 м</span></dd></div>
+<div data-spec="distance"><dt><span data-i18n="roversPage.spec.distance">Пройденное расстояние</span></dt><dd><span data-i18n="roversPage.v.lrv2.s.distance">26,7 км за 3 ч 26 мин езды</span></dd></div>
+<div data-spec="control"><dt><span data-i18n="roversPage.spec.control">Управление</span></dt><dd><span data-i18n="roversPage.v.lrv2.s.control">Управляли астронавты</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.lrv2.i1">Сетчатая параболическая антенна на мачте</span></li>
+<li><span data-i18n="roversPage.v.lrv2.i2">Курсовой гироскоп и одометр для навигации</span></li>
+<li><span data-i18n="roversPage.v.lrv2.i3">Розетка 36 В для блока ретрансляции связи или телекамеры</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.lrv2.tasks">Увеличить расстояние, на которое астронавты могли отойти от лунного модуля во время выходов на поверхность.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.lrv2.results">Три поездки, самая длинная — 11,6 км; наибольшее удаление от лунного модуля — 4,5 км.</span></p>
+<div class="video-slot" data-vehicle="lrv2" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.lrvAll">Общая страница о луноходах LRV миссий Apollo 15, 16 и 17</span>: <span lang="en">Apollo Lunar Roving Vehicle</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-031C" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.mission">Запись миссии</span>: <span lang="en">Apollo 16 Lunar Module / ALSEP (1972-031C)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.apollo16">Пилотируемая посадка в горном районе Декарта. Джон Янг и Чарльз Дьюк совершили три выхода на поверхность общей продолжительностью 20 ч 14 мин.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="moon" data-type="rover" data-names="lunar roving vehicle (lrv-3) apollo 17" data-id="lrv3" data-num="6" data-year="1972" data-lat="20.1911" data-lon="30.7723">
+<article class="vehicle-card" id="vehicle-lrv3" aria-labelledby="vehicle-title-lrv3">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/apollo17-img.jpg" width="1280" height="1217" loading="lazy" decoding="async" alt="Астронавт отдаёт честь у флага США; слева лунный модуль, справа луноход LRV." data-i18n-attr="alt:roversPage.v.lrv3.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.lrv3.img1.caption">Луноход LRV и лунный модуль на месте посадки Apollo 17 (по названию файла).</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">6</span><span class="badge badge-type" data-i18n="missionsPage.type.rover">Ровер</span></p>
+<h3 id="vehicle-title-lrv3" class="vehicle-name" lang="en" tabindex="-1">Lunar Roving Vehicle (LRV-3)</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Apollo 17</span> · <span class="vehicle-year">1972</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.lrv3.short">Лунный автомобиль Apollo 17: 35,9 км — больше, чем у двух других LRV.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.lrv3.s.mass">210 кг; полезная нагрузка — ещё до 490 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="lrv3"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Lunar Roving Vehicle (LRV-3)</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="lrv3"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Lunar Roving Vehicle (LRV-3)</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/apollo17-img.jpg" width="1280" height="1217" loading="lazy" decoding="async" alt="Астронавт отдаёт честь у флага США; слева лунный модуль, справа луноход LRV." data-i18n-attr="alt:roversPage.v.lrv3.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.lrv3.img1.caption">Луноход LRV и лунный модуль на месте посадки Apollo 17 (по названию файла).</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="1972-12-11">11 декабря 1972 г.</time></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.lrv3.coords">20,19° с. ш., 30,77° в. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.lrv3.design">Электрический автомобиль с рамой длиной 3,1 м и колёсной базой 2,3 м. Колёса диаметром 81,8 см имели шины из стальной сетки с титановыми накладками-шевронами, и у каждого колеса был свой электродвигатель. Направление и пройденный путь записывали курсовой гироскоп и одометр.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.lrv3.s.mass">210 кг; полезная нагрузка — ещё до 490 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.lrv3.s.power">Две неперезаряжаемые серебряно-цинковые батареи по 36 В</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.lrv3.s.mobility">Электродвигатель у каждого колеса; поворачивались обе пары колёс</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.lrv3.s.size">Длина 3,1 м, колёсная база 2,3 м, высота до 1,14 м</span></dd></div>
+<div data-spec="distance"><dt><span data-i18n="roversPage.spec.distance">Пройденное расстояние</span></dt><dd><span data-i18n="roversPage.v.lrv3.s.distance">35,9 км за 4 ч 26 мин езды</span></dd></div>
+<div data-spec="control"><dt><span data-i18n="roversPage.spec.control">Управление</span></dt><dd><span data-i18n="roversPage.v.lrv3.s.control">Управляли астронавты</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.lrv3.i1">Сетчатая параболическая антенна на мачте</span></li>
+<li><span data-i18n="roversPage.v.lrv3.i2">Курсовой гироскоп и одометр для навигации</span></li>
+<li><span data-i18n="roversPage.v.lrv3.i3">Розетка 36 В для блока ретрансляции связи или телекамеры</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.lrv3.tasks">Увеличить расстояние, на которое астронавты могли отойти от лунного модуля во время выходов на поверхность.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.lrv3.results">Три поездки, самая длинная — 20,1 км; наибольшее удаление от лунного модуля — 7,6 км. Это наибольшие значения среди трёх луноходов LRV.</span></p>
+<div class="video-slot" data-vehicle="lrv3" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.lrvAll">Общая страница о луноходах LRV миссий Apollo 15, 16 и 17</span>: <span lang="en">Apollo Lunar Roving Vehicle</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-096C" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.mission">Запись миссии</span>: <span lang="en">Apollo 17 Lunar Module / ALSEP (1972-096C)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.apollo17">Последняя посадка программы Apollo. Юджин Сернан и Харрисон Шмитт работали на юго-восточной окраине Моря Ясности и собрали 110,52 кг образцов.</span></p>
+</div>
+</details></div></article></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="body-mars" class="body-panel" data-body="mars" aria-labelledby="body-title-mars">
+        <h2 id="body-title-mars" class="body-title"><span data-i18n="roversPage.body.mars">Марс</span></h2>
+        <div class="body-layout">
+          <figure class="site-map">
+            <figcaption class="site-map-title"><span data-i18n="roversPage.map.title">Места посадки</span></figcaption>
+            <svg class="site-map-svg" viewBox="0 0 720 360" role="img" aria-labelledby="map-title-mars">
+<title id="map-title-mars" data-i18n="roversPage.map.labelMars">Схема мест посадки аппаратов на Марсе</title>
+<rect class="map-frame" x="40" y="40" width="640" height="280" rx="6"/>
+<line class="map-grid" x1="40.0" y1="40" x2="40.0" y2="320"/>
+<text class="map-axis" x="40.0" y="342" text-anchor="middle" aria-hidden="true">-180°</text>
+<line class="map-grid" x1="93.3" y1="40" x2="93.3" y2="320"/>
+<text class="map-axis" x="93.3" y="342" text-anchor="middle" aria-hidden="true">-150°</text>
+<line class="map-grid" x1="146.7" y1="40" x2="146.7" y2="320"/>
+<text class="map-axis" x="146.7" y="342" text-anchor="middle" aria-hidden="true">-120°</text>
+<line class="map-grid" x1="200.0" y1="40" x2="200.0" y2="320"/>
+<text class="map-axis" x="200.0" y="342" text-anchor="middle" aria-hidden="true">-90°</text>
+<line class="map-grid" x1="253.3" y1="40" x2="253.3" y2="320"/>
+<text class="map-axis" x="253.3" y="342" text-anchor="middle" aria-hidden="true">-60°</text>
+<line class="map-grid" x1="306.7" y1="40" x2="306.7" y2="320"/>
+<text class="map-axis" x="306.7" y="342" text-anchor="middle" aria-hidden="true">-30°</text>
+<line class="map-grid map-grid-zero" x1="360.0" y1="40" x2="360.0" y2="320"/>
+<text class="map-axis" x="360.0" y="342" text-anchor="middle" aria-hidden="true">0°</text>
+<line class="map-grid" x1="413.3" y1="40" x2="413.3" y2="320"/>
+<text class="map-axis" x="413.3" y="342" text-anchor="middle" aria-hidden="true">30°</text>
+<line class="map-grid" x1="466.7" y1="40" x2="466.7" y2="320"/>
+<text class="map-axis" x="466.7" y="342" text-anchor="middle" aria-hidden="true">60°</text>
+<line class="map-grid" x1="520.0" y1="40" x2="520.0" y2="320"/>
+<text class="map-axis" x="520.0" y="342" text-anchor="middle" aria-hidden="true">90°</text>
+<line class="map-grid" x1="573.3" y1="40" x2="573.3" y2="320"/>
+<text class="map-axis" x="573.3" y="342" text-anchor="middle" aria-hidden="true">120°</text>
+<line class="map-grid" x1="626.7" y1="40" x2="626.7" y2="320"/>
+<text class="map-axis" x="626.7" y="342" text-anchor="middle" aria-hidden="true">150°</text>
+<line class="map-grid" x1="680.0" y1="40" x2="680.0" y2="320"/>
+<text class="map-axis" x="680.0" y="342" text-anchor="middle" aria-hidden="true">180°</text>
+<line class="map-grid" x1="40" y1="320.0" x2="680" y2="320.0"/>
+<text class="map-axis" x="32" y="324.0" text-anchor="end" aria-hidden="true">-90°</text>
+<line class="map-grid" x1="40" y1="273.3" x2="680" y2="273.3"/>
+<text class="map-axis" x="32" y="277.3" text-anchor="end" aria-hidden="true">-60°</text>
+<line class="map-grid" x1="40" y1="226.7" x2="680" y2="226.7"/>
+<text class="map-axis" x="32" y="230.7" text-anchor="end" aria-hidden="true">-30°</text>
+<line class="map-grid map-grid-zero" x1="40" y1="180.0" x2="680" y2="180.0"/>
+<text class="map-axis" x="32" y="184.0" text-anchor="end" aria-hidden="true">0°</text>
+<line class="map-grid" x1="40" y1="133.3" x2="680" y2="133.3"/>
+<text class="map-axis" x="32" y="137.3" text-anchor="end" aria-hidden="true">30°</text>
+<line class="map-grid" x1="40" y1="86.7" x2="680" y2="86.7"/>
+<text class="map-axis" x="32" y="90.7" text-anchor="end" aria-hidden="true">60°</text>
+<line class="map-grid" x1="40" y1="40.0" x2="680" y2="40.0"/>
+<text class="map-axis" x="32" y="44.0" text-anchor="end" aria-hidden="true">90°</text>
+<g class="map-site" data-site="1"><circle cx="274.8" cy="145.4" r="7"/><text x="284.8" y="136.4" text-anchor="start" aria-hidden="true">1</text></g>
+<g class="map-site" data-site="2"><circle cx="300.4" cy="149.9" r="7"/><text x="310.4" y="140.9" text-anchor="start" aria-hidden="true">2</text></g>
+<g class="map-site" data-site="3"><circle cx="672.0" cy="202.7" r="7"/><text x="662.0" y="193.7" text-anchor="end" aria-hidden="true">3</text></g>
+<g class="map-site" data-site="4"><circle cx="350.2" cy="183.0" r="7"/><text x="360.2" y="174.0" text-anchor="start" aria-hidden="true">4</text></g>
+<g class="map-site" data-site="5"><circle cx="601.1" cy="173.0" r="7"/><text x="591.1" y="164.0" text-anchor="end" aria-hidden="true">5</text></g>
+<g class="map-site" data-site="6"><circle cx="497.5" cy="151.2" r="7"/><text x="507.5" y="142.2" text-anchor="start" aria-hidden="true">6</text></g>
+</svg>
+            <p class="map-note"><span data-i18n="roversPage.map.note">Схема построена по координатам мест посадки из NSSDCA. Поверхность не изображена; сетка показывает широту и долготу в градусах.</span> <span data-i18n="roversPage.map.marsExtent">Показана вся поверхность: от 180° з. д. до 180° в. д.</span></p>
+            
+            <ol class="map-legend"><li><span class="map-num" aria-hidden="true">1</span> <span lang="en">Viking 1 Lander</span> — <span data-i18n="roversPage.v.viking1Lander.coords">22,27° с. ш., 47,95° з. д.</span></li><li><span class="map-num" aria-hidden="true">2</span> <span lang="en">Sojourner</span> — <span data-i18n="roversPage.v.sojourner.coords">19,33° с. ш., 33,55° з. д.</span></li><li><span class="map-num" aria-hidden="true">3</span> <span lang="en">Spirit</span> — <span data-i18n="roversPage.v.spirit.coords">14,57° ю. ш., 175,48° в. д.</span></li><li><span class="map-num" aria-hidden="true">4</span> <span lang="en">Opportunity</span> — <span data-i18n="roversPage.v.opportunity.coords">1,95° ю. ш., 5,53° з. д.</span></li><li><span class="map-num" aria-hidden="true">5</span> <span lang="en">InSight Lander</span> — <span data-i18n="roversPage.v.insightLander.coords">4,502384° с. ш., 135,623447° в. д.</span></li><li><span class="map-num" aria-hidden="true">6</span> <span lang="en">Ingenuity</span> — <span data-i18n="roversPage.v.ingenuity.coords">18,4973° с. ш., 77,3225° в. д.</span></li></ol>
+            <p class="map-note"><span data-i18n="roversPage.map.ingenuityNote">Точка 6 — конец 72-го полёта Ingenuity по файлу маршрута NASA, а не первая площадка. Координаты округлены и являются реконструкцией маршрута.</span></p>
+          </figure>
+          <div class="vehicle-area">
+            <h3 class="list-title"><span data-i18n="roversPage.list.title">Аппараты</span></h3>
+            <ul class="vehicle-list">
+<li class="vehicle-item" data-body="mars" data-type="lander" data-names="viking 1 lander viking 1" data-id="viking1Lander" data-num="1" data-year="1976" data-lat="22.27" data-lon="-47.95">
+<article class="vehicle-card" id="vehicle-viking1Lander" aria-labelledby="vehicle-title-viking1Lander">
+<figure class="vehicle-figure vehicle-thumb vehicle-figure-full"><img src="img/viking-1-img.jpg" width="1280" height="816" loading="lazy" decoding="async" alt="Чертёж орбитального аппарата Viking с подписями частей: солнечные панели, баки, антенны, камеры." data-i18n-attr="alt:roversPage.v.viking1Lander.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.diagram">Схема</span></span> <span data-i18n="roversPage.v.viking1Lander.img1.caption">Схема орбитального аппарата Viking. В миссию Viking 1 входили орбитальный и посадочный аппараты; посадочный аппарат на схеме не показан.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">1</span><span class="badge badge-type" data-i18n="missionsPage.type.lander">Посадочный аппарат</span></p>
+<h3 id="vehicle-title-viking1Lander" class="vehicle-name" lang="en" tabindex="-1">Viking 1 Lander</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Viking 1</span> · <span class="vehicle-year">1976</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.viking1Lander.short">Посадочный аппарат с биологическими и химическими приборами, работавший на Марсе более шести лет.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.viking1Lander.s.mass">572 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="viking1Lander"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Viking 1 Lander</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="viking1Lander"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Viking 1 Lander</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure vehicle-figure-full"><img src="img/viking-1-img.jpg" width="1280" height="816" loading="lazy" decoding="async" alt="Чертёж орбитального аппарата Viking с подписями частей: солнечные панели, баки, антенны, камеры." data-i18n-attr="alt:roversPage.v.viking1Lander.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.diagram">Схема</span></span> <span data-i18n="roversPage.v.viking1Lander.img1.caption">Схема орбитального аппарата Viking. В миссию Viking 1 входили орбитальный и посадочный аппараты; посадочный аппарат на схеме не показан.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="1976-07-20">20 июля 1976 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.contactLost">Потеря связи</dt><dd><time datetime="1982-11-13">13 ноября 1982 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.viking1Lander.coords">22,27° с. ш., 47,95° з. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.viking1Lander.design">Шестигранное алюминиевое основание на трёх опорах. Энергию давали два радиоизотопных генератора, пиковые нагрузки покрывали никель-кадмиевые аккумуляторы. Для мягкой посадки служили три двигателя на гидразине с регулируемой тягой.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.viking1Lander.s.mass">572 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.viking1Lander.s.power">Два радиоизотопных генератора по 30 Вт; номинальная мощность — 70 Вт</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.viking1Lander.s.mobility">Три посадочные опоры; неподвижный аппарат</span></dd></div>
+<div data-spec="engines"><dt><span data-i18n="roversPage.spec.engines">Двигатели</span></dt><dd><span data-i18n="roversPage.v.viking1Lander.s.engines">Три посадочных двигателя с тягой от 276 до 2667 Н</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.viking1Lander.i1">Две панорамные камеры с круговым обзором</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i2">Манипулятор для забора грунта с датчиком температуры и магнитом</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i3">Метеорологическая штанга: температура, направление и скорость ветра</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i4">Сейсмометр</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i5">Биологический эксперимент</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i6">Газовый хромато-масс-спектрометр</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i7">Рентгенофлуоресцентный спектрометр</span></li>
+<li><span data-i18n="roversPage.v.viking1Lander.i8">Датчик давления</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.viking1Lander.results">Все эксперименты работали штатно, кроме сейсмометра, который не удалось привести в рабочее положение. В январе 1981 года аппарат назвали Мемориальной станцией Томаса Мутча.</span></p>
+<div class="video-slot" data-vehicle="viking1Lander" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">Viking 1 Lander (1975-075C)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/viking.html" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.program">Страница программы</span>: <span lang="en">Viking Mission to Mars</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.viking1">Миссия к Марсу из орбитального и посадочного аппаратов. Посадочный аппарат отделился от орбитального и сел на Равнине Хриса.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="mars" data-type="rover" data-names="sojourner mars pathfinder" data-id="sojourner" data-num="2" data-year="1997" data-lat="19.33" data-lon="-33.55">
+<article class="vehicle-card" id="vehicle-sojourner" aria-labelledby="vehicle-title-sojourner">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/sojourner-img.jpg" width="1099" height="572" loading="lazy" decoding="async" alt="Небольшой шестиколёсный ровер с плоской солнечной панелью на рыжем каменистом грунте; на переднем плане — части посадочного аппарата." data-i18n-attr="alt:roversPage.v.sojourner.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.sojourner.img1.caption">Ровер Sojourner на поверхности Марса рядом с посадочным аппаратом.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">2</span><span class="badge badge-type" data-i18n="missionsPage.type.rover">Ровер</span></p>
+<h3 id="vehicle-title-sojourner" class="vehicle-name" lang="en" tabindex="-1">Sojourner</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Mars Pathfinder</span> · <span class="vehicle-year">1997</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.sojourner.short">Шестиколёсный ровер массой 10,5 кг, которым управляли с Земли.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.sojourner.s.mass">10,5 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="sojourner"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Sojourner</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="sojourner"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Sojourner</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/sojourner-img.jpg" width="1099" height="572" loading="lazy" decoding="async" alt="Небольшой шестиколёсный ровер с плоской солнечной панелью на рыжем каменистом грунте; на переднем плане — части посадочного аппарата." data-i18n-attr="alt:roversPage.v.sojourner.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.sojourner.img1.caption">Ровер Sojourner на поверхности Марса рядом с посадочным аппаратом.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.deployed">Начало работы на поверхности</dt><dd><time datetime="1997-07-06">6 июля 1997 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.contactLost">Потеря связи</dt><dd><time datetime="1997-09-27">27 сентября 1997 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.sojourner.coords">19,33° с. ш., 33,55° з. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.sojourner.design">Шестиколёсный ровер массой 10,5 кг. Во время перелёта был закреплён на одном из лепестков посадочного аппарата, а после посадки съехал на грунт. Связь с Землёй шла через посадочный аппарат.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.sojourner.s.mass">10,5 кг</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.sojourner.s.mobility">Шесть колёс</span></dd></div>
+<div data-spec="control"><dt><span data-i18n="roversPage.spec.control">Управление</span></dt><dd><span data-i18n="roversPage.v.sojourner.s.control">Операторы на Земле по снимкам ровера и посадочного аппарата; из-за задержки сигнала около 10 минут часть действий выполнялась автономно</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<p class="muted-note"><span data-i18n="roversPage.instruments.none">В записях NSSDCA приборы ровера отдельно не перечислены.</span></p>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.sojourner.tasks">Главная цель миссии — показать, что посадку на Марс и исследование его поверхности можно провести с небольшими затратами.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.sojourner.results">Съехал с посадочного аппарата всеми шестью колёсами на марсианский грунт через два дня после посадки. Посадочный аппарат передавал его данные на Землю.</span></p>
+<div class="video-slot" data-vehicle="sojourner" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-068A" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.mission">Запись миссии</span>: <span lang="en">Mars Pathfinder (1996-068A)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/mesur.html" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.project">Страница проекта</span>: <span lang="en">Mars Pathfinder Project Information</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.pathfinder">Миссия программы Discovery должна была показать, что посадку на Марс и исследование его поверхности можно провести с небольшими затратами. Состояла из неподвижного посадочного аппарата и ровера и села в районе долины Ареса.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="mars" data-type="rover" data-names="spirit spirit (mars exploration rover a)" data-id="spirit" data-num="3" data-year="2004" data-lat="-14.572" data-lon="175.478">
+<article class="vehicle-card" id="vehicle-spirit" aria-labelledby="vehicle-title-spirit">
+<figure class="vehicle-figure vehicle-thumb vehicle-figure-full"><img src="img/spirit-img.jpg" width="1280" height="934" loading="lazy" decoding="async" alt="Инфографика Spirit and Opportunity by the numbers: слева подпись Spirit, справа Opportunity, в центре модель шестиколёсного ровера." data-i18n-attr="alt:roversPage.v.spirit.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.diagram">Схема</span></span> <span data-i18n="roversPage.v.spirit.img1.caption">Инфографика Spirit and Opportunity by the numbers из файлов проекта. Слева подписан Spirit, справа — Opportunity. Это не отдельный снимок только марсохода Spirit.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">3</span><span class="badge badge-type" data-i18n="missionsPage.type.rover">Ровер</span></p>
+<h3 id="vehicle-title-spirit" class="vehicle-name" lang="en" tabindex="-1">Spirit</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Spirit (Mars Exploration Rover A)</span> · <span class="vehicle-year">2004</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.spirit.short">Ровер, который работал в кратере Гусева и проехал 7,73 км.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.spirit.s.mass">185 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="spirit"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Spirit</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="spirit"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Spirit</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure vehicle-figure-full"><img src="img/spirit-img.jpg" width="1280" height="934" loading="lazy" decoding="async" alt="Инфографика Spirit and Opportunity by the numbers: слева подпись Spirit, справа Opportunity, в центре модель шестиколёсного ровера." data-i18n-attr="alt:roversPage.v.spirit.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.diagram">Схема</span></span> <span data-i18n="roversPage.v.spirit.img1.caption">Инфографика Spirit and Opportunity by the numbers из файлов проекта. Слева подписан Spirit, справа — Opportunity. Это не отдельный снимок только марсохода Spirit.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="2004-01-04">4 января 2004 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.lastContact">Последняя связь</dt><dd><time datetime="2010-03-22">22 марта 2010 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.spirit.coords">14,57° ю. ш., 175,48° в. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.spirit.design">Шестиколёсный ровер массой 185 кг. Энергию давали солнечные батареи — до 140 Вт при полном Солнце, она запасалась в двух аккумуляторах. Панорамная камера стоит на мачте примерно в 1,4 м над основанием колёс.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.spirit.s.mass">185 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.spirit.s.power">Солнечные батареи до 140 Вт и два аккумулятора</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.spirit.s.mobility">Шесть колёс</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.spirit.s.size">Мачта камеры — около 1,4 м над основанием колёс</span></dd></div>
+<div data-spec="speed"><dt><span data-i18n="roversPage.spec.speed">Скорость</span></dt><dd><span data-i18n="roversPage.v.spirit.s.speed">Наибольшая — около 3,75 см/с</span></dd></div>
+<div data-spec="distance"><dt><span data-i18n="roversPage.spec.distance">Пройденное расстояние</span></dt><dd><span data-i18n="roversPage.v.spirit.s.distance">7,73 км</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.spirit.i1">Панорамная камера Pancam</span></li>
+<li><span data-i18n="roversPage.v.spirit.i2">Миниатюрный тепловой эмиссионный спектрометр Mini-TES</span></li>
+<li><span data-i18n="roversPage.v.spirit.i3">Альфа-рентгеновский спектрометр APXS</span></li>
+<li><span data-i18n="roversPage.v.spirit.i4">Мёссбауэровский спектрометр MB</span></li>
+<li><span data-i18n="roversPage.v.spirit.i5">Микроскопическая камера MI</span></li>
+<li><span data-i18n="roversPage.v.spirit.i6">Инструмент для шлифовки камней RAT</span></li>
+<li><span data-i18n="roversPage.v.spirit.i7">Навигационные камеры и камеры обнаружения препятствий (две спереди, две сзади)</span></li>
+<li><span data-i18n="roversPage.v.spirit.i8">Набор магнитов</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.spirit.tasks">Собрать данные о том, существовала ли на Марсе жизнь, изучить климат и геологию планеты и подготовить будущие пилотируемые экспедиции. Шесть приборов — от Pancam до RAT — составляют научный комплекс Athena.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.spirit.results">Работал в кратере Гусева и со временем лишился работы одного из шести колёс. В апреле 2009 года застрял в песке и с мая 2009 года не мог двигаться. За 6 лет и 2 месяца проехал 7,73 км.</span></p>
+<div class="video-slot" data-vehicle="spirit" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">Spirit (2003-027A)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.merA">Миссия программы Mars Exploration Rover, которая доставила на Марс ровер Spirit. Её задачи — выяснить, существовала ли на Марсе жизнь, изучить климат и геологию планеты и подготовить будущие пилотируемые экспедиции.</span></p>
+</div>
+</details></div></article></li>
+<li class="vehicle-item" data-body="mars" data-type="rover" data-names="opportunity opportunity (mars exploration rover b)" data-id="opportunity" data-num="4" data-year="2004" data-lat="-1.946" data-lon="-5.527">
+<article class="vehicle-card" id="vehicle-opportunity" aria-labelledby="vehicle-title-opportunity">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/opportunity-img.jpg" width="768" height="601" loading="lazy" decoding="async" alt="Вид сверху на ровер: солнечные панели, покрытые пылью, и мачта камеры на рыжем грунте." data-i18n-attr="alt:roversPage.v.opportunity.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.opportunity.img1.caption">Ровер Opportunity на Марсе: вид сверху на солнечные панели (мозаика из нескольких снимков).</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">4</span><span class="badge badge-type" data-i18n="missionsPage.type.rover">Ровер</span></p>
+<h3 id="vehicle-title-opportunity" class="vehicle-name" lang="en" tabindex="-1">Opportunity</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Opportunity (Mars Exploration Rover B)</span> · <span class="vehicle-year">2004</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.opportunity.short">Ровер, который исследовал район Меридиана более 14 лет.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.opportunity.s.mass">185 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="opportunity"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Opportunity</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="opportunity"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Opportunity</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/opportunity-img.jpg" width="768" height="601" loading="lazy" decoding="async" alt="Вид сверху на ровер: солнечные панели, покрытые пылью, и мачта камеры на рыжем грунте." data-i18n-attr="alt:roversPage.v.opportunity.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.opportunity.img1.caption">Ровер Opportunity на Марсе: вид сверху на солнечные панели (мозаика из нескольких снимков).</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="2004-01-25">25 января 2004 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.lastContact">Последняя связь</dt><dd><time datetime="2018-06-10">10 июня 2018 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.opportunity.coords">1,95° ю. ш., 5,53° з. д.</span></p><p class="muted-note"><span data-i18n="roversPage.panel.coordsNote">По данным NSSDCA. Для LRV и ALSEP — место посадки лунного модуля миссии.</span></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.opportunity.design">Шестиколёсный ровер массой 185 кг. Энергию давали солнечные батареи — до 140 Вт при полном Солнце, она запасалась в двух аккумуляторах. Панорамная камера стоит на мачте примерно в 1,4 м над основанием колёс.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.opportunity.s.mass">185 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.opportunity.s.power">Солнечные батареи до 140 Вт и два аккумулятора</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.opportunity.s.mobility">Шесть колёс</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.opportunity.s.size">Мачта камеры — около 1,4 м над основанием колёс</span></dd></div>
+<div data-spec="speed"><dt><span data-i18n="roversPage.spec.speed">Скорость</span></dt><dd><span data-i18n="roversPage.v.opportunity.s.speed">Наибольшая — около 3,75 см/с</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.opportunity.i1">Панорамная камера Pancam</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i2">Миниатюрный тепловой эмиссионный спектрометр Mini-TES</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i3">Альфа-рентгеновский спектрометр APXS</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i4">Мёссбауэровский спектрометр MB</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i5">Микроскопическая камера MI</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i6">Инструмент для шлифовки камней RAT</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i7">Навигационные камеры и камеры обнаружения препятствий (две спереди, две сзади)</span></li>
+<li><span data-i18n="roversPage.v.opportunity.i8">Набор магнитов</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.opportunity.tasks">Собрать данные о том, существовала ли на Марсе жизнь, изучить климат и геологию планеты и подготовить будущие пилотируемые экспедиции. Шесть приборов — от Pancam до RAT — составляют научный комплекс Athena.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.opportunity.results">В месте посадки нашёл признаки крупнозернистого гематита — минерала, который обычно образуется в воде. Исследовал район Меридиана более 14 лет.</span></p>
+<div class="video-slot" data-vehicle="opportunity" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-032A" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">Opportunity (2003-032A)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.merB">Миссия программы Mars Exploration Rover, которая доставила на Марс ровер Opportunity. Её задачи — выяснить, существовала ли на Марсе жизнь, изучить климат и геологию планеты и подготовить будущие пилотируемые экспедиции.</span></p>
+</div>
+</details></div></article></li>
+<!-- Координаты InSight: Golombek et al., 2020, Nature Communications, doi:10.1038/s41467-020-14679-1. Планетоцентрические, IAU 2000. Не из NSSDCA. -->
+<li class="vehicle-item" data-body="mars" data-type="lander" data-names="insight lander insight" data-id="insightLander" data-num="5" data-year="2018" data-lat="4.502384" data-lon="135.623447">
+<article class="vehicle-card" id="vehicle-insightLander" aria-labelledby="vehicle-title-insightLander">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/insight-img.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Специалисты в защитных костюмах работают с посадочным аппаратом InSight с раскрытыми круглыми солнечными батареями в чистой комнате." data-i18n-attr="alt:roversPage.v.insightLander.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.insightLander.img1.caption">Посадочный аппарат InSight во время сборки и испытаний на Земле.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">5</span><span class="badge badge-type" data-i18n="missionsPage.type.lander">Посадочный аппарат</span></p>
+<h3 id="vehicle-title-insightLander" class="vehicle-name" lang="en" tabindex="-1">InSight Lander</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">InSight</span> · <span class="vehicle-year">2018</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.insightLander.short">Неподвижная станция с сейсмометром и тепловым зондом для изучения недр Марса.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.insightLander.s.mass">360 кг (посадочная масса)</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="insightLander"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: InSight Lander</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="insightLander"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: InSight Lander</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/insight-img.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Специалисты в защитных костюмах работают с посадочным аппаратом InSight с раскрытыми круглыми солнечными батареями в чистой комнате." data-i18n-attr="alt:roversPage.v.insightLander.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.insightLander.img1.caption">Посадочный аппарат InSight во время сборки и испытаний на Земле.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.landing">Посадка</dt><dd><time datetime="2018-11-26">26 ноября 2018 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.lastContact">Последняя связь</dt><dd><time datetime="2022-12-15">15 декабря 2022 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.insightLander.coords">4,502384° с. ш., 135,623447° в. д.</span></p>
+<p class="muted-note"><span data-i18n="roversPage.v.insightLander.coordsNote">Опубликованные картографические координаты, планетоцентрическая система IAU 2000. Высота −2613,426 м относительно геоида MOLA. В записи NSSDCA этих чисел нет.</span></p>
+<p><a class="ext-link" href="https://doi.org/10.1038/s41467-020-14679-1" target="_blank" rel="noopener"><span data-i18n="roversPage.v.insightLander.coordsCite">Golombek et al., 2020, Nature Communications</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></p>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.insightLander.design">Платформа диаметром 1,56 м на трёх опорах, примерно в 108 см над грунтом. Две круглые солнечные батареи диаметром 2,2 м заряжали аккумуляторы. Манипулятор IDA ставил сейсмометр и тепловой зонд на поверхность.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.insightLander.s.mass">360 кг (посадочная масса)</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.insightLander.s.power">Две солнечные батареи диаметром 2,2 м и аккумуляторы</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.insightLander.s.mobility">Три опоры; неподвижный аппарат</span></dd></div>
+<div data-spec="size"><dt><span data-i18n="roversPage.spec.size">Размеры</span></dt><dd><span data-i18n="roversPage.v.insightLander.s.size">Размах около 6 м вместе с солнечными батареями; платформа 1,56 м</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.insightLander.i1">Сейсмометр SEIS</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i2">Тепловой зонд HP3 — цепочка датчиков температуры, которая сама погружается в грунт</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i3">Эксперимент RISE — отслеживает движение планеты по радиосигналу X-диапазона</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i4">Датчики температуры и ветра TWINS</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i5">Датчик атмосферного давления и магнитометр</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i6">Две камеры</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i7">Инфракрасный радиометр</span></li>
+<li><span data-i18n="roversPage.v.insightLander.i8">Пассивный лазерный отражатель</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.insightLander.tasks">Определить размер и состояние ядра Марса, толщину коры и состав мантии, а также измерить современную тектоническую активность и частоту падения метеоритов.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.insightLander.results">Вёл наблюдения на поверхности с ноября 2018 по декабрь 2022 года. Основная программа должна была закончиться 24 ноября 2020 года, но её продлили до декабря 2022 года.</span></p>
+<div class="video-slot" data-vehicle="insightLander" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.craft">Запись аппарата</span>: <span lang="en">InSight (2018-042A)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.insight">Задача этой миссии программы Discovery — изучить недра Марса, чтобы понять, как формировались и развивались планеты земной группы, а также измерить современную тектоническую активность Марса и частоту падения метеоритов.</span></p>
+</div>
+</details></div></article></li>
+<!-- Ingenuity, конец полёта 72: NASA MMGIS m20_heli_waypoints.json, 18.49726866 N, 77.32253449 E, Elev_Geoid -2398.77. На карте округлено до 0.0001°. Не Wright Brothers Field. -->
+<li class="vehicle-item" data-body="mars" data-type="helicopter" data-names="ingenuity mars 2020 helicopter" data-id="ingenuity" data-num="6" data-year="2021" data-lat="18.4973" data-lon="77.3225">
+<article class="vehicle-card" id="vehicle-ingenuity" aria-labelledby="vehicle-title-ingenuity">
+<figure class="vehicle-figure vehicle-thumb"><img src="img/ingenuity-img.jpg" width="1280" height="954" loading="lazy" decoding="async" alt="Небольшой вертолёт с двумя винтами и четырьмя тонкими опорами стоит на каменистом рыжем грунте Марса." data-i18n-attr="alt:roversPage.v.ingenuity.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.ingenuity.img1.caption">Вертолёт Ingenuity на поверхности Марса.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+<div class="vehicle-body">
+<p class="vehicle-badges"><span class="map-num" aria-hidden="true">6</span><span class="badge badge-type" data-i18n="missionsPage.type.helicopter">Вертолёт</span></p>
+<h3 id="vehicle-title-ingenuity" class="vehicle-name" lang="en" tabindex="-1">Ingenuity</h3>
+<p class="vehicle-mission"><span data-i18n="roversPage.card.mission">Миссия:</span> <span class="vehicle-mission-name" lang="en">Mars 2020</span> · <span class="vehicle-year">2021</span></p>
+<p class="vehicle-short"><span data-i18n="roversPage.v.ingenuity.short">Экспериментальный вертолёт массой около 1,8 кг, совершивший 72 полёта на Марсе. Это не марсоход.</span></p>
+<p class="vehicle-mass"><span data-i18n="roversPage.spec.mass">Масса</span>: <span data-i18n="roversPage.v.ingenuity.s.mass">Около 1,8 кг</span></p>
+<div class="vehicle-actions" hidden><button type="button" class="btn btn-primary btn-small vehicle-open" data-id="ingenuity"><span data-i18n="roversPage.card.more">Подробнее</span><span class="visually-hidden" lang="en">: Ingenuity</span></button><label class="compare-toggle"><input type="checkbox" class="compare-check" value="ingenuity"> <span data-i18n="roversPage.card.compare">Сравнить</span><span class="visually-hidden" lang="en">: Ingenuity</span></label></div>
+<details class="vehicle-details"><summary><span data-i18n="roversPage.card.more">Подробнее</span></summary>
+<div class="details-content">
+<h4><span data-i18n="roversPage.panel.gallery">Изображения</span></h4><div class="vehicle-gallery">
+<figure class="vehicle-figure gallery-figure"><img src="img/ingenuity-img.jpg" width="1280" height="954" loading="lazy" decoding="async" alt="Небольшой вертолёт с двумя винтами и четырьмя тонкими опорами стоит на каменистом рыжем грунте Марса." data-i18n-attr="alt:roversPage.v.ingenuity.img1.alt"><figcaption><span class="badge badge-image"><span data-i18n="roversPage.image.photo">Фотография</span></span> <span data-i18n="roversPage.v.ingenuity.img1.caption">Вертолёт Ingenuity на поверхности Марса.</span> <span class="image-credit"><span data-i18n="roversPage.image.credit">Источник:</span> <span data-i18n="roversPage.image.creditTeam">файл предоставлен командой проекта; авторство уточняется</span></span></figcaption></figure>
+</div>
+<h4><span data-i18n="roversPage.panel.dates">Даты</span></h4><dl class="facts">
+<div><dt data-i18n="missionsPage.label.firstFlight">Первый полёт</dt><dd><time datetime="2021-04-19">19 апреля 2021 г.</time></dd></div>
+<div><dt data-i18n="missionsPage.label.lastFlight">Последний полёт</dt><dd><time datetime="2024-01-18">18 января 2024 г.</time></dd></div>
+</dl>
+<p class="vehicle-status"><span data-i18n="roversPage.status.label">Статус:</span> <span data-i18n="roversPage.status.ended">работа завершена</span></p>
+<h4><span data-i18n="roversPage.panel.coords">Координаты места посадки</span></h4>
+<p class="vehicle-coords"><span data-i18n="roversPage.v.ingenuity.coords">18,4973° с. ш., 77,3225° в. д.</span></p>
+<p class="muted-note"><span data-i18n="roversPage.v.ingenuity.positionNote">Это экспериментальный вертолёт, а не марсоход. Отметка показывает конец 72-го полёта 18 января 2024 года на площадке Airfield Chi. Числа взяты из файла маршрута NASA и округлены до 0,0001°: в файле 18,49726866° с. ш. и 77,32253449° в. д., высота −2398,77 м относительно геоида. Это реконструкция маршрута, а не отдельная орбитальная съёмка места аварии. Первая площадка Wright Brothers Field в том же файле другая: 18,4449° с. ш., 77,4510° в. д. Страница NASA Science называет район неофициальным именем Valinor Hills.</span></p>
+<ul class="source-links">
+<li><a class="ext-link" href="https://mars.nasa.gov/mmgis-maps/M20/Layers/json/m20_heli_waypoints.json" target="_blank" rel="noopener"><span data-i18n="roversPage.v.ingenuity.waypointLink">Файл маршрута NASA, полёт 72</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf" target="_blank" rel="noopener"><span data-i18n="roversPage.v.ingenuity.logLink">Журнал полётов NASA, полёт 72</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+<li><a class="ext-link" href="https://science.nasa.gov/resource/perseverance-spots-ingenuity-at-its-final-airfield/" target="_blank" rel="noopener"><span data-i18n="roversPage.v.ingenuity.finalLink">NASA Science: последняя площадка</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.design">Конструкция</span></h4><p><span data-i18n="roversPage.v.ingenuity.design">Вертолёт массой около 1,8 кг с двумя винтами, вращающимися в противоположные стороны почти на 3000 оборотов в минуту. Солнечная панель над винтами заряжала литий-ионные аккумуляторы, а обогрев помогал пережить ночь. Стоял на четырёх опорах.</span></p>
+<h4><span data-i18n="roversPage.panel.specs">Технические характеристики</span></h4><dl class="spec-list">
+<div data-spec="mass"><dt><span data-i18n="roversPage.spec.mass">Масса</span></dt><dd><span data-i18n="roversPage.v.ingenuity.s.mass">Около 1,8 кг</span></dd></div>
+<div data-spec="power"><dt><span data-i18n="roversPage.spec.power">Энергопитание</span></dt><dd><span data-i18n="roversPage.v.ingenuity.s.power">Солнечная панель и литий-ионные аккумуляторы</span></dd></div>
+<div data-spec="mobility"><dt><span data-i18n="roversPage.spec.mobility">Ходовая часть и опоры</span></dt><dd><span data-i18n="roversPage.v.ingenuity.s.mobility">Два соосных винта (почти 3000 об/мин), четыре опоры</span></dd></div>
+<div data-spec="flights"><dt><span data-i18n="roversPage.spec.flights">Полёты</span></dt><dd><span data-i18n="roversPage.v.ingenuity.s.flights">72 полёта, более 2 часов в воздухе</span></dd></div>
+</dl>
+<h4><span data-i18n="roversPage.panel.instruments">Научные приборы и оборудование</span></h4>
+<ul class="instrument-list">
+<li><span data-i18n="roversPage.v.ingenuity.i1">Научных приборов на борту нет: это технологический эксперимент.</span></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.tasks">Задачи</span></h4><p><span data-i18n="roversPage.v.ingenuity.tasks">Показать, что в разреженной атмосфере Марса возможен автономный управляемый полёт.</span></p>
+<h4><span data-i18n="roversPage.panel.results">Результаты</span></h4><p><span data-i18n="roversPage.v.ingenuity.results">Первый полёт длился 39,1 секунды: вертолёт 30 секунд висел на высоте 3 м. За почти три года совершил 72 полёта. Во время полёта 18 января 2024 года при посадке повредил винты и больше не мог летать.</span></p>
+<div class="video-slot" data-vehicle="ingenuity" hidden><h4><span data-i18n="roversPage.videos.related">Видео</span></h4><div class="video-list"></div></div>
+<h4><span data-i18n="roversPage.panel.sources">Источники NSSDCA</span></h4><ul class="source-links">
+<li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A" target="_blank" rel="noopener"><span data-i18n="missionsPage.sourceKind.mission">Запись миссии</span>: <span lang="en">Mars 2020 (2020-052A)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+</ul>
+<h4><span data-i18n="roversPage.panel.missionAbout">О миссии</span></h4><p class="mission-about"><span data-i18n="roversPage.m.mars2020">Миссия доставила в кратер Езеро ровер Perseverance и вертолёт Ingenuity. В каталоге пока представлен только Ingenuity.</span></p>
+</div>
+</details></div></article></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare" class="compare-panel" aria-labelledby="compare-title" hidden>
+        <h2 id="compare-title"><span data-i18n="roversPage.compare.title">Сравнение аппаратов</span></h2>
+        <p class="compare-hint"><span data-i18n="roversPage.compare.hint">Отметь «Сравнить» у двух аппаратов — можно выбрать аппараты с Луны и с Марса.</span></p>
+        <p id="compare-status" class="compare-status" role="status"></p>
+        <div id="compare-table" class="compare-table-wrap"></div>
+        <button type="button" id="compare-clear" class="btn btn-ghost" hidden><span data-i18n="roversPage.compare.clear">Очистить сравнение</span></button>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="vehicle-dialog" class="vehicle-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title" lang="en"></h2>
+      <button type="button" class="btn btn-ghost btn-small dialog-close"><span data-i18n="roversPage.panel.close">Закрыть</span></button>
+    </div>
+    <div class="dialog-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" aria-current="page" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

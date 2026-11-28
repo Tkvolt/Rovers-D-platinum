@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="constructorPage.meta.title">Конструктор миссий — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:constructorPage.meta.description" content="Спроектируй свою миссию на Луну или Марс, выбери место посадки и узнай результат по упрощённой физической модели.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/kk.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/name-filter.js" defer></script>
+  <script src="js/vendor/three.classic.min.js" defer></script>
+  <script src="js/body-globe.js" defer></script>
+  <script src="js/elevation.js" defer></script>
+  <script src="js/progress.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/constructor.js" defer></script>
+  <script src="js/public-missions.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" aria-current="page" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="constructorPage.eyebrow">Сделай сам</p>
+        <h1 id="page-title" class="page-title" data-i18n="constructorPage.title">Конструктор миссий</h1>
+        <p class="section-lead" data-i18n="constructorPage.lead">Спроектируй свою миссию на Луну или Марс: выбери цель, собери аппарат, назови миссию и выбери место посадки. Каждое решение влияет на результат, а кнопка «Почему?» объясняет, как именно.</p>
+        <div class="notice">
+          <p data-i18n="constructorPage.modelNotice">Это упрощённая модель, а не точный расчёт NASA. Константы Луны и Марса взяты из архива NASA NSSDCA, а массы деталей и коэффициенты модели — условные значения, подобранные командой.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="builder-title">
+      <div class="container ctor-layout">
+        <h2 id="builder-title" class="visually-hidden" data-i18n="constructorPage.title">Конструктор миссий</h2>
+        <p id="ctor-error" class="notice notice-empty" role="alert" data-i18n="constructorPage.loadError" hidden>Не удалось загрузить данные конструктора. Обновите страницу или запустите сайт через веб-сервер (см. PUBLISH.md).</p>
+        <noscript>
+          <p class="notice" data-i18n="constructorPage.noscript">Конструктор работает на JavaScript: включите его, чтобы собрать миссию и получить расчёт.</p>
+        </noscript>
+        <nav class="ctor-steps" aria-label="Шаги конструктора" data-i18n-attr="aria-label:constructorPage.stepsLabel" hidden>
+          <ol id="ctor-step-list"></ol>
+        </nav>
+        <div id="ctor-app" class="ctor-app"></div>
+        <section id="ctor-saved" class="ctor-saved" aria-labelledby="ctor-saved-title" hidden></section>
+        <section id="ctor-public" class="ctor-public" aria-labelledby="ctor-public-title" hidden>
+          <h2 id="ctor-public-title" data-i18n="constructorPage.public.title">Миссии других участников</h2>
+          <p class="hint" data-i18n="constructorPage.public.lead">Миссии, которые участники отметили «Показывать всем». Результаты — расчёт упрощённой модели конструктора, а не настоящие полёты. Никнеймы авторов не показываются.</p>
+          <ul id="ctor-public-list" class="ctor-public-list"></ul>
+          <p id="ctor-public-status" class="acc-status" role="status"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" aria-current="page" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

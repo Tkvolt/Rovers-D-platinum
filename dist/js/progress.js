@@ -1,0 +1,198 @@
+/*
+ * Rovers of Solar System — прогресс пользователя: звания и значки.
+ *
+ * Прогресс собирается из того, что уже сохраняют вкладки сайта в localStorage:
+ *   ros-quiz              — викторина (js/quiz.js): attempts; bestByMode {mixed, vehicle, failure} —
+ *                           лучший результат темы из 10 по полной попытке; best — лучший из всех тем;
+ *                           roverExpert — true, если в одной попытке ≥ 5 вопросов про аппараты и все верные;
+ *                           vehicleBest — старый формат (до выбора темы), читается только для значка
+ *   ros-solved-failures   — id раскрытых аварий (правильный ответ, не «Показать ответ») (js/failures.js)
+ *   ros-badge-historian   — '1', если машина времени доведена до текущего года      (js/time-machine.js)
+ *   ros-missions          — сохранённые миссии конструктора                          (js/constructor.js)
+ * Работает без аккаунта. При входе в аккаунт (этап 9.2) эти данные переносятся в облако.
+ *
+ * Условия званий и значков — в RANKS и BADGES ниже; команда может их менять (account.md).
+ * window.ROS_PROGRESS: read(), summary(), rank(), badges(), reset(), encodeMission(), decodeMission().
+ */
+(function () {
+  'use strict';
+
+  var KEYS = {
+    quiz: 'ros-quiz',
+    solved: 'ros-solved-failures',
+    historian: 'ros-badge-historian',
+    missions: 'ros-missions'
+  };
+  var TOTAL_FAILURES = 24;
+
+  var QUIZ_MODES = ['mixed', 'vehicle', 'failure'];
+
+  // Звания по порядку. requires: quizBest — лучший результат викторины из 10 (полная попытка любой темы),
+  // solved — раскрыто аварий, landings — успешных посадок в конструкторе, bothBodies — посадки и на Луне, и на Марсе.
+  var RANKS = [
+    { id: 'trainee', requires: {} },
+    { id: 'engineer', requires: { quizBest: 7, solved: 5, landings: 1 } },
+    { id: 'flight_director', requires: { quizBest: 10, solved: 15, bothBodies: true } }
+  ];
+
+  var BADGES = [
+    { id: 'first_landing', test: function (s) { return s.landings >= 1; } },
+    { id: 'detective', test: function (s) { return s.solved >= 5; } },
+    { id: 'chief_investigator', test: function (s) { return s.solved >= TOTAL_FAILURES; } },
+    { id: 'rover_expert', test: function (s) { return s.roverExpert; } },
+    { id: 'two_worlds', test: function (s) { return s.landedMoon && s.landedMars; } },
+    { id: 'historian', test: function (s) { return s.historian; } }
+  ];
+
+  function readJson(key, fallback) {
+    try {
+      var value = JSON.parse(window.localStorage.getItem(key));
+      return value === null || value === undefined ? fallback : value;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function read() {
+    var quiz = readJson(KEYS.quiz, {}) || {};
+    var solved = readJson(KEYS.solved, []);
+    var missions = readJson(KEYS.missions, []);
+    var historian = false;
+    try {
+      historian = window.localStorage.getItem(KEYS.historian) === '1';
+    } catch (error) {
+      historian = false;
+    }
+    var stored = quiz.bestByMode && typeof quiz.bestByMode === 'object' ? quiz.bestByMode : {};
+    var bestByMode = {};
+    QUIZ_MODES.forEach(function (m) {
+      bestByMode[m] = typeof stored[m] === 'number' ? stored[m] : null;
+    });
+    // До выбора темы все полные попытки были смешанными (5 + 5).
+    if (!quiz.bestByMode && typeof quiz.best === 'number') {
+      bestByMode.mixed = quiz.best;
+    }
+    var best = typeof quiz.best === 'number' ? quiz.best : null;
+    QUIZ_MODES.forEach(function (m) {
+      if (bestByMode[m] !== null && (best === null || bestByMode[m] > best)) {
+        best = bestByMode[m];
+      }
+    });
+    return {
+      quiz: {
+        attempts: typeof quiz.attempts === 'number' ? quiz.attempts : 0,
+        best: best,
+        bestByMode: bestByMode,
+        // Старый формат: 5 из 5 по аппаратам в попытке 5 + 5 — то же условие значка.
+        roverExpert: quiz.roverExpert === true || quiz.vehicleBest === 5
+      },
+      solved: Array.isArray(solved) ? solved.filter(function (id) { return typeof id === 'string'; }) : [],
+      historian: historian,
+      missions: Array.isArray(missions) ? missions : []
+    };
+  }
+
+  function summary(data) {
+    var d = data || read();
+    var landed = d.missions.filter(function (m) { return m && m.result && m.result.landed; });
+    return {
+      quizAttempts: d.quiz.attempts,
+      quizBest: d.quiz.best,
+      quizBestByMode: d.quiz.bestByMode,
+      roverExpert: d.quiz.roverExpert,
+      solved: d.solved.length,
+      totalFailures: TOTAL_FAILURES,
+      missions: d.missions.length,
+      landings: landed.length,
+      landedMoon: landed.some(function (m) { return m.body === 'moon'; }),
+      landedMars: landed.some(function (m) { return m.body === 'mars'; }),
+      historian: d.historian
+    };
+  }
+
+  // Каждое условие звания: что требуется, сколько есть, выполнено ли.
+  function requirementList(rankDef, s) {
+    var r = rankDef.requires;
+    var list = [];
+    if (r.quizBest !== undefined) {
+      list.push({ id: 'quizBest', need: r.quizBest, have: s.quizBest || 0, done: (s.quizBest || 0) >= r.quizBest });
+    }
+    if (r.solved !== undefined) {
+      list.push({ id: 'solved', need: r.solved, have: s.solved, done: s.solved >= r.solved });
+    }
+    if (r.landings !== undefined) {
+      list.push({ id: 'landings', need: r.landings, have: s.landings, done: s.landings >= r.landings });
+    }
+    if (r.bothBodies) {
+      list.push({ id: 'bothBodies', need: 2, have: (s.landedMoon ? 1 : 0) + (s.landedMars ? 1 : 0), done: s.landedMoon && s.landedMars });
+    }
+    return list;
+  }
+
+  function rank(sum) {
+    var s = sum || summary();
+    // Звания идут по порядку: следующее засчитывается, только если получены все предыдущие.
+    var index = 0;
+    while (index + 1 < RANKS.length && requirementList(RANKS[index + 1], s).every(function (req) { return req.done; })) {
+      index += 1;
+    }
+    var current = RANKS[index];
+    var next = RANKS[index + 1] || null;
+    var reqs = next ? requirementList(next, s) : [];
+    var progress = next ? reqs.reduce(function (sumPart, req) { return sumPart + Math.min(1, req.have / req.need); }, 0) / reqs.length : 1;
+    return { current: current.id, index: index, next: next ? next.id : null, requirements: reqs, progress: progress };
+  }
+
+  function badges(sum) {
+    var s = sum || summary();
+    return BADGES.map(function (b) { return { id: b.id, earned: !!b.test(s) }; });
+  }
+
+  function reset() {
+    Object.keys(KEYS).forEach(function (k) {
+      try {
+        window.localStorage.removeItem(KEYS[k]);
+      } catch (error) {
+        /* хранилище недоступно */
+      }
+    });
+    document.dispatchEvent(new CustomEvent('ros:progress-reset'));
+  }
+
+  /* ---------- Ссылка на миссию конструктора (base64url JSON) ---------- */
+
+  function encodeMission(data) {
+    var bytes = new TextEncoder().encode(JSON.stringify(data));
+    var binary = '';
+    bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeMission(text) {
+    try {
+      var base = String(text).replace(/-/g, '+').replace(/_/g, '/');
+      var binary = atob(base + '==='.slice((base.length + 3) % 4));
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  window.ROS_PROGRESS = {
+    KEYS: KEYS,
+    QUIZ_MODES: QUIZ_MODES,
+    RANKS: RANKS,
+    BADGES: BADGES,
+    read: read,
+    summary: summary,
+    rank: rank,
+    badges: badges,
+    reset: reset,
+    encodeMission: encodeMission,
+    decodeMission: decodeMission
+  };
+})();

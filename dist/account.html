@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="accountPage.meta.title">Профиль — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:accountPage.meta.description" content="Твоё звание, значки и миссии: прогресс по викторине, расследованиям аварий, машине времени и конструктору.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/kk.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/vendor/three.classic.min.js" defer></script>
+  <script src="js/body-globe.js" defer></script>
+  <script src="js/progress.js" defer></script>
+  <script src="js/name-filter.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/account.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="accountPage.eyebrow">Твой прогресс</p>
+        <h1 id="page-title" class="page-title" data-i18n="accountPage.title">Профиль</h1>
+        <p class="section-lead" data-i18n="accountPage.lead">Здесь видно, чему ты уже научился на сайте: результаты викторины, раскрытые аварии, просмотренная машина времени и миссии из конструктора. Прогресс сохраняется в этом браузере и работает без регистрации.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="rank-title">
+      <div class="container acc-layout">
+        <noscript>
+          <p class="notice" data-i18n="accountPage.noscript">Профиль работает на JavaScript: включите его, чтобы увидеть звание, значки и миссии.</p>
+        </noscript>
+        <div id="acc-app" class="acc-app">
+          <article class="acc-card acc-rank" aria-labelledby="rank-title">
+            <h2 id="rank-title" data-i18n="accountPage.rankTitle">Звание</h2>
+            <div id="acc-rank"></div>
+          </article>
+
+          <section class="acc-card" aria-labelledby="badges-title">
+            <h2 id="badges-title" data-i18n="accountPage.badgesTitle">Значки</h2>
+            <ul id="acc-badges" class="acc-badges"></ul>
+          </section>
+
+          <section class="acc-card" aria-labelledby="stats-title">
+            <h2 id="stats-title" data-i18n="accountPage.statsTitle">Статистика</h2>
+            <dl id="acc-stats" class="facts acc-stats"></dl>
+          </section>
+
+          <section class="acc-card" aria-labelledby="missions-title">
+            <h2 id="missions-title" data-i18n="accountPage.missionsTitle">Мои миссии</h2>
+            <p id="acc-missions-empty" class="hint" hidden><span data-i18n="accountPage.missionsEmpty">Сохранённых миссий пока нет.</span> <a href="constructor.html" data-i18n="accountPage.toConstructor">Собрать миссию в конструкторе</a></p>
+            <div class="acc-missions-layout">
+              <ul id="acc-missions" class="acc-missions"></ul>
+              <figure id="acc-globe-wrap" class="acc-globe" hidden>
+                <div id="acc-globe" class="acc-globe-view"></div>
+                <figcaption id="acc-globe-caption"></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="acc-card" aria-labelledby="account-title">
+            <h2 id="account-title" data-i18n="accountPage.accountTitle">Аккаунт</h2>
+            <div id="acc-auth" class="acc-auth">
+              <p id="auth-off" class="hint" data-i18n="accountPage.auth.off">Вход ещё не настроен. Прогресс и миссии хранятся только в этом браузере и работают без регистрации.</p>
+              <p id="auth-loading" class="hint" data-i18n="accountPage.auth.loading" hidden>Проверяем вход…</p>
+
+              <div id="auth-guest" hidden>
+                <p data-i18n="accountPage.auth.guestLead">Войди, чтобы сохранить прогресс и миссии в облаке и продолжить на другом устройстве. Без входа всё работает как раньше.</p>
+                <div class="auth-switch" role="group" aria-label="Вход или регистрация" data-i18n-attr="aria-label:accountPage.auth.switchLabel">
+                  <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" aria-pressed="true" data-i18n="accountPage.auth.tabLogin">Вход</button>
+                  <button type="button" class="btn btn-ghost btn-small" data-auth-view="signup" aria-pressed="false" data-i18n="accountPage.auth.tabSignup">Регистрация</button>
+                </div>
+
+                <form id="auth-login" class="auth-form" novalidate>
+                  <div class="field">
+                    <label for="login-email" data-i18n="accountPage.auth.email">Электронная почта</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="field">
+                    <label for="login-password" data-i18n="accountPage.auth.password">Пароль</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                  </div>
+                  <div class="auth-actions">
+                    <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.loginSubmit">Войти</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-auth-view="forgot" data-i18n="accountPage.auth.forgot">Забыли пароль?</button>
+                  </div>
+                </form>
+
+                <form id="auth-signup" class="auth-form" novalidate hidden>
+                  <div class="field">
+                    <label for="signup-nickname" data-i18n="accountPage.auth.nickname">Никнейм</label>
+                    <input id="signup-nickname" name="nickname" type="text" autocomplete="nickname" minlength="3" maxlength="40" required aria-describedby="signup-nickname-hint">
+                    <p id="signup-nickname-hint" class="hint" data-i18n="accountPage.auth.nicknameHint">3–40 символов: буквы, цифры, пробел и дефис. Не используй настоящее имя и фамилию. Никнейм видишь только ты.</p>
+                  </div>
+                  <div class="field">
+                    <label for="signup-email" data-i18n="accountPage.auth.email">Электронная почта</label>
+                    <input id="signup-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="field">
+                    <label for="signup-password" data-i18n="accountPage.auth.password">Пароль</label>
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-password-hint">
+                    <p id="signup-password-hint" class="hint" data-i18n="accountPage.auth.passwordHint">Не короче 8 символов.</p>
+                  </div>
+                  <p class="hint" data-i18n="accountPage.auth.privacy">Мы сохраняем только никнейм, почту для входа, прогресс и миссии. Возраст, школа, телефон и фамилия не нужны. Аккаунт и все данные можно удалить в любой момент.</p>
+                  <div class="auth-actions">
+                    <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.signupSubmit">Создать аккаунт</button>
+                  </div>
+                </form>
+
+                <form id="auth-forgot" class="auth-form" novalidate hidden>
+                  <p data-i18n="accountPage.auth.forgotLead">Укажи почту аккаунта — пришлём ссылку для нового пароля.</p>
+                  <div class="field">
+                    <label for="forgot-email" data-i18n="accountPage.auth.email">Электронная почта</label>
+                    <input id="forgot-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="auth-actions">
+                    <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.forgotSubmit">Отправить ссылку</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" data-i18n="accountPage.auth.backToLogin">Вернуться ко входу</button>
+                  </div>
+                </form>
+              </div>
+
+              <form id="auth-recovery" class="auth-form" novalidate hidden>
+                <p data-i18n="accountPage.auth.recoveryLead">Придумай новый пароль для аккаунта.</p>
+                <div class="field">
+                  <label for="recovery-password" data-i18n="accountPage.auth.newPassword">Новый пароль</label>
+                  <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="recovery-password-hint">
+                  <p id="recovery-password-hint" class="hint" data-i18n="accountPage.auth.passwordHint">Не короче 8 символов.</p>
+                </div>
+                <div class="auth-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.recoverySubmit">Сохранить пароль</button>
+                </div>
+              </form>
+
+              <div id="auth-user" hidden>
+                <p id="auth-hello" class="acc-auth-hello"></p>
+                <p id="auth-sync" class="hint"></p>
+                <div class="auth-actions">
+                  <button type="button" id="auth-logout" class="btn btn-ghost" data-i18n="accountPage.auth.logout">Выйти</button>
+                </div>
+                <details class="acc-danger">
+                  <summary data-i18n="accountPage.auth.deleteTitle">Удалить аккаунт и мои данные</summary>
+                  <p data-i18n="accountPage.auth.deleteText">Будут удалены аккаунт, никнейм, прогресс и миссии в облаке, в том числе публичные. Отменить это нельзя. Данные в этом браузере останутся — их можно стереть кнопкой «Сбросить прогресс в этом браузере».</p>
+                  <button type="button" id="auth-delete" class="btn btn-ghost" data-i18n="accountPage.auth.deleteSubmit">Удалить аккаунт навсегда</button>
+                </details>
+              </div>
+
+              <p id="auth-error" class="acc-status acc-error" role="alert"></p>
+              <p id="auth-status" class="acc-status" role="status"></p>
+            </div>
+          </section>
+
+          <section class="acc-card" aria-labelledby="reset-title">
+            <h2 id="reset-title" data-i18n="accountPage.resetTitle">Начать заново</h2>
+            <p class="hint" data-i18n="accountPage.resetHint">Удалит из этого браузера результаты викторины, раскрытые аварии, значок «Историк» и сохранённые миссии. Отменить это нельзя.</p>
+            <button type="button" id="acc-reset" class="btn btn-ghost" data-i18n="accountPage.reset">Сбросить прогресс в этом браузере</button>
+            <p id="acc-reset-status" class="acc-status" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

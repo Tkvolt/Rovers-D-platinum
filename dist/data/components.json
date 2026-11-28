@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "description": "Детали конструктора миссий: масса, потребление энергии, польза для целей и пример реального аппарата. Формат и правила — constructor.md.",
+    "updated": "2026-11",
+    "data_kind": "model",
+    "rules": [
+      "ВСЕ ЧИСЛА В ЭТОМ ФАЙЛЕ — УСЛОВНЫЕ ЗНАЧЕНИЯ МОДЕЛИ, подобранные командой для баланса конструктора. Это не характеристики реальных приборов.",
+      "example — id аппарата из vehicles.json, на карточке которого упомянута такая деталь. Числа этому аппарату не приписываются.",
+      "relevance — польза прибора для цели миссии по шкале 0–3 (модель)."
+    ]
+  },
+  "mass_budget_kg": { "moon": 200, "mars": 170 },
+  "goals": [
+    { "id": "ice", "label": { "ru": "Поиск водяного льда", "kk": "Су мұзын іздеу", "en": "Search for water ice" } },
+    { "id": "ancient_water", "label": { "ru": "Следы древней воды", "kk": "Ежелгі су іздері", "en": "Traces of ancient water" } },
+    { "id": "geology", "label": { "ru": "Геология поверхности", "kk": "Беттің геологиясы", "en": "Surface geology" } },
+    { "id": "interior", "label": { "ru": "Изучение недр", "kk": "Ішкі құрылысты зерттеу", "en": "Study of the interior" } },
+    { "id": "sample_return", "label": { "ru": "Подготовка образцов для доставки", "kk": "Жеткізуге үлгілер дайындау", "en": "Preparing samples for return" } }
+  ],
+  "groups": [
+    {
+      "id": "type",
+      "choice": "one",
+      "label": { "ru": "Тип аппарата", "kk": "Аппарат түрі", "en": "Spacecraft type" },
+      "items": [
+        { "id": "rover", "mass_kg": 60, "power_w": 6, "label": { "ru": "Ровер (шасси и компьютер)", "kk": "Ровер (шасси және компьютер)", "en": "Rover (chassis and computer)" }, "gives": { "ru": "Может переезжать к интересным местам", "kk": "Қызықты жерлерге жүре алады", "en": "Can drive to interesting places" }, "example": ["spirit", "sojourner"] },
+        { "id": "lander", "mass_kg": 45, "power_w": 4, "label": { "ru": "Посадочный аппарат (платформа и компьютер)", "kk": "Қону аппараты (платформа және компьютер)", "en": "Lander (platform and computer)" }, "gives": { "ru": "Легче ровера, но работает на одном месте", "kk": "Роверден жеңіл, бірақ бір орында жұмыс істейді", "en": "Lighter than a rover, but stays in one place" }, "example": ["viking-1", "insight"] }
+      ]
+    },
+    {
+      "id": "power",
+      "choice": "one",
+      "label": { "ru": "Энергия", "kk": "Энергия", "en": "Power" },
+      "items": [
+        { "id": "solar_small", "kind": "solar", "mass_kg": 15, "rated_w_at_earth": 250, "label": { "ru": "Солнечные панели, малые", "kk": "Күн панельдері, шағын", "en": "Solar panels, small" }, "gives": { "ru": "Лёгкие, но мощность падает с широтой, расстоянием от Солнца и пылью", "kk": "Жеңіл, бірақ қуаты ендікке, Күннен қашықтыққа және шаңға байланысты азаяды", "en": "Light, but power drops with latitude, distance from the Sun and dust" }, "example": ["spirit", "opportunity", "insight"] },
+        { "id": "solar_large", "kind": "solar", "mass_kg": 30, "rated_w_at_earth": 500, "label": { "ru": "Солнечные панели, большие", "kk": "Күн панельдері, үлкен", "en": "Solar panels, large" }, "gives": { "ru": "Вдвое больше энергии, но и вдвое тяжелее", "kk": "Энергиясы екі есе көп, бірақ салмағы да екі есе ауыр", "en": "Twice the power, but twice the mass" }, "example": ["insight"] },
+        { "id": "rtg", "kind": "rtg", "mass_kg": 45, "power_w": 110, "label": { "ru": "РИТЭГ (радиоизотопный генератор)", "kk": "РИТЭГ (радиоизотоптық генератор)", "en": "RTG (radioisotope generator)" }, "gives": { "ru": "Работает ночью и не боится пыли, но мощность медленно падает год за годом", "kk": "Түнде де жұмыс істейді, шаңнан қорықпайды, бірақ қуаты жыл сайын баяу азаяды", "en": "Works at night and ignores dust, but its power slowly drops every year" }, "example": ["apollo-12", "viking-1"] }
+      ]
+    },
+    {
+      "id": "wheels",
+      "choice": "one",
+      "rover_only": true,
+      "label": { "ru": "Шасси ровера", "kk": "Ровер шассиі", "en": "Rover wheels" },
+      "items": [
+        { "id": "wheels_4_small", "mass_kg": 10, "power_w": 3, "slope_tolerance_deg": 8, "label": { "ru": "4 небольших колеса", "kk": "4 шағын дөңгелек", "en": "4 small wheels" }, "gives": { "ru": "Лёгкое шасси для ровных мест", "kk": "Тегіс жерлерге арналған жеңіл шасси", "en": "A light chassis for flat ground" }, "example": ["apollo-15"] },
+        { "id": "wheels_6_medium", "mass_kg": 20, "power_w": 4, "slope_tolerance_deg": 15, "label": { "ru": "6 средних колёс", "kk": "6 орташа дөңгелек", "en": "6 medium wheels" }, "gives": { "ru": "Устойчивее на камнях и склонах", "kk": "Тастар мен беткейлерде тұрақтырақ", "en": "More stable on rocks and slopes" }, "example": ["sojourner", "spirit"] },
+        { "id": "wheels_6_large", "mass_kg": 35, "power_w": 6, "slope_tolerance_deg": 22, "label": { "ru": "6 больших колёс", "kk": "6 үлкен дөңгелек", "en": "6 large wheels" }, "gives": { "ru": "Проходит крутые склоны, но тяжёлое", "kk": "Тік беткейлерден өтеді, бірақ ауыр", "en": "Handles steep slopes, but heavy" }, "example": [] }
+      ]
+    },
+    {
+      "id": "instruments",
+      "choice": "many",
+      "label": { "ru": "Научные приборы", "kk": "Ғылыми аспаптар", "en": "Science instruments" },
+      "items": [
+        { "id": "camera", "mass_kg": 5, "power_w": 3, "relevance": { "ice": 1, "ancient_water": 2, "geology": 2, "interior": 0, "sample_return": 1 }, "label": { "ru": "Камеры", "kk": "Камералар", "en": "Cameras" }, "gives": { "ru": "Снимки местности и камней", "kk": "Жер бедері мен тастардың суреттері", "en": "Pictures of the terrain and rocks" }, "example": ["spirit", "viking-1"] },
+        { "id": "drill", "mass_kg": 25, "power_w": 12, "relevance": { "ice": 3, "ancient_water": 2, "geology": 2, "interior": 1, "sample_return": 3 }, "label": { "ru": "Бур", "kk": "Бұрғы", "en": "Drill" }, "gives": { "ru": "Добывает вещество из-под поверхности", "kk": "Беттің астынан зат алады", "en": "Collects material from below the surface" }, "example": [] },
+        { "id": "spectrometer", "mass_kg": 6, "power_w": 3, "relevance": { "ice": 2, "ancient_water": 3, "geology": 3, "interior": 0, "sample_return": 2 }, "label": { "ru": "Спектрометр", "kk": "Спектрометр", "en": "Spectrometer" }, "gives": { "ru": "Определяет состав камней и грунта", "kk": "Тастар мен топырақтың құрамын анықтайды", "en": "Identifies what rocks and soil are made of" }, "example": ["spirit", "opportunity", "viking-1"] },
+        { "id": "weather", "mass_kg": 3, "power_w": 1, "relevance": { "ice": 1, "ancient_water": 1, "geology": 0, "interior": 0, "sample_return": 0 }, "label": { "ru": "Метеостанция", "kk": "Метеостанция", "en": "Weather station" }, "gives": { "ru": "Температура, ветер и давление", "kk": "Температура, жел және қысым", "en": "Temperature, wind and pressure" }, "example": ["viking-1", "insight"] },
+        { "id": "gpr", "mass_kg": 8, "power_w": 5, "relevance": { "ice": 3, "ancient_water": 2, "geology": 2, "interior": 2, "sample_return": 0 }, "label": { "ru": "Георадар", "kk": "Георадар", "en": "Ground-penetrating radar" }, "gives": { "ru": "Заглядывает под поверхность на глубину", "kk": "Беттің астына тереңге қарайды", "en": "Looks below the surface" }, "example": [] },
+        { "id": "seismometer", "mass_kg": 10, "power_w": 2, "relevance": { "ice": 0, "ancient_water": 0, "geology": 1, "interior": 3, "sample_return": 0 }, "label": { "ru": "Сейсмометр", "kk": "Сейсмометр", "en": "Seismometer" }, "gives": { "ru": "Слушает колебания недр", "kk": "Ішкі қабаттардың тербелісін тыңдайды", "en": "Listens to vibrations from inside" }, "example": ["insight", "viking-1"] }
+      ]
+    },
+    {
+      "id": "comms",
+      "choice": "one",
+      "label": { "ru": "Связь", "kk": "Байланыс", "en": "Communications" },
+      "items": [
+        { "id": "direct", "mass_kg": 12, "power_w": 8, "label": { "ru": "Напрямую с Землёй", "kk": "Жермен тікелей", "en": "Direct to Earth" }, "gives": { "ru": "Не зависит от спутника, но антенна тяжелее и тратит больше энергии", "kk": "Серікке тәуелді емес, бірақ антеннасы ауыр және энергияны көп жұмсайды", "en": "Does not need a satellite, but the antenna is heavier and uses more power" }, "example": [] },
+        { "id": "relay", "mass_kg": 4, "power_w": 3, "label": { "ru": "Через орбитальный ретранслятор", "kk": "Орбиталық ретранслятор арқылы", "en": "Through an orbiting relay" }, "gives": { "ru": "Лёгкая и экономная связь, но нужен аппарат на орбите", "kk": "Жеңіл әрі үнемді байланыс, бірақ орбитада аппарат керек", "en": "Light and efficient, but needs a spacecraft in orbit" }, "example": [] }
+      ]
+    },
+    {
+      "id": "heater",
+      "choice": "one",
+      "label": { "ru": "Обогрев", "kk": "Жылыту", "en": "Heating" },
+      "items": [
+        { "id": "none", "mass_kg": 0, "power_w": 0, "label": { "ru": "Без обогрева", "kk": "Жылытусыз", "en": "No heating" }, "gives": { "ru": "Экономит массу, но ночной холод может вывести электронику из строя", "kk": "Массаны үнемдейді, бірақ түнгі суық электрониканы істен шығаруы мүмкін", "en": "Saves mass, but the night cold can break the electronics" }, "example": [] },
+        { "id": "electric", "mass_kg": 3, "power_w": 6, "label": { "ru": "Электрический обогрев и аккумулятор", "kk": "Электрлік жылыту және аккумулятор", "en": "Electric heaters and battery" }, "gives": { "ru": "Держит тепло ночью, но тратит энергию", "kk": "Түнде жылуды сақтайды, бірақ энергия жұмсайды", "en": "Keeps warm at night, but uses power" }, "example": [] },
+        { "id": "rhu", "mass_kg": 5, "power_w": 0, "label": { "ru": "Радиоизотопные нагреватели и аккумулятор", "kk": "Радиоизотоптық жылытқыштар және аккумулятор", "en": "Radioisotope heaters and battery" }, "gives": { "ru": "Греют без расхода электричества, но тяжелее", "kk": "Электр жұмсамай жылытады, бірақ ауырырақ", "en": "Heat without using electricity, but heavier" }, "example": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+/*
+ * Rovers of Solar System — общий скрипт страниц.
+ * 1. Мобильное меню.
+ * 2. Переключение языков (RU / KZ / EN) без перезагрузки страницы.
+ * 3. Режим предпросмотра для команды (?preview=1): window.ROS.preview = true и плашка
+ *    вверху страницы. Скрипты страниц показывают непроверенные записи и черновики
+ *    и ничего не записывают в прогресс. Параметр действует только на открытой странице
+ *    (PUBLISH.md, раздел «Режим предпросмотра»).
+ * 4. Ссылка из письма входа, пришедшая не на «Профиль», передаётся на account.html.
+ * 5. window.ROS.confirm(текст) — окно подтверждения на <dialog> (Promise<boolean>).
+ *
+ * Тексты на русском языке уже есть в HTML, поэтому без JavaScript
+ * сайт остаётся полностью доступным на языке по умолчанию.
+ */
+(function () {
+  'use strict';
+
+  // Класс .js ставится только здесь: если скрипт не загрузился, стили «без JS»
+  // оставляют навигацию открытой, и сайт остаётся доступным.
+  document.documentElement.classList.add('js');
+
+  var SUPPORTED_LANGS = ['ru', 'kk', 'en'];
+  var DEFAULT_LANG = 'ru';
+  var STORAGE_KEY = 'ros-lang';
+
+  // Сообщение об ошибке нужно показать даже тогда, когда файл перевода не загрузился,
+  // поэтому оно хранится прямо в скрипте на всех трёх языках.
+  var LOAD_ERROR = {
+    ru: 'Не удалось загрузить перевод. Попробуйте обновить страницу.',
+    kk: 'Аударманы жүктеу мүмкін болмады. Бетті жаңартып көріңіз.',
+    en: 'The translation could not be loaded. Please reload the page.'
+  };
+
+  // Словари подключаются файлами i18n/ru.js, i18n/kk.js, i18n/en.js.
+  var dictionaries = window.ROS_I18N || {};
+  var currentLang = DEFAULT_LANG;
+  var PREVIEW = new URLSearchParams(window.location.search).get('preview') === '1';
+
+  /* ---------- Хранилище выбранного языка ---------- */
+
+  function readStoredLang() {
+    try {
+      var value = window.localStorage.getItem(STORAGE_KEY);
+      return SUPPORTED_LANGS.indexOf(value) !== -1 ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeLang(lang) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch (error) {
+      /* Хранилище недоступно (приватный режим и т. п.) — язык просто не запомнится. */
+    }
+  }
+
+  /* ---------- Загрузка и применение переводов ---------- */
+
+  function getDictionary(lang) {
+    var dictionary = dictionaries[lang];
+    return dictionary && typeof dictionary === 'object' ? dictionary : null;
+  }
+
+  function lookup(dictionary, key) {
+    var value = key.split('.').reduce(function (node, part) {
+      return node && typeof node === 'object' ? node[part] : undefined;
+    }, dictionary);
+    return typeof value === 'string' ? value : null;
+  }
+
+  function applyDictionary(dictionary, lang) {
+    document.querySelectorAll('[data-i18n]').forEach(function (element) {
+      var key = element.getAttribute('data-i18n');
+      var text = lookup(dictionary, key);
+      if (text === null) {
+        console.warn('[i18n] Нет перевода "' + key + '" для языка ' + lang);
+        return;
+      }
+      element.textContent = text;
+    });
+
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (element) {
+      element.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var parts = pair.split(':');
+        var attribute = parts[0] && parts[0].trim();
+        var key = parts[1] && parts[1].trim();
+        if (!attribute || !key) {
+          return;
+        }
+        var text = lookup(dictionary, key);
+        if (text === null) {
+          console.warn('[i18n] Нет перевода "' + key + '" для языка ' + lang);
+          return;
+        }
+        element.setAttribute(attribute, text);
+      });
+    });
+
+    document.documentElement.lang = lang;
+    formatDates(dictionary);
+  }
+
+  // Даты в <time datetime="ГГГГ-ММ-ДД"> выводятся на языке страницы.
+  // Названия месяцев берутся из словаря: встроенный Intl не во всех браузерах
+  // полностью поддерживает казахский язык.
+  function formatDates(dictionary) {
+    var format = dictionary.date;
+    if (!format || !format.pattern || !format.months) {
+      return;
+    }
+    document.querySelectorAll('time[datetime]').forEach(function (element) {
+      var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(element.getAttribute('datetime'));
+      if (!parts) {
+        return;
+      }
+      element.textContent = format.pattern
+        .replace('{d}', String(parseInt(parts[3], 10)))
+        .replace('{month}', format.months[parseInt(parts[2], 10) - 1])
+        .replace('{y}', parts[1]);
+    });
+  }
+
+  function updateLangButtons(lang) {
+    document.querySelectorAll('.lang-btn').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
+    });
+  }
+
+  function showError(lang) {
+    var box = document.getElementById('lang-error');
+    if (box) {
+      box.setAttribute('lang', lang);
+      box.textContent = LOAD_ERROR[lang] || LOAD_ERROR[DEFAULT_LANG];
+    }
+  }
+
+  function clearError() {
+    var box = document.getElementById('lang-error');
+    if (box) {
+      box.textContent = '';
+    }
+  }
+
+  function announce(dictionary) {
+    var status = document.getElementById('lang-status');
+    var text = lookup(dictionary, 'lang.changed');
+    if (status && text) {
+      status.textContent = text;
+    }
+  }
+
+  function setLanguage(lang, options) {
+    var silent = options && options.silent;
+    if (SUPPORTED_LANGS.indexOf(lang) === -1) {
+      return;
+    }
+
+    var dictionary = getDictionary(lang);
+    if (!dictionary) {
+      console.error('[i18n] Словарь "' + lang + '" не загружен: проверьте подключение i18n/' + lang + '.js');
+      updateLangButtons(currentLang);
+      showError(lang);
+      return;
+    }
+
+    applyDictionary(dictionary, lang);
+    updateLangButtons(lang);
+    clearError();
+    currentLang = lang;
+    storeLang(lang);
+    if (!silent) {
+      announce(dictionary);
+    }
+    // Сообщаем скриптам страниц о смене языка (например, чтобы обновить счётчики).
+    document.dispatchEvent(new CustomEvent('ros:langchange', { detail: { lang: lang } }));
+  }
+
+  // Доступ к текущему словарю для скриптов отдельных страниц.
+  window.ROS = {
+    preview: PREVIEW,
+    confirm: confirmAction,
+    t: function (key) {
+      var dictionary = getDictionary(currentLang);
+      return dictionary ? lookup(dictionary, key) : null;
+    }
+  };
+
+  function initLanguageSwitch() {
+    var switcher = document.querySelector('.lang-switch');
+    if (!switcher) {
+      return;
+    }
+
+    switcher.hidden = false;
+    switcher.addEventListener('click', function (event) {
+      var button = event.target.closest('.lang-btn');
+      if (!button) {
+        return;
+      }
+      var lang = button.getAttribute('data-lang');
+      if (lang !== currentLang) {
+        setLanguage(lang);
+      }
+    });
+
+    var storedLang = readStoredLang();
+    if (storedLang && storedLang !== DEFAULT_LANG) {
+      setLanguage(storedLang, { silent: true });
+    }
+  }
+
+  /* ---------- Мобильное меню ---------- */
+
+  function initNavigation() {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    if (!toggle || !nav) {
+      return;
+    }
+
+    toggle.hidden = false;
+
+    function setOpen(isOpen) {
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      nav.classList.toggle('is-open', isOpen);
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Закрываем меню после перехода по якорной ссылке внутри него.
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) {
+        setOpen(false);
+      }
+    });
+  }
+
+  /* ---------- Подтверждение действия ---------- */
+
+  // Окно подтверждения на <dialog> вместо window.confirm(): системные окна браузера
+  // бывают отключены (встроенные браузеры, некоторые настройки), и тогда действие
+  // молча отменяется. Возвращает Promise<boolean>. Без поддержки <dialog> —
+  // обычный window.confirm().
+  function confirmAction(message, okText) {
+    var probe = document.createElement('dialog');
+    if (typeof probe.showModal !== 'function') {
+      return Promise.resolve(window.confirm(message));
+    }
+    var tr = window.ROS && window.ROS.t;
+    return new Promise(function (resolve) {
+      var dialog = document.createElement('dialog');
+      dialog.className = 'confirm-dialog';
+      dialog.setAttribute('aria-labelledby', 'confirm-dialog-text');
+      var text = document.createElement('p');
+      text.id = 'confirm-dialog-text';
+      text.textContent = message;
+      var actions = document.createElement('div');
+      actions.className = 'confirm-dialog-actions';
+      var ok = document.createElement('button');
+      ok.type = 'button';
+      ok.className = 'btn btn-primary btn-small';
+      ok.textContent = okText || (tr && tr('common.confirmYes')) || 'Да';
+      var cancel = document.createElement('button');
+      cancel.type = 'button';
+      cancel.className = 'btn btn-ghost btn-small';
+      cancel.textContent = (tr && tr('common.confirmNo')) || 'Отмена';
+      actions.appendChild(ok);
+      actions.appendChild(cancel);
+      dialog.appendChild(text);
+      dialog.appendChild(actions);
+      document.body.appendChild(dialog);
+      var answer = false;
+      ok.addEventListener('click', function () { answer = true; dialog.close(); });
+      cancel.addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('close', function () {
+        dialog.remove();
+        resolve(answer);
+      });
+      dialog.showModal();
+      cancel.focus();
+    });
+  }
+
+  /* ---------- Ссылки из писем входа ---------- */
+
+  // Если Supabase вернул ссылку из письма (подтверждение, сброс пароля) не на «Профиль»,
+  // а на другую страницу (например, на Site URL — главную), передаём адрес с токеном
+  // или ошибкой на account.html: только там вход завершается (js/account.js).
+  function forwardAuthLink() {
+    var hash = window.location.hash;
+    if (!/(^|[#&])(access_token|error_code|error_description)=/.test(hash)) {
+      return false;
+    }
+    if (document.getElementById('acc-auth')) {
+      return false;
+    }
+    window.location.replace('account.html' + hash);
+    return true;
+  }
+
+  /* ---------- Режим предпросмотра ---------- */
+
+  function initPreview() {
+    if (!PREVIEW) {
+      return;
+    }
+    document.documentElement.classList.add('is-preview');
+    var banner = document.createElement('div');
+    banner.className = 'preview-banner';
+    banner.setAttribute('role', 'note');
+    var title = document.createElement('strong');
+    title.setAttribute('data-i18n', 'preview.banner');
+    title.textContent = 'Режим предпросмотра: показаны непроверенные данные';
+    var note = document.createElement('span');
+    note.setAttribute('data-i18n', 'preview.note');
+    note.textContent = 'Это вид для команды. Прогресс и значки в этом режиме не сохраняются.';
+    banner.appendChild(title);
+    banner.appendChild(note);
+    var skip = document.querySelector('.skip-link');
+    document.body.insertBefore(banner, skip ? skip.nextSibling : document.body.firstChild);
+  }
+
+  if (forwardAuthLink()) {
+    return;
+  }
+  initPreview();
+  initNavigation();
+  initLanguageSwitch();
+})();

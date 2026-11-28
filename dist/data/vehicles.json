@@ -1,0 +1,2230 @@
+{
+  "meta": {
+    "description": "24 аппарата на Луне и Марсе для вкладок «Миссии», «Роверы», викторины и конструктора. Формат полей — SPEC.md, раздел 9.4.",
+    "updated": "2026-11",
+    "rules": [
+      "Числа, даты и координаты берутся только из разрешённых источников (AGENTS.md, раздел 2). Значения 12 аппаратов, которые уже были на сайте, перенесены из rovers.html и failures.html, где они подтверждены записями NSSDCA.",
+      "Пустое поле: null, \"\", [] или текст без русского варианта. Такое поле указано в списке todo: «TODO: заполнить по источнику».",
+      "draft_note — служебные заметки команды (например, ориентировочный год из siteupdateplan.md). Сайт их не показывает.",
+      "coord_system: planetocentric_east — планетоцентрическая широта, восточная долгота от −180 до 180 (так рисует марсианский глобус); unknown — источник систему не называет, решение за командой. Значения не пересчитываются по формуле; coord_system_note — откуда известна система.",
+      "conflicts — поля, где источники расходятся: выбрано значение более официального и свежего источника (resolved), остальные значения со ссылками остаются в values (AGENTS.md, раздел 2.3). sources[].fields — какие поля подтверждает источник.",
+      "verified: true — запись показывается на сайте; false — только в режиме предпросмотра (?preview=1)."
+    ]
+  },
+  "vehicles": [
+    {
+      "id": "surveyor-3",
+      "name": { "ru": "Surveyor 3", "kk": "Surveyor 3", "en": "Surveyor 3" },
+      "vehicle_name": "Surveyor 3 Lander",
+      "mission": { "ru": "Surveyor 3", "kk": "Surveyor 3", "en": "Surveyor 3" },
+      "body": "moon",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "lander",
+      "launch_date": "1967-04-17",
+      "landing_date": "1967-04-20",
+      "key_dates": [
+        { "kind": "last_contact", "date": "1967-05-04" }
+      ],
+      "lat": -3.0162,
+      "lon": -23.418,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "", "kk": "", "en": "" },
+      "mass_kg": 296,
+      "mass_kind": "landing",
+      "power": "solar",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Второй аппарат Surveyor, совершивший мягкую посадку на Луну. Передал 6326 снимков и ковшом на выдвижной штанге прокопал в грунте траншеи. В ноябре 1969 года экипаж Apollo 12 снял с него около 10 кг деталей, в том числе телекамеру.",
+        "kk": "Айға жұмсақ қонған екінші Surveyor аппараты. 6326 сурет жіберді және ұзартылатын штангадағы шөмішпен топырақта ор қазды. 1969 жылғы қарашада Apollo 12 экипажы одан шамамен 10 кг бөлшекті, соның ішінде телекамераны алып кетті.",
+        "en": "The second Surveyor spacecraft to make a soft landing on the Moon. It returned 6,326 pictures and dug trenches in the soil with a scoop on an extendable arm. In November 1969 the Apollo 12 crew removed about 10 kg of its parts, including the TV camera."
+      },
+      "mission_summary": {
+        "ru": "Автоматическая миссия программы Surveyor, которая готовила пилотируемые посадки Apollo: аппараты проверяли, насколько прочен лунный грунт.",
+        "kk": "Apollo бағдарламасының адам басқаратын қонуларына дайындық жүргізген Surveyor бағдарламасының автоматты миссиясы: аппараттар ай топырағының беріктігін тексерді.",
+        "en": "A robotic mission of the Surveyor programme, which prepared the way for the crewed Apollo landings: its spacecraft tested how firm the lunar soil is."
+      },
+      "achievements": [],
+      "related": ["apollo-12"],
+      "site_card": "vehicle-surveyor3",
+      "sources": [
+        { "title": "NSSDCA: Surveyor 3 (1967-035A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "landing_site", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "verified": true
+    },
+    {
+      "id": "apollo-11",
+      "name": { "ru": "Apollo 11", "kk": "Apollo 11", "en": "Apollo 11" },
+      "vehicle_name": "Lunar Module Eagle",
+      "mission": { "ru": "Apollo 11", "kk": "Apollo 11", "en": "Apollo 11" },
+      "body": "moon",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "crewed",
+      "launch_date": "1969-07-16",
+      "landing_date": "1969-07-20",
+      "key_dates": [],
+      "lat": 0.67416,
+      "lon": 23.47314,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Море Спокойствия", "kk": "Тыныштық теңізі", "en": "Mare Tranquillitatis" },
+      "mass_kg": 15103,
+      "mass_kind": "with_fuel_both_stages",
+      "power": "",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Первый пилотируемый аппарат, севший на Луну, — в Море Спокойствия. Доставил на поверхность комплект научных приборов EASEP, в том числе сейсмометр и детектор лунной пыли.",
+        "kk": "Айға қонған алғашқы адам басқаратын аппарат — Тыныштық теңізіне қонды. Бетке EASEP ғылыми аспаптар жиынтығын, соның ішінде сейсмометр мен ай шаңының детекторын жеткізді.",
+        "en": "The first crewed vehicle to land on the Moon, in Mare Tranquillitatis. It carried the EASEP set of science instruments to the surface, including a seismometer and a lunar dust detector."
+      },
+      "mission_summary": {
+        "ru": "Первая пилотируемая посадка на Луну. Нил Армстронг и Эдвин Олдрин спустились на поверхность в лунном модуле Eagle.",
+        "kk": "Айға адамның алғаш қонуы. Нил Армстронг пен Эдвин Олдрин бетке Eagle ай модулімен түсті.",
+        "en": "The first crewed landing on the Moon. Neil Armstrong and Edwin Aldrin descended to the surface in the lunar module Eagle."
+      },
+      "achievements": [],
+      "related": [],
+      "site_card": "vehicle-eagle",
+      "sources": [
+        { "title": "NSSDCA: Apollo 11 Lunar Module / EASEP (1969-059C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "power", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "verified": true
+    },
+    {
+      "id": "apollo-12",
+      "name": { "ru": "Apollo 12 — ALSEP", "kk": "Apollo 12 — ALSEP", "en": "Apollo 12 — ALSEP" },
+      "vehicle_name": "ALSEP",
+      "mission": { "ru": "Apollo 12", "kk": "Apollo 12", "en": "Apollo 12" },
+      "body": "moon",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "crewed",
+      "launch_date": "1969-11-14",
+      "landing_date": "1969-11-19",
+      "key_dates": [
+        { "kind": "deployed", "date": "1969-11-19" },
+        { "kind": "shutdown", "date": "1977-09-30" }
+      ],
+      "lat": -3.0128,
+      "lon": -23.4219,
+      "coords_kind": "lm_landing_site",
+      "landing_site": { "ru": "Океан Бурь", "kk": "Дауылдар мұхиты", "en": "Oceanus Procellarum" },
+      "mass_kg": null,
+      "mass_kind": null,
+      "power": "rtg",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Комплекс научных приборов, который астронавты установили во время первого выхода на поверхность. Шесть приборов, среди них пассивный сейсмометр, магнитометр и спектрометр солнечного ветра, были подключены к центральной станции. Она получала питание от радиоизотопного генератора SNAP-27 и передавала данные на Землю.",
+        "kk": "Ғарышкерлер бетке алғаш шыққанда орнатқан ғылыми аспаптар кешені. Алты аспап, соның ішінде пассивті сейсмометр, магнитометр және күн желінің спектрометрі орталық станцияға қосылды. Ол SNAP-27 радиоизотоптық генераторынан қуат алып, деректерді Жерге жіберді.",
+        "en": "A package of science instruments that the astronauts set up during their first moonwalk. Six instruments, including a passive seismometer, a magnetometer and a solar wind spectrometer, were connected to a central station. It was powered by a SNAP-27 radioisotope generator and sent the data to Earth."
+      },
+      "mission_summary": {
+        "ru": "Вторая пилотируемая посадка на Луну. Чарльз Конрад и Алан Бин сели в Океане Бурь, примерно в 180 м от аппарата Surveyor 3.",
+        "kk": "Айға адамның екінші рет қонуы. Чарльз Конрад пен Алан Бин Дауылдар мұхитына, Surveyor 3 аппаратынан шамамен 180 м жерге қонды.",
+        "en": "The second crewed landing on the Moon. Charles Conrad and Alan Bean landed in Oceanus Procellarum, about 180 m from the Surveyor 3 spacecraft."
+      },
+      "achievements": [],
+      "related": ["surveyor-3"],
+      "site_card": "vehicle-alsep",
+      "sources": [
+        { "title": "NSSDCA: Apollo 12 Lunar Module / ALSEP (1969-099C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "mass_kg", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {
+        "mass": "На сайте указаны только части: центральная станция — 25 кг, генератор — 17 кг. Общая масса ALSEP в использованных записях не найдена."
+      },
+      "verified": true
+    },
+    {
+      "id": "apollo-15",
+      "name": { "ru": "Apollo 15", "kk": "Apollo 15", "en": "Apollo 15" },
+      "vehicle_name": "Lunar Roving Vehicle (LRV-1)",
+      "mission": { "ru": "Apollo 15", "kk": "Apollo 15", "en": "Apollo 15" },
+      "body": "moon",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "crewed",
+      "launch_date": "1971-07-26",
+      "landing_date": "1971-07-30",
+      "key_dates": [],
+      "lat": 26.13239,
+      "lon": 3.6333,
+      "coords_kind": "lm_landing_site",
+      "landing_site": { "ru": "Апеннинские горы, район Моря Дождей", "kk": "Апеннин таулары, Жаңбырлар теңізі маңы", "en": "Apennine mountains, Mare Imbrium region" },
+      "mass_kg": 210,
+      "mass_kind": "vehicle_without_payload",
+      "power": "battery",
+      "distance_km": 27.8,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Первый лунный автомобиль. Им управляли сами астронавты. За три поездки он проехал 27,8 км и удалялся от лунного модуля на расстояние до 5,0 км.",
+        "kk": "Алғашқы ай автомобилі. Оны ғарышкерлердің өздері басқарды. Үш сапарда 27,8 км жол жүріп, ай модулінен 5,0 км-ге дейін алыстады.",
+        "en": "The first lunar roving vehicle. It was driven by the astronauts themselves. Over three traverses it covered 27.8 km and went as far as 5.0 km from the lunar module."
+      },
+      "mission_summary": {
+        "ru": "Пилотируемая посадка у подножия Апеннинских гор в районе Моря Дождей. Дэвид Скотт и Джеймс Ирвин совершили три выхода на поверхность и собрали 77,31 кг образцов.",
+        "kk": "Жаңбырлар теңізі маңындағы Апеннин тауларының етегіне адамның қонуы. Дэвид Скотт пен Джеймс Ирвин бетке үш рет шығып, 77,31 кг үлгі жинады.",
+        "en": "A crewed landing at the foot of the Apennine mountains in the Mare Imbrium region. David Scott and James Irwin made three moonwalks and collected 77.31 kg of samples."
+      },
+      "achievements": [],
+      "related": [],
+      "site_card": "vehicle-lrv1",
+      "sources": [
+        { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html", "kind": "nssdca" },
+        { "title": "NSSDCA: Apollo 15 Lunar Module / ALSEP (1971-063C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "verified": true
+    },
+    {
+      "id": "apollo-16",
+      "name": { "ru": "Apollo 16", "kk": "Apollo 16", "en": "Apollo 16" },
+      "vehicle_name": "Lunar Roving Vehicle (LRV-2)",
+      "mission": { "ru": "Apollo 16", "kk": "Apollo 16", "en": "Apollo 16" },
+      "body": "moon",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "crewed",
+      "launch_date": "1972-04-16",
+      "landing_date": "1972-04-21",
+      "key_dates": [],
+      "lat": -8.973,
+      "lon": 15.5002,
+      "coords_kind": "lm_landing_site",
+      "landing_site": { "ru": "Горный район Декарта", "kk": "Декарт таулы ауданы", "en": "Descartes highlands" },
+      "mass_kg": 210,
+      "mass_kind": "vehicle_without_payload",
+      "power": "battery",
+      "distance_km": 26.7,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Лунный автомобиль, которым управляли астронавты. За три поездки он проехал 26,7 км и удалялся от лунного модуля на расстояние до 4,5 км.",
+        "kk": "Ғарышкерлер басқарған ай автомобилі. Үш сапарда 26,7 км жол жүріп, ай модулінен 4,5 км-ге дейін алыстады.",
+        "en": "A lunar roving vehicle driven by the astronauts. Over three traverses it covered 26.7 km and went as far as 4.5 km from the lunar module."
+      },
+      "mission_summary": {
+        "ru": "Пилотируемая посадка в горном районе Декарта. Джон Янг и Чарльз Дьюк совершили три выхода на поверхность общей продолжительностью 20 ч 14 мин.",
+        "kk": "Декарт таулы ауданына адамның қонуы. Джон Янг пен Чарльз Дьюк бетке жалпы ұзақтығы 20 сағ 14 мин болатын үш шығу жасады.",
+        "en": "A crewed landing in the Descartes highlands. John Young and Charles Duke made three moonwalks lasting 20 h 14 min in total."
+      },
+      "achievements": [],
+      "related": [],
+      "site_card": "vehicle-lrv2",
+      "sources": [
+        { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html", "kind": "nssdca" },
+        { "title": "NSSDCA: Apollo 16 Lunar Module / ALSEP (1972-031C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-031C", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "verified": true
+    },
+    {
+      "id": "apollo-17",
+      "name": { "ru": "Apollo 17", "kk": "Apollo 17", "en": "Apollo 17" },
+      "vehicle_name": "Lunar Roving Vehicle (LRV-3)",
+      "mission": { "ru": "Apollo 17", "kk": "Apollo 17", "en": "Apollo 17" },
+      "body": "moon",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "crewed",
+      "launch_date": "1972-12-07",
+      "landing_date": "1972-12-11",
+      "key_dates": [],
+      "lat": 20.1911,
+      "lon": 30.7723,
+      "coords_kind": "lm_landing_site",
+      "landing_site": { "ru": "Юго-восточная окраина Моря Ясности", "kk": "Ашықтық теңізінің оңтүстік-шығыс шеті", "en": "South-eastern rim of Mare Serenitatis" },
+      "mass_kg": 210,
+      "mass_kind": "vehicle_without_payload",
+      "power": "battery",
+      "distance_km": 35.9,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Лунный автомобиль, которым управляли астронавты. За три поездки он проехал 35,9 км и удалялся от лунного модуля на расстояние до 7,6 км.",
+        "kk": "Ғарышкерлер басқарған ай автомобилі. Үш сапарда 35,9 км жол жүріп, ай модулінен 7,6 км-ге дейін алыстады.",
+        "en": "A lunar roving vehicle driven by the astronauts. Over three traverses it covered 35.9 km and went as far as 7.6 km from the lunar module."
+      },
+      "mission_summary": {
+        "ru": "Последняя посадка программы Apollo. Юджин Сернан и Харрисон Шмитт работали на юго-восточной окраине Моря Ясности и собрали 110,52 кг образцов.",
+        "kk": "Apollo бағдарламасының соңғы қонуы. Юджин Сернан мен Харрисон Шмитт Ашықтық теңізінің оңтүстік-шығыс шетінде жұмыс істеп, 110,52 кг үлгі жинады.",
+        "en": "The last landing of the Apollo programme. Eugene Cernan and Harrison Schmitt worked on the south-eastern rim of Mare Serenitatis and collected 110.52 kg of samples."
+      },
+      "achievements": [],
+      "related": [],
+      "site_card": "vehicle-lrv3",
+      "sources": [
+        { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html", "kind": "nssdca" },
+        { "title": "NSSDCA: Apollo 17 Lunar Module / ALSEP (1972-096C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-096C", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "verified": true
+    },
+    {
+      "id": "luna-9",
+      "name": { "ru": "Луна-9", "kk": "Луна-9", "en": "Luna 9" },
+      "vehicle_name": "Luna 9",
+      "mission": { "ru": "Луна-9", "kk": "Луна-9", "en": "Luna 9" },
+      "body": "moon",
+      "country": { "ru": "СССР", "kk": "КСРО", "en": "USSR" },
+      "agency": "ГСМЗ им. Лавочкина",
+      "type": "lander",
+      "launch_date": "1966-01-31",
+      "landing_date": "1966-02-03",
+      "key_dates": [],
+      "lat": 7.13,
+      "lon": -64.37,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Океан Бурь", "kk": "Дауылдар мұхиты", "en": "Oceanus Procellarum" },
+      "mass_kg": 99.8,
+      "mass_kind": "landing",
+      "power": "",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "По плану последний сеанс связи был намечен на 5 февраля 1966 года.", "kk": "Жоспар бойынша соңғы байланыс сеансы 1966 жылғы 5 ақпанға белгіленген.", "en": "The last communication session was planned for 5 February 1966." },
+      "actual_lifetime": {
+        "ru": "Семь сеансов связи общей длительностью 8 ч 5 мин; последний — 6 февраля 1966 года (20:37–22:55 UT), на день дольше плана.",
+        "kk": "Жалпы ұзақтығы 8 сағ 5 мин жеті байланыс сеансы; соңғысы — 1966 жылғы 6 ақпанда (20:37–22:55 UT), жоспардан бір күн артық.",
+        "en": "Seven communication sessions totalling 8 h 5 min; the last one on 6 February 1966 (20:37–22:55 UT), one day longer than planned."
+      },
+      "end_reason": { "ru": "После сеанса 6 февраля 1966 года связь прекратилась; причина в источнике не названа.", "kk": "1966 жылғы 6 ақпандағы сеанстан кейін байланыс үзілді; себебі дереккөзде аталмаған.", "en": "Contact ended after the session of 6 February 1966; the source does not give a reason." },
+      "summary": {
+        "ru": "Советская автоматическая станция, совершившая в феврале 1966 года первую посадку на Луну, которую аппарат пережил, и передавшая первые снимки с поверхности Океана Бурь.",
+        "kk": "Кеңес автоматты станциясы 1966 жылғы ақпанда аппарат аман қалған Айға алғашқы қонуды жасап, Дауылдар мұхиты бетінен алғашқы суреттерді жіберді.",
+        "en": "A Soviet robotic station that in February 1966 made the first landing on the Moon that a spacecraft survived and sent back the first pictures from the surface of Oceanus Procellarum."
+      },
+      "mission_summary": {
+        "ru": "Станция стартовала 31 января 1966 года, а 3 февраля капсула массой 99,8 кг первой совершила посадку на Луну, которую аппарат пережил. Она передала девять снимков, в том числе пять панорам, и показала, что лунный грунт выдерживает посадочный аппарат.",
+        "kk": "Станция 1966 жылғы 31 қаңтарда ұшырылып, 3 ақпанда массасы 99,8 кг капсула Айға алғаш аман қонды. Ол тоғыз сурет, оның ішінде бес панорама жіберіп, ай топырағы қону аппаратын көтере алатынын көрсетті.",
+        "en": "Launched on 31 January 1966, on 3 February its 99.8 kg capsule made the first landing on the Moon that a spacecraft survived. It returned nine images, including five panoramas, and showed that the lunar soil can support a lander."
+      },
+      "achievements": [
+        {
+          "ru": "Первая посадка на Луну, которую аппарат пережил, и первые снимки с её поверхности.",
+          "kk": "Аппарат аман қалған Айға алғашқы қону және оның бетінен алынған алғашқы суреттер.",
+          "en": "The first landing on the Moon that a spacecraft survived, and the first pictures from its surface."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, обновлено 27.09.2005)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "landing_site"]
+        },
+        {
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+          "kind": "nssdca",
+          "fields": ["landing_date", "lat", "lon", "coords_note"]
+        },
+        {
+          "title": "NASA Science: First Photo from the Surface of the Moon (26.09.2017)",
+          "url": "https://science.nasa.gov/resource/first-photo-from-the-surface-of-the-moon/",
+          "kind": "nasa",
+          "fields": ["achievements", "summary"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 9»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["agency", "launch_date", "landing_date", "mass_kg", "planned_lifetime", "actual_lifetime", "end_reason", "mission_summary"]
+        }
+      ],
+      "todo": ["power"],
+      "draft_note": { "year": "1966 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_note": {
+        "ru": "Координаты приблизительные: они взяты из первого сообщения «Правды» 1966 года. На снимках LRO аппарата в этой точке нет; по оценке NSSDCA, настоящее место, вероятно, не ближе 10 км, направление неизвестно.",
+        "kk": "Координаттар шамамен алынған: олар 1966 жылғы «Правда» газетінің алғашқы хабарынан алынған. LRO суреттерінде бұл нүктеде аппарат жоқ; NSSDCA бағасы бойынша нақты орны кемінде 10 км қашықта болуы мүмкін, бағыты белгісіз.",
+        "en": "The coordinates are approximate: they come from the first Pravda report of 1966. LRO images show no lander at this point; according to NSSDCA the real site is probably at least 10 km away, direction unknown."
+      },
+      "conflicts": [
+        {
+          "field": "lat, lon",
+          "values": [
+            { "value": "7.08° N, 295.63° E (= −64.37°)", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html" },
+            { "value": "7.13° N, 64.37° W (= −64.37°)", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html" },
+            { "value": "7°8′ с. ш., 64°32′ з. д. (как сообщалось в 1966 году; по оценке автора, ближе к 8° с. ш., 64° з. д.)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+          ],
+          "note": {
+            "ru": "Широта отличается на 0,05°. Обе точки приблизительные (сообщение 1966 года), LRO аппарат там не нашёл.",
+            "kk": "Ендік 0,05°-қа ерекшеленеді. Екі нүкте де шамамен алынған (1966 жылғы хабар), LRO аппаратты онда таппады.",
+            "en": "The latitude differs by 0.05°. Both points are approximate (a 1966 report); LRO did not find the lander there."
+          },
+          "resolved": "7.13° N, −64.37° (NSSDCA, 2025)",
+          "resolution": { "ru": "Решение команды (ноябрь 2026): взято более новое значение.", "kk": "Команда шешімі (2026 жылғы қараша): жаңарақ мән алынды.", "en": "Team decision (November 2026): the newer value was taken." }
+        }
+      ],
+      "needs_data_note": "Запись NSSDCA 1966-006A не открылась (ошибка каталога) — оттуда не взяты масса, энергия, срок работы. Источник энергии: в открытых официальных источниках (NSSDCA, NASA Beyond Earth) не назван; каталог NSSDCA 1966-006A выдаёт ошибку.",
+      "verified": true,
+      "coords_approximate": true,
+      "coords_accuracy_km": 10,
+      "image": {
+        "src": "img/luna9-img.jpg",
+        "width": 960,
+        "height": 1524,
+        "kind": "exhibit",
+        "caption": {
+          "ru": "Станция типа «Луна-9» в музейной экспозиции — это макет или копия, а не снимок с Луны.",
+          "kk": "«Луна-9» типті станция мұражай экспозициясында — бұл Айдан түсірілген сурет емес, макет немесе көшірме.",
+          "en": "A Luna 9-type station on display in a museum. It is a model or replica, not a picture taken on the Moon."
+        },
+        "alt": {
+          "ru": "Белый аппарат сложной формы с надписью «СССР» стоит на опорной раме в музейном зале.",
+          "kk": "«СССР» деген жазуы бар күрделі пішінді ақ аппарат мұражай залында тірек рамада тұр.",
+          "en": "A white spacecraft of complex shape marked \"СССР\" stands on a support frame in a museum hall."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "lunokhod-1",
+      "name": { "ru": "Луноход-1", "kk": "Луноход-1", "en": "Lunokhod 1" },
+      "vehicle_name": "Lunokhod 1",
+      "mission": { "ru": "Луна-17", "kk": "Луна-17", "en": "Luna 17" },
+      "body": "moon",
+      "country": { "ru": "СССР", "kk": "КСРО", "en": "USSR" },
+      "agency": "ГСМЗ им. Лавочкина",
+      "type": "rover",
+      "launch_date": "1970-11-10",
+      "landing_date": "1970-11-17",
+      "key_dates": [
+        { "kind": "mission_end", "date": "1971-10-04" }
+      ],
+      "lat": 38.23764,
+      "lon": -35.00163,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Море Дождей", "kk": "Жаңбырлар теңізі", "en": "Mare Imbrium" },
+      "mass_kg": 756,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": 9.93,
+      "planned_lifetime": { "ru": "3 лунных дня (около 21 земных суток).", "kk": "3 ай күні (шамамен 21 жер тәулігі).", "en": "3 lunar days (about 21 Earth days)." },
+      "actual_lifetime": { "ru": "11 лунных дней (322 земных суток).", "kk": "11 ай күні (322 жер тәулігі).", "en": "11 lunar days (322 Earth days)." },
+      "end_reason": {
+        "ru": "После лунной ночи, начавшейся 14 сентября 1971 года, связаться с луноходом не удалось — по-видимому, ночью отказала какая-то его часть. Работа официально завершена 4 октября 1971 года.",
+        "kk": "1971 жылғы 14 қыркүйекте басталған ай түнінен кейін луноходпен байланыс орнамады — түнде оның бір бөлігі істен шыққан сияқты. Жұмыс 1971 жылғы 4 қазанда ресми түрде аяқталды.",
+        "en": "After the lunar night that began on 14 September 1971 the rover could not be contacted, apparently because some component failed during the night. Operations formally ended on 4 October 1971."
+      },
+      "summary": {
+        "ru": "Первый успешный советский луноход. Доставлен станцией Луна-17 в Море Дождей в ноябре 1970 года, проработал 11 лунных дней и проехал 10,5 км.",
+        "kk": "Алғашқы сәтті кеңес луноходы. 1970 жылғы қарашада Луна-17 станциясы Жаңбырлар теңізіне жеткізді, 11 ай күні жұмыс істеп, 10,5 км жүрді.",
+        "en": "The first successful Soviet lunar rover. Delivered by Luna 17 to Mare Imbrium in November 1970, it worked for 11 lunar days and drove 10.5 km."
+      },
+      "mission_summary": {
+        "ru": "Станция Луна-17 стартовала 10 ноября 1970 года и 17 ноября доставила в Море Дождей Луноход-1 — первый успешный ровер на другом небесном теле. Им управляли с Земли экипажи из пяти человек. За 322 земных дня он передал более 20 000 телевизионных снимков и 206 панорам и 25 раз изучил состав грунта.",
+        "kk": "Луна-17 станциясы 1970 жылғы 10 қарашада ұшырылып, 17 қарашада Жаңбырлар теңізіне Луноход-1-ді жеткізді — бұл басқа аспан денесіндегі алғашқы сәтті ровер. Оны Жерден бес адамнан тұратын экипаждар басқарды. 322 жер күнінде ол 20 000-нан астам телесурет пен 206 панорама жіберіп, топырақ құрамын 25 рет зерттеді.",
+        "en": "Luna 17 launched on 10 November 1970 and on 17 November delivered Lunokhod 1, the first successful rover on another world, to Mare Imbrium. Five-person crews drove it from Earth. Over 322 Earth days it returned more than 20,000 TV images and 206 panoramas and analysed the soil 25 times."
+      },
+      "achievements": [
+        { "ru": "Первый успешный автоматический луноход.", "kk": "Алғашқы сәтті автоматты луноход.", "en": "The first successful robotic lunar rover." },
+        { "ru": "Проехал 10,5 км; им управляли операторы с Земли.", "kk": "10,5 км жүрді; оны Жердегі операторлар басқарды.", "en": "Drove 10.5 km, steered by operators on Earth." },
+        {
+          "ru": "Передал данные о составе и свойствах реголита — лунного грунта — и снимки местности крупным планом.",
+          "kk": "Реголиттің — ай топырағының — құрамы мен қасиеттері туралы деректерді және жергілікті жердің ірі суреттерін жіберді.",
+          "en": "Returned data on the composition and properties of the regolith (lunar soil) and close-up views of the terrain."
+        },
+        {
+          "ru": "Нёс французский лазерный уголковый отражатель; после того как LRO нашёл луноход, отражатель снова используют для лазерной локации Луны.",
+          "kk": "Француз лазерлік шағылыстырғышын алып жүрді; LRO луноходты тапқаннан кейін шағылыстырғыш Айды лазермен өлшеуге қайта қолданылады.",
+          "en": "Carried a French laser retroreflector; after LRO located the rover it is used again for lunar laser ranging."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, обновлено 27.09.2005)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "landing_site"]
+        },
+        {
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+          "kind": "nssdca",
+          "fields": ["landing_date", "lat", "lon", "coords_note"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; по Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
+          "url": "https://lroc.im-ldi.com/images/938",
+          "kind": "university",
+          "fields": ["lat", "lon", "coords_note"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Lunokhod 1 Revisited (J. Plescia, 14.03.2012)",
+          "url": "https://lroc.im-ldi.com/images/402",
+          "kind": "university",
+          "fields": ["landing_date", "landing_site", "distance_km", "key_dates", "actual_lifetime", "end_reason", "achievements"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Soviet Union Lunar Rovers",
+          "url": "https://lroc.im-ldi.com/images/11",
+          "kind": "university",
+          "fields": ["power", "achievements"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 17 and Lunokhod 1»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["agency", "launch_date", "mass_kg", "planned_lifetime", "actual_lifetime", "distance_km", "mission_summary"]
+        }
+      ],
+      "todo": [],
+      "draft_note": { "year": "1970 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_note": {
+        "ru": "Место посадки — посадочная платформа Луна-17. Конечная стоянка лунохода по LROC и NSSDCA: 38,3150° с. ш., 35,0081° з. д.",
+        "kk": "Қону орны — Луна-17 қону платформасы. LROC пен NSSDCA бойынша луноходтың соңғы тұрағы: 38,3150° с. е., 35,0081° б. б.",
+        "en": "The landing site is the Luna 17 lander. The rover's final position according to LROC and NSSDCA: 38.3150° N, 35.0081° W."
+      },
+      "power_note": {
+        "ru": "Днём — солнечная энергия; ночью луноход стоял и согревался радиоизотопным нагревателем на полонии-210.",
+        "kk": "Күндіз — күн энергиясы; түнде луноход тұрып, полоний-210 радиоизотоптық жылытқышымен жылынды.",
+        "en": "Solar power by day; at night the rover parked and kept warm with a polonium-210 radioisotope heater."
+      },
+      "conflicts": [
+        {
+          "field": "lat, lon (Луна-17)",
+          "values": [
+            { "value": "38.28° N, 325.00° E (= −35.00°)", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html" },
+            { "value": "38.23764° N, 324.99837° E (= −35.00163°)", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html" },
+            { "value": "38.23764, 324.99837", "source": "https://lroc.im-ldi.com/images/938" }
+          ],
+          "note": {
+            "ru": "Страница NSSDCA 2005 года даёт округлённые координаты по старым данным; таблица NSSDCA 2025 года и LROC — уточнённые по снимкам LRO (погрешность около 0,5 м). Расхождение около 0,04° по широте.",
+            "kk": "NSSDCA-ның 2005 жылғы беті ескі деректер бойынша дөңгелектенген координаттарды береді; NSSDCA-ның 2025 жылғы кестесі мен LROC — LRO суреттері бойынша нақтыланған (қателігі шамамен 0,5 м). Ендік бойынша айырма шамамен 0,04°.",
+            "en": "The 2005 NSSDCA page gives rounded coordinates from older data; the 2025 NSSDCA table and LROC give values refined from LRO images (about 0.5 m uncertainty). The latitudes differ by about 0.04°."
+          },
+          "resolved": "38.23764° N, −35.00163° (NSSDCA, 2025; LROC, 2016)",
+          "resolution": { "ru": "Решение команды (ноябрь 2026): взято более новое значение.", "kk": "Команда шешімі (2026 жылғы қараша): жаңарақ мән алынды.", "en": "Team decision (November 2026): the newer value was taken." }
+        },
+        {
+          "field": "distance_km",
+          "values": [
+            { "value": "9,93 км (уточнено в 2013 году)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" },
+            { "value": "10,47 км (данные 1971 года)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" },
+            { "value": "около 10,5 км", "source": "https://lroc.im-ldi.com/images/402" }
+          ],
+          "note": { "ru": "Источники дают разный пробег: первоначальное и уточнённое значения.", "kk": "Дереккөздер әртүрлі жүрілген жолды береді: бастапқы және нақтыланған мәндер.", "en": "Sources give different distances: the original and the revised values." },
+          "resolved": "9.93",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        }
+      ],
+      "needs_data_note": "Записи NSSDCA 1970-095A и 1970-095D не открылись (ошибка каталога). Агентство-владелец на открытых страницах не названо.",
+      "verified": true,
+      "coords_approximate": false,
+      "distance_note": {
+        "ru": "9,93 км — уточнённое в 2013 году значение (NASA, Beyond Earth); в 1971 году сообщалось о 10,47 км, LROC указывает около 10,5 км.",
+        "kk": "9,93 км — 2013 жылы нақтыланған мән (NASA, Beyond Earth); 1971 жылы 10,47 км деп хабарланған, LROC шамамен 10,5 км деп көрсетеді.",
+        "en": "9.93 km, the value revised in 2013 (NASA, Beyond Earth); 10.47 km was reported in 1971, and LROC gives about 10.5 km."
+      },
+      "image": {
+        "src": "img/lunohod1-img.jpg",
+        "width": 960,
+        "height": 720,
+        "kind": "exhibit",
+        "caption": {
+          "ru": "Луноход в музейной экспозиции: восьмиколёсное шасси и откинутая крышка с солнечной батареей.",
+          "kk": "Мұражай экспозициясындағы луноход: сегіз дөңгелекті шасси және күн батареясы бар ашық қақпақ.",
+          "en": "A Lunokhod on display in a museum: the eight-wheeled chassis and the open lid with the solar panel."
+        },
+        "alt": {
+          "ru": "Серебристый восьмиколёсный луноход с поднятой круглой крышкой, покрытой солнечными элементами.",
+          "kk": "Күн элементтерімен жабылған дөңгелек қақпағы көтерілген сегіз дөңгелекті күміс түсті луноход.",
+          "en": "A silver eight-wheeled lunar rover with a raised round lid covered in solar cells."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "lunokhod-2",
+      "name": { "ru": "Луноход-2", "kk": "Луноход-2", "en": "Lunokhod 2" },
+      "vehicle_name": "Lunokhod 2",
+      "mission": { "ru": "Луна-21", "kk": "Луна-21", "en": "Luna 21" },
+      "body": "moon",
+      "country": { "ru": "СССР", "kk": "КСРО", "en": "USSR" },
+      "agency": "ГСМЗ им. Лавочкина",
+      "type": "rover",
+      "launch_date": "1973-01-08",
+      "landing_date": "1973-01-15",
+      "key_dates": [
+        { "kind": "deployed", "date": "1973-01-16" },
+        { "kind": "mission_end", "date": "1973-06-04" }
+      ],
+      "lat": 25.9994,
+      "lon": 30.4076,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Кратер Лемонье, восточный край Моря Ясности", "kk": "Лемонье кратері, Айқындық теңізінің шығыс шеті", "en": "Le Monnier crater, eastern edge of Mare Serenitatis" },
+      "mass_kg": 840,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": 42.1,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": {
+        "ru": "С 16 января 1973 года (съезд на грунт) до 10 мая 1973 года, когда, по внутреннему советскому отчёту, ровер прекратил работу; 3 июня ТАСС объявил о завершении миссии.",
+        "kk": "1973 жылғы 16 қаңтардан (топыраққа түсу) 1973 жылғы 10 мамырға дейін — кеңестік ішкі есеп бойынша ровер сол күні жұмысын тоқтатты; 3 маусымда ТАСС миссияның аяқталғанын жариялады.",
+        "en": "From 16 January 1973 (rolling onto the surface) to 10 May 1973, when, according to an internal Soviet report, the rover stopped working; on 3 June TASS announced the end of the mission."
+      },
+      "end_reason": {
+        "ru": "О завершении миссии из-за отказа лунохода объявили 3 июня 1973 года (по LROC — 4 июня). По-видимому, 9 мая крышка задела стенку кратера и покрылась грунтом; при закрытии он попал на радиаторы, и после открытия крышки луноход перегрелся.",
+        "kk": "Миссия 1973 жылғы 3 маусымда (LROC бойынша — 4 маусымда) луноходтың істен шығуына байланысты ресми түрде аяқталды. 9 мамырда қақпақ кратер қабырғасына тиіп, топыраққа көмілген сияқты; жабылғанда топырақ радиаторларға түсіп, қақпақ ашылғаннан кейін луноход қызып кетті.",
+        "en": "The mission officially ended on 3 June 1973 (4 June according to LROC) because the rover failed. Apparently on 9 May its lid touched a crater wall and was covered with soil; when the lid closed the soil fell on the radiators, and after the lid reopened the rover overheated."
+      },
+      "summary": {
+        "ru": "Второй советский луноход. Доставлен станцией Луна-21 в кратер Лемонье в январе 1973 года и проработал около четырёх месяцев, пока не перегрелся.",
+        "kk": "Екінші кеңес луноходы. 1973 жылғы қаңтарда Луна-21 станциясы Лемонье кратеріне жеткізді, ол қызып кеткенге дейін шамамен төрт ай жұмыс істеді.",
+        "en": "The second Soviet lunar rover. Delivered by Luna 21 to Le Monnier crater in January 1973, it worked for about four months until it overheated."
+      },
+      "mission_summary": {
+        "ru": "Станция Луна-21 стартовала 8 января 1973 года и 15 января села в кратер Лемонье. Луноход-2 массой 840 кг был улучшенной версией первого: уже за первый лунный день он проехал больше, чем Луноход-1 за всю работу, и передал 80 000 телевизионных снимков и 86 панорам.",
+        "kk": "Луна-21 станциясы 1973 жылғы 8 қаңтарда ұшырылып, 15 қаңтарда Лемонье кратеріне қонды. Массасы 840 кг Луноход-2 біріншісінің жетілдірілген нұсқасы еді: бірінші ай күнінің өзінде ол Луноход-1-дің бүкіл жұмысындағыдан көп жүріп, 80 000 телесурет пен 86 панорама жіберді.",
+        "en": "Luna 21 launched on 8 January 1973 and landed in Le Monnier crater on 15 January. The 840 kg Lunokhod 2 was an improved version of the first: in its first lunar day alone it drove farther than Lunokhod 1 in its whole mission, and it returned 80,000 TV images and 86 panoramas."
+      },
+      "achievements": [
+        {
+          "ru": "Прошёл по кратеру Лемонье около 37 км по первоначальной оценке; по снимкам LRO путь пересчитали — около 39 км.",
+          "kk": "Лемонье кратері бойынша алғашқы бағамен шамамен 37 км жүрді; LRO суреттері бойынша жол қайта есептелді — шамамен 39 км.",
+          "en": "Covered about 37 km across Le Monnier crater by the original estimate; re-measured from LRO images, about 39 km."
+        },
+        {
+          "ru": "Нёс телекамеры, пенетрометр для проверки грунта, рентгеновский прибор для наблюдений Солнца, магнитометр, радиометр и лазерный отражатель.",
+          "kk": "Телекамераларды, топырақты тексеретін пенетрометрді, Күнді бақылайтын рентген құралын, магнитометрді, радиометрді және лазерлік шағылыстырғышты алып жүрді.",
+          "en": "Carried TV cameras, a penetrometer to test the soil, a solar X-ray instrument, a magnetometer, a radiometer and a laser retroreflector."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, обновлено 27.09.2005)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "landing_site"]
+        },
+        {
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+          "kind": "nssdca",
+          "fields": ["landing_date", "lat", "lon", "coords_note"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; по Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
+          "url": "https://lroc.im-ldi.com/images/938",
+          "kind": "university",
+          "fields": ["lat", "lon", "coords_note"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Lunokhod 2 Revisited (M. Robinson, 13.03.2012)",
+          "url": "https://lroc.im-ldi.com/images/699",
+          "kind": "university",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "landing_site", "power", "distance_km", "key_dates", "end_reason", "achievements"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Trundling Across the Moon",
+          "url": "https://lroc.im-ldi.com/images/774",
+          "kind": "university",
+          "fields": ["distance_km", "key_dates", "achievements"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Soviet Union Lunar Rovers",
+          "url": "https://lroc.im-ldi.com/images/11",
+          "kind": "university",
+          "fields": ["power", "summary"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 21 and Lunokhod 2»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["agency", "launch_date", "mass_kg", "actual_lifetime", "end_reason", "distance_km", "mission_summary"]
+        }
+      ],
+      "todo": ["planned_lifetime"],
+      "draft_note": { "year": "1973 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_note": {
+        "ru": "Место посадки — посадочная платформа Луна-21. Конечная стоянка лунохода по NSSDCA и LROC: 25,8323° с. ш., 30,9222° в. д.",
+        "kk": "Қону орны — Луна-21 қону платформасы. NSSDCA мен LROC бойынша луноходтың соңғы тұрағы: 25,8323° с. е., 30,9222° ш. б.",
+        "en": "The landing site is the Luna 21 lander. The rover's final position according to NSSDCA and LROC: 25.8323° N, 30.9222° E."
+      },
+      "power_note": {
+        "ru": "Солнечные батареи на откидной крышке; ночью крышка закрывалась, а тепло давал радиоизотопный нагреватель на полонии-210.",
+        "kk": "Ашылатын қақпақтағы күн батареялары; түнде қақпақ жабылып, жылуды полоний-210 радиоизотоптық жылытқышы берді.",
+        "en": "Solar cells on a hinged lid; at night the lid closed and a polonium-210 radioisotope heater supplied warmth."
+      },
+      "conflicts": [
+        {
+          "field": "launch_date",
+          "values": [
+            { "value": "1973-01-08", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html" },
+            { "value": "1973-01-11", "source": "https://lroc.im-ldi.com/images/699" },
+            { "value": "1973-01-08 06:55:38 UT", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+          ],
+          "note": { "ru": "Дата запуска Луны-21 в двух источниках разная.", "kk": "Луна-21-дің ұшырылу күні екі дереккөзде әртүрлі.", "en": "The two sources give different launch dates for Luna 21." },
+          "resolved": "1973-01-08",
+          "resolution": {
+            "ru": "Выбрано значение NSSDCA и книги NASA Beyond Earth (2018): два источника NASA против одного (AGENTS.md, раздел 2.3).",
+            "kk": "NSSDCA мен NASA Beyond Earth (2018) кітабының мәні алынды: NASA-ның екі дереккөзі бір дереккөзге қарсы (AGENTS.md, 2.3-бөлім).",
+            "en": "The value from NSSDCA and the NASA book Beyond Earth (2018) was chosen: two NASA sources against one (AGENTS.md, section 2.3)."
+          }
+        },
+        {
+          "field": "lat, lon (Луна-21)",
+          "values": [
+            { "value": "25.85° N, 30.45° E", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html" },
+            { "value": "25.9994° N, 30.4076° E", "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html" },
+            { "value": "25.9994, 30.4076", "source": "https://lroc.im-ldi.com/images/938" },
+            { "value": "26.005° N, 30.406° E (по девяти наблюдениям)", "source": "https://lroc.im-ldi.com/images/699" }
+          ],
+          "note": {
+            "ru": "Старая страница NSSDCA (2005) расходится с уточнёнными по снимкам LRO значениями примерно на 0,15° по широте; две страницы LROC расходятся между собой на тысячные доли градуса.",
+            "kk": "NSSDCA-ның ескі беті (2005) LRO суреттері бойынша нақтыланған мәндерден ендік бойынша шамамен 0,15°-қа ерекшеленеді; LROC-тың екі беті бір-бірінен градустың мыңнан бір бөлігіне ерекшеленеді.",
+            "en": "The old NSSDCA page (2005) differs from the LRO-refined values by about 0.15° in latitude; the two LROC pages differ from each other by thousandths of a degree."
+          },
+          "resolved": "25.9994° N, 30.4076° E (LROC, 2016; NSSDCA, 2025)",
+          "resolution": { "ru": "Решение команды (ноябрь 2026): взято более новое значение.", "kk": "Команда шешімі (2026 жылғы қараша): жаңарақ мән алынды.", "en": "Team decision (November 2026): the newer value was taken." }
+        },
+        {
+          "field": "distance_km",
+          "values": [
+            { "value": "42,1–42,2 км (МИИГАиК, 2013)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" },
+            { "value": "37,5 км (данные 1973 года)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" },
+            { "value": "около 39 км", "source": "https://lroc.im-ldi.com/images/699" }
+          ],
+          "note": { "ru": "Пробег пересчитывали несколько раз; выбран самый свежий пересчёт.", "kk": "Жүрілген жол бірнеше рет қайта есептелді; ең соңғысы алынды.", "en": "The distance was recalculated several times; the most recent recalculation was chosen." },
+          "resolved": "42.1",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        },
+        {
+          "field": "end_reason",
+          "values": [
+            { "value": "крышка задела стенку кратера, грунт попал на радиаторы, ровер перегрелся", "source": "https://lroc.im-ldi.com/images/699" },
+            { "value": "ровер скатился в кратер, пыль покрыла солнечные панели, нарушился тепловой режим", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+          ],
+          "note": {
+            "ru": "Источники описывают одно событие 9–10 мая 1973 года по-разному; в тексте оставлено описание LROC.",
+            "kk": "Дереккөздер 1973 жылғы 9–10 мамырдағы бір оқиғаны әртүрлі сипаттайды; мәтінде LROC сипаттамасы қалдырылды.",
+            "en": "The sources describe the same event of 9–10 May 1973 differently; the LROC description is kept in the text."
+          },
+          "resolved": "LROC",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        },
+        {
+          "field": "дата завершения миссии",
+          "values": [
+            { "value": "4 июня 1973 года", "source": "https://lroc.im-ldi.com/images/699" },
+            { "value": "3 июня 1973 года (сообщение ТАСС)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+          ],
+          "note": { "ru": "Дата объявления отличается на один день.", "kk": "Жариялау күні бір күнге өзгеше.", "en": "The announcement date differs by one day." },
+          "resolved": "3 июня 1973 года",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        }
+      ],
+      "needs_data_note": "Запись NSSDCA 1973-001A не открылась (ошибка каталога). На странице LROC 774 сказано, что луноходы строило НПО им. Лавочкина, но агентство-владелец не названо. Плановый срок работы в открытых источниках не найден.",
+      "verified": true,
+      "coords_approximate": false,
+      "distance_note": {
+        "ru": "42,1–42,2 км — пересчёт по снимкам LRO (МИИГАиК, 2013; NASA, Beyond Earth). В 1973 году сообщалось о 37,5 км, LROC даёт около 39 км.",
+        "kk": "42,1–42,2 км — LRO суреттері бойынша қайта есептеу (МИИГАиК, 2013; NASA, Beyond Earth). 1973 жылы 37,5 км деп хабарланған, LROC шамамен 39 км береді.",
+        "en": "42.1–42.2 km, recalculated from LRO images (MIIGAiK, 2013; NASA, Beyond Earth). 37.5 km was reported in 1973, and LROC gives about 39 km."
+      },
+      "image": {
+        "src": "img/lunohod2-img.jpg",
+        "width": 960,
+        "height": 723,
+        "kind": "exhibit",
+        "caption": {
+          "ru": "Луноход в музейной экспозиции: спереди видны телекамеры, сзади — откинутая крышка с солнечной батареей.",
+          "kk": "Мұражай экспозициясындағы луноход: алдында телекамералар, артында күн батареясы бар ашық қақпақ көрінеді.",
+          "en": "A Lunokhod on display in a museum: TV cameras at the front, the open solar-panel lid at the back."
+        },
+        "alt": {
+          "ru": "Луноход с камерами и антеннами на макете лунной поверхности; за ним поднята круглая крышка с солнечными элементами.",
+          "kk": "Ай бетінің макетіндегі камералары мен антенналары бар луноход; артында күн элементтері бар дөңгелек қақпақ көтерілген.",
+          "en": "A lunar rover with cameras and antennas on a mock lunar surface, with a round solar-cell lid raised behind it."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "yutu",
+      "name": { "ru": "Юйту", "kk": "Юйту", "en": "Yutu" },
+      "vehicle_name": "Yutu",
+      "mission": { "ru": "Чанъэ-3", "kk": "Чанъэ-3", "en": "Chang'e 3" },
+      "body": "moon",
+      "country": { "ru": "Китай", "kk": "Қытай", "en": "China" },
+      "agency": "CNSA",
+      "type": "rover",
+      "launch_date": "2013-12-01",
+      "landing_date": "2013-12-14",
+      "key_dates": [],
+      "lat": 44.1214,
+      "lon": -19.5117,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Море Дождей", "kk": "Жаңбырлар теңізі", "en": "Mare Imbrium" },
+      "mass_kg": 140,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": 0.114,
+      "planned_lifetime": { "ru": "Три месяца.", "kk": "Үш ай.", "en": "Three months." },
+      "actual_lifetime": {
+        "ru": "31 месяц: связь поддерживалась как минимум до июля 2016 года, в августе 2016 года ровер официально признан неработающим.",
+        "kk": "31 ай: байланыс кемінде 2016 жылғы шілдеге дейін сақталды, 2016 жылғы тамызда ровер ресми түрде жұмыс істемейді деп танылды.",
+        "en": "31 months: contact was kept at least until July 2016, and in August 2016 the rover was officially declared dead."
+      },
+      "end_reason": {
+        "ru": "После примерно 100 м пути механическая неисправность оставила луноход на месте; по данным LROC на октябрь 2014 года он девять месяцев работал неподвижно, часть приборов действовала.",
+        "kk": "Шамамен 100 м жүргеннен кейін механикалық ақау луноходты орнында қалдырды; LROC деректері бойынша 2014 жылғы қазанда ол тоғыз ай қозғалмай жұмыс істеп, кейбір құралдары жұмыс істеді.",
+        "en": "After about 100 m a mechanical failure left the rover stuck in place; according to LROC, as of October 2014 it had worked for nine months without moving, with several instruments still functioning."
+      },
+      "summary": {
+        "ru": "Первый китайский луноход. Доставлен посадочным аппаратом Чанъэ-3 в декабре 2013 года, проехал около 100 м и остановился из-за механической неисправности.",
+        "kk": "Алғашқы қытай луноходы. 2013 жылғы желтоқсанда Чанъэ-3 қону аппаратымен жеткізілді, шамамен 100 м жүріп, механикалық ақауға байланысты тоқтады.",
+        "en": "China's first lunar rover. Delivered by the Chang'e 3 lander in December 2013, it drove about 100 m and then stopped because of a mechanical failure."
+      },
+      "mission_summary": {
+        "ru": "Миссия Чанъэ-3 стартовала 1 декабря 2013 года и 14 декабря села в Море Дождей — это первая мягкая посадка на Луну после 1976 года. Луноход Юйту изучал грунт панорамной камерой, радаром и спектрометрами. Через полтора месяца он перестал двигаться, но продолжал работать как неподвижная станция.",
+        "kk": "Чанъэ-3 миссиясы 2013 жылғы 1 желтоқсанда ұшырылып, 14 желтоқсанда Жаңбырлар теңізіне қонды — бұл 1976 жылдан кейінгі Айға алғашқы жұмсақ қону. Юйту луноходы топырақты панорамалық камерамен, радармен және спектрометрлермен зерттеді. Бір жарым айдан кейін ол қозғалмай қалды, бірақ қозғалмайтын станция ретінде жұмыс істей берді.",
+        "en": "Chang'e 3 launched on 1 December 2013 and landed in Mare Imbrium on 14 December, the first soft landing on the Moon since 1976. The Yutu rover studied the soil with a panoramic camera, radar and spectrometers. After a month and a half it could no longer move, but it kept working as a stationary platform."
+      },
+      "achievements": [
+        { "ru": "Чанъэ-3 стал первой мягкой посадкой на Луну после советской Луны-24 в 1976 году.", "kk": "Чанъэ-3 1976 жылғы кеңестік Луна-24-тен кейін Айға алғашқы жұмсақ қону болды.", "en": "Chang'e 3 was the first soft landing on the Moon since the Soviet Luna 24 in 1976." },
+        {
+          "ru": "Сел у края кратера диаметром 450 м, в выбросах которого лежат вулканические породы с глубины в десятки метров.",
+          "kk": "Диаметрі 450 м кратердің шетіне қонды, оның шығарындыларында ондаған метр тереңдіктен шыққан жанартау жыныстары жатыр.",
+          "en": "Landed near the rim of a 450 m crater whose ejecta contain volcanic rocks from tens of metres below the surface."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+          "kind": "nssdca",
+          "fields": ["landing_date", "lat", "lon", "coords_note"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; по Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
+          "url": "https://lroc.im-ldi.com/images/938",
+          "kind": "university",
+          "fields": ["lat", "lon"]
+        },
+        {
+          "title": "LROC, NASA/GSFC/Arizona State University: The Chang'e 3 Landing Site in 3D (B. Denevi, 07.10.2014)",
+          "url": "https://lroc.im-ldi.com/images/811",
+          "kind": "university",
+          "fields": ["landing_date", "landing_site", "distance_km", "end_reason", "achievements"]
+        },
+        {
+          "title": "CNSA: China declares Chang'e-4 mission complete success (15.01.2019)",
+          "url": "https://www.cnsa.gov.cn/english/n6465719/c6805233/content.html",
+          "kind": "agency",
+          "fields": ["agency", "landing_site"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Chang'e 3 and Yutu»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["launch_date", "mass_kg", "power", "planned_lifetime", "actual_lifetime", "distance_km", "mission_summary"]
+        }
+      ],
+      "todo": [],
+      "draft_note": { "year": "2013 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_note": {
+        "ru": "Координаты посадочного аппарата Чанъэ-3 по снимкам LRO; луноход Юйту стоит рядом (44,1208° с. ш., 19,5122° з. д.).",
+        "kk": "Чанъэ-3 қону аппаратының LRO суреттері бойынша координаттары; Юйту луноходы жанында тұр (44,1208° с. е., 19,5122° б. б.).",
+        "en": "Coordinates of the Chang'e 3 lander from LRO images; the Yutu rover stands next to it (44.1208° N, 19.5122° W)."
+      },
+      "distance_note": {
+        "ru": "0,114 км — расчётный общий пробег (NASA, Beyond Earth); по следам на снимках LROC — около 100 м.",
+        "kk": "0,114 км — есептелген жалпы жол (NASA, Beyond Earth); LROC суреттеріндегі іздер бойынша — шамамен 100 м.",
+        "en": "0.114 km, the computed total traverse (NASA, Beyond Earth); about 100 m from tracks in LROC images."
+      },
+      "conflicts": [
+        {
+          "field": "landing_site",
+          "values": [
+            { "value": "Mare Imbrium (Море Дождей)", "source": "https://lroc.im-ldi.com/images/811" },
+            { "value": "Sinus Iridum (Залив Радуги) — в статье CNSA 2019 года о Чанъэ-4", "source": "https://www.cnsa.gov.cn/english/n6465719/c6805233/content.html" }
+          ],
+          "note": { "ru": "Название района посадки в источниках разное.", "kk": "Қону ауданының атауы дереккөздерде әртүрлі.", "en": "The sources name the landing area differently." },
+          "resolved": "Mare Imbrium (LROC; координаты совпадают в NSSDCA и LROC)",
+          "resolution": { "ru": "Решение команды (ноябрь 2026): взято более новое значение.", "kk": "Команда шешімі (2026 жылғы қараша): жаңарақ мән алынды.", "en": "Team decision (November 2026): the newer value was taken." }
+        },
+        {
+          "field": "distance_km",
+          "values": [
+            { "value": "0,114 км", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" },
+            { "value": "около 100 м", "source": "https://lroc.im-ldi.com/images/811" }
+          ],
+          "note": { "ru": "Расчётный пробег и оценка по следам немного различаются.", "kk": "Есептелген жол мен іздер бойынша бағалау аздап өзгеше.", "en": "The computed distance and the estimate from tracks differ slightly." },
+          "resolved": "0.114",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        }
+      ],
+      "needs_data_note": "Записи NSSDCA 2013-070A и 2013-070C не открылись (ошибка каталога): оттуда не взяты дата запуска, масса, источник энергии. Страница LROC 811 даёт дату запуска 6 декабря 2013 года; другим открытым источником она не подтверждена, поэтому не внесена.",
+      "verified": true,
+      "coords_approximate": false,
+      "launch_date_note": { "ru": "17:30 UT (по пекинскому времени — 2 декабря).", "kk": "17:30 UT (Пекин уақытымен — 2 желтоқсан).", "en": "17:30 UT (2 December Beijing time)." },
+      "power_note": { "ru": "Две солнечные панели; для обогрева — радиоизотопные нагреватели на плутонии-238.", "kk": "Екі күн панелі; жылыту үшін — плутоний-238 радиоизотоптық жылытқыштары.", "en": "Two solar panels; radioisotope heater units with plutonium-238 for warmth." },
+      "image": {
+        "src": "img/yutu-img.jpg",
+        "width": 960,
+        "height": 612,
+        "kind": "photo",
+        "caption": { "ru": "Ровер «Юйту» на поверхности Луны.", "kk": "«Юйту» роверi Ай бетінде.", "en": "The Yutu rover on the surface of the Moon." },
+        "alt": {
+          "ru": "Ровер с двумя раскрытыми солнечными панелями и флагом Китая на серой каменистой поверхности Луны; видны следы колёс.",
+          "kk": "Екі ашық күн панелі мен Қытай туы бар ровер Айдың сұр тасты бетінде; дөңгелек іздері көрінеді.",
+          "en": "A rover with two open solar panels and a Chinese flag on the grey, rocky lunar surface; wheel tracks are visible."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "yutu-2",
+      "name": { "ru": "Юйту-2", "kk": "Юйту-2", "en": "Yutu-2" },
+      "vehicle_name": "Yutu-2",
+      "mission": { "ru": "Чанъэ-4", "kk": "Чанъэ-4", "en": "Chang'e 4" },
+      "body": "moon",
+      "country": { "ru": "Китай", "kk": "Қытай", "en": "China" },
+      "agency": "CNSA",
+      "type": "rover",
+      "launch_date": "2018-12-08",
+      "landing_date": "2019-01-03",
+      "key_dates": [],
+      "lat": -45.4561,
+      "lon": 177.5885,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Кратер фон Карман, бассейн Южный полюс — Эйткен, обратная сторона Луны", "kk": "Фон Карман кратері, Оңтүстік полюс — Эйткен бассейні, Айдың арғы жағы", "en": "Von Kármán crater, South Pole–Aitken Basin, far side of the Moon" },
+      "mass_kg": 140,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": 1.0039,
+      "planned_lifetime": { "ru": "Три земных месяца.", "kk": "Үш жер айы.", "en": "Three Earth months." },
+      "actual_lifetime": {
+        "ru": "Намного дольше плана: в январе 2023 года ровер начал 51-й лунный день работы (CAS). С марта 2024 года он, по данным Planetary Society, не перемещался.",
+        "kk": "Жоспардан әлдеқайда ұзақ: 2023 жылғы қаңтарда ровер жұмыстың 51-ай күнін бастады (CAS). Planetary Society деректері бойынша 2024 жылғы наурыздан бері ол орнынан жылжымаған.",
+        "en": "Far longer than planned: in January 2023 the rover began its 51st lunar day of work (CAS). According to The Planetary Society, it has not moved since March 2024."
+      },
+      "end_reason": {
+        "ru": "Официального сообщения об окончании работы нет: посадочная платформа продолжает работу, а активен ли ровер, неясно (Planetary Society).",
+        "kk": "Жұмыстың аяқталғаны туралы ресми хабар жоқ: қону платформасы жұмысын жалғастыруда, ал ровердің белсенді екені белгісіз (Planetary Society).",
+        "en": "There is no official announcement of the end of operations: the lander continues to work, and it is unclear whether the rover is still active (The Planetary Society)."
+      },
+      "summary": {
+        "ru": "Китайский луноход миссии Чанъэ-4, первый на обратной стороне Луны. Сел 3 января 2019 года в кратере фон Карман.",
+        "kk": "Чанъэ-4 миссиясының қытай луноходы, Айдың арғы жағындағы алғашқы луноход. 2019 жылғы 3 қаңтарда фон Карман кратеріне қонды.",
+        "en": "The Chinese rover of the Chang'e 4 mission, the first on the far side of the Moon. It landed in Von Kármán crater on 3 January 2019."
+      },
+      "mission_summary": {
+        "ru": "Миссия Чанъэ-4 в январе 2019 года впервые совершила посадку на обратную сторону Луны — в кратер фон Карман внутри бассейна Южный полюс — Эйткен. Связь с Землёй идёт через спутник-ретранслятор Цюэцяо. Юйту-2 работает только от солнечных панелей и спит во время лунной ночи.",
+        "kk": "Чанъэ-4 миссиясы 2019 жылғы қаңтарда Айдың арғы жағына алғаш қонды — Оңтүстік полюс — Эйткен бассейніндегі фон Карман кратеріне. Жермен байланыс Цюэцяо ретранслятор-серігі арқылы жүреді. Юйту-2 тек күн панельдерінен қоректеніп, ай түнінде ұйықтайды.",
+        "en": "In January 2019 Chang'e 4 made the first landing on the far side of the Moon, in von Kármán crater inside the South Pole–Aitken basin. Contact with Earth goes through the Queqiao relay satellite. Yutu-2 runs only on solar panels and sleeps through the lunar night."
+      },
+      "achievements": [
+        {
+          "ru": "Первый луноход на обратной стороне Луны (Чанъэ-4 совершил первую мягкую посадку на обратной стороне).",
+          "kk": "Айдың арғы жағындағы алғашқы луноход (Чанъэ-4 Айдың арғы жағына алғашқы жұмсақ қонуды жасады).",
+          "en": "The first rover on the far side of the Moon (Chang'e 4 made the first soft landing on the far side)."
+        },
+        {
+          "ru": "Спектрометр лунохода нашёл в грунте оливин и пироксен, которые, по оценке учёных, очень вероятно пришли из лунной мантии — это гипотеза, опубликованная в журнале Nature.",
+          "kk": "Луноход спектрометрі топырақтан оливин мен пироксен тапты, ғалымдардың бағалауынша олар ай мантиясынан шыққан болуы өте ықтимал — бұл Nature журналында жарияланған болжам.",
+          "en": "The rover's spectrometer found olivine and pyroxene in the soil that scientists consider very likely to come from the lunar mantle — a hypothesis published in Nature."
+        },
+        { "ru": "Связь с Землёй идёт через спутник-ретранслятор «Цюэцяо».", "kk": "Жермен байланыс «Цюэцяо» ретранслятор-спутнигі арқылы жүреді.", "en": "Communication with Earth goes through the Queqiao relay satellite." }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+          "kind": "nssdca",
+          "fields": ["landing_date", "lat", "lon", "coords_note"]
+        },
+        {
+          "title": "CNSA: China declares Chang'e-4 mission complete success (15.01.2019)",
+          "url": "https://www.cnsa.gov.cn/english/n6465719/c6805233/content.html",
+          "kind": "agency",
+          "fields": ["agency", "landing_date", "landing_site", "achievements"]
+        },
+        {
+          "title": "CNSA: China's Chang'e-4 probe wakes up after first lunar night (01.02.2019)",
+          "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6805358/content.html",
+          "kind": "agency",
+          "fields": ["launch_date", "power", "achievements"]
+        },
+        {
+          "title": "CNSA: Chinese lunar rover's \"lucky\" find could unlock secrets of moon & earth (16.05.2019)",
+          "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6806334/content.html",
+          "kind": "agency",
+          "fields": ["achievements"]
+        },
+        {
+          "title": "The Planetary Society: Chang'e-4 and Yutu-2, China's mission to the lunar farside",
+          "url": "https://www.planetary.org/space-missions/change-4",
+          "kind": "encyclopedia",
+          "fields": ["landing_site", "actual_lifetime", "end_reason", "mission_summary"]
+        },
+        {
+          "title": "The Planetary Society: Chang'e-4 Updates: Yutu-2 Roves into Overtime (2019)",
+          "url": "https://www.planetary.org/articles/change-4-updates-day-4",
+          "kind": "encyclopedia",
+          "fields": ["mass_kg", "planned_lifetime"]
+        },
+        {
+          "title": "The State Council of the PRC: China's lunar rover travels over 1,000 meters on far side of moon (08.01.2022)",
+          "url": "https://english.www.gov.cn/news/topnews/202201/08/content_WS61d8e939c6d09c94e48a354c.html",
+          "kind": "agency",
+          "fields": ["distance_km"]
+        },
+        {
+          "title": "Chinese Academy of Sciences: China's Lunar Rover Beams Back New Images from Far Side of Moon (2023)",
+          "url": "https://english.cas.cn/newsroom/news--archives/2023/cas-in-media/202301/t20230128_1126651.shtml",
+          "kind": "university",
+          "fields": ["power", "actual_lifetime"]
+        }
+      ],
+      "todo": [],
+      "draft_note": { "year": "2019 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_note": {
+        "ru": "Координаты посадочного аппарата Чанъэ-4 по снимкам LRO. Луноход Юйту-2 продолжал ездить: в январе 2023 года он был примерно в 850 м к северо-западу, его последние координаты не определены.",
+        "kk": "Чанъэ-4 қону аппаратының LRO суреттері бойынша координаттары. Юйту-2 луноходы жүруін жалғастырды: 2023 жылғы қаңтарда ол шамамен 850 м солтүстік-батыста болды, соңғы координаттары анықталмаған.",
+        "en": "Coordinates of the Chang'e 4 lander from LRO images. The Yutu-2 rover kept driving: in January 2023 it was about 850 m to the northwest, and its latest coordinates are not determined."
+      },
+      "power_note": {
+        "ru": "Солнечная энергия: лунной ночью луноход переходит в спящий режим из-за нехватки солнечной энергии.",
+        "kk": "Күн энергиясы: ай түнінде луноход күн энергиясы жетпегендіктен ұйқы режиміне өтеді.",
+        "en": "Solar power: during the lunar night the rover goes dormant for lack of solar power."
+      },
+      "conflicts": [],
+      "needs_data_note": "Пройденный путь на открытых страницах не дан на актуальную дату; отдельной записи NSSDCA о Юйту-2 не найдено.",
+      "verified": true,
+      "coords_approximate": false,
+      "distance_note": {
+        "ru": "1003,9 м на 6 января 2022 года (Центр лунных исследований CNSA, сайт правительства КНР). Более свежего официального значения в открытых источниках не найдено.",
+        "kk": "2022 жылғы 6 қаңтарда 1003,9 м (CNSA Ай зерттеу орталығы, ҚХР үкіметінің сайты). Ашық дереккөздерде бұдан жаңа ресми мән табылмады.",
+        "en": "1,003.9 m as of 6 January 2022 (CNSA Lunar Exploration and Space Program Center, Chinese government website). No more recent official figure was found."
+      },
+      "image": {
+        "src": "img/yutu2-img.jpg",
+        "width": 350,
+        "height": 350,
+        "kind": "photo",
+        "caption": { "ru": "Ровер «Юйту-2» на поверхности Луны.", "kk": "«Юйту-2» роверi Ай бетінде.", "en": "The Yutu-2 rover on the surface of the Moon." },
+        "alt": {
+          "ru": "Ровер с солнечной панелью и мачтой камер на серой лунной поверхности; позади — следы колёс.",
+          "kk": "Күн панелі мен камера діңгегі бар ровер Айдың сұр бетінде; артында дөңгелек іздері.",
+          "en": "A rover with a solar panel and a camera mast on the grey lunar surface, with wheel tracks behind it."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "pragyan",
+      "name": { "ru": "Прагьян", "kk": "Прагьян", "en": "Pragyan" },
+      "vehicle_name": "Pragyan",
+      "mission": { "ru": "Чандраян-3", "kk": "Чандраян-3", "en": "Chandrayaan-3" },
+      "body": "moon",
+      "country": { "ru": "Индия", "kk": "Үндістан", "en": "India" },
+      "agency": "ISRO",
+      "type": "rover",
+      "launch_date": "2023-07-14",
+      "landing_date": "2023-08-23",
+      "key_dates": [],
+      "lat": -69.3741,
+      "lon": 32.32,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Южные высокие широты Луны", "kk": "Айдың оңтүстік биік ендіктері", "en": "Southern high latitudes of the Moon" },
+      "mass_kg": 26,
+      "mass_kind": "landing",
+      "power": "",
+      "distance_km": 0.101,
+      "planned_lifetime": { "ru": "Один лунный день (около 14 земных суток).", "kk": "Бір ай күні (шамамен 14 жер тәулігі).", "en": "One lunar day (about 14 Earth days)." },
+      "actual_lifetime": {
+        "ru": "С посадки 23 августа 2023 года до начала сентября: 4 сентября ISRO сообщило, что посадочный модуль и ровер переведены в спящий режим.",
+        "kk": "2023 жылғы 23 тамыздағы қонудан қыркүйектің басына дейін: 4 қыркүйекте ISRO қону модулі мен ровердің ұйқы режиміне ауыстырылғанын хабарлады.",
+        "en": "From landing on 23 August 2023 to early September: on 4 September ISRO reported that the lander and rover had been put into sleep mode."
+      },
+      "end_reason": {
+        "ru": "Перед лунной ночью ровер перевели в спящий режим; пробуждения ждали около 22 сентября 2023 года, и в этот день ISRO сообщило, что пытается установить связь. О восстановлении связи не сообщалось.",
+        "kk": "Ай түні алдында ровер ұйқы режиміне ауыстырылды; оянуын 2023 жылғы 22 қыркүйек шамасында күтті, сол күні ISRO байланыс орнатуға тырысып жатқанын хабарлады. Байланыстың қалпына келгені туралы хабар болған жоқ.",
+        "en": "Before the lunar night the rover was put into sleep mode; it was expected to wake around 22 September 2023, and on that day ISRO said it was trying to re-establish contact. No restoration of contact was reported."
+      },
+      "summary": {
+        "ru": "Индийский луноход миссии Чандраян-3 массой 26 кг. Высажен 23 августа 2023 года в южных высоких широтах Луны вместе с посадочным модулем «Викрам».",
+        "kk": "Чандраян-3 миссиясының массасы 26 кг үнді луноходы. 2023 жылғы 23 тамызда «Викрам» қону модулімен бірге Айдың оңтүстік биік ендіктеріне қонды.",
+        "en": "The 26 kg Indian rover of the Chandrayaan-3 mission. It landed with the Vikram lander in the Moon's southern high latitudes on 23 August 2023."
+      },
+      "mission_summary": {
+        "ru": "Миссия Чандраян-3 стартовала 14 июля 2023 года и 23 августа совершила мягкую посадку в южных высоких широтах Луны. Ровер Прагьян массой 26 кг проехал около 101 м, а его спектрометры APXS и LIBS измерили элементный состав грунта.",
+        "kk": "Чандраян-3 миссиясы 2023 жылғы 14 шілдеде ұшырылып, 23 тамызда Айдың оңтүстік жоғары ендіктеріне жұмсақ қонды. Массасы 26 кг Прагьян роверы шамамен 101 м жүріп, оның APXS және LIBS спектрометрлері топырақтың элементтік құрамын өлшеді.",
+        "en": "Chandrayaan-3 launched on 14 July 2023 and made a soft landing in the Moon's southern high latitudes on 23 August. The 26 kg Pragyan rover drove about 101 m, and its APXS and LIBS spectrometers measured the elemental composition of the soil."
+      },
+      "achievements": [
+        { "ru": "Проехал около 101 м вокруг места посадки.", "kk": "Қону орнының айналасында шамамен 101 м жүрді.", "en": "Drove about 101 m around the landing site." },
+        {
+          "ru": "Приборы APXS и LIBS измеряли элементный состав грунта рядом с местом посадки; данные проверены и открыты для учёных в августе 2024 года.",
+          "kk": "APXS және LIBS құралдары қону орнының жанындағы топырақтың элементтік құрамын өлшеді; деректер тексеріліп, 2024 жылғы тамызда ғалымдарға ашылды.",
+          "en": "The APXS and LIBS instruments measured the elemental composition of the soil near the landing site; the data were reviewed and released to scientists in August 2024."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+          "kind": "nssdca",
+          "fields": ["landing_date", "lat", "lon"]
+        },
+        {
+          "title": "ISRO: Chandrayaan-3 Details",
+          "url": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+          "kind": "agency",
+          "fields": ["agency", "mass_kg", "planned_lifetime", "coords_note", "achievements"]
+        },
+        {
+          "title": "ISRO: Release of Chandrayaan-3 science data to the Scientific Community (23.08.2024)",
+          "url": "https://www.isro.gov.in/ISRO_EN/Release_of_Chandrayaan-3_science_data_to_the_Scientific_Community.html",
+          "kind": "agency",
+          "fields": ["landing_date", "landing_site", "distance_km", "achievements"]
+        },
+        {
+          "title": "ISRO: Chandrayaan-3 — mission updates",
+          "url": "https://www.isro.gov.in/Chandrayaan3.html",
+          "kind": "agency",
+          "fields": ["launch_date", "actual_lifetime", "end_reason"]
+        },
+        {
+          "title": "ISRO: Release of Chandrayaan-3 science data to the Scientific Community",
+          "url": "https://www.isro.gov.in/Release_of_Chandrayaan-3_science_data_to_the_Scientific_Community.html",
+          "kind": "agency",
+          "fields": ["landing_date", "distance_km", "mission_summary"]
+        },
+        {
+          "title": "ISRO / PRL: APXS on Pragyan Rover of Chandrayaan-3",
+          "url": "https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf",
+          "kind": "agency",
+          "fields": ["distance_km"]
+        }
+      ],
+      "todo": ["power"],
+      "draft_note": { "year": "2023 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_note": {
+        "ru": "Координаты посадочного модуля «Викрам» по снимкам LRO (таблица NSSDCA). Расчётный основной район посадки по ISRO — 69,367621° ю. ш., 32,348126° в. д. (зона 4 × 2,4 км).",
+        "kk": "«Викрам» қону модулінің LRO суреттері бойынша координаттары (NSSDCA кестесі). ISRO бойынша жоспарланған негізгі қону ауданы — 69,367621° о. е., 32,348126° ш. б. (4 × 2,4 км аймақ).",
+        "en": "Coordinates of the Vikram lander from LRO images (NSSDCA table). ISRO's planned prime landing area is 69.367621° S, 32.348126° E (a 4 × 2.4 km zone)."
+      },
+      "conflicts": [
+        {
+          "field": "distance_km",
+          "values": [
+            { "value": "около 101 м", "source": "https://www.isro.gov.in/Release_of_Chandrayaan-3_science_data_to_the_Scientific_Community.html" },
+            { "value": "около 103 м", "source": "https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf" }
+          ],
+          "note": { "ru": "Два материала ISRO дают немного разный пробег.", "kk": "ISRO-ның екі материалы аздап әртүрлі жолды береді.", "en": "Two ISRO documents give slightly different distances." },
+          "resolved": "0.101",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        }
+      ],
+      "needs_data_note": "Запись NSSDCA 2023-098A не открылась (ошибка каталога). Страница ISRO даёт мощность лунохода 50 Вт, но не говорит прямо, что это солнечные батареи, поэтому поле power пустое. Тип источника энергии: ISRO указывает только мощность 50 Вт, без типа (ноябрь 2026).",
+      "verified": true,
+      "coords_approximate": false,
+      "image": {
+        "src": "img/pragian-img.jpg",
+        "width": 960,
+        "height": 640,
+        "kind": "photo",
+        "caption": {
+          "ru": "Посадочный модуль Vikram с ровером Pragyan на выдвинутом трапе. Снимок сделан на Земле, во время подготовки аппарата.",
+          "kk": "Шығарылған трапта Pragyan роверi бар Vikram қону модулі. Сурет Жерде, аппаратты дайындау кезінде түсірілген.",
+          "en": "The Vikram lander with the Pragyan rover on its extended ramp. Photographed on Earth while the spacecraft was being prepared."
+        },
+        "alt": {
+          "ru": "Посадочный модуль в золотистой теплоизоляции стоит в чистом помещении; по наклонному трапу спереди должен съехать небольшой ровер.",
+          "kk": "Алтын түсті жылу оқшаулағыштағы қону модулі таза бөлмеде тұр; алдыңғы көлбеу трап арқылы шағын ровер түсуі керек.",
+          "en": "A lander in gold thermal insulation stands in a clean room; a small rover is meant to roll down the sloping ramp at the front."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "viking-1",
+      "name": { "ru": "Viking 1", "kk": "Viking 1", "en": "Viking 1" },
+      "vehicle_name": "Viking 1 Lander",
+      "mission": { "ru": "Viking 1", "kk": "Viking 1", "en": "Viking 1" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "lander",
+      "launch_date": "1975-08-20",
+      "landing_date": "1976-07-20",
+      "key_dates": [
+        { "kind": "contact_lost", "date": "1982-11-13" }
+      ],
+      "lat": 22.27,
+      "lon": -47.95,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Равнина Хриса", "kk": "Хриса жазығы", "en": "Chryse Planitia" },
+      "mass_kg": 572,
+      "mass_kind": null,
+      "power": "rtg",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Нёс две панорамные камеры, манипулятор для забора грунта, метеорологическую штангу, биологический эксперимент, газовый хромато-масс-спектрометр и рентгенофлуоресцентный спектрометр. Все эксперименты работали штатно, кроме сейсмометра.",
+        "kk": "Екі панорамалық камера, топырақ алатын манипулятор, метеорологиялық штанга, биологиялық эксперимент, газ хромато-масс-спектрометрі және рентгендік флуоресценттік спектрометр алып жүрді. Сейсмометрден басқа барлық эксперимент қалыпты жұмыс істеді.",
+        "en": "It carried two panoramic cameras, a sampler arm, a meteorology boom, a biology experiment, a gas chromatograph mass spectrometer and an X-ray fluorescence spectrometer. All experiments worked normally except the seismometer."
+      },
+      "mission_summary": {
+        "ru": "Миссия к Марсу из орбитального и посадочного аппаратов. Посадочный аппарат отделился от орбитального и сел на Равнине Хриса.",
+        "kk": "Орбиталық және қону аппараттарынан тұратын Марсқа ұшқан миссия. Қону аппараты орбиталық аппараттан бөлініп, Хриса жазығына қонды.",
+        "en": "A mission to Mars made up of an orbiter and a lander. The lander separated from the orbiter and touched down in Chryse Planitia."
+      },
+      "achievements": [],
+      "related": ["viking-2"],
+      "site_card": "vehicle-viking1Lander",
+      "sources": [
+        { "title": "NSSDCA: Viking 1 Lander (1975-075C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C", "kind": "nssdca" },
+        { "title": "NSSDCA: Viking Mission to Mars (страница программы)", "url": "https://nssdc.gsfc.nasa.gov/planetary/viking.html", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "NSSDCA 1975-075C: «(planetocentric)».",
+      "verified": true
+    },
+    {
+      "id": "sojourner",
+      "name": { "ru": "Sojourner", "kk": "Sojourner", "en": "Sojourner" },
+      "vehicle_name": "Sojourner",
+      "mission": { "ru": "Mars Pathfinder", "kk": "Mars Pathfinder", "en": "Mars Pathfinder" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "rover",
+      "launch_date": "1996-12-04",
+      "landing_date": "1997-07-04",
+      "key_dates": [
+        { "kind": "deployed", "date": "1997-07-06" },
+        { "kind": "contact_lost", "date": "1997-09-27" }
+      ],
+      "lat": 19.33,
+      "lon": -33.55,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Район долины Ареса", "kk": "Арес аңғары ауданы", "en": "Ares Vallis region" },
+      "mass_kg": 10.5,
+      "mass_kind": null,
+      "power": "",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Шестиколёсный ровер массой 10,5 кг, которым управляли операторы с Земли. Данные ровера передавались на Землю через посадочный аппарат.",
+        "kk": "Жерден операторлар басқарған, массасы 10,5 кг алты дөңгелекті ровер. Ровердің деректері Жерге қону аппараты арқылы жіберілді.",
+        "en": "A six-wheeled rover with a mass of 10.5 kg, controlled by operators on Earth. The rover's data was relayed to Earth through the lander."
+      },
+      "mission_summary": {
+        "ru": "Миссия программы Discovery должна была показать, что посадку на Марс и исследование его поверхности можно провести с небольшими затратами. Состояла из неподвижного посадочного аппарата и ровера и села в районе долины Ареса.",
+        "kk": "Discovery бағдарламасының бұл миссиясы Марсқа қону мен оның бетін зерттеуді аз шығынмен жүргізуге болатынын көрсетуі тиіс еді. Қозғалмайтын қону аппараты мен роверден тұрды және Арес аңғары ауданына қонды.",
+        "en": "This Discovery programme mission was designed to show that landing on Mars and exploring its surface can be done at low cost. It consisted of a stationary lander and a rover and landed in the Ares Vallis region."
+      },
+      "achievements": [],
+      "related": [],
+      "site_card": "vehicle-sojourner",
+      "sources": [
+        { "title": "NSSDCA: Mars Pathfinder (1996-068A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-068A", "kind": "nssdca" },
+        { "title": "NSSDCA: Mars Pathfinder Project Information (страница проекта)", "url": "https://nssdc.gsfc.nasa.gov/planetary/mesur.html", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "power", "distance_km", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {
+        "landing_date": "Дата посадки — посадка миссии Mars Pathfinder; ровер начал работу на поверхности 6 июля 1997 года (key_dates)."
+      },
+      "coord_system": "unknown",
+      "coord_system_note": "NSSDCA 1996-068A, mesur.html и marsland.html дают 19.33 N, 33.55 W без указания системы («estimated» по снимку Viking). NASA GISS даёт 19.47° N, 326.75° E (= −33.25°).",
+      "verified": true
+    },
+    {
+      "id": "spirit",
+      "name": { "ru": "Spirit", "kk": "Spirit", "en": "Spirit" },
+      "vehicle_name": "Spirit",
+      "mission": { "ru": "Spirit (Mars Exploration Rover A)", "kk": "Spirit (Mars Exploration Rover A)", "en": "Spirit (Mars Exploration Rover A)" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "rover",
+      "launch_date": "2003-06-10",
+      "landing_date": "2004-01-04",
+      "key_dates": [
+        { "kind": "last_contact", "date": "2010-03-22" }
+      ],
+      "lat": -14.572,
+      "lon": 175.478,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Кратер Гусева", "kk": "Гусев кратері", "en": "Gusev Crater" },
+      "mass_kg": 185,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": 7.73,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Ровер массой 185 кг работал в кратере Гусева. В 2009 году застрял в песке и больше не мог двигаться. Всего проехал 7,73 км.",
+        "kk": "Массасы 185 кг ровер Гусев кратерінде жұмыс істеді. 2009 жылы құмға батып қалып, бұдан былай қозғала алмады. Барлығы 7,73 км жол жүрді.",
+        "en": "This 185 kg rover worked in Gusev Crater. In 2009 it became stuck in sand and could no longer move. In total it drove 7.73 km."
+      },
+      "mission_summary": {
+        "ru": "Миссия программы Mars Exploration Rover, которая доставила на Марс ровер Spirit. Её задачи — выяснить, существовала ли на Марсе жизнь, изучить климат и геологию планеты и подготовить будущие пилотируемые экспедиции.",
+        "kk": "Марсқа Spirit роверін жеткізген Mars Exploration Rover бағдарламасының миссиясы. Оның міндеттері — Марста тіршілік болған-болмағанын анықтау, ғаламшардың климаты мен геологиясын зерттеу және болашақ адам экспедицияларына дайындалу.",
+        "en": "A Mars Exploration Rover programme mission that delivered the Spirit rover to Mars. Its goals were to find out whether life ever arose on Mars, study the planet's climate and geology, and prepare for future human exploration."
+      },
+      "achievements": [],
+      "related": ["opportunity"],
+      "site_card": "vehicle-spirit",
+      "sources": [
+        { "title": "NSSDCA: Spirit (2003-027A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "coord_system": "unknown",
+      "coord_system_note": "NSSDCA 2003-027A даёт 14.572 S, 175.478 E без указания системы; NASA GISS — 14.57° S, 175.48° E.",
+      "verified": true
+    },
+    {
+      "id": "opportunity",
+      "name": { "ru": "Opportunity", "kk": "Opportunity", "en": "Opportunity" },
+      "vehicle_name": "Opportunity",
+      "mission": { "ru": "Opportunity (Mars Exploration Rover B)", "kk": "Opportunity (Mars Exploration Rover B)", "en": "Opportunity (Mars Exploration Rover B)" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "rover",
+      "launch_date": "2003-07-08",
+      "landing_date": "2004-01-25",
+      "key_dates": [
+        { "kind": "last_contact", "date": "2018-06-10" }
+      ],
+      "lat": -1.946,
+      "lon": -5.527,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Район Меридиана", "kk": "Меридиан ауданы", "en": "Meridiani region" },
+      "mass_kg": 185,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Ровер массой 185 кг работал в районе Меридиана. В месте посадки нашёл признаки крупнозернистого гематита — минерала, который обычно образуется в воде. Исследовал Марс более 14 лет.",
+        "kk": "Массасы 185 кг ровер Меридиан ауданында жұмыс істеді. Қонған жерінде ірі түйірлі гематиттің — әдетте суда түзілетін минералдың белгілерін тапты. Марсты 14 жылдан астам зерттеді.",
+        "en": "This 185 kg rover worked in the Meridiani region. At its landing site it found signs of coarse-grained hematite, a mineral that usually forms in water. It explored Mars for more than 14 years."
+      },
+      "mission_summary": {
+        "ru": "Миссия программы Mars Exploration Rover, которая доставила на Марс ровер Opportunity. Её задачи — выяснить, существовала ли на Марсе жизнь, изучить климат и геологию планеты и подготовить будущие пилотируемые экспедиции.",
+        "kk": "Марсқа Opportunity роверін жеткізген Mars Exploration Rover бағдарламасының миссиясы. Оның міндеттері — Марста тіршілік болған-болмағанын анықтау, ғаламшардың климаты мен геологиясын зерттеу және болашақ адам экспедицияларына дайындалу.",
+        "en": "A Mars Exploration Rover programme mission that delivered the Opportunity rover to Mars. Its goals were to find out whether life ever arose on Mars, study the planet's climate and geology, and prepare for future human exploration."
+      },
+      "achievements": [],
+      "related": ["spirit"],
+      "site_card": "vehicle-opportunity",
+      "sources": [
+        { "title": "NSSDCA: Opportunity (2003-032A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-032A", "kind": "nssdca" }
+      ],
+      "todo": ["agency", "distance_km", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "NSSDCA 2003-032A: «IAU 2000 body-centered coordinates».",
+      "verified": true
+    },
+    {
+      "id": "insight",
+      "name": { "ru": "InSight", "kk": "InSight", "en": "InSight" },
+      "vehicle_name": "InSight Lander",
+      "mission": { "ru": "InSight", "kk": "InSight", "en": "InSight" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "lander",
+      "launch_date": "2018-05-05",
+      "landing_date": "2018-11-26",
+      "key_dates": [
+        { "kind": "last_contact", "date": "2022-12-15" },
+        { "kind": "mission_end", "date": "2022-12-21" }
+      ],
+      "lat": 4.502384,
+      "lon": 135.623447,
+      "coords_kind": "landing_site",
+      "coords_source": "Golombek et al. (2020), Nature Communications, DOI 10.1038/s41467-020-14679-1. Планетоцентрические координаты, IAU 2000. Не данные NSSDCA (AGENTS.md, раздел 2.7).",
+      "landing_site": { "ru": "Равнина Элизий", "kk": "Элизий жазығы", "en": "Elysium Planitia" },
+      "mass_kg": 360,
+      "mass_kind": "landing",
+      "power": "solar",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": { "ru": "", "kk": "", "en": "" },
+      "summary": {
+        "ru": "Неподвижный посадочный аппарат массой 360 кг на равнине Элизий. Главные приборы — сейсмометр SEIS и тепловой зонд HP3, который должен был сам погрузиться в грунт.",
+        "kk": "Элизий жазығындағы массасы 360 кг қозғалмайтын қону аппараты. Негізгі аспаптары — SEIS сейсмометрі және топыраққа өздігінен енуі тиіс HP3 жылу зонды.",
+        "en": "A stationary 360 kg lander in Elysium Planitia. Its main instruments were the SEIS seismometer and the HP3 heat probe, which was designed to burrow into the soil by itself."
+      },
+      "mission_summary": {
+        "ru": "Задача этой миссии программы Discovery — изучить недра Марса, чтобы понять, как формировались и развивались планеты земной группы, а также измерить современную тектоническую активность Марса и частоту падения метеоритов.",
+        "kk": "Discovery бағдарламасының бұл миссиясының міндеті — жер тектес ғаламшарлардың қалай пайда болып, дамығанын түсіну үшін Марстың ішкі құрылысын зерттеу, сондай-ақ Марстың қазіргі тектоникалық белсенділігі мен метеориттердің құлау жиілігін өлшеу.",
+        "en": "The goal of this Discovery programme mission was to study the interior of Mars to understand how rocky planets formed and evolved, and to measure the present-day tectonic activity of Mars and the rate of meteorite impacts."
+      },
+      "achievements": [],
+      "related": [],
+      "site_card": "vehicle-insightLander",
+      "sources": [
+        { "title": "NSSDCA: InSight (2018-042A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A", "kind": "nssdca" },
+        { "title": "Golombek, M. et al. (2020). Geology of the InSight landing site on Mars. Nature Communications, 11, 1014. DOI 10.1038/s41467-020-14679-1 — координаты места посадки", "url": "https://doi.org/10.1038/s41467-020-14679-1", "kind": "article" }
+      ],
+      "todo": ["agency", "planned_lifetime", "actual_lifetime", "end_reason", "achievements"],
+      "draft_note": {},
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "Golombek et al. (2020): планетоцентрическая система IAU 2000.",
+      "verified": true
+    },
+    {
+      "id": "ingenuity",
+      "name": { "ru": "Ingenuity", "kk": "Ingenuity", "en": "Ingenuity" },
+      "vehicle_name": "Ingenuity",
+      "mission": { "ru": "Mars 2020", "kk": "Mars 2020", "en": "Mars 2020" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "",
+      "type": "helicopter",
+      "launch_date": "2020-07-30",
+      "landing_date": "2021-02-18",
+      "key_dates": [
+        { "kind": "first_flight", "date": "2021-04-19" },
+        { "kind": "last_flight", "date": "2024-01-18" }
+      ],
+      "lat": 18.4973,
+      "lon": 77.3225,
+      "coords_kind": "final_position_route_reconstruction",
+      "coords_source": "Конец 72-го полёта (18 января 2024 года, Airfield Chi) по файлу маршрута NASA Mars 2020, слой MMGIS m20_heli_waypoints.json: 18,49726866° с. ш., 77,32253449° в. д., округлено до 0,0001°. Реконструкция маршрута, а не место посадки миссии и не отдельная орбитальная съёмка (AGENTS.md, раздел 2.7).",
+      "landing_site": { "ru": "Кратер Езеро", "kk": "Езеро кратері", "en": "Jezero Crater" },
+      "mass_kg": 1.8,
+      "mass_kind": "approximate",
+      "power": "solar",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "", "kk": "", "en": "" },
+      "end_reason": {
+        "ru": "Во время полёта 18 января 2024 года повредил лопасти при посадке и больше не мог летать.",
+        "kk": "2024 жылғы 18 қаңтардағы ұшу кезінде қонғанда қалақтарын зақымдап, бұдан былай ұша алмады.",
+        "en": "During a flight on 18 January 2024 it damaged its rotor blades on landing and could no longer fly."
+      },
+      "summary": {
+        "ru": "Вертолёт массой около 1,8 кг. Первый полёт длился 39,1 секунды. За почти три года совершил 72 полёта общей продолжительностью более 2 часов. Во время полёта 18 января 2024 года повредил лопасти при посадке и больше не мог летать.",
+        "kk": "Массасы шамамен 1,8 кг тікұшақ. Алғашқы ұшуы 39,1 секундқа созылды. Үш жылға жуық уақытта жалпы ұзақтығы 2 сағаттан астам 72 ұшу жасады. 2024 жылғы 18 қаңтардағы ұшу кезінде қонғанда қалақтарын зақымдап, бұдан былай ұша алмады.",
+        "en": "A helicopter with a mass of about 1.8 kg. Its first flight lasted 39.1 seconds. Over almost three years it made 72 flights totalling more than 2 hours. During a flight on 18 January 2024 it damaged its rotor blades on landing and could no longer fly."
+      },
+      "mission_summary": {
+        "ru": "Миссия доставила в кратер Езеро ровер Perseverance и вертолёт Ingenuity. В каталоге пока представлен только Ingenuity.",
+        "kk": "Миссия Езеро кратеріне Perseverance роверін және Ingenuity тікұшағын жеткізді. Каталогта әзірге тек Ingenuity берілген.",
+        "en": "The mission delivered the Perseverance rover and the Ingenuity helicopter to Jezero Crater. For now, only Ingenuity is included in the catalogue."
+      },
+      "achievements": [],
+      "related": ["perseverance"],
+      "site_card": "vehicle-ingenuity",
+      "sources": [
+        { "title": "NSSDCA: Mars 2020 (2020-052A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A", "kind": "nssdca" },
+        { "title": "NASA Mars 2020, файл маршрута Ingenuity (MMGIS m20_heli_waypoints.json) — координаты конца 72-го полёта", "url": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/m20_heli_waypoints.json", "kind": "nasa_coords" },
+        { "title": "NASA Science: журнал полётов Ingenuity (PDF) — площадка и дата 72-го полёта", "url": "https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf", "kind": "nasa_coords" },
+        { "title": "NASA Science: Perseverance Spots Ingenuity at Its Final Airfield", "url": "https://science.nasa.gov/resource/perseverance-spots-ingenuity-at-its-final-airfield/", "kind": "nasa_coords" }
+      ],
+      "todo": ["agency", "distance_km", "planned_lifetime", "actual_lifetime", "achievements"],
+      "draft_note": {
+        "landing_date": "Дата посадки — посадка миссии Mars 2020 (вместе с Perseverance)."
+      },
+      "coord_system": "unknown",
+      "coord_system_note": "В файле маршрута m20_heli_waypoints.json система координат не указана (нет поля crs).",
+      "verified": true
+    },
+    {
+      "id": "mars-3",
+      "name": { "ru": "Марс-3", "kk": "Марс-3", "en": "Mars 3" },
+      "vehicle_name": "Mars 3 lander",
+      "mission": { "ru": "Марс-3", "kk": "Марс-3", "en": "Mars 3" },
+      "body": "mars",
+      "country": { "ru": "СССР", "kk": "КСРО", "en": "USSR" },
+      "agency": "ГСМЗ им. Лавочкина",
+      "type": "lander",
+      "launch_date": "1971-05-28",
+      "landing_date": "1971-12-02",
+      "key_dates": [],
+      "lat": -45.0,
+      "lon": -158.0,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Кратер Птолемей, Земля Сирен", "kk": "Птолемей кратері, Сирена жері", "en": "Ptolemaeus crater, Terra Sirenum" },
+      "mass_kg": 355,
+      "mass_kind": "landing",
+      "power": "",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": { "ru": "Около 20 секунд передачи сразу после посадки (по другим данным — 14,5 с).", "kk": "Қонғаннан кейін бірден шамамен 20 секунд хабар беру (басқа деректер бойынша — 14,5 с).", "en": "About 20 seconds of transmission right after landing (14.5 s according to other data)." },
+      "end_reason": {
+        "ru": "Аппарат мягко сел и начал передавать тестовое изображение, но примерно через 20 секунд замолчал. Возможные причины — повреждение при спуске во время глобальной пылевой бури или коронный разряд из-за бури; точная причина не установлена.",
+        "kk": "Аппарат жұмсақ қонып, сынақ суретін жібере бастады, бірақ шамамен 20 секундтан кейін үнсіз қалды. Ықтимал себептер — жаһандық шаң дауылы кезінде түсу кезіндегі зақым немесе дауылдан болған тәж разряды; нақты себебі анықталмаған.",
+        "en": "The lander made a soft landing and began sending a test image, but fell silent after about 20 seconds. Possible causes are damage during descent in a global dust storm or a corona discharge caused by the storm; the exact cause is not established."
+      },
+      "summary": {
+        "ru": "Советский посадочный аппарат. 2 декабря 1971 года первым мягко сел на Марс, но проработал на поверхности лишь около 20 секунд.",
+        "kk": "Кеңес қону аппараты. 1971 жылғы 2 желтоқсанда Марсқа алғаш жұмсақ қонды, бірақ бетінде тек шамамен 20 секунд жұмыс істеді.",
+        "en": "A Soviet lander. On 2 December 1971 it made the first soft landing on Mars but worked on the surface for only about 20 seconds."
+      },
+      "mission_summary": {
+        "ru": "Станция Марс-3 стартовала 28 мая 1971 года. 2 декабря 1971 года её спускаемый аппарат первым совершил мягкую посадку на Марс и начал передавать снимок, но вскоре замолчал. Орбитальный аппарат во время глобальной пылевой бури изучал поверхность и атмосферу до июля 1972 года.",
+        "kk": "Марс-3 станциясы 1971 жылғы 28 мамырда ұшырылды. 1971 жылғы 2 желтоқсанда оның түсетін аппараты Марсқа алғаш жұмсақ қонып, сурет жібере бастады, бірақ көп ұзамай үнсіз қалды. Орбиталық аппарат жаһандық шаң дауылы кезінде бет пен атмосфераны 1972 жылғы шілдеге дейін зерттеді.",
+        "en": "Mars 3 launched on 28 May 1971. On 2 December 1971 its lander made the first soft landing on Mars and began sending an image, but soon fell silent. The orbiter studied the surface and atmosphere during a global dust storm until July 1972."
+      },
+      "achievements": [
+        {
+          "ru": "Первая посадка на Марс с какой-то долей успеха: аппарат сел мягко и успел начать передачу.",
+          "kk": "Марсқа ішінара сәтті алғашқы қону: аппарат жұмсақ қонып, хабар жіберуді бастап үлгерді.",
+          "en": "The first Mars landing with any degree of success: the lander touched down softly and started transmitting."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
+          "kind": "nasa",
+          "fields": ["landing_date", "lat", "lon", "landing_site", "end_reason", "achievements"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
+          "kind": "nasa",
+          "fields": ["coord_system"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 3»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["agency", "launch_date", "landing_date", "actual_lifetime", "mission_summary"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 2» (о спускаемых аппаратах 1971 года)",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["mass_kg"]
+        }
+      ],
+      "todo": ["power", "planned_lifetime"],
+      "draft_note": { "year": "1971 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_approximate": true,
+      "coords_note": {
+        "ru": "Координаты приблизительные: единственный источник — NASA GISS Mars24, где сказано «около 202° в. д., 45° ю. ш.» без оценки точности.",
+        "kk": "Координаттар шамамен: жалғыз дереккөз — NASA GISS Mars24, онда дәлдігін бағаламай «шамамен 202° ш. б., 45° о. е.» делінген.",
+        "en": "The coordinates are approximate: the only source is NASA GISS Mars24, which gives \"about 202° E, 45° S\" without an accuracy estimate."
+      },
+      "conflicts": [
+        {
+          "field": "actual_lifetime",
+          "values": [
+            { "value": "около 20 с", "source": "https://www.giss.nasa.gov/tools/mars24/help/landers.html" },
+            { "value": "14,5 с (или 20 с по некоторым источникам)", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+          ],
+          "note": { "ru": "Длительность передачи в источниках разная.", "kk": "Хабар беру ұзақтығы дереккөздерде әртүрлі.", "en": "Sources give different transmission times." },
+          "resolved": "около 20 с",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        }
+      ],
+      "needs_data_note": "Запись NSSDCA 1971-049F не открылась (ошибка каталога); страница NASA с изображением HiRISE 2013 года (pia16920) — 404. Источник энергии и плановый срок работы не найдены; каталог NSSDCA 1971-049 выдаёт ошибку. Масса 355 кг — капсула на поверхности, общая для спускаемых аппаратов 1971 года (NASA, Beyond Earth, запись «Mars 2»; весь спускаемый аппарат с тормозным экраном — около 1000 кг).",
+      "verified": true,
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
+      "image": {
+        "src": "img/mars3-img.jpg",
+        "width": 500,
+        "height": 333,
+        "kind": "exhibit",
+        "caption": {
+          "ru": "Станция типа «Марс-3» в музейной экспозиции — это макет или копия, а не снимок в космосе.",
+          "kk": "«Марс-3» типті станция мұражай экспозициясында — бұл ғарышта түсірілген сурет емес, макет немесе көшірме.",
+          "en": "A Mars 3-type station on display in a museum. It is a model or replica, not a picture taken in space."
+        },
+        "alt": {
+          "ru": "Большой аппарат с круглой параболической антенной и двумя прямоугольными солнечными панелями на подиуме в музейном зале.",
+          "kk": "Дөңгелек параболалық антеннасы және екі тікбұрышты күн панелі бар үлкен аппарат мұражай залындағы подиумда.",
+          "en": "A large spacecraft with a round dish antenna and two rectangular solar panels on a platform in a museum hall."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "viking-2",
+      "name": { "ru": "Viking 2", "kk": "Viking 2", "en": "Viking 2" },
+      "vehicle_name": "Viking 2 Lander",
+      "mission": { "ru": "Viking 2", "kk": "Viking 2", "en": "Viking 2" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "NASA",
+      "type": "lander",
+      "launch_date": "1975-09-09",
+      "landing_date": "1976-09-03",
+      "key_dates": [
+        { "kind": "shutdown", "date": "1980-04-11" }
+      ],
+      "lat": 47.64,
+      "lon": 134.29,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Равнина Утопия, около 200 км западнее кратера Ми", "kk": "Утопия жазығы, Ми кратерінен шамамен 200 км батысқа қарай", "en": "Utopia Planitia, about 200 km west of Mie crater" },
+      "mass_kg": 572,
+      "mass_kind": null,
+      "power": "rtg",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "", "kk": "", "en": "" },
+      "actual_lifetime": {
+        "ru": "1281 марсианские сутки (по NSSDCA; NASA GISS пишет «до 1280-го сола» — разница в одни сутки, вероятно, из-за счёта солов).",
+        "kk": "1281 Марс тәулігі (NSSDCA бойынша; NASA GISS «1280-солға дейін» дейді — бір тәулік айырма солдарды санауға байланысты болуы мүмкін).",
+        "en": "1,281 Mars days (per NSSDCA; NASA GISS says \"until sol 1280\" — a one-sol difference, probably from how sols are counted)."
+      },
+      "end_reason": { "ru": "Выключен 11 апреля 1980 года, когда отказали аккумуляторы.", "kk": "1980 жылғы 11 сәуірде аккумуляторлар істен шыққанда өшірілді.", "en": "Turned off on 11 April 1980 when its batteries failed." },
+      "summary": {
+        "ru": "Посадочный аппарат NASA. Сел 3 сентября 1976 года на равнине Утопия, одной ногой на камень, с наклоном 8,2°, и проработал до апреля 1980 года.",
+        "kk": "NASA қону аппараты. 1976 жылғы 3 қыркүйекте Утопия жазығына бір аяғымен тасқа, 8,2° еңкейіп қонды және 1980 жылғы сәуірге дейін жұмыс істеді.",
+        "en": "A NASA lander. It landed in Utopia Planitia on 3 September 1976 with one leg on a rock, tilted by 8.2°, and worked until April 1980."
+      },
+      "mission_summary": {
+        "ru": "Viking 2 стартовал 9 сентября 1975 года, 7 августа 1976 года вышел на орбиту Марса, а 3 сентября его посадочный аппарат сел на Равнине Утопия. Биологические опыты, как и у Viking 1, не дали однозначного ответа о жизни. Посадочный аппарат передавал данные до 12 апреля 1980 года.",
+        "kk": "Viking 2 1975 жылғы 9 қыркүйекте ұшырылып, 1976 жылғы 7 тамызда Марс орбитасына шықты, ал 3 қыркүйекте оның қону аппараты Утопия жазығына қонды. Биологиялық тәжірибелер Viking 1-дегідей тіршілік туралы бір мәнді жауап бермеді. Қону аппараты деректерді 1980 жылғы 12 сәуірге дейін жіберді.",
+        "en": "Viking 2 launched on 9 September 1975, entered Mars orbit on 7 August 1976, and on 3 September its lander touched down in Utopia Planitia. As with Viking 1, the biology experiments gave no clear answer about life. The lander sent data until 12 April 1980."
+      },
+      "achievements": [
+        { "ru": "Вместе с Viking 1 передал более 1400 снимков мест посадки.", "kk": "Viking 1-мен бірге қону орындарының 1400-ден астам суретін жіберді.", "en": "Together with Viking 1 it returned over 1,400 images of the landing sites." },
+        {
+          "ru": "Анализ показал, что грунт в обоих местах посадки лучше всего описывается как богатая железом глина.",
+          "kk": "Талдау қону орындарының екеуіндегі топырақты темірге бай саз деп сипаттауға болатынын көрсетті.",
+          "en": "Analysis showed that the soil at both landing sites is best described as iron-rich clay."
+        },
+        { "ru": "Биологический эксперимент не дал однозначных свидетельств жизни.", "kk": "Биологиялық эксперимент тіршіліктің бір мәнді дәлелін бермеді.", "en": "The biology experiment produced no definitive evidence of life." }
+      ],
+      "related": ["viking-1"],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Viking 2 Lander (1975-083C)",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083C",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "landing_site", "agency", "power", "key_dates", "end_reason", "summary", "actual_lifetime", "mass_kg"]
+        },
+        {
+          "title": "NSSDCA: Viking Mission to Mars (обновлено 12.04.2018)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/viking.html",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "achievements", "coord_system"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
+          "kind": "nasa",
+          "fields": ["landing_date", "lat", "lon"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Viking 2»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["launch_date", "actual_lifetime", "mission_summary"]
+        }
+      ],
+      "todo": ["planned_lifetime"],
+      "draft_note": { "year": "1976 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_approximate": false,
+      "power_note": {
+        "ru": "Два радиоизотопных термоэлектрических генератора на плутонии-238 и никель-кадмиевые аккумуляторы для пиковых нагрузок.",
+        "kk": "Плутоний-238-дегі екі радиоизотоптық термоэлектрлік генератор және ең жоғары жүктемелерге арналған никель-кадмий аккумуляторлары.",
+        "en": "Two plutonium-238 radioisotope thermoelectric generators and nickel-cadmium batteries for peak loads."
+      },
+      "conflicts": [
+        {
+          "field": "lat, lon",
+          "values": [
+            { "value": "47.6673° N, 134.2809° E", "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083C" },
+            { "value": "47.64° N, 134.29° E (планетоцентрические)", "source": "https://nssdc.gsfc.nasa.gov/planetary/viking.html" },
+            { "value": "48.27° N, 134.28° E", "source": "https://www.giss.nasa.gov/tools/mars24/help/landers.html" }
+          ],
+          "note": {
+            "ru": "Две страницы NSSDCA отличаются округлением; у NASA GISS широта больше на 0,6°, система координат на странице не указана.",
+            "kk": "NSSDCA-ның екі беті дөңгелектеуімен ерекшеленеді; NASA GISS-те ендік 0,6°-қа көп, координаттар жүйесі бетте көрсетілмеген.",
+            "en": "The two NSSDCA pages differ by rounding; NASA GISS gives a latitude 0.6° higher and does not state the coordinate system."
+          },
+          "resolved": "47.64° N, 134.29° E (NSSDCA, Viking Mission to Mars, planetocentric)",
+          "resolution": {
+            "ru": "Решение команды: взято значение NSSDCA, где система прямо названа планетоцентрической. Запись NSSDCA 1975-083C (47,6673° / 134,2809°) систему не называет и отличается лишь округлением. Значение NASA GISS (48,27°) больше на 0,6°: GISS берёт координаты Viking из работы Kuchynka et al. и систему на странице не называет, поэтому разницу нельзя объяснить только системой координат.",
+            "kk": "Команда шешімі: жүйесі планетоцентрлік деп тікелей аталған NSSDCA мәні алынды. NSSDCA 1975-083C жазбасы (47,6673° / 134,2809°) жүйені атамайды және тек дөңгелектеуімен ерекшеленеді. NASA GISS мәні (48,27°) 0,6°-қа көп: GISS Viking координаттарын Kuchynka et al. жұмысынан алады және бетте жүйені атамайды, сондықтан айырманы тек координаттар жүйесімен түсіндіруге болмайды.",
+            "en": "Team decision: the NSSDCA value with the system explicitly named planetocentric was taken. NSSDCA record 1975-083C (47.6673° / 134.2809°) does not name the system and differs only by rounding. The NASA GISS value (48.27°) is 0.6° higher: GISS takes Viking coordinates from Kuchynka et al. and does not name the system, so the difference cannot be explained by the coordinate system alone."
+          }
+        },
+        {
+          "field": "actual_lifetime",
+          "values": [
+            { "value": "1281 марсианских суток", "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083C" },
+            { "value": "активен до 1280-го сола миссии", "source": "https://www.giss.nasa.gov/tools/mars24/help/landers.html" }
+          ],
+          "note": {
+            "ru": "Разница в одни сутки — вероятно, из-за счёта солов с нуля или с единицы; источники этого не поясняют.",
+            "kk": "Бір тәулік айырма — солдарды нөлден не біреуден санауға байланысты болуы мүмкін; дереккөздер мұны түсіндірмейді.",
+            "en": "A one-sol difference, probably from counting sols from zero or from one; the sources do not explain it."
+          },
+          "resolved": "1281 марсианские сутки (NSSDCA)",
+          "resolution": { "ru": "Решение команды (ноябрь 2026).", "kk": "Команда шешімі (2026 жылғы қараша).", "en": "Team decision (November 2026)." }
+        }
+      ],
+      "needs_data_note": "Масса в записи NSSDCA дана по-разному: 572 кг (Facts in Brief) и «около 600 кг» после посадки (описание) — поле не заполнено. Плановый срок работы посадочного аппарата в открытых источниках не найден.",
+      "verified": true,
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "NSSDCA, Viking Mission to Mars: «47.64° N, 134.29° E, planetocentric».",
+      "image": {
+        "src": "img/viking2-img.jpg",
+        "width": 960,
+        "height": 754,
+        "kind": "photo",
+        "caption": {
+          "ru": "Космический аппарат программы Viking (снимок сделан на Земле): орбитальный модуль, сверху — защитная оболочка, внутри которой находится посадочный аппарат.",
+          "kk": "Viking бағдарламасының ғарыш аппараты (сурет Жерде түсірілген): орбиталық модуль, үстінде — ішінде қону аппараты бар қорғаныш қабық.",
+          "en": "A Viking spacecraft, photographed on Earth: the orbiter, with the protective shell holding the lander on top."
+        },
+        "alt": {
+          "ru": "Аппарат с солнечными панелями, тарелкой антенны и белым куполом сверху на чёрном фоне.",
+          "kk": "Қара фондағы күн панельдері, антенна табағы және үстінде ақ күмбезі бар аппарат.",
+          "en": "A spacecraft with solar panels, a dish antenna and a white dome on top against a black background."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "phoenix",
+      "name": { "ru": "Phoenix", "kk": "Phoenix", "en": "Phoenix" },
+      "vehicle_name": "Phoenix",
+      "mission": { "ru": "Phoenix", "kk": "Phoenix", "en": "Phoenix" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "NASA",
+      "type": "lander",
+      "launch_date": "2007-08-04",
+      "landing_date": "2008-05-25",
+      "key_dates": [
+        { "kind": "last_contact", "date": "2008-11-02" }
+      ],
+      "lat": 68.22,
+      "lon": -125.75,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Северная полярная область, Северная равнина (Vastitas Borealis)", "kk": "Солтүстік полярлық аймақ, Солтүстік жазық (Vastitas Borealis)", "en": "North polar region, Vastitas Borealis" },
+      "mass_kg": 350,
+      "mass_kind": "landing",
+      "power": "solar",
+      "distance_km": null,
+      "planned_lifetime": { "ru": "Не менее 90 солов (марсианских суток).", "kk": "Кемінде 90 сол (Марс тәулігі).", "en": "At least 90 sols (Mars days)." },
+      "actual_lifetime": {
+        "ru": "С посадки 25 мая 2008 года до последнего сигнала 2 ноября 2008 года. Основную программу (90 солов) аппарат выполнил к концу августа, миссию продлили до 30 сентября.",
+        "kk": "2008 жылғы 25 мамырдағы қонудан 2008 жылғы 2 қарашадағы соңғы сигналға дейін. Негізгі бағдарламаны (90 сол) аппарат тамыздың соңына қарай орындап, миссия 30 қыркүйекке дейін ұзартылды.",
+        "en": "From landing on 25 May 2008 to the last signal on 2 November 2008. It completed its 90-sol primary mission by the end of August, and the mission was extended to 30 September."
+      },
+      "end_reason": {
+        "ru": "С концом лета солнечной энергии стало не хватать; последний сигнал получен 2 ноября 2008 года. Снимки с орбиты позже позволяют предположить, что зимой лёд обломал солнечные панели.",
+        "kk": "Жаз біткенде күн энергиясы жетпей қалды; соңғы сигнал 2008 жылғы 2 қарашада алынды. Кейінгі орбиталық суреттер қыста мұз күн панельдерін сындырғанын болжауға мүмкіндік береді.",
+        "en": "As summer ended there was too little solar energy; the last signal was received on 2 November 2008. Later orbital images suggest that ice broke off the solar panels during winter."
+      },
+      "summary": {
+        "ru": "Неподвижный посадочный аппарат NASA в северной полярной области Марса. Изучал климат, грунт и подповерхностный лёд с мая по ноябрь 2008 года.",
+        "kk": "NASA-ның Марстың солтүстік полярлық аймағындағы қозғалмайтын қону аппараты. 2008 жылғы мамырдан қарашаға дейін климатты, топырақты және жер асты мұзын зерттеді.",
+        "en": "A stationary NASA lander in the north polar region of Mars. It studied the climate, soil and subsurface ice from May to November 2008."
+      },
+      "mission_summary": {
+        "ru": "Phoenix стартовал 4 августа 2007 года и 25 мая 2008 года сел в полярной области Марса. Он раскопал грунт роботизированной рукой, и 31 июля 2008 года NASA объявило, что прибор TEGA подтвердил воду в образце. Аппарат также нашёл в грунте перхлораты.",
+        "kk": "Phoenix 2007 жылғы 4 тамызда ұшырылып, 2008 жылғы 25 мамырда Марстың полярлық аймағына қонды. Ол роботты қолмен топырақты қазып, 2008 жылғы 31 шілдеде NASA TEGA құралы үлгідегі суды растағанын жариялады. Аппарат топырақтан перхлораттар да тапты.",
+        "en": "Phoenix launched on 4 August 2007 and landed in the polar region of Mars on 25 May 2008. It dug into the soil with its robotic arm, and on 31 July 2008 NASA announced that the TEGA instrument had confirmed water in a sample. It also found perchlorates in the soil."
+      },
+      "achievements": [
+        {
+          "ru": "Впервые «потрогал и попробовал» марсианскую воду: прибор TEGA нашёл воду в образце грунта и подтвердил водяной лёд под поверхностью, который в 2002 году заметили с орбиты.",
+          "kk": "Марс суын алғаш «ұстап, татып көрді»: TEGA құралы топырақ үлгісінен су тауып, 2002 жылы орбитадан байқалған жер астындағы су мұзын растады.",
+          "en": "The first to \"touch and taste\" Martian water: the TEGA instrument found water in a soil sample and confirmed the near-surface water ice seen from orbit in 2002."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Phoenix Mars Lander (2007-034A)",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-034A",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "lat", "lon", "landing_site", "agency", "power", "planned_lifetime", "key_dates", "end_reason"]
+        },
+        {
+          "title": "NASA (архив NSSDCA): NASA Spacecraft Confirms Martian Water, Mission Extended (31.07.2008)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/text/phoenix_pr_20080731.txt",
+          "kind": "nasa",
+          "fields": ["achievements"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
+          "kind": "nasa",
+          "fields": ["landing_date", "lat", "lon", "landing_site", "key_dates", "end_reason"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
+          "kind": "nasa",
+          "fields": ["coord_system"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Phoenix»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["launch_date", "mass_kg", "planned_lifetime", "actual_lifetime", "end_reason", "mission_summary"]
+        }
+      ],
+      "todo": [],
+      "draft_note": { "year": "2008 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_approximate": false,
+      "conflicts": [
+        {
+          "field": "lat, lon",
+          "values": [
+            { "value": "68.15° N, 125.9° W (= −125.9°), «номинально»", "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-034A" },
+            { "value": "68.22° N, 234.25° E (= −125.75°)", "source": "https://www.giss.nasa.gov/tools/mars24/help/landers.html" }
+          ],
+          "note": {
+            "ru": "NSSDCA называет точку «номинальной»; NASA GISS даёт координаты места посадки, предоставленные участником миссии.",
+            "kk": "NSSDCA нүктені «номиналды» деп атайды; NASA GISS миссия қатысушысы берген қону орнының координаттарын береді.",
+            "en": "NSSDCA calls its point \"nominal\"; NASA GISS gives landing-site coordinates provided by a mission team member."
+          },
+          "resolved": "68.22° N, 234.25° E = −125.75° (NASA GISS)",
+          "resolution": {
+            "ru": "Решение команды: взято фактическое место посадки по NASA GISS; у NSSDCA точка названа «номинальной». Система GISS — по руководству Mars24 (косвенно).",
+            "kk": "Команда шешімі: NASA GISS бойынша нақты қону орны алынды; NSSDCA-да нүкте «номиналды» деп аталған. GISS жүйесі — Mars24 нұсқаулығы бойынша (жанама).",
+            "en": "Team decision: the actual landing site from NASA GISS was taken; NSSDCA calls its point \"nominal\". The GISS system follows the Mars24 guide (indirectly)."
+          }
+        }
+      ],
+      "verified": true,
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "Система на странице посадочных аппаратов NASA GISS не названа; руководство Mars24 указывает, что программа работает с планетоцентрическими координатами с восточной долготой. Это косвенное указание.",
+      "image": {
+        "src": "img/phoenix-img.jpg",
+        "width": 960,
+        "height": 768,
+        "kind": "illustration",
+        "caption": { "ru": "Художественная иллюстрация: Phoenix на поверхности Марса. Это рисунок, а не фотография.", "kk": "Көркем иллюстрация: Phoenix Марс бетінде. Бұл фотосурет емес, сурет.", "en": "Artist's illustration: Phoenix on the surface of Mars. This is a drawing, not a photograph." },
+        "alt": {
+          "ru": "Рисунок: посадочный аппарат на трёх опорах с двумя круглыми солнечными панелями и манипулятором на рыжей равнине.",
+          "kk": "Сурет: үш тірекке тұрған, екі дөңгелек күн панелі мен манипуляторы бар қону аппараты қызғылт жазықта.",
+          "en": "Drawing: a three-legged lander with two round solar panels and a robotic arm on a reddish plain."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "curiosity",
+      "name": { "ru": "Curiosity", "kk": "Curiosity", "en": "Curiosity" },
+      "vehicle_name": "Curiosity",
+      "mission": { "ru": "Mars Science Laboratory", "kk": "Mars Science Laboratory", "en": "Mars Science Laboratory" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "NASA",
+      "type": "rover",
+      "launch_date": "2011-11-26",
+      "landing_date": "2012-08-06",
+      "key_dates": [],
+      "lat": -4.59,
+      "lon": 137.44,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Кратер Гейл", "kk": "Гейл кратері", "en": "Gale crater" },
+      "mass_kg": 899,
+      "mass_kind": null,
+      "power": "rtg",
+      "distance_km": 38.07,
+      "planned_lifetime": { "ru": "Не менее одного марсианского года (687 земных суток).", "kk": "Кемінде бір Марс жылы (687 жер тәулігі).", "en": "At least one Martian year (687 Earth days)." },
+      "actual_lifetime": {
+        "ru": "Работает с посадки в кратере Гейл в августе 2012 года; на октябрь 2026 года продолжает работу.",
+        "kk": "2012 жылғы тамызда Гейл кратеріне қонғаннан бері жұмыс істеуде; 2026 жылғы қазанда жұмысын жалғастыруда.",
+        "en": "Working since landing in Gale crater in August 2012; still active as of October 2026."
+      },
+      "end_reason": { "ru": "Миссия продолжается.", "kk": "Миссия жалғасуда.", "en": "The mission is ongoing." },
+      "summary": {
+        "ru": "Ровер NASA с радиоизотопным генератором. Сел 6 августа 2012 года в кратере Гейл и ищет следы условий, пригодных для жизни.",
+        "kk": "Радиоизотоптық генераторы бар NASA роверы. 2012 жылғы 6 тамызда Гейл кратеріне қонып, тіршілікке қолайлы жағдайлардың іздерін іздейді.",
+        "en": "A NASA rover powered by a radioisotope generator. It landed in Gale crater on 6 August 2012 and looks for signs of conditions suitable for life."
+      },
+      "mission_summary": {
+        "ru": "Mars Science Laboratory стартовала 26 ноября 2011 года и в августе 2012 года доставила ровер Curiosity массой 899 кг в кратер Гейл с помощью «небесного крана». Ровер ищет ответ, были ли на Марсе условия для жизни микробов, и поднимается на гору Шарп. Работает на радиоизотопном генераторе.",
+        "kk": "Mars Science Laboratory 2011 жылғы 26 қарашада ұшырылып, 2012 жылғы тамызда массасы 899 кг Curiosity роверін «аспан кранының» көмегімен Гейл кратеріне жеткізді. Ровер Марста микробтар тіршілігіне жағдай болған-болмағанын анықтап, Шарп тауына көтерілуде. Радиоизотоптық генератормен жұмыс істейді.",
+        "en": "Mars Science Laboratory launched on 26 November 2011 and in August 2012 used a \"sky crane\" to deliver the 899 kg Curiosity rover to Gale crater. The rover is investigating whether Mars once had conditions for microbial life and is climbing Mount Sharp. It runs on a radioisotope power system."
+      },
+      "achievements": [
+        {
+          "ru": "В 2013 году анализ образца, просверленного в районе Йеллоунайф-Бей, показал, что древний Марс мог поддерживать жизнь микробов: найдены сера, азот, водород, кислород, фосфор и углерод, а сама порода — аргиллит со дна древнего ручья или озера. Это условия для жизни, а не находка самой жизни.",
+          "kk": "2013 жылы Йеллоунайф-Бей ауданында бұрғыланған үлгіні талдау ежелгі Марста микробтар тіршілігі болуы мүмкін екенін көрсетті: күкірт, азот, сутек, оттек, фосфор және көміртек табылды, ал жыныстың өзі — ежелгі бұлақ не көл түбінің аргиллиті. Бұл тіршіліктің өзі емес, оған қолайлы жағдай.",
+          "en": "In 2013 analysis of a sample drilled at Yellowknife Bay showed that ancient Mars could have supported microbial life: sulfur, nitrogen, hydrogen, oxygen, phosphorus and carbon were found, and the rock is mudstone from an ancient stream or lake bed. These are conditions for life, not a discovery of life itself."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Mars Science Laboratory (MSL) (2011-070A)",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-070A",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "landing_site", "agency", "power", "planned_lifetime", "mission"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
+          "kind": "nasa",
+          "fields": ["landing_date", "lat", "lon", "coords_note", "distance_note"]
+        },
+        {
+          "title": "NASA JPL: NASA Rover Finds Conditions Once Suited for Ancient Life on Mars (12.03.2013)",
+          "url": "https://www.jpl.nasa.gov/news/nasa-rover-finds-conditions-once-suited-for-ancient-life-on-mars/",
+          "kind": "nasa",
+          "fields": ["achievements"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
+          "kind": "nasa",
+          "fields": ["coord_system"]
+        },
+        {
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars Science Laboratory»",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
+          "kind": "nasa",
+          "fields": ["launch_date", "mass_kg", "power", "planned_lifetime", "mission_summary"]
+        },
+        {
+          "title": "NASA JPL: NASA's Perseverance Sets Off-World Record for Total Distance Driven (2026)",
+          "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-sets-off-world-record-for-total-distance-driven/",
+          "kind": "nasa",
+          "fields": ["distance_km", "actual_lifetime", "end_reason"]
+        }
+      ],
+      "todo": [],
+      "draft_note": { "year": "2012 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_approximate": false,
+      "coords_note": {
+        "ru": "Место посадки «Брэдбери» (Bradbury Landing). Дата посадки — по всемирному времени (UTC); в США было ещё 5 августа.",
+        "kk": "«Брэдбери» қону орны (Bradbury Landing). Қону күні — бүкіләлемдік уақыт (UTC) бойынша; АҚШ-та әлі 5 тамыз болатын.",
+        "en": "Bradbury Landing. The landing date is in UTC; in the US it was still 5 August."
+      },
+      "distance_note": {
+        "ru": "Более 38,07 км на 11 октября 2026 года (NASA JPL); ровер продолжает работу, пробег растёт.",
+        "kk": "2026 жылғы 11 қазанда 38,07 км-ден астам (NASA JPL); ровер жұмысын жалғастыруда, жол ұзаруда.",
+        "en": "More than 38.07 km as of 11 October 2026 (NASA JPL); the rover is still working and the distance keeps growing."
+      },
+      "conflicts": [
+        {
+          "field": "mass_kg",
+          "values": [
+            { "value": "899 кг", "source": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" },
+            { "value": "более 750 кг", "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-070A" }
+          ],
+          "note": { "ru": "NSSDCA даёт нижнюю оценку, книга NASA 2018 года — точное значение.", "kk": "NSSDCA төменгі бағаны, NASA-ның 2018 жылғы кітабы нақты мәнді береді.", "en": "NSSDCA gives a lower bound; the 2018 NASA book gives the exact value." },
+          "resolved": "899",
+          "resolution": { "ru": "Выбрано значение более официального и свежего источника (AGENTS.md, раздел 2.3).", "kk": "Ресмилеу әрі жаңарақ дереккөздің мәні алынды (AGENTS.md, 2.3-бөлім).", "en": "The value from the more official and more recent source was chosen (AGENTS.md, section 2.3)." }
+        }
+      ],
+      "verified": true,
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
+      "image": {
+        "src": "img/curiosity-img.jpg",
+        "width": 960,
+        "height": 960,
+        "kind": "photo",
+        "caption": { "ru": "Автопортрет ровера Curiosity на поверхности Марса.", "kk": "Curiosity роверінің Марс бетіндегі автопортреті.", "en": "A self-portrait of the Curiosity rover on the surface of Mars." },
+        "alt": {
+          "ru": "Шестиколёсный ровер с мачтой камер на рыжем песке; вдали — гора, на песке — следы колёс.",
+          "kk": "Камера діңгегі бар алты дөңгелекті ровер қызғылт құмда; алыста — тау, құмда — дөңгелек іздері.",
+          "en": "A six-wheeled rover with a camera mast on reddish sand, with a mountain in the distance and wheel tracks in the sand."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "perseverance",
+      "name": { "ru": "Perseverance", "kk": "Perseverance", "en": "Perseverance" },
+      "vehicle_name": "Perseverance",
+      "mission": { "ru": "Mars 2020", "kk": "Mars 2020", "en": "Mars 2020" },
+      "body": "mars",
+      "country": { "ru": "США", "kk": "АҚШ", "en": "USA" },
+      "agency": "NASA",
+      "type": "rover",
+      "launch_date": "2020-07-30",
+      "landing_date": "2021-02-18",
+      "key_dates": [],
+      "lat": 18.44,
+      "lon": 77.45,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Кратер Езеро", "kk": "Езеро кратері", "en": "Jezero crater" },
+      "mass_kg": 1050,
+      "mass_kind": "approximate",
+      "power": "rtg",
+      "distance_km": 45.22,
+      "planned_lifetime": { "ru": "Не менее одного марсианского года (687 земных суток).", "kk": "Кемінде бір Марс жылы (687 жер тәулігі).", "en": "At least one Martian year (687 Earth days)." },
+      "actual_lifetime": {
+        "ru": "Работает с посадки в кратере Езеро 18 февраля 2021 года; на октябрь 2026 года продолжает работу.",
+        "kk": "2021 жылғы 18 ақпанда Езеро кратеріне қонғаннан бері жұмыс істеуде; 2026 жылғы қазанда жұмысын жалғастыруда.",
+        "en": "Working since landing in Jezero crater on 18 February 2021; still active as of October 2026."
+      },
+      "end_reason": { "ru": "Миссия продолжается.", "kk": "Миссия жалғасуда.", "en": "The mission is ongoing." },
+      "summary": {
+        "ru": "Ровер NASA миссии Mars 2020. Сел 18 февраля 2021 года в кратере Езеро вместе с вертолётом Ingenuity; ищет следы древней жизни и собирает образцы.",
+        "kk": "Mars 2020 миссиясының NASA роверы. 2021 жылғы 18 ақпанда Ingenuity тікұшағымен бірге Езеро кратеріне қонды; ежелгі тіршілік іздерін іздеп, үлгілер жинайды.",
+        "en": "The NASA rover of the Mars 2020 mission. It landed in Jezero crater with the Ingenuity helicopter on 18 February 2021; it looks for signs of ancient life and collects samples."
+      },
+      "mission_summary": {
+        "ru": "Миссия Mars 2020 стартовала 30 июля 2020 года, и 18 февраля 2021 года ровер Perseverance сел в кратере Езеро. Он ищет признаки древней жизни и собирает образцы пород для будущей доставки на Землю, а на Марс он доставил вертолёт Ingenuity. В октябре 2026 года Perseverance установил рекорд пробега по другому небесному телу.",
+        "kk": "Mars 2020 миссиясы 2020 жылғы 30 шілдеде ұшырылып, 2021 жылғы 18 ақпанда Perseverance роверы Езеро кратеріне қонды. Ол ежелгі тіршілік белгілерін іздеп, болашақта Жерге жеткізу үшін тау жынысы үлгілерін жинайды, ал Марсқа Ingenuity тікұшағын жеткізді. 2026 жылғы қазанда Perseverance басқа аспан денесіндегі жол рекордын орнатты.",
+        "en": "Mars 2020 launched on 30 July 2020, and Perseverance landed in Jezero crater on 18 February 2021. It searches for signs of ancient life and collects rock samples for a future return to Earth, and it delivered the Ingenuity helicopter to Mars. In October 2026 Perseverance set the record for distance driven on another world."
+      },
+      "achievements": [
+        { "ru": "Доставил на Марс вертолёт Ingenuity и обеспечивал с ним связь.", "kk": "Марсқа Ingenuity тікұшағын жеткізіп, онымен байланысты қамтамасыз етті.", "en": "Delivered the Ingenuity helicopter to Mars and relayed its communications." },
+        { "ru": "Собрал и оставил на поверхности образцы пород для будущей доставки на Землю.", "kk": "Жерге болашақта жеткізу үшін тау жынысы үлгілерін жинап, бетте қалдырды.", "en": "Collected and cached rock samples on the surface for a future return to Earth." }
+      ],
+      "related": ["ingenuity"],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NSSDCA: Mars 2020 (2020-052A)",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A",
+          "kind": "nssdca",
+          "fields": ["launch_date", "landing_date", "landing_site", "agency", "power", "planned_lifetime", "related", "achievements"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
+          "kind": "nasa",
+          "fields": ["landing_date", "lat", "lon", "coords_note", "distance_note", "achievements"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
+          "kind": "nasa",
+          "fields": ["coord_system"]
+        },
+        {
+          "title": "NASA JPL: NASA's Perseverance Sets Off-World Record for Total Distance Driven (2026)",
+          "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-sets-off-world-record-for-total-distance-driven/",
+          "kind": "nasa",
+          "fields": ["distance_km", "actual_lifetime", "end_reason", "mission_summary"]
+        }
+      ],
+      "todo": [],
+      "draft_note": {
+        "year": "2021 (ориентировочно, по таблице siteupdateplan.md)",
+        "landing": "Прилетел вместе с Ingenuity (миссия Mars 2020). Дату посадки и место сверить с записью NSSDCA 2020-052A; на глобусе значки Perseverance и Ingenuity не должны перекрываться."
+      },
+      "coords_approximate": false,
+      "coords_note": { "ru": "Место посадки «Октавия Батлер» (Octavia E. Butler Landing).", "kk": "«Октавия Батлер» қону орны (Octavia E. Butler Landing).", "en": "Octavia E. Butler Landing." },
+      "power_note": {
+        "ru": "Радиоизотопный термоэлектрический генератор на 4,8 кг диоксида плутония и два аккумулятора.",
+        "kk": "4,8 кг плутоний диоксидіндегі радиоизотоптық термоэлектрлік генератор және екі аккумулятор.",
+        "en": "A radioisotope thermoelectric generator with 4.8 kg of plutonium dioxide, plus two batteries."
+      },
+      "distance_note": {
+        "ru": "45,22 км на 11 октября 2026 года — рекорд пробега по другому небесному телу (NASA JPL); ровер продолжает работу.",
+        "kk": "2026 жылғы 11 қазанда 45,22 км — басқа аспан денесіндегі жол рекорды (NASA JPL); ровер жұмысын жалғастыруда.",
+        "en": "45.22 km as of 11 October 2026, a record for driving on another world (NASA JPL); the rover is still working."
+      },
+      "conflicts": [],
+      "verified": true,
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
+      "image": {
+        "src": "img/perseverence-img.jpg",
+        "width": 500,
+        "height": 333,
+        "kind": "photo",
+        "caption": {
+          "ru": "Perseverance в чистом помещении на Земле во время подготовки; рядом инженеры в защитных костюмах.",
+          "kk": "Perseverance Жердегі таза бөлмеде дайындық кезінде; жанында қорғаныш киімдегі инженерлер.",
+          "en": "Perseverance in a clean room on Earth during preparation, with engineers in protective suits nearby."
+        },
+        "alt": {
+          "ru": "Шестиколёсный ровер с мачтой камер и манипулятором на подставке в светлом зале; справа стоят люди в белых костюмах.",
+          "kk": "Камера діңгегі мен манипуляторы бар алты дөңгелекті ровер жарық залдағы тұғырда; оң жақта ақ киімді адамдар тұр.",
+          "en": "A six-wheeled rover with a camera mast and robotic arm on a stand in a bright hall; people in white suits stand on the right."
+        },
+        "credit": "team"
+      }
+    },
+    {
+      "id": "zhurong",
+      "name": { "ru": "Чжужун", "kk": "Чжужун", "en": "Zhurong" },
+      "vehicle_name": "Zhurong",
+      "mission": { "ru": "Тяньвэнь-1", "kk": "Тяньвэнь-1", "en": "Tianwen-1" },
+      "body": "mars",
+      "country": { "ru": "Китай", "kk": "Қытай", "en": "China" },
+      "agency": "CNSA",
+      "type": "rover",
+      "launch_date": "2020-07-23",
+      "landing_date": "2021-05-14",
+      "key_dates": [
+        { "kind": "deployed", "date": "2021-05-22" }
+      ],
+      "lat": 25.07,
+      "lon": 109.93,
+      "coords_kind": "landing_site",
+      "landing_site": { "ru": "Юг равнины Утопия", "kk": "Утопия жазығының оңтүстігі", "en": "Southern Utopia Planitia" },
+      "mass_kg": 240,
+      "mass_kind": null,
+      "power": "solar",
+      "distance_km": 1.921,
+      "planned_lifetime": { "ru": "90 солов (марсианских суток).", "kk": "90 сол (Марс тәулігі).", "en": "90 sols (Mars days)." },
+      "actual_lifetime": {
+        "ru": "347 марсианских суток к 5 мая 2022 года (CNSA); в мае 2022 года ровер перевели в спящий режим, после которого он не проснулся.",
+        "kk": "2022 жылғы 5 мамырға қарай 347 Марс тәулігі (CNSA); 2022 жылғы мамырда ровер ұйқы режиміне ауыстырылды, содан кейін оянбады.",
+        "en": "347 Martian days by 5 May 2022 (CNSA); in May 2022 the rover was put into sleep mode and did not wake up afterwards."
+      },
+      "end_reason": {
+        "ru": "18 мая 2022 года ровер перевели в спящий режим перед зимой. Весной 2023 года сообщили, что связь восстановить не удалось — вероятно, пыль на солнечных панелях не дала им выработать достаточно энергии.",
+        "kk": "2022 жылғы 18 мамырда ровер қыс алдында ұйқы режиміне ауыстырылды. 2023 жылдың көктемінде байланысты қалпына келтіру мүмкін болмағаны хабарланды — күн панельдеріндегі шаң оларға жеткілікті энергия өндіруге мүмкіндік бермеген болуы ықтимал.",
+        "en": "On 18 May 2022 the rover was put into hibernation before winter. In spring 2023 it was announced that contact could not be restored, probably because dust on the solar panels kept them from producing enough power."
+      },
+      "summary": {
+        "ru": "Китайский ровер миссии «Тяньвэнь-1». Сел в мае 2021 года на юге равнины Утопия и проехал около 1,9 км.",
+        "kk": "«Тяньвэнь-1» миссиясының қытай роверы. 2021 жылғы мамырда Утопия жазығының оңтүстігіне қонып, шамамен 1,9 км жүрді.",
+        "en": "The Chinese rover of the Tianwen-1 mission. It landed in southern Utopia Planitia in May 2021 and drove about 1.9 km."
+      },
+      "mission_summary": {
+        "ru": "Первая марсианская миссия Китая Тяньвэнь-1 стартовала 23 июля 2020 года, в феврале 2021 года вышла на орбиту Марса, а 14 мая 2021 года ровер Чжужун массой 240 кг сел на Равнине Утопия. Георадаром он искал следы воды под поверхностью и проехал 1921 м.",
+        "kk": "Қытайдың Марсқа алғашқы миссиясы Тяньвэнь-1 2020 жылғы 23 шілдеде ұшырылып, 2021 жылғы ақпанда Марс орбитасына шықты, ал 2021 жылғы 14 мамырда массасы 240 кг Чжужун роверы Утопия жазығына қонды. Ол георадармен бет астындағы су іздерін іздеп, 1921 м жүрді.",
+        "en": "China's first Mars mission, Tianwen-1, launched on 23 July 2020 and entered Mars orbit in February 2021, and on 14 May 2021 the 240 kg Zhurong rover landed in Utopia Planitia. It used ground-penetrating radar to look for traces of water below the surface and drove 1,921 m."
+      },
+      "achievements": [
+        { "ru": "Первый китайский ровер на Марсе; выполнил план в 90 солов и продолжил работу.", "kk": "Марстағы алғашқы қытай роверы; 90 сол жоспарын орындап, жұмысын жалғастырды.", "en": "China's first rover on Mars; it completed its 90-sol plan and kept working." },
+        {
+          "ru": "По данным ровера китайские учёные сообщили о новых свидетельствах деятельности жидкой воды и о гидратированных минералах в месте посадки.",
+          "kk": "Ровер деректері бойынша қытай ғалымдары қону орнында сұйық су әрекетінің жаңа дәлелдері мен гидратталған минералдар туралы хабарлады.",
+          "en": "Using rover data, Chinese scientists reported new evidence of liquid-water activity and hydrated minerals at the landing site."
+        }
+      ],
+      "related": [],
+      "site_card": null,
+      "sources": [
+        {
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
+          "kind": "nasa",
+          "fields": ["landing_date", "lat", "lon", "landing_site", "power", "key_dates", "end_reason", "distance_note"]
+        },
+        {
+          "title": "CNSA: Probe makes historic landing on Mars (17.05.2021)",
+          "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6812005/content.html",
+          "kind": "agency",
+          "fields": ["landing_date", "agency"]
+        },
+        {
+          "title": "CNSA: Tianwen-1 mission marks 1st year on Mars (16.05.2022)",
+          "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6840321/content.html",
+          "kind": "agency",
+          "fields": ["landing_date", "landing_site", "key_dates", "distance_km", "planned_lifetime", "achievements"]
+        },
+        {
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
+          "kind": "nasa",
+          "fields": ["coord_system"]
+        },
+        {
+          "title": "The Planetary Society: Tianwen-1 and Zhurong, China's Mars orbiter and rover",
+          "url": "https://www.planetary.org/space-missions/tianwen-1",
+          "kind": "encyclopedia",
+          "fields": ["launch_date", "landing_date", "planned_lifetime", "actual_lifetime", "end_reason", "mission_summary"]
+        },
+        {
+          "title": "Bulletin of the Chinese Academy of Sciences: Zhurong Touches down on Mars for in situ Scientific Investigations (2021)",
+          "url": "http://www.bcas.cas.cn/issue/2021_2/202108/P020210804696616466652.pdf",
+          "kind": "university",
+          "fields": ["mass_kg"]
+        },
+        {
+          "title": "CNSA: Tianwen-1 mission marks 1st year on Mars (2022)",
+          "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6840321/content.html",
+          "kind": "agency",
+          "fields": ["actual_lifetime", "distance_km"]
+        }
+      ],
+      "todo": [],
+      "draft_note": { "year": "2021 (ориентировочно, по таблице siteupdateplan.md)" },
+      "coords_approximate": false,
+      "distance_note": { "ru": "1921 м к 5 мая 2022 года (CNSA); NASA GISS: «чуть больше 1900 м».", "kk": "2022 жылғы 5 мамырға қарай 1921 м (CNSA); NASA GISS: «1900 м-ден сәл астам».", "en": "1,921 m by 5 May 2022 (CNSA); NASA GISS: \"just over 1,900 m\"." },
+      "conflicts": [
+        {
+          "field": "landing_date",
+          "values": [
+            { "value": "2021-05-14 (поздно вечером по UTC)", "source": "https://www.giss.nasa.gov/tools/mars24/help/landers.html" },
+            { "value": "2021-05-15 («в субботу утром», по пекинскому времени)", "source": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6812005/content.html" },
+            { "value": "2021-05-15", "source": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6840321/content.html" }
+          ],
+          "note": {
+            "ru": "Вероятно, одно событие в разных часовых поясах; другие даты в файле записаны по UTC.",
+            "kk": "Бір оқиға әртүрлі уақыт белдеулерінде болуы мүмкін; файлдағы басқа күндер UTC бойынша жазылған.",
+            "en": "Probably the same event in different time zones; other dates in the file are in UTC."
+          },
+          "resolved": "2021-05-14 (UTC)",
+          "resolution": { "ru": "Решение команды (ноябрь 2026).", "kk": "Команда шешімі (2026 жылғы қараша).", "en": "Team decision (November 2026)." }
+        }
+      ],
+      "needs_data_note": "Запись NSSDCA 2020-049A не открылась (ошибка каталога).",
+      "verified": true,
+      "coord_system": "planetocentric_east",
+      "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
+      "landing_date_note": {
+        "ru": "Дата по всемирному времени (UTC): поздно вечером 14 мая. По пекинскому времени это было утро 15 мая — так дату даёт CNSA.",
+        "kk": "Күн бүкіләлемдік уақыт (UTC) бойынша: 14 мамырдың кеш уағы. Бейжің уақытымен бұл 15 мамырдың таңы болды — CNSA күнді осылай береді.",
+        "en": "Date in UTC: late on 14 May. In Beijing time it was the morning of 15 May, which is the date CNSA gives."
+      },
+      "image": {
+        "src": "img/zhurong-img.jpg",
+        "width": 500,
+        "height": 206,
+        "kind": "photo",
+        "caption": { "ru": "Ровер «Чжужун» и посадочная платформа на поверхности Марса.", "kk": "«Чжужун» роверi және қону платформасы Марс бетінде.", "en": "The Zhurong rover and the landing platform on the surface of Mars." },
+        "alt": {
+          "ru": "Ровер с раскрытыми солнечными панелями и мачтой камер стоит на рыжем грунте; справа — посадочная платформа со спусковыми трапами.",
+          "kk": "Күн панельдері ашық, камера діңгегі бар ровер қызғылт топырақта тұр; оң жақта — түсу траптары бар қону платформасы.",
+          "en": "A rover with open solar panels and a camera mast on reddish ground; on the right is the landing platform with its ramps."
+        },
+        "credit": "team"
+      }
+    }
+  ]
+}

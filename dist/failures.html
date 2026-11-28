@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="failuresPage.meta.title">Аварии: миссии, которые пошли не так — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:failuresPage.meta.description" content="Аварии миссий к Луне и Марсу: хронология, улики и выводы официальных комиссий. Попробуй сам найти причину.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/kk.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/failures.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/vendor/three.classic.min.js" defer></script>
+  <script src="js/body-globe.js" defer></script>
+  <script src="js/time-machine.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" aria-current="page" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="failuresPage.eyebrow">Разбор аварий</p>
+        <h1 id="page-title" class="page-title" data-i18n="failuresPage.title">Аварии: миссии, которые пошли не так</h1>
+        <p class="section-lead" data-i18n="failuresPage.lead">Не каждый полёт к Луне и Марсу заканчивается удачно. После аварии инженеры восстанавливают ход событий по телеметрии — данным, которые аппарат передавал на Землю, — находят причину и меняют конструкцию или правила работы. Так ошибки одной миссии помогают следующим долететь и сесть.</p>
+        <div class="notice">
+          <p data-i18n="failuresPage.howTo">Выбери аварию и попробуй сам найти причину: изучи хронологию событий и улики, выбери версию и сравни её с выводом официальной комиссии.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt time-machine" id="time-machine" aria-labelledby="tm-title">
+      <div class="container">
+        <h2 id="tm-title" data-i18n="timeMachine.title">Машина времени</h2>
+        <p class="section-lead" data-i18n="timeMachine.leadFailures">Двигай ползунок от 1959 года до сегодняшнего дня: на Луне и Марсе отмечаются места аварий в год, когда они случились. Раскрой аварию в расследовании ниже — и она займёт своё место в коллекции.</p>
+
+        <div data-time-machine data-source="failures"></div>
+        <noscript>
+          <p class="notice" data-i18n="timeMachine.noscript">Машина времени работает на JavaScript: включите его, чтобы двигать ползунок и видеть аппараты на глобусах.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 id="catalog-title" class="visually-hidden" data-i18n="failuresPage.catalogTitle">Каталог аварий</h2>
+
+        <form id="failure-filters" class="filters filters-failures" aria-labelledby="filters-title" hidden>
+          <h3 id="filters-title" class="filters-title" data-i18n="failuresPage.filters.title">Фильтры</h3>
+          <fieldset class="filter-field">
+            <legend data-i18n="failuresPage.filters.body">Небесное тело</legend>
+            <div class="segmented">
+              <input type="radio" id="body-all" name="body" value="all" checked>
+              <label for="body-all" data-i18n="failuresPage.filters.all">Все</label>
+              <input type="radio" id="body-moon" name="body" value="moon">
+              <label for="body-moon" data-i18n="failuresPage.body.moon">Луна</label>
+              <input type="radio" id="body-mars" name="body" value="mars">
+              <label for="body-mars" data-i18n="failuresPage.body.mars">Марс</label>
+            </div>
+          </fieldset>
+          <div class="filter-field">
+            <label for="country-filter" data-i18n="failuresPage.filters.country">Страна</label>
+            <select id="country-filter" name="country">
+              <option value="all" data-i18n="failuresPage.filters.allCountries">Все страны</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="phase-filter" data-i18n="failuresPage.filters.phase">Этап аварии</label>
+            <select id="phase-filter" name="phase">
+              <option value="all" data-i18n="failuresPage.filters.allPhases">Все этапы</option>
+              <option value="launch" data-i18n="failuresPage.phase.launch">Запуск</option>
+              <option value="cruise" data-i18n="failuresPage.phase.cruise">Перелёт</option>
+              <option value="orbit_insertion" data-i18n="failuresPage.phase.orbit_insertion">Выход на орбиту</option>
+              <option value="orbit" data-i18n="failuresPage.phase.orbit">На орбите</option>
+              <option value="landing" data-i18n="failuresPage.phase.landing">Посадка</option>
+              <option value="surface" data-i18n="failuresPage.phase.surface">Работа на поверхности</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="decade-filter" data-i18n="failuresPage.filters.decade">Десятилетие</label>
+            <select id="decade-filter" name="decade">
+              <option value="all" data-i18n="failuresPage.filters.allDecades">Все годы</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="reset" class="btn btn-ghost" data-i18n="failuresPage.filters.reset">Сбросить фильтры</button>
+          </div>
+        </form>
+
+        <p id="results-count" class="results-count" role="status"></p>
+        <p id="no-results" class="notice notice-empty" data-i18n="failuresPage.results.empty" hidden>Нет аварий, которые подходят под выбранные фильтры. Измените условия или сбросьте фильтры.</p>
+        <p id="failures-error" class="notice notice-empty" role="alert" data-i18n="failuresPage.loadError" hidden>Не удалось загрузить данные об авариях. Обновите страницу. Если сайт открыт файлом с диска, запустите его через веб-сервер (см. PUBLISH.md).</p>
+        <noscript>
+          <p class="notice" data-i18n="failuresPage.noscript">Каталог аварий строится скриптом из файла data/failures.json. Включите JavaScript, чтобы увидеть карточки и расследования. Источники проекта перечислены на странице «Источники».</p>
+        </noscript>
+
+        <ul id="failure-list" class="failure-list"></ul>
+
+        <p class="data-note" data-i18n="failuresPage.dataNote">Причины аварий берутся из материалов космических агентств и компаний — владельцев миссий, отчётов комиссий по расследованию, научных статей и истории NASA «Beyond Earth». Если источники расходятся, выбирается значение более официального и свежего источника, а второе записывается в данные. Если причина официально не установлена, так и сказано.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="failure-dialog" class="vehicle-dialog failure-dialog" aria-labelledby="failure-dialog-title">
+    <div class="dialog-head">
+      <h2 id="failure-dialog-title"></h2>
+      <button type="button" class="btn btn-ghost btn-small dialog-close"><span data-i18n="failuresPage.close">Закрыть</span></button>
+    </div>
+    <div class="dialog-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" aria-current="page" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

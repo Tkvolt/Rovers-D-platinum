@@ -1,0 +1,1164 @@
+/* Переводы интерфейса: английский (en).
+ * Хранятся в JS, а не в JSON, чтобы сайт работал и при открытии index.html
+ * как локального файла: браузеры запрещают fetch() для file://. */
+window.ROS_I18N = window.ROS_I18N || {};
+window.ROS_I18N.en = {
+  "meta": {
+    "title": "Rovers of Solar System — explore the Solar System",
+    "description": "An educational popular-science website about the Solar System, space missions and robotic exploration vehicles for school students and teenagers."
+  },
+  "a11y": {
+    "skip": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "home": "Home",
+    "failures": "Failures",
+    "rovers": "Rovers",
+    "constructor": "Mission builder",
+    "quiz": "Quiz",
+    "sources": "Sources",
+    "about": "About",
+    "account": "Profile"
+  },
+  "common": {
+    "confirmYes": "Yes",
+    "confirmNo": "Cancel",
+    "soon": "soon",
+    "inProgress": "Section in progress",
+    "newTab": " (opens in a new tab)"
+  },
+  "lang": {
+    "label": "Site language",
+    "changed": "Site language: English"
+  },
+  "hero": {
+    "eyebrow": "An educational project about space",
+    "lead": "Explore the planets, their moons and the small bodies of the Solar System. Learn about the space missions and robotic vehicles that study other worlds, and about how scientists gain new knowledge about space.",
+    "cta": "Start exploring",
+    "ctaSecondary": "Where the data comes from"
+  },
+  "sections": {
+    "title": "Site sections",
+    "lead": "Choose where to start.",
+    "failures": {
+      "title": "Failures: missions that went wrong",
+      "text": "Failed missions to the Moon and Mars: find the cause from the timeline and the clues, then compare your explanation with the review board."
+    },
+    "rovers": {
+      "title": "Rovers and exploration vehicles",
+      "text": "How robotic vehicles are built, what tasks they perform and what scientists have learned thanks to their work."
+    },
+    "constructor": {
+      "title": "Mission builder",
+      "text": "Build your own lander for the Moon or Mars, pick a landing site and see the result from a simplified model."
+    },
+    "quiz": {
+      "title": "Quiz",
+      "text": "Test your knowledge of the site's materials and read an explanation for every answer."
+    },
+    "account": {
+      "title": "Profile",
+      "text": "Your rank, badges and progress: the quiz, solved failures, the time machine and your builder missions."
+    },
+    "sources": {
+      "title": "Scientific sources",
+      "text": "The NSSDCA archive, the papers actually used, and image credits."
+    },
+    "about": {
+      "title": "About the project",
+      "text": "Why the site exists, who it is for, and how information is chosen."
+    },
+    "openFailures": "Open the failure analysis",
+    "openRovers": "Open the rovers section",
+    "openConstructor": "Open the builder",
+    "openQuiz": "Open the quiz",
+    "openAccount": "Open your profile",
+    "openSources": "Open the sources",
+    "openAbout": "Open the about page"
+  },
+  "featured": {
+    "title": "Featured missions and rovers",
+    "notice": "The Rovers page has cards for spacecraft on the Moon and Mars. Three examples with links to the cards are below.",
+    "ex1": "Apollo 11 — the Lunar Module Eagle landed on 20 July 1969.",
+    "ex2": "Viking 1 — landed on Mars on 20 July 1976.",
+    "ex3": "InSight — landed on 26 November 2018; the numeric coordinates come from a paper, not from NSSDCA."
+  },
+  "science": {
+    "title": "Scientific reliability",
+    "lead": "Every scientific statement on this site rests on a reliable source: first official materials from space agencies and the companies that own the missions, then accident investigation reports, scientific papers, university materials and authoritative encyclopaedias.",
+    "nssdca": {
+      "title": "The NASA NSSDCA archive",
+      "text": "The project's primary source is the NASA Space Science Data Coordinated Archive (NSSDCA). It holds information about celestial bodies, space missions and spacecraft, as well as the results of scientific observations.",
+      "link": "Visit the NSSDCA website"
+    },
+    "articles": {
+      "title": "Other verifiable sources",
+      "text": "Besides the NASA archive, we use official materials from ESA, Roscosmos, CNSA, ISRO, JAXA and the companies that own the missions, accident investigation reports, scientific papers, materials from universities and research institutes, and authoritative encyclopaedias and popular-science publications. Blogs, forums, social media and sites without an author do not count as sources. From Wikipedia we take only facts with a reference, and the site cites that original source."
+    },
+    "labels": "We clearly mark where real measurements are shown and where you are looking at models, diagrams or artistic illustrations.",
+    "exception": "InSight coordinates come from Golombek et al. (2020) because the NSSDCA record does not give those numbers. Ingenuity's flight 72 endpoint comes from the NASA flight-path file and is labeled as a route reconstruction, not as an orbital survey."
+  },
+  "about": {
+    "title": "About the project",
+    "text": "Rovers of Solar System was created as part of the international NASA Space Apps Challenge and is now presented at the World Space Olympiad: Inventors. Our goal is to make space exploration accessible, engaging and scientifically accurate for school students and teenagers.",
+    "disclaimer": "This website is not an official NASA resource."
+  },
+  "footer": {
+    "navLabel": "Footer navigation",
+    "science": "Scientific reliability",
+    "about": "About the project",
+    "sources": "Sources",
+    "note": "Rovers of Solar System is an educational project created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors. This website is not an official NASA resource."
+  },
+  "missionsPage": {
+    "type": {
+      "crewedLander": "Crewed lunar module",
+      "sciencePackage": "Science instrument package",
+      "rover": "Rover",
+      "lander": "Lander",
+      "helicopter": "Helicopter"
+    },
+    "label": {
+      "landing": "Landing",
+      "deployed": "Start of surface operations",
+      "firstFlight": "First flight",
+      "lastContact": "Last contact",
+      "contactLost": "Contact lost",
+      "shutdown": "Instruments shut down",
+      "lastFlight": "Last flight"
+    },
+    "sourceKind": {
+      "craft": "Vehicle record",
+      "mission": "Mission record",
+      "lrvAll": "General page on the LRVs of Apollo 15, 16 and 17",
+      "program": "Programme page",
+      "project": "Project page"
+    }
+  },
+  "failuresPage": {
+    "meta": {
+      "title": "Failures: missions that went wrong — Rovers of Solar System",
+      "description": "Failed missions to the Moon and Mars: timelines, clues and the findings of official review boards. Try to find the cause yourself."
+    },
+    "eyebrow": "Failure analysis",
+    "title": "Failures: missions that went wrong",
+    "lead": "Not every flight to the Moon or Mars ends well. After a failure, engineers rebuild the sequence of events from telemetry — the data the spacecraft sent to Earth — find the cause and change the design or the way they operate. In this way the mistakes of one mission help the next ones reach their target and land.",
+    "howTo": "Pick a failure and try to find the cause yourself: study the timeline and the clues, choose an explanation and compare it with the official review board's conclusion.",
+    "catalogTitle": "Failure catalogue",
+    "dataNote": "Failure causes come from materials of space agencies and the companies that own the missions, review board reports, scientific papers and NASA's history \"Beyond Earth\". When sources disagree, the value from the more official and more recent source is used and the other is recorded in the data. If a cause has not been officially established, the card says so.",
+    "noscript": "The failure catalogue is built by a script from data/failures.json. Turn on JavaScript to see the cards and investigations. The project's sources are listed on the Sources page.",
+    "loadError": "The failure data could not be loaded. Please reload the page. If the site is opened as a file from disk, run it through a web server (see PUBLISH.md).",
+    "filters": {
+      "title": "Filters",
+      "body": "Celestial body",
+      "all": "All",
+      "country": "Country",
+      "allCountries": "All countries",
+      "phase": "Failure phase",
+      "allPhases": "All phases",
+      "decade": "Decade",
+      "allDecades": "All years",
+      "decadeLabel": "{decade}s",
+      "reset": "Reset filters"
+    },
+    "results": {
+      "count": "Showing {shown} of {total} failures",
+      "empty": "No failures match the selected filters. Change the options or reset the filters."
+    },
+    "body": { "moon": "Moon", "mars": "Mars" },
+    "phase": {
+      "launch": "Launch",
+      "cruise": "Cruise",
+      "orbit_insertion": "Orbit insertion",
+      "orbit": "In orbit",
+      "landing": "Landing",
+      "surface": "Surface operations"
+    },
+    "outcome": {
+      "crash": "Crashed",
+      "lost_contact": "Contact lost",
+      "missed": "Missed orbit or flew past",
+      "partial": "Partial success",
+      "crew_return": "Crew returned safely",
+      "objective_failed": "Science objective not met",
+      "stranded": "Stranded in Earth orbit",
+      "aborted": "Mission aborted in flight",
+      "unknown": "Outcome to be confirmed"
+    },
+    "label": { "body": "Body", "country": "Country", "year": "Year", "phase": "Phase" },
+    "pending": "to be confirmed",
+    "notVerified": "Details in preparation: the team is checking the cause against the official report.",
+    "investigate": "Investigate",
+    "details": "Details",
+    "close": "Close",
+    "solved": "Solved",
+    "timeline": "Timeline of events",
+    "clues": "Clues",
+    "question": "Which explanation is correct?",
+    "check": "Check",
+    "reveal": "Show answer",
+    "chooseFirst": "Choose one of the explanations first.",
+    "right": "Correct! Your explanation matches the review board's conclusion.",
+    "wrong": "Not quite. Compare your explanation with the review board's conclusion.",
+    "revealed": "Answer shown. This investigation does not count as solved.",
+    "correctMark": "correct explanation",
+    "yourMark": "your choice",
+    "conclusion": "Official conclusion",
+    "cause": "What went wrong",
+    "lesson": "Lesson for engineers",
+    "lessonProject": "Project team's conclusion based on the official cause",
+    "sources": "Sources"
+  },
+  "preview": {
+    "banner": "Preview mode: unverified data are shown",
+    "note": "This is a view for the team. Progress and badges are not saved in this mode.",
+    "unverified": "Not verified",
+    "draft": "Draft"
+  },
+  "timeMachine": {
+    "title": "Time machine",
+    "yearLabel": "Year",
+    "erasLabel": "Eras",
+    "now": "now",
+    "play": "Play",
+    "pause": "Pause",
+    "toStart": "Back to start",
+    "moon": "Moon",
+    "mars": "Mars",
+    "loadError": "The time machine data could not be loaded. Please reload the page or run the site through a web server (see PUBLISH.md).",
+    "noscript": "The time machine needs JavaScript: turn it on to move the slider and see spacecraft on the globes.",
+    "approx": "approximate location",
+    "approxKm": "approximate location, the error may be {km} km or more",
+    "failureMarker": "Failure",
+    "erasNote": "The eras on the scale are a convention chosen by the team, not a scientific classification.",
+    "disclaimer": "The globe surfaces are global mosaics of NASA images; the Moon's relief is exaggerated for visibility.",
+    "no3d": "3D globes are turned off: this device does not support WebGL or is in a power-saving mode. The slider, counter and collection work as usual.",
+    "leadFailures": "Move the slider from 1959 to today: failure sites appear on the Moon and Mars in the year each failure happened. Solve a failure in the investigation below and it takes its place in the collection.",
+    "collectionTitleFailures": "Failure collection",
+    "collectionHintFailures": "Solved failures show their names; unsolved ones are grey silhouettes. Select a failure to open its investigation card.",
+    "globeLabelFailures": {
+      "moon": "3D globe of the Moon with failure sites up to the selected year. Arrow keys rotate it. The list of failures is in the collection below.",
+      "mars": "3D globe of Mars with failure sites up to the selected year. Arrow keys rotate it. The list of failures is in the collection below."
+    },
+    "noWebglFailures": "The 3D globe is not available on this device. Failures are listed in the collection below.",
+    "dataNoteFailures": "Failure years and coordinates come from data/failures.json; every record links to its sources. If a failure happened at launch, in cruise or in orbit, there is no marker on the globe.",
+    "markerNoteFailures": "A marker shows the impact or landing site given by the record’s source. If the impact or landing point is unknown (for example, a failure at launch, in cruise or in orbit), there is no marker on the globe and the collection says “location unknown”.",
+    "failureUnsolved": "Unsolved failure",
+    "openInvestigation": "open the investigation card",
+    "placeUnknown": "location unknown",
+    "awaitingReview": "awaiting review",
+    "pendingFailures": "For the team: {n} of {total} failures await review (verified in data/failures.json) — until then they are not on the scale or globes.",
+    "counterSolved": "Solved {n} of {total}"
+  },
+  "constructorPage": {
+    "meta": {
+      "title": "Mission builder — Rovers of Solar System",
+      "description": "Design your own mission to the Moon or Mars, choose a landing site and see the result from a simplified physical model."
+    },
+    "eyebrow": "Build it yourself",
+    "title": "Mission builder",
+    "lead": "Design your own mission to the Moon or Mars: pick a goal, build a spacecraft, name the mission and choose a landing site. Every decision changes the result, and the “Why?” button explains how.",
+    "modelNotice": "This is a simplified model, not an exact NASA calculation. The Moon and Mars constants come from the NASA NSSDCA archive; part masses and model coefficients are conventional values chosen by the team.",
+    "loadError": "The builder data could not be loaded. Please reload the page or run the site through a web server (see PUBLISH.md).",
+    "noscript": "The mission builder needs JavaScript: turn it on to build a mission and get the calculation.",
+    "stepsLabel": "Builder steps",
+    "stepOf": "Step {n} of {total}",
+    "steps": { "goal": "Goal", "body": "Moon or Mars", "build": "Build", "name": "Name", "site": "Landing site", "result": "Result" },
+    "nav": { "back": "Back", "next": "Next", "calculate": "Calculate", "edit": "Change parameters", "restart": "Build a new mission" },
+    "goal": {
+      "title": "What is the mission's goal?",
+      "hint": "The goal decides which instruments earn more science points.",
+      "legend": "Mission goal"
+    },
+    "bodyName": { "moon": "Moon", "mars": "Mars" },
+    "public": {
+      "title": "Missions by other participants",
+      "lead": "Missions that participants marked “Show to everyone”. The results come from the builder's simplified model, not real flights. Authors' nicknames are not shown.",
+      "landed": "landed · {days} Earth days · {points} points",
+      "crashed": "landing failed",
+      "open": "Open in the builder",
+      "mine": "This is your mission",
+      "report": "Report",
+      "reportLabel": "Report mission “{name}”",
+      "reportConfirm": "Report mission “{name}”? After several reports it is hidden and the team reviews it.",
+      "reported": "Thank you, your report has been sent. The mission is hidden on your page.",
+      "reportGone": "This mission can no longer be reported: it was hidden or made private.",
+      "reportError": "Could not send the report. Check your internet connection and try again.",
+      "loginToReport": "To report a mission, sign in:",
+      "empty": "Nobody has shared a mission yet. Save yours and tick “Show to everyone” in your Profile.",
+      "loadError": "Could not load missions by other participants. Check your internet connection."
+    },
+    "body": {
+      "title": "Where are we going?",
+      "hint": "The Moon and Mars have different conditions, and they affect power, landing and communications.",
+      "legend": "Celestial body",
+      "gravity": "Surface gravity: {g} m/s²",
+      "pressureMars": "Surface pressure: {p} mbar — a thin atmosphere",
+      "pressureMoon": "Surface pressure: almost a vacuum (3·10⁻¹⁵ bar at night)",
+      "dayMars": "Day (sol): {h} h",
+      "dayMoon": "Day: {d} Earth days, about half of it night",
+      "sun": "Sunlight: {pct} % of Earth's",
+      "delayMars": "Signal delay to Earth: {min} to {max} min",
+      "delayMoon": "Signal delay to Earth: about {s} s",
+      "delayMarsShort": "{min}–{max} min",
+      "delayMoonShort": "≈ {s} s",
+      "budget": "Spacecraft mass budget (model): {kg} kg",
+      "source": "Source of the constants: NASA NSSDCA fact sheets (Mars Fact Sheet, Moon Fact Sheet). The mass budget is a conventional model value."
+    },
+    "build": {
+      "title": "Build the spacecraft",
+      "hint": "Watch the mass: a rocket can only carry a limited payload. All part values are conventional model values.",
+      "mass": "Mass: {used} of {budget} kg",
+      "over": "{over} kg over",
+      "consumption": "Power use: {w} W on average",
+      "massLabel": "{m} kg",
+      "ratedLabel": "{w} W at Earth",
+      "rtgLabel": "gives {w} W",
+      "powerLabel": "uses {w} W",
+      "relevance": "Value for the goal: {n} of 3",
+      "example": "Found on a real spacecraft: {names}"
+    },
+    "name": {
+      "title": "Name your mission",
+      "label": "Mission name",
+      "hint": "{min} to {max} characters: letters, digits, spaces and hyphens."
+    },
+    "site": {
+      "title": "Choose a landing site",
+      "hint": "Enter latitude and longitude. North latitude and east longitude are positive; south and west are negative.",
+      "lat": "Latitude, ° (−90…90)",
+      "lon": "Longitude, ° (−180…180)",
+      "latEffect": "At {lat}° latitude a solar panel at noon gives {pct} % of the power it would give at the equator.",
+      "nearest": "Nearest real spacecraft: {name}, about {km} km away.",
+      "nearestNone": "There are no spacecraft with known coordinates nearby.",
+      "elevationPending": "Elevation and slope are not taken into account yet: the elevation map is not connected.",
+      "globeLabel": "3D globe for choosing a landing site. A click or tap chooses a point; arrow keys rotate the globe. You can also type the coordinates in the fields next to it.",
+      "globeHint": "Click the globe to choose a point, or type the coordinates. Stars are your saved missions; the crosshair is the chosen point.",
+      "noWebgl": "The 3D globe is not available on this device: type the coordinates as numbers.",
+      "layers": "Globe layer",
+      "layer": { "surface": "Surface images", "height": "Elevation", "light": "Sunlight" },
+      "heightLegend": "Elevation layer: blue is low ground, white is high peaks ({lo} to {hi} m).",
+      "lightLegend": "Sunlight layer: the lighter it is, the more power a solar panel gives at noon (model: cosine of latitude).",
+      "mapSource": "Elevation map: {name}, NASA PDS Geosciences Node.",
+      "mapName": { "mars": "MGS MOLA MEGDR, 4 pixels per degree", "moon": "LRO LOLA LDEM_4, 4 pixels per degree" },
+      "ref": { "mars": "the areoid (the level taken as “zero” on Mars)", "moon": "a sphere of radius 1,737.4 km" },
+      "elevation": "Elevation: {m} m relative to {ref}.",
+      "slope": "Average slope (over ~{km} km): {deg}°.",
+      "markerVehicle": "{name} — a real spacecraft",
+      "markerMine": "{name} — your mission",
+      "markerPick": "Chosen point"
+    },
+    "errors": {
+      "goal": "Choose a mission goal.",
+      "body": "Choose the Moon or Mars.",
+      "chooseOne": "Choose an option in “{group}”.",
+      "instruments": "Choose at least one science instrument.",
+      "mass": "The spacecraft is {over} kg over budget: remove some parts.",
+      "coords": "Enter a latitude from −90 to 90 and a longitude from −180 to 180.",
+      "name": {
+        "length": "The name must be 3 to 40 characters long.",
+        "chars": "Use only letters, digits, spaces and hyphens.",
+        "blocked": "This name cannot be used. Try another one."
+      }
+    },
+    "result": {
+      "title": "Result",
+      "titleNamed": "Result of the “{name}” mission",
+      "modelNotice": "This is a simplified model, not an exact NASA calculation. It shows how decisions affect the outcome but does not predict what would happen to a real mission.",
+      "landing": "Landing",
+      "landed": "Successful",
+      "crashed": "Failed",
+      "crashedShort": "landing failed",
+      "chance": "model chance {pct} %",
+      "lifetime": "Lifetime",
+      "lifetimeValue": "{local} {unit} (≈ {days} Earth days)",
+      "endReason": "Why the mission ended",
+      "science": "Science points",
+      "delay": "Signal delay",
+      "why": "Why?",
+      "compareTitle": "Comparison with real spacecraft",
+      "compareNote": "The table lists spacecraft on the same body that have checked data on this site. Real lifetime runs from landing to the last contact or last event in the NSSDCA record. Your mission's lifetime is a model result.",
+      "yourMission": "“{name}” (model)",
+      "col": { "name": "Spacecraft", "type": "Type", "power": "Power", "mass": "Mass", "worked": "Worked" },
+      "save": "Save mission",
+      "saved": "Mission saved: it appears on the globe in the “Landing site” step and in “My missions”.",
+      "alreadySaved": "This mission is already saved.",
+      "share": "Share",
+      "shareLabel": "Link to the mission",
+      "shareCopied": "Link copied. It opens this same calculation.",
+      "shareManual": "Copy the link from the field below.",
+      "badLink": "The mission link is damaged or out of date — build the mission again."
+    },
+    "reason": {
+      "energy": "Not enough power",
+      "rtg": "RTG power fell below demand",
+      "dust": "Dust covered the solar panels",
+      "night": "Did not survive the lunar night",
+      "cold": "The electronics did not survive the night cold",
+      "cap": "Works for more than 10 years — the model's limit"
+    },
+    "why": {
+      "landing": "The model's landing chance is {pct} %. It starts at {base} % and drops by {perHundred} % for every 100 kg above {ref} kg; your spacecraft has a mass of {mass} kg. The outcome depends only on the mission parameters, so the same build always gives the same result.",
+      "landingFail": "This time the landing failed. A chance is not a guarantee: even with a high chance, a landing can fail. Change the landing site or the spacecraft parts and the outcome is recalculated. Real failures are analysed on the Failures page.",
+      "failuresLink": "See the analysis of real failures",
+      "lifetime": {
+        "energy": "The power source gives {gen} W on average, but the spacecraft uses {use} W. There is not enough power even for the first day: remove some instruments or choose a stronger source.",
+        "dust": "At first the panels give {gen} W on average against a demand of {use} W. In the model, dust takes away a little power every sol; when it fell below the demand, the mission ended.",
+        "night": "A lunar day lasts 29.53 Earth days, and about half of it is night. In the model a solar-powered spacecraft does not survive it, so it works for one lunar daytime only.",
+        "cold": "Without heating, the solar-powered spacecraft did not survive the first night: in the model the electronics fail from the cold.",
+        "rtg": "In the model, RTG power drops by 9.3 % a year. When it fell below the demand ({use} W), the mission ended.",
+        "cap": "The model calculates lifetime for 10 years at most: there would be enough power for longer."
+      },
+      "solarExample": "A real example: the Spirit and Opportunity rovers also ran on solar power — their lifetimes are in the table below.",
+      "rtgExample": "A real example: the Apollo 12 ALSEP package was powered by a SNAP-27 radioisotope generator — about 70 W, 63.5 W a year later — and worked from 1969 to 1977.",
+      "science": "Points = the value of each instrument for the goal “{goal}” (0–3) × 10 × a lifetime factor. For this goal your most useful instrument is “{best}”.",
+      "delay": "The signal travels at the speed of light. The Moon is about 384,400 km away — roughly 1.3 seconds. The distance to Mars changes, so the delay is 4.4 to 21 minutes one way.",
+      "elevation": "The landing site elevation on the MOLA map is {km} km. On Mars the model lowers the chance by 4 % for every kilometre above −2 km: the higher the site, the thinner the atmosphere for braking.",
+      "slope": "The site's average slope on the elevation map is {deg}°. The model lowers the chance by 2 % for each degree.",
+      "noGrid": "Site elevation and slope were not taken into account: the elevation map is not connected.",
+      "tooSteep": "The {deg}° slope is steeper than the chosen wheels can handle ({max}°): in the model the rover can hardly drive, so the points are halved."
+    },
+    "saved": {
+      "title": "My missions",
+      "hint": "Missions are stored only in this browser.",
+      "landed": "landed, worked {days} Earth days, {points} points",
+      "open": "Open",
+      "delete": "Delete",
+      "confirmDelete": "Delete the mission “{name}”?"
+    },    "vtype": { "rover": "Rover", "lander": "Lander", "crewed": "Crewed mission", "sample_return": "Sample return", "helicopter": "Helicopter" },
+    "powerKind": { "solar": "Solar panels", "rtg": "RTG", "battery": "Batteries", "fuel_cell": "Fuel cells" },
+    "units": { "kg": "kg", "days": "days", "sols": "sols", "lunarDays": "lunar days" }
+  },
+  "accountPage": {
+    "meta": {
+      "title": "Profile — Rovers of Solar System",
+      "description": "Your rank, badges and missions: progress in the quiz, failure investigations, the time machine and the mission builder."
+    },
+    "eyebrow": "Your progress",
+    "title": "Profile",
+    "lead": "See what you have already learned on the site: quiz results, solved failures, the time machine you watched and your missions from the builder. Progress is saved in this browser and works without signing up.",
+    "noscript": "The profile needs JavaScript: turn it on to see your rank, badges and missions.",
+    "rankTitle": "Rank",
+    "badgesTitle": "Badges",
+    "statsTitle": "Statistics",
+    "missionsTitle": "My missions",
+    "missionsEmpty": "No saved missions yet.",
+    "toConstructor": "Build a mission in the mission builder",
+    "accountTitle": "Account",
+    "auth": {
+      "off": "Sign-in is not set up yet. Progress and missions are kept in this browser only and work without an account.",
+      "loading": "Checking sign-in…",
+      "guestLead": "Sign in to keep your progress and missions in the cloud and continue on another device. Without signing in everything works as before.",
+      "switchLabel": "Sign in or sign up",
+      "tabLogin": "Sign in",
+      "tabSignup": "Sign up",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters.",
+      "nickname": "Nickname",
+      "nicknameHint": "3–40 characters: letters, digits, space and hyphen. Do not use your real name. Only you can see your nickname.",
+      "privacy": "We keep only your nickname, your sign-in email, your progress and your missions. Age, school, phone and surname are not needed. You can delete your account and all data at any time.",
+      "loginSubmit": "Sign in",
+      "signupSubmit": "Create account",
+      "forgot": "Forgot password?",
+      "forgotLead": "Enter your account email and we will send a link to set a new password.",
+      "forgotSubmit": "Send link",
+      "backToLogin": "Back to sign in",
+      "recoveryLead": "Choose a new password for your account.",
+      "recoverySubmit": "Save password",
+      "logout": "Sign out",
+      "deleteTitle": "Delete my account and data",
+      "deleteText": "Your account, nickname, progress and missions in the cloud will be deleted, including public ones. This cannot be undone. Data in this browser stays — you can clear it with “Reset progress in this browser”.",
+      "deleteSubmit": "Delete account permanently",
+      "deleteConfirm": "Delete your account and all data in the cloud? This cannot be undone.",
+      "deleted": "Your account and cloud data have been deleted.",
+      "working": "Just a moment…",
+      "hello": "You are signed in as {nickname} ({email}).",
+      "syncing": "Checking your progress against the cloud…",
+      "syncOk": "Progress saved in the cloud.",
+      "syncFirst": "Progress and missions from this browser have been moved to your account.",
+      "syncSwitched": "This browser held another account's progress: it stays in that account, and this account's data is shown here.",
+      "syncError": "Could not reach the cloud. Your progress is saved in this browser and will be sent next time you sign in.",
+      "loggedIn": "Signed in.",
+      "loggedOut": "You have signed out. Your progress stays in this browser.",
+      "confirmed": "Email confirmed, you are signed in.",
+      "checkEmail": "Almost done: open the email sent to {email} and click the confirmation link. If it is not there, check your spam folder.",
+      "resetSent": "If there is an account with {email}, we have sent it a link to set a new password.",
+      "passwordChanged": "New password saved.",
+      "public": "Show to everyone",
+      "madePublic": "Mission “{name}” is now visible to everyone on the Mission builder page (without your nickname).",
+      "madePrivate": "Mission “{name}” is visible only to you again.",
+      "err": {
+        "off": "Sign-in is not set up yet.",
+        "invalidLogin": "Wrong email or password.",
+        "notConfirmed": "Your email is not confirmed yet. Open the email and click the confirmation link.",
+        "exists": "An account with this email already exists. Sign in or use “Forgot password?”.",
+        "weakPassword": "The password is too simple or too short: use at least 8 characters.",
+        "samePassword": "The new password is the same as the old one. Choose a different one.",
+        "badEmail": "Check the email address: it seems to contain a mistake.",
+        "emailRate": "Too many emails have been sent. Wait an hour and try again.",
+        "rate": "Too many attempts in a row. Wait a little and try again.",
+        "signupDisabled": "Sign-up is currently turned off by the site team.",
+        "linkExpired": "The link in the email has expired or was already used. Request a new email.",
+        "nicknameRejected": "This nickname cannot be used. Use 3–40 characters: letters, digits, space and hyphen.",
+        "nick_length": "The nickname must be 3 to 40 characters long.",
+        "nick_chars": "A nickname may contain only letters, digits, space and hyphen.",
+        "nick_blocked": "This nickname cannot be used: it contains a disallowed word.",
+        "notReportable": "This action is not available right now.",
+        "network": "No connection to the server. Check your internet connection and try again.",
+        "unknown": "Something went wrong. Please try again a bit later."
+      }
+    },
+    "resetConfirmCloud": "Delete progress and missions from this browser and from your account? This cannot be undone.",
+    "resetDoneCloud": "Progress deleted from this browser and from your account. You can start again.",
+    "resetTitle": "Start over",
+    "resetHint": "Removes your quiz results, solved failures, the Historian badge and saved missions from this browser. This cannot be undone.",
+    "reset": "Reset progress in this browser",
+    "resetConfirm": "Remove your progress and saved missions from this browser? This cannot be undone.",
+    "resetDone": "Progress removed. You can start over.",
+    "rank": {
+      "trainee": "Trainee",
+      "engineer": "Engineer",
+      "flight_director": "Flight director"
+    },
+    "rankMax": "This is the highest rank on the site.",
+    "nextRank": "To the rank of “{rank}”: {pct} %",
+    "req": {
+      "quizBest": "Quiz: at least {need} of 10 in a full attempt on any topic (now {have})",
+      "solved": "Failures to solve: {need} (now {have})",
+      "landings": "Successful landings in the builder: {need} (now {have})",
+      "bothBodies": "Successful landings on both the Moon and Mars (now {have} of 2)"
+    },
+    "done": "done",
+    "notYet": "not yet",
+    "earned": "Earned",
+    "locked": "Not earned yet",
+    "badge": {
+      "first_landing": {
+        "title": "First landing",
+        "how": "Save a mission with a successful landing in the builder."
+      },
+      "detective": {
+        "title": "Detective",
+        "how": "Correctly solve 5 failures on the Failures page."
+      },
+      "chief_investigator": {
+        "title": "Chief investigator",
+        "how": "Correctly solve all 24 failures."
+      },
+      "rover_expert": {
+        "title": "Rover expert",
+        "how": "In one attempt on any topic, answer at least 5 spacecraft questions, all of them correctly."
+      },
+      "two_worlds": {
+        "title": "Two worlds",
+        "how": "Save successful missions to both the Moon and Mars."
+      },
+      "historian": {
+        "title": "Historian",
+        "how": "Take the time machine on the Failures or Rovers page to the current year."
+      }
+    },
+    "stat": {
+      "quizAttempts": "Quiz attempts",
+      "quizBest": "Best quiz score (any topic)",
+      "bestMixed": "Topic “Mixed”",
+      "bestVehicle": "Topic “Spacecraft”",
+      "bestFailure": "Topic “Failures”",
+      "solved": "Failures solved",
+      "missions": "Missions saved",
+      "landings": "Successful landings",
+      "historian": "Time machine watched",
+      "noFullAttempt": "no full attempt yet",
+      "ofTen": "{n} of 10",
+      "ofTotal": "{n} of {total}",
+      "yes": "yes",
+      "no": "no"
+    },
+    "missionLanded": "landed · {days} Earth days · {points} points",
+    "missionCrashed": "landing failed",
+    "showOnGlobe": "Show on globe",
+    "openInConstructor": "Open in the builder",
+    "globeLabel": "3D globe with your missions. Arrow keys rotate it.",
+    "globeCaption": "{body}: your missions are marked with stars; the globe is turned to “{name}”.",
+    "noWebgl": "The 3D globe is not available on this device.",
+    "body": {
+      "moon": "Moon",
+      "mars": "Mars"
+    }
+  },
+  "date": {
+    "pattern": "{d} {month} {y}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "roversPage": {
+    "m": {
+      "surveyor3": "A robotic mission of the Surveyor programme, which prepared the way for the crewed Apollo landings: its spacecraft tested how firm the lunar soil is.",
+      "apollo11": "The first crewed landing on the Moon. Neil Armstrong and Edwin Aldrin descended to the surface in the lunar module Eagle.",
+      "apollo12": "The second crewed landing on the Moon. Charles Conrad and Alan Bean landed in Oceanus Procellarum, about 180 m from the Surveyor 3 spacecraft.",
+      "apollo15": "A crewed landing at the foot of the Apennine mountains in the Mare Imbrium region. David Scott and James Irwin made three moonwalks and collected 77.31 kg of samples.",
+      "apollo16": "A crewed landing in the Descartes highlands. John Young and Charles Duke made three moonwalks lasting 20 h 14 min in total.",
+      "apollo17": "The last landing of the Apollo programme. Eugene Cernan and Harrison Schmitt worked on the south-eastern rim of Mare Serenitatis and collected 110.52 kg of samples.",
+      "viking1": "A mission to Mars made up of an orbiter and a lander. The lander separated from the orbiter and touched down in Chryse Planitia.",
+      "pathfinder": "This Discovery programme mission was designed to show that landing on Mars and exploring its surface can be done at low cost. It consisted of a stationary lander and a rover and landed in the Ares Vallis region.",
+      "insight": "The goal of this Discovery programme mission was to study the interior of Mars to understand how rocky planets formed and evolved, and to measure the present-day tectonic activity of Mars and the rate of meteorite impacts.",
+      "mars2020": "The mission delivered the Perseverance rover and the Ingenuity helicopter to Jezero Crater. For now, only Ingenuity is included in the catalogue.",
+      "merA": "A Mars Exploration Rover programme mission that delivered the Spirit rover to Mars. Its goals were to find out whether life ever arose on Mars, study the planet's climate and geology, and prepare for future human exploration.",
+      "merB": "A Mars Exploration Rover programme mission that delivered the Opportunity rover to Mars. Its goals were to find out whether life ever arose on Mars, study the planet's climate and geology, and prepare for future human exploration."
+    },
+    "meta": {
+      "title": "Rovers and exploration vehicles — Rovers of Solar System",
+      "description": "Vehicles that worked on the Moon and Mars: design, specifications, instruments and results from the NASA NSSDCA archive."
+    },
+    "eyebrow": "Vehicles",
+    "title": "Rovers and exploration vehicles",
+    "lead": "Choose Earth, the Moon or Mars on the 3D model, find the vehicle markers and learn how they were built and what they achieved.",
+    "dataNote": "All specifications and results come from the NASA NSSDCA archive. Anything not found in the archive is left out.",
+    "scene": {
+      "title": "Earth, the Moon and Mars in 3D",
+      "hint": "Choose a celestial body. Rotate the model with the mouse, a finger or the arrow keys; zoom with the wheel, a pinch or the “+” and “−” keys.",
+      "bodies": "Celestial body",
+      "overview": "Overview",
+      "loading": "Loading the 3D model…",
+      "fallback": "The 3D model is not available on this device or browser. Landing-site diagrams and the vehicle list are shown below.",
+      "canvasLabel": "Interactive 3D model. Arrow keys rotate it, “+” and “−” zoom.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset view",
+      "pause": "Stop rotation",
+      "play": "Start rotation",
+      "markers": "Show vehicle markers",
+      "legend": "Vehicles on the model",
+      "legendHint": "Select a name to turn the model to the landing site.",
+      "noCoords": "NSSDCA gives no landing-site coordinates, so there is no marker",
+      "ingenuityNoNumbers": "flight 72 endpoint from the NASA flight-path file, a route reconstruction",
+      "earthNote": "There are no vehicles from this catalogue on Earth: every mission set out from here. Launch sites are not marked on the model.",
+      "overviewNote": "Select the Moon or Mars to see the vehicle markers.",
+      "disclaimer": "The model surfaces are global mosaics of NASA images. The Moon's relief is exaggerated for clarity, Earth's clouds are not shown, and the sizes of and distances between the bodies are not to scale. The starry background is decorative.",
+      "markerNote": "Markers use landing-site coordinates from NSSDCA. For the LRVs and ALSEP the marker shows where their mission's lunar module landed; Surveyor 3 and ALSEP are 180 m apart and share one marker. InSight coordinates come from Golombek et al. (2020), Nature Communications, not from NSSDCA. The Ingenuity marker is the flight 72 endpoint from the NASA flight-path file, rounded to 0.0001°.",
+      "credits": "Textures:",
+      "loadError": "A texture could not be loaded. The model is shown without it."
+    },
+    "body": {
+      "moon": "Moon",
+      "mars": "Mars",
+      "earth": "Earth"
+    },
+    "filters": {
+      "title": "Search and filters",
+      "search": "Search by vehicle or mission name",
+      "searchHint": "Names use their official spelling, for example Spirit, LRV, Apollo.",
+      "type": "Vehicle type",
+      "allTypes": "All types",
+      "reset": "Reset filters"
+    },
+    "results": {
+      "count": "Showing {shown} of {total} vehicles",
+      "empty": "No vehicles match the selected filters. Change the conditions or reset the filters."
+    },
+    "map": {
+      "title": "Landing sites",
+      "note": "The diagram uses landing-site coordinates from NSSDCA. The surface is not shown; the grid shows latitude and longitude in degrees.",
+      "moonExtent": "The area shown spans 40° W to 40° E and 30° S to 30° N.",
+      "marsExtent": "The whole surface is shown, from 180° W to 180° E.",
+      "siteNote": "For the LRVs and ALSEP, the map shows where their mission's lunar module landed.",
+      "noCoords": "Checked NASA materials do not give numbers for the final position of:",
+      "ingenuityNote": "Point 6 is the end of Ingenuity flight 72 from the NASA flight-path file, not the first airfield. The coordinates are rounded and are a route reconstruction.",
+      "labelMoon": "Diagram of vehicle landing sites on the Moon",
+      "labelMars": "Diagram of vehicle landing sites on Mars"
+    },
+    "list": {
+      "title": "Vehicles"
+    },
+    "time": {"label": "Time machine: year", "play": "Play", "pause": "Pause", "hint": "Move the slider: only vehicles that landed by the selected year stay on the Moon and Mars."},
+    "dataCard": {"body": "Body", "country": "Country", "launchDate": "Launch date", "landingDate": "Landing date", "site": "Landing site", "coords": "Coordinates (latitude, longitude)", "planned": "Planned lifetime", "lifetime": "Worked for", "end": "End of mission", "kg": "{n} kg", "massLanding": "{n} kg at landing", "massApprox": "about {n} kg", "km": "{n} km"},
+    "card": {
+      "mission": "Mission:",
+      "more": "Details",
+      "compare": "Compare",
+      "noImage": "Image not added yet"
+    },
+    "panel": {
+      "close": "Close",
+      "dates": "Dates",
+      "design": "Design",
+      "specs": "Specifications",
+      "instruments": "Science instruments and equipment",
+      "tasks": "Goals",
+      "results": "Results",
+      "sources": "NSSDCA sources",
+      "missionAbout": "About the mission",
+      "gallery": "Images",
+      "coords": "Landing-site coordinates",
+      "coordsNote": "From NSSDCA. For the LRVs and ALSEP, the landing site of the mission's lunar module.",
+      "noCoords": "NSSDCA does not give the landing-site coordinates.",
+      "facts": "Key facts",
+      "sourcesAll": "Sources"
+    },
+    "image": {
+      "photo": "Photograph",
+      "credit": "Source:",
+      "diagram": "Diagram",
+      "creditTeam": "file provided by the project team; authorship to be confirmed",
+      "exhibit": "Museum exhibit",
+      "illustration": "Illustration"
+    },
+    "compare": {
+      "title": "Compare vehicles",
+      "hint": "Tick “Compare” on two vehicles — you can mix vehicles from the Moon and Mars.",
+      "selected": "Selected for comparison: {n} of 2",
+      "limit": "Only two vehicles can be compared. Untick one of the selected vehicles.",
+      "clear": "Clear comparison",
+      "param": "Specification",
+      "noData": "Not given in the NSSDCA records used",
+      "caption": "Comparison of the selected vehicles' specifications from NSSDCA data",
+      "body": "Celestial body",
+      "type": "Vehicle type",
+      "mission": "Mission"
+    },
+    "spec": {
+      "mass": "Mass",
+      "power": "Power",
+      "mobility": "Mobility and support",
+      "size": "Size",
+      "engines": "Engines",
+      "speed": "Speed",
+      "distance": "Distance travelled",
+      "flights": "Flights",
+      "control": "Control"
+    },
+    "instruments": {
+      "none": "The NSSDCA records do not list the rover's instruments separately."
+    },
+    "info": {
+      "close": "Close",
+      "details": "Full details",
+      "inList": "Show in the list",
+      "site": "Landing site:",
+      "shared": "Two vehicles at this point:"
+    },
+    "status": {
+      "label": "Status:",
+      "ended": "operations ended"
+    },
+    "videos": {
+      "play": "Play video",
+      "source": "Source:",
+      "error": "The video could not be loaded.",
+      "related": "Video"
+    },
+    "v": {
+      "surveyor3": {
+        "short": "A robotic lander that studied the lunar soil ahead of the crewed flights.",
+        "design": "A three-legged lander about 3 m tall. A solar array supplied power and silver-zinc batteries covered peak loads. For launch, the legs folded up inside the rocket's nose shroud.",
+        "s": {
+          "mass": "296 kg at landing (1026 kg at launch)",
+          "power": "Solar array up to 85 W and silver-zinc batteries",
+          "mobility": "Three landing legs; stationary",
+          "size": "About 3 m tall"
+        },
+        "i1": "Survey TV camera",
+        "i2": "Surface sampler: a scoop on an extendable arm",
+        "i3": "Soil mechanics experiments",
+        "i4": "Temperature and radar reflectivity sensors",
+        "tasks": "To return post-landing pictures and data on the lunar soil's bearing strength, radar reflectivity and thermal properties, in preparation for the crewed Apollo landings.",
+        "results": "It returned 6,326 pictures and dug trenches with its scoop. In November 1969 the Apollo 12 crew removed about 10 kg of its parts, including the TV camera.",
+        "img1": {
+          "alt": "An astronaut in a spacesuit examines Surveyor 3 on the Moon; a lunar module is visible on the horizon.",
+          "caption": "An Apollo 12 astronaut beside Surveyor 3; a lunar module on the horizon."
+        },
+        "coords": "3.02° S, 23.42° W"
+      },
+      "eagle": {
+        "short": "The lunar module in which two astronauts made the first landing on the Moon.",
+        "design": "A crewed lunar module with two stages: a descent stage with a throttleable engine and an ascent stage that returned the crew to lunar orbit.",
+        "s": {
+          "mass": "15,103 kg with propellant (both stages)",
+          "size": "Ascent stage about 2.8 m high; descent stage 4.2 m across",
+          "engines": "Descent engine up to about 45,000 N; ascent engine about 15,000 N",
+          "control": "A crew of two astronauts"
+        },
+        "i1": "Passive seismometer (EASEP package)",
+        "i2": "Lunar dust detector (EASEP package)",
+        "i3": "LRRR laser ranging retroreflector, set up separately from the EASEP unit",
+        "tasks": "To carry two astronauts from lunar orbit to the surface of the Moon and back.",
+        "results": "The first crewed vehicle to land on the Moon. The EASEP instruments sent data until 3 August 1969, when night fell at the landing site.",
+        "img1": {
+          "alt": "The lunar module Eagle on the lunar surface with an astronaut in a spacesuit beside it.",
+          "caption": "The lunar module Eagle on the surface of the Moon."
+        },
+        "coords": "0.67° N, 23.47° E"
+      },
+      "alsep": {
+        "short": "A set of six instruments that sent data from the lunar surface for years.",
+        "design": "A set of instruments cabled to a central station. The 25 kg station was powered by a SNAP-27 radioisotope generator and sent the data to Earth.",
+        "s": {
+          "mass": "Central station 25 kg, generator 17 kg",
+          "power": "SNAP-27 radioisotope generator: about 70 W (63.5 W after one year)",
+          "mobility": "Stationary package set up by the astronauts"
+        },
+        "i1": "Passive seismometer: seismic activity and the structure of the lunar crust and interior",
+        "i2": "Suprathermal ion detector: flux, composition and energy of low-energy ions",
+        "i3": "Cold cathode ion gauge: the Moon's thin atmosphere",
+        "i4": "Lunar dust detector: dust accumulation and temperature",
+        "i5": "Lunar surface magnetometer: the magnetic field at the surface",
+        "i6": "Solar wind spectrometer: electrons and protons from the Sun",
+        "tasks": "To measure seismic activity, the magnetic field, the solar wind, the thin atmosphere and dust at the lunar surface over a long period.",
+        "results": "The central station was switched on on 19 November 1969. The ALSEP stations were shut down on 30 September 1977.",
+        "img1": {
+          "alt": "The Apollo 12 lunar module flying above the cratered lunar surface.",
+          "caption": "The Apollo 12 lunar module Intrepid above the Moon. ALSEP itself is not visible in this picture."
+        },
+        "coords": "3.01° S, 23.42° W"
+      },
+      "lrv1": {
+        "short": "The first lunar roving vehicle: the astronauts drove it 27.8 km.",
+        "design": "An electric car with a 3.1 m frame and a 2.3 m wheelbase. Its 81.8 cm wheels had woven steel-strand tyres with titanium chevrons, and each wheel had its own electric motor. A directional gyro and an odometer recorded heading and distance.",
+        "s": {
+          "mass": "210 kg, plus up to 490 kg of payload",
+          "power": "Two non-rechargeable 36-volt silver-zinc batteries",
+          "mobility": "An electric motor on each wheel; both sets of wheels could steer",
+          "size": "3.1 m long, 2.3 m wheelbase, up to 1.14 m high",
+          "control": "Driven by the astronauts",
+          "distance": "27.8 km in 3 h 2 min of driving"
+        },
+        "i1": "A mesh dish antenna on a mast",
+        "i2": "A directional gyro and odometer for navigation",
+        "i3": "A 36-volt outlet for the communications relay unit or the TV camera",
+        "tasks": "To extend how far the astronauts could travel from the lunar module during their moonwalks.",
+        "results": "The first use of such a vehicle. Three traverses, the longest 12.5 km; the farthest it went from the lunar module was 5.0 km.",
+        "img1": {
+          "alt": "A lunar module on a plain at the foot of mountains; wheel tracks are visible on the ground.",
+          "caption": "The Apollo 15 landing site (according to the file name): the lunar module and wheel tracks. The rover itself is not visible."
+        },
+        "coords": "26.13° N, 3.63° E"
+      },
+      "lrv2": {
+        "short": "The Apollo 16 rover: 26.7 km over three traverses.",
+        "design": "An electric car with a 3.1 m frame and a 2.3 m wheelbase. Its 81.8 cm wheels had woven steel-strand tyres with titanium chevrons, and each wheel had its own electric motor. A directional gyro and an odometer recorded heading and distance.",
+        "s": {
+          "mass": "210 kg, plus up to 490 kg of payload",
+          "power": "Two non-rechargeable 36-volt silver-zinc batteries",
+          "mobility": "An electric motor on each wheel; both sets of wheels could steer",
+          "size": "3.1 m long, 2.3 m wheelbase, up to 1.14 m high",
+          "control": "Driven by the astronauts",
+          "distance": "26.7 km in 3 h 26 min of driving"
+        },
+        "i1": "A mesh dish antenna on a mast",
+        "i2": "A directional gyro and odometer for navigation",
+        "i3": "A 36-volt outlet for the communications relay unit or the TV camera",
+        "tasks": "To extend how far the astronauts could travel from the lunar module during their moonwalks.",
+        "results": "Three traverses, the longest 11.6 km; the farthest it went from the lunar module was 4.5 km.",
+        "img1": {
+          "alt": "An astronaut jumping beside the US flag on the Moon; the lunar module and the LRV are on the left.",
+          "caption": "The LRV next to the Apollo 16 lunar module; an astronaut by the flag in the foreground."
+        },
+        "coords": "8.97° S, 15.50° E"
+      },
+      "lrv3": {
+        "short": "The Apollo 17 rover: 35.9 km, more than the other two LRVs.",
+        "design": "An electric car with a 3.1 m frame and a 2.3 m wheelbase. Its 81.8 cm wheels had woven steel-strand tyres with titanium chevrons, and each wheel had its own electric motor. A directional gyro and an odometer recorded heading and distance.",
+        "s": {
+          "mass": "210 kg, plus up to 490 kg of payload",
+          "power": "Two non-rechargeable 36-volt silver-zinc batteries",
+          "mobility": "An electric motor on each wheel; both sets of wheels could steer",
+          "size": "3.1 m long, 2.3 m wheelbase, up to 1.14 m high",
+          "control": "Driven by the astronauts",
+          "distance": "35.9 km in 4 h 26 min of driving"
+        },
+        "i1": "A mesh dish antenna on a mast",
+        "i2": "A directional gyro and odometer for navigation",
+        "i3": "A 36-volt outlet for the communications relay unit or the TV camera",
+        "tasks": "To extend how far the astronauts could travel from the lunar module during their moonwalks.",
+        "results": "Three traverses, the longest 20.1 km; the farthest it went from the lunar module was 7.6 km — the largest values of the three LRVs.",
+        "img1": {
+          "alt": "An astronaut saluting beside the US flag; the lunar module on the left and the LRV on the right.",
+          "caption": "The LRV and the lunar module at the Apollo 17 landing site (according to the file name)."
+        },
+        "coords": "20.19° N, 30.77° E"
+      },
+      "viking1Lander": {
+        "short": "A lander with biology and chemistry instruments that worked on Mars for more than six years.",
+        "design": "A six-sided aluminium base on three legs. Two radioisotope generators supplied power and nickel-cadmium batteries covered peak loads. Three throttleable hydrazine engines were used for the soft landing.",
+        "s": {
+          "mass": "572 kg",
+          "power": "Two 30 W radioisotope generators; nominal power 70 W",
+          "mobility": "Three landing legs; stationary",
+          "engines": "Three landing engines, throttleable from 276 to 2667 N"
+        },
+        "i1": "Two 360-degree cylindrical scan cameras",
+        "i2": "Sampler arm with a temperature sensor and magnet",
+        "i3": "Meteorology boom: temperature, wind direction and wind speed",
+        "i4": "Seismometer",
+        "i5": "Biology experiment",
+        "i6": "Gas chromatograph mass spectrometer",
+        "i7": "X-ray fluorescence spectrometer",
+        "i8": "Pressure sensor",
+        "results": "All experiments worked normally except the seismometer, which failed to uncage. In January 1981 the lander was named the Thomas Mutch Memorial Station.",
+        "img1": {
+          "alt": "A labelled drawing of the Viking orbiter: solar panels, tanks, antennas and cameras.",
+          "caption": "A diagram of the Viking orbiter. The Viking 1 mission included an orbiter and a lander; the lander is not shown."
+        },
+        "coords": "22.27° N, 47.95° W"
+      },
+      "sojourner": {
+        "short": "A six-wheeled 10.5 kg rover driven from Earth.",
+        "design": "A six-wheeled 10.5 kg rover. During the flight it was stowed against one of the lander's petals, and after landing it rolled onto the surface. It communicated with Earth through the lander.",
+        "s": {
+          "mass": "10.5 kg",
+          "mobility": "Six wheels",
+          "control": "Operators on Earth, using images from the rover and lander; a signal delay of about 10 minutes required some autonomous control"
+        },
+        "tasks": "The mission's main goal was to show that landing on Mars and exploring its surface can be done at low cost.",
+        "results": "Two days after landing it rolled off the lander with all six wheels on the martian soil. The lander relayed its data to Earth.",
+        "img1": {
+          "alt": "A small six-wheeled rover with a flat solar panel on reddish rocky ground; parts of the lander in the foreground.",
+          "caption": "The Sojourner rover on the surface of Mars next to the lander."
+        },
+        "coords": "19.33° N, 33.55° W"
+      },
+      "spirit": {
+        "short": "A rover that worked in Gusev Crater and drove 7.73 km.",
+        "design": "A six-wheeled 185 kg rover. Solar arrays produced up to 140 W in full sunlight, stored in two rechargeable batteries. The panoramic camera sits on a mast about 1.4 m above the base of the wheels.",
+        "s": {
+          "mass": "185 kg",
+          "power": "Solar arrays up to 140 W and two batteries",
+          "mobility": "Six wheels",
+          "size": "Camera mast about 1.4 m above the base of the wheels",
+          "speed": "Top speed about 3.75 cm/s",
+          "distance": "7.73 km"
+        },
+        "i1": "Pancam panoramic camera",
+        "i2": "Mini-TES miniature thermal emission spectrometer",
+        "i3": "APXS alpha particle X-ray spectrometer",
+        "i4": "MB Mössbauer spectrometer",
+        "i5": "MI microscopic imager",
+        "i6": "RAT rock abrasion tool",
+        "i7": "Navigation cameras and hazard avoidance cameras (two front, two rear)",
+        "i8": "Magnet array",
+        "tasks": "To gather data on whether life ever arose on Mars, study its climate and geology, and prepare for human exploration. Six instruments, from Pancam to RAT, make up the Athena science package.",
+        "results": "It worked in Gusev Crater and lost the use of one of its six wheels. In April 2009 it became stuck in sand and from May 2009 could no longer move. Over 6 years and 2 months it drove 7.73 km.",
+        "img1": {
+          "alt": "Infographic titled Spirit and Opportunity by the numbers: Spirit is labeled on the left, Opportunity on the right, and a six-wheeled rover model is in the center.",
+          "caption": "The project file Spirit and Opportunity by the numbers. Spirit is labeled on the left and Opportunity on the right. This is not a separate photograph of the Spirit rover alone."
+        },
+        "coords": "14.57° S, 175.48° E"
+      },
+      "opportunity": {
+        "short": "A rover that explored the Meridiani region for more than 14 years.",
+        "design": "A six-wheeled 185 kg rover. Solar arrays produced up to 140 W in full sunlight, stored in two rechargeable batteries. The panoramic camera sits on a mast about 1.4 m above the base of the wheels.",
+        "s": {
+          "mass": "185 kg",
+          "power": "Solar arrays up to 140 W and two batteries",
+          "mobility": "Six wheels",
+          "size": "Camera mast about 1.4 m above the base of the wheels",
+          "speed": "Top speed about 3.75 cm/s"
+        },
+        "i1": "Pancam panoramic camera",
+        "i2": "Mini-TES miniature thermal emission spectrometer",
+        "i3": "APXS alpha particle X-ray spectrometer",
+        "i4": "MB Mössbauer spectrometer",
+        "i5": "MI microscopic imager",
+        "i6": "RAT rock abrasion tool",
+        "i7": "Navigation cameras and hazard avoidance cameras (two front, two rear)",
+        "i8": "Magnet array",
+        "tasks": "To gather data on whether life ever arose on Mars, study its climate and geology, and prepare for human exploration. Six instruments, from Pancam to RAT, make up the Athena science package.",
+        "results": "At its landing site it found signs of coarse-grained hematite, a mineral that usually forms in water. It explored the Meridiani region for more than 14 years.",
+        "img1": {
+          "alt": "A top-down view of the rover: dust-covered solar panels and the camera mast over reddish ground.",
+          "caption": "The Opportunity rover on Mars: a top-down view of its solar panels (a mosaic of several images)."
+        },
+        "coords": "1.95° S, 5.53° W"
+      },
+      "insightLander": {
+        "short": "A stationary station with a seismometer and heat probe to study the interior of Mars.",
+        "design": "A 1.56 m platform on three legs, about 108 cm above the ground. Two disc-shaped 2.2 m solar arrays charged the batteries. The IDA robotic arm placed the seismometer and heat probe on the surface.",
+        "s": {
+          "mass": "360 kg (landed mass)",
+          "power": "Two 2.2 m solar arrays and batteries",
+          "mobility": "Three legs; stationary",
+          "size": "About 6 m across including the solar arrays; 1.56 m platform"
+        },
+        "i1": "SEIS seismometer",
+        "i2": "HP3 heat probe: a self-penetrating array of temperature sensors",
+        "i3": "RISE: tracks the planet's motion using the X-band radio system",
+        "i4": "TWINS temperature and wind sensors",
+        "i5": "Atmospheric pressure sensor and magnetometer",
+        "i6": "Two cameras",
+        "i7": "Infrared radiometer",
+        "i8": "Passive laser retroreflector",
+        "tasks": "To determine the size and state of Mars's core, the thickness of its crust and the composition of its mantle, and to measure present-day tectonic activity and the meteorite impact rate.",
+        "results": "It made surface observations from November 2018 to December 2022. The primary mission was due to end on 24 November 2020 but was extended to December 2022.",
+        "img1": {
+          "alt": "Technicians in protective suits work on the InSight lander with its round solar arrays deployed in a clean room.",
+          "caption": "The InSight lander during assembly and testing on Earth."
+        },
+        "coords": "4.502384° N, 135.623447° E",
+        "coordsNote": "Published cartographic coordinates, planetocentric IAU 2000. Elevation −2,613.426 m relative to the MOLA geoid. The NSSDCA record does not give these numbers.",
+        "coordsCite": "Golombek et al., 2020, Nature Communications"
+      },
+      "ingenuity": {
+        "short": "An experimental helicopter of about 1.8 kg that made 72 flights on Mars. It is not a rover.",
+        "coords": "18.4973° N, 77.3225° E",
+        "positionNote": "This is an experimental helicopter, not a rover. The marker shows the end of flight 72 on 18 January 2024 at Airfield Chi. The numbers come from the NASA flight-path file and are rounded to 0.0001°: the file lists 18.49726866° N, 77.32253449° E and an elevation of −2,398.77 m relative to the geoid. This is a route reconstruction, not a separate orbital survey of the accident site. Wright Brothers Field in the same file is different: 18.4449° N, 77.4510° E. A NASA Science page gives the area the unofficial name Valinor Hills.",
+        "waypointLink": "NASA flight-path file, flight 72",
+        "logLink": "NASA flight log, flight 72",
+        "finalLink": "NASA Science: final airfield",
+        "design": "A helicopter of about 1.8 kg with twin counter-rotating blades turning at almost 3000 rpm. A solar panel above the rotors charged lithium-ion batteries, and a heater helped it survive the night. It stood on four landing legs.",
+        "s": {
+          "mass": "About 1.8 kg",
+          "power": "Solar panel and lithium-ion batteries",
+          "mobility": "Two counter-rotating rotors (almost 3000 rpm), four legs",
+          "flights": "72 flights, more than 2 hours in the air"
+        },
+        "i1": "There are no science instruments on board: it is a technology experiment.",
+        "tasks": "To show that autonomous, controlled flight is possible in the thin martian atmosphere.",
+        "results": "Its first flight lasted 39.1 seconds, hovering at 3 m for 30 seconds. Over almost three years it made 72 flights. During a flight on 18 January 2024 it damaged its rotor blades on landing and could no longer fly.",
+        "img1": {
+          "alt": "A small helicopter with two rotors and four thin legs standing on the rocky reddish ground of Mars.",
+          "caption": "The Ingenuity helicopter on the surface of Mars."
+        }
+      }
+    }
+  },
+  "quiz": {
+    "metaTitle": "Quiz — Rovers of Solar System",
+    "metaDescription": "A quiz on the topic you choose — spacecraft, failures or mixed — about exploring the Moon and Mars, with explanations and links to the site's materials.",
+    "eyebrow": "Check yourself",
+    "title": "Quiz",
+    "lead": "Choose a topic: spacecraft, failures or mixed (five plus five). An attempt has up to ten random questions; every answer comes with an explanation and a link to the details.",
+    "transitional": "The question bank is growing: while the team checks the questions about failures and spacecraft, some questions come from the general set.",
+    "loadError": "The questions could not be loaded. Please reload the page or run the site through a web server (see PUBLISH.md).",
+    "noscript": "The quiz needs JavaScript: the questions are loaded from data/quiz.json. Turn on JavaScript to take it.",
+    "empty": "The quiz questions are still being prepared. Come back later.",
+    "progressMode": "{mode} · question {current} of {total}",
+    "chooseTitle": "Choose a topic",
+    "chooseLead": "Choose what the questions will be about. You can change the topic after every attempt.",
+    "mode": {"mixed": {"title": "Mixed", "desc": "Five questions about failures and five about spacecraft."}, "vehicle": {"title": "Spacecraft", "desc": "Ten questions about rovers and landers on the Moon and Mars."}, "failure": {"title": "Failures", "desc": "Ten questions about missions that went wrong."}},
+    "modeDefault": "Default.",
+    "modeReady": "10 questions.",
+    "modeFewer": "{count} of 10 questions are ready.",
+    "modeEmpty": "Questions on this topic are still being prepared.",
+    "modeMixedFill": "For now some questions come from the general set.",
+    "shortAttempt": "Only {count} of 10 questions on “{mode}” are ready so far, so this attempt is shorter. It does not count towards your rank or the topic's best score.",
+    "transitionalResult": "This attempt included general questions, so it does not count towards your rank or the topic's best score.",
+    "resultMode": "Topic: {mode}",
+    "changeMode": "Change topic",
+    "check": "Check",
+    "next": "Next",
+    "results": "See result",
+    "restart": "Try again",
+    "correct": "Correct.",
+    "wrong": "Not yet.",
+    "correctMark": "correct answer",
+    "yourMark": "your answer",
+    "more": "Read more",
+    "source": "Source:",
+    "resultTitle": "Result",
+    "resultText": "Correct answers: {score} of {total}.",
+    "byCategory": "{cat}: {score} of {total}",
+    "mistakesTitle": "Mistakes",
+    "noMistakes": "No mistakes — every answer is correct.",
+    "rightAnswer": "Correct answer:",
+    "level": { "easy": "Easier", "medium": "Medium", "hard": "Harder" },
+    "cat": { "failure": "Failures", "vehicle": "Spacecraft", "general": "General questions" }
+  },
+  "sourcesPage": {
+    "metaTitle": "Sources — Rovers of Solar System",
+    "metaDescription": "The NASA NSSDCA archive, the InSight landing-site paper, NASA materials on Ingenuity, and image credits.",
+    "eyebrow": "Checkability",
+    "title": "Scientific sources",
+    "lead": "Only materials the site actually uses are listed. A journal quartile is stated only when it has been checked.",
+    "methodTitle": "How information is chosen",
+    "method": "Sources are ranked by how official they are: 1) space agencies (NASA, ESA, Roscosmos, CNSA, ISRO, JAXA); 2) the companies that own the missions; 3) accident investigation reports; 4) scientific papers; 5) universities and research institutes; 6) authoritative encyclopaedias and popular-science publications. When sources disagree, the value from the more official and more recent source is used and the other one is recorded with the entry. A number without a source is not added.",
+    "archiveTitle": "NASA NSSDCA archive",
+    "archiveLead": "Mission and vehicle cards link to these pages.",
+    "papersTitle": "Scientific papers",
+    "papersLead": "The paper is used for InSight's coordinates and elevation. The quartile of Nature Communications for a specific ranking year was not re-checked in Scimago for this update, so no quartile is stated here.",
+    "paper1": "Golombek, M. et al. (2020). Geology of the InSight landing site on Mars. Nature Communications, 11, 1014.",
+    "insightNumbers": "Indexing: Scopus and Web of Science. The site gives 4.502384° N, 135.623447° E and an elevation of −2,613.426 m relative to the MOLA geoid, planetocentric IAU 2000. These numbers are not attributed to NSSDCA.",
+    "ctorTitle": "Mission builder: constants and elevation maps",
+    "ctorLead": "The Moon and Mars constants for the simplified model come from the NASA NSSDCA fact sheets. The elevation maps are original NASA PDS products (section 2.6 of the project rules) and are not labelled as NSSDCA data. Part masses and model coefficients are conventional values chosen by the team and have no source.",
+    "ctorMars": "NASA NSSDCA, Mars Fact Sheet (updated 19 May 2025): surface gravity, surface pressure, length of day, solar irradiance, orbital semimajor axis.",
+    "ctorMoon": "NASA NSSDCA, Moon Fact Sheet (updated 11 January 2024): surface gravity, surface pressure, synodic period, solar irradiance, distance from Earth.",
+    "ctorMola": "Mars: MGS MOLA MEGDR, 4 pixels per degree (MGS-M-MOLA-5-MEGDR-L3-V1.0, product MEGT90N000CB.IMG), NASA PDS Geosciences Node. Elevations in metres relative to the areoid.",
+    "ctorLola": "Moon: LRO LOLA LDEM_4, 4 pixels per degree (LRO-L-LOLA-4-GDR-V1.0, product LDEM_4), NASA PDS Geosciences Node. Elevations relative to a sphere of radius 1,737.4 km.",
+    "nasaTitle": "NASA materials on Ingenuity's position",
+    "nasaLead": "The latitude and longitude of the flight 72 endpoint come from the NASA flight-path file. The flight log and the NASA Science page confirm Airfield Chi, the date and the rotor damage, but they do not themselves print the latitude and longitude.",
+    "waypoint": "NASA Mars 2020, MMGIS layer m20_heli_waypoints.json. Flight 72 point, 18 January 2024, Airfield Chi: 18.49726866° N, 77.32253449° E, elevation −2,398.77 m (Elev_Geoid). The site rounds this to 0.0001°. It is the end of the published route, not a separate HiRISE survey and not Wright Brothers Field.",
+    "nasa1": "Mars Helicopter flight log: flight 72, 18 January 2024, Airfield Chi, horizontal distance 0 m.",
+    "nasa2": "NASA Science: Perseverance photographs Ingenuity at its final airfield. The team's unofficial name is Valinor Hills. Rotor blades were damaged on 18 January 2024.",
+    "nasa3": "NSSDCA record Mars 2020 (2020-052A): Jezero crater, 72 flights, rotor damage on 18 January 2024. No coordinates.",
+    "topTitle": "Main sources",
+    "topLead": "The materials that the most failure and vehicle records rely on. The list is built automatically from the site data.",
+    "usedIn": "records: {n}",
+    "failuresTitle": "Failures: sources for each record",
+    "failuresLead": "The timelines, clues, causes and lessons of the 24 failures rest on materials from agencies and the companies that own the missions, review board reports and NASA's history \"Beyond Earth\". Where a cause has not been officially established, the failure card says so. Open a record to see its sources.",
+    "vehiclesTitle": "Vehicles: sources for each record",
+    "vehiclesLead": "Information on all 24 vehicles on the Moon and Mars. The numbers match the Rovers page. Where sources disagreed, the value from the more official and more recent source was used and the other one is recorded in the data.",
+    "recordCount": "sources: {n}",
+    "dataError": "The source lists could not be loaded. They are also in the cards on the Failures and Rovers pages.",
+    "noscript": "The lists are built with JavaScript. Each record's sources are also shown in the cards on the Failures and Rovers pages.",
+    "visualTitle": "Images and textures",
+    "visualLead": "The 3D textures are credited under the scene on the vehicles page.",
+    "tex1": "Earth: NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble Next Generation, Reto Stöckli.",
+    "tex2": "Moon: NASA Scientific Visualization Studio, CGI Moon Kit (LRO LROC WAC, LOLA).",
+    "tex3": "Mars: NASA/JPL-Caltech, Viking images processed by the USGS.",
+    "photo": "Photographs in the catalogue are captioned as follows: if a file has not yet been matched to an NSSDCA publication, the credit says the file was provided by the project team and authorship is still being checked. Images without a known origin were not added."
+  },
+  "aboutPage": {
+    "metaTitle": "About — Rovers of Solar System",
+    "metaDescription": "An educational project about Moon and Mars missions, created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors. This site is not an official NASA resource.",
+    "eyebrow": "NASA Space Apps Challenge · World Space Olympiad: Inventors",
+    "title": "About the project",
+    "goalTitle": "Goal",
+    "goal": "Rovers of Solar System helps school students and teenagers see how robotic vehicles study the Moon and Mars, and check the facts against primary sources.",
+    "audienceTitle": "Who it is for",
+    "audience": "School students, teenagers and anyone starting astronomy without specialist training. A difficult term is explained briefly the first time it appears.",
+    "valueTitle": "Why it is useful",
+    "value": "You can compare vehicles, see landing sites on a model and on a chart, follow events in time and test yourself in the quiz. A fact sits next to a link that opens its source.",
+    "sectionsTitle": "Sections",
+    "sections": "Home introduces the project. Failures analyses missions to the Moon and Mars that went wrong. Rovers holds vehicle cards and 3D models of Earth, the Moon and Mars. The quiz checks facts already published on the site. Sources gathers the archive, the paper and image credits.",
+    "modelsTitle": "3D models",
+    "models": "The scene uses Three.js. The surfaces are global NASA mosaics. Body sizes and the distances between them are schematic, and the star field is decorative. Markers appear only where published coordinates exist.",
+    "techTitle": "Technology",
+    "tech": "Static HTML pages, one stylesheet and a few scripts. The interface languages are Russian, Kazakh and English. Two libraries are used, both stored in the project: Three.js for the 3D models and supabase-js for optional sign-in.",
+    "methodTitle": "Method",
+    "method": "Scientific statements rest on reliable sources: space agencies, the companies that own the missions, accident investigation reports, scientific papers, university materials and authoritative encyclopaedias. Disagreements between sources are recorded. A number that is not in a source is not filled in.",
+    "limitsTitle": "Limits",
+    "limits": "The catalogue has 24 lunar and martian vehicles; details for 12 of them are still being prepared from NSSDCA records. A general catalogue of Solar System bodies and a map of the whole system are outside this project. Authorship is still being checked for some photographs. The Ingenuity marker is the flight 72 endpoint from the NASA flight-path file, rounded, not an orbital survey of the accident site.",
+    "disclaimer": "This is an independent educational project created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors. It is not an official NASA resource and does not claim agency endorsement.",
+    "teamTitle": "Team",
+    "teamName": "D-Platinum Team",
+    "schoolLabel": "School",
+    "school": "Nazarbayev Intellectual School, Almaty Medeu",
+    "gradeLabel": "Grade",
+    "grade": "9th Grade",
+    "logoAlt": "D-Platinum Team logo",
+    "logoMissing": "The original logo has not been added yet. Place the file at img/team-logo.png.",
+    "m1": "Sanzhar Batyrbek",
+    "m1role": "Team Leader",
+    "m3": "Akhmet Kurmankeldi",
+    "m3role": "Analyst",
+    "m4": "Aissultan Seyitbattal",
+    "m4role": "Analyst",
+    "m6": "Nurdaulet Faizolda",
+    "m6role": "Designer"
+  }
+};
