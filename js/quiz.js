@@ -485,6 +485,16 @@
     });
     actions.appendChild(change);
     app.appendChild(actions);
+    if (window.ROS_SHARE) {
+      app.appendChild(window.ROS_SHARE.button(function () {
+        return {
+          eyebrow: t('share.quizEyebrow', 'Викторина о космосе'),
+          big: all.right + '/' + all.total,
+          title: fill(t('quiz.resultMode', 'Тема: {mode}'), { mode: modeName(mode) }),
+          lines: [t('share.quizCall', 'Сможешь больше? Проверь себя!')]
+        };
+      }));
+    }
     return title;
   }
 

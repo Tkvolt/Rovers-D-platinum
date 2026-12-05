@@ -9,6 +9,8 @@
  *   ros-solved-failures   — id раскрытых аварий (правильный ответ, не «Показать ответ») (js/failures.js)
  *   ros-badge-historian   — '1', если машина времени доведена до текущего года      (js/time-machine.js)
  *   ros-missions          — сохранённые миссии конструктора                          (js/constructor.js)
+ *   ros-videos-watched    — id роликов, досмотренных хотя бы до 90 %                 (js/rovers.js)
+ *   ros-landing-game      — '1', если в игре «Семь минут ужаса» была мягкая посадка   (js/landing-game.js)
  * Работает без аккаунта. При входе в аккаунт (этап 9.2) эти данные переносятся в облако.
  *
  * Условия званий и значков — в RANKS и BADGES ниже; команда может их менять (account.md).
@@ -21,9 +23,15 @@
     quiz: 'ros-quiz',
     solved: 'ros-solved-failures',
     historian: 'ros-badge-historian',
-    missions: 'ros-missions'
+    missions: 'ros-missions',
+    videos: 'ros-videos-watched',
+    landingGame: 'ros-landing-game'
   };
   var TOTAL_FAILURES = 24;
+  // Роликов в data/videos.js — по одному на каждый из 24 аппаратов (ноябрь 2026).
+  var TOTAL_VIDEOS = 24;
+  // Срок работы миссии конструктора для значка «Долгожитель», земных суток.
+  var LONG_MISSION_DAYS = 365;
 
   var QUIZ_MODES = ['mixed', 'vehicle', 'failure'];
 
@@ -41,8 +49,20 @@
     { id: 'chief_investigator', test: function (s) { return s.solved >= TOTAL_FAILURES; } },
     { id: 'rover_expert', test: function (s) { return s.roverExpert; } },
     { id: 'two_worlds', test: function (s) { return s.landedMoon && s.landedMars; } },
-    { id: 'historian', test: function (s) { return s.historian; } }
+    { id: 'historian', test: function (s) { return s.historian; } },
+    { id: 'perfect_quiz', test: function (s) { return s.quizBest === 10; } },
+    { id: 'long_mission', test: function (s) { return s.longMission; } },
+    { id: 'cinephile', test: function (s) { return s.videosWatched >= TOTAL_VIDEOS; } },
+    { id: 'soft_landing', test: function (s) { return s.landingGame; } }
   ];
+
+  function flag(key) {
+    try {
+      return window.localStorage.getItem(key) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
 
   function readJson(key, fallback) {
     try {
@@ -57,12 +77,8 @@
     var quiz = readJson(KEYS.quiz, {}) || {};
     var solved = readJson(KEYS.solved, []);
     var missions = readJson(KEYS.missions, []);
-    var historian = false;
-    try {
-      historian = window.localStorage.getItem(KEYS.historian) === '1';
-    } catch (error) {
-      historian = false;
-    }
+    var videos = readJson(KEYS.videos, []);
+    var historian = flag(KEYS.historian);
     var stored = quiz.bestByMode && typeof quiz.bestByMode === 'object' ? quiz.bestByMode : {};
     var bestByMode = {};
     QUIZ_MODES.forEach(function (m) {
@@ -88,7 +104,9 @@
       },
       solved: Array.isArray(solved) ? solved.filter(function (id) { return typeof id === 'string'; }) : [],
       historian: historian,
-      missions: Array.isArray(missions) ? missions : []
+      missions: Array.isArray(missions) ? missions : [],
+      videos: Array.isArray(videos) ? videos.filter(function (id) { return typeof id === 'string'; }) : [],
+      landingGame: flag(KEYS.landingGame)
     };
   }
 
@@ -106,7 +124,11 @@
       landings: landed.length,
       landedMoon: landed.some(function (m) { return m.body === 'moon'; }),
       landedMars: landed.some(function (m) { return m.body === 'mars'; }),
-      historian: d.historian
+      longMission: landed.some(function (m) { return typeof m.result.days === 'number' && m.result.days >= LONG_MISSION_DAYS; }),
+      historian: d.historian,
+      videosWatched: d.videos.length,
+      totalVideos: TOTAL_VIDEOS,
+      landingGame: d.landingGame
     };
   }
 
@@ -184,6 +206,7 @@
 
   window.ROS_PROGRESS = {
     KEYS: KEYS,
+    TOTAL_VIDEOS: TOTAL_VIDEOS,
     QUIZ_MODES: QUIZ_MODES,
     RANKS: RANKS,
     BADGES: BADGES,

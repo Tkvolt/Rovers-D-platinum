@@ -97,7 +97,11 @@
     chief_investigator: '<circle cx="7" cy="7" r="4"/><path d="M10 10l4 4M5 7l1.5 1.5L9 5.5"/>',
     rover_expert: '<rect x="3" y="5" width="10" height="5" rx="1"/><circle cx="5" cy="12" r="1.5"/><circle cx="11" cy="12" r="1.5"/><path d="M8 5V2"/>',
     two_worlds: '<circle cx="5.5" cy="8" r="3.5"/><circle cx="11.5" cy="8" r="2.5"/>',
-    historian: '<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/>'
+    historian: '<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/>',
+    perfect_quiz: '<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',
+    long_mission: '<rect x="2.5" y="3" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11M5.5 1.5v3M10.5 1.5v3M5.5 9.5h2"/>',
+    cinephile: '<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M6.5 6v4l3.5-2z"/>',
+    soft_landing: '<path d="M8 1.5v6M5 5l3 3 3-3"/><path d="M4 10.5l-2 4M12 10.5l2 4M4 10.5h8"/>'
   };
 
   function renderBadges(sum) {
@@ -220,6 +224,27 @@
     } else {
       globeWrap.hidden = true;
     }
+  }
+
+  /* ---------- Поделиться прогрессом (js/share-card.js) ---------- */
+
+  var shareBox = document.getElementById('acc-share');
+  if (shareBox && window.ROS_SHARE) {
+    shareBox.appendChild(window.ROS_SHARE.button(function () {
+      var sum = PR.summary();
+      var r = PR.rank(sum);
+      var earned = PR.badges(sum).filter(function (b) { return b.earned; }).length;
+      return {
+        eyebrow: t('share.profileEyebrow', 'Моё звание'),
+        big: earned + '/' + PR.BADGES.length,
+        title: fill(t('share.rankLine', 'Звание: {rank}. Значков: {n} из {total}'), { rank: t('accountPage.rank.' + r.current, r.current), n: earned, total: PR.BADGES.length }),
+        lines: [
+          fill(t('share.solved', 'Раскрыто аварий: {n} из {total}'), { n: sum.solved, total: sum.totalFailures }),
+          fill(t('share.quizBest', 'Лучший результат викторины: {n} из 10'), { n: sum.quizBest === null ? '—' : sum.quizBest }),
+          fill(t('share.landings', 'Удачных посадок в конструкторе: {n}'), { n: sum.landings })
+        ]
+      };
+    }));
   }
 
   /* ---------- Всё вместе ---------- */
@@ -421,6 +446,7 @@
       renderUser();
     }
     render();
+    renderGroups();
     loadNickname(user).then(function () {
       if (!isRecovery) {
         renderUser();
@@ -445,6 +471,7 @@
     nickname = '';
     show('guest');
     render();
+    renderGroups();
   }
 
   // Ошибка из ссылки письма (например, ссылка устарела) приходит в адресе после #.
@@ -795,6 +822,176 @@
     }
     showMessage();
   });
+
+  /* ---------- Рейтинг с друзьями: группы по коду (supabase/schema.sql) ---------- */
+
+  var groupsGuest = document.getElementById('groups-guest');
+  var groupsApp = document.getElementById('groups-app');
+  var groupsList = document.getElementById('groups-list');
+  var groupsStatus = document.getElementById('groups-status');
+  var groupsCreate = document.getElementById('groups-create');
+  var groupsJoin = document.getElementById('groups-join');
+  var GROUP_ERRORS = { group_not_found: 'notFound', too_many_groups: 'tooMany', group_full: 'full' };
+
+  function groupError(error) {
+    var text = String((error && (error.message || error.code)) || '') + ' ' + String((error && error.code) || '');
+    var key = Object.keys(GROUP_ERRORS).filter(function (k) { return text.indexOf(k) !== -1; })[0];
+    if (key) {
+      return t('accountPage.groups.err.' + GROUP_ERRORS[key], '');
+    }
+    // Функции ещё не созданы в базе: команда не запустила новую версию supabase/schema.sql.
+    if (/PGRST202|could not find the function|schema cache/i.test(text)) {
+      return t('accountPage.groups.err.notInstalled', 'Рейтинг ещё не включён в базе сайта.');
+    }
+    return t('accountPage.auth.err.' + errorKey(error), t('accountPage.auth.err.unknown', ''));
+  }
+
+  function groupsSay(text, isError) {
+    groupsStatus.textContent = text || '';
+    groupsStatus.classList.toggle('is-error', !!isError);
+  }
+
+  function leaderboardTable(group, rows) {
+    var table = element('table', 'groups-table');
+    var caption = element('caption', 'visually-hidden', fill(t('accountPage.groups.tableCaption', 'Рейтинг группы «{name}»'), { name: group.name }));
+    table.appendChild(caption);
+    var head = element('thead');
+    var hr = element('tr');
+    ['place', 'nickname', 'quiz', 'solved'].forEach(function (k) {
+      var th = element('th', '', t('accountPage.groups.col.' + k, k));
+      th.scope = 'col';
+      hr.appendChild(th);
+    });
+    head.appendChild(hr);
+    table.appendChild(head);
+    var body = element('tbody');
+    rows.forEach(function (row, i) {
+      var tr = element('tr', row.is_me ? 'is-me' : '');
+      var place = element('th', '', String(i + 1));
+      place.scope = 'row';
+      tr.appendChild(place);
+      var nick = element('td', '', row.nickname + (row.is_me ? ' ' + t('accountPage.groups.you', '(ты)') : ''));
+      tr.appendChild(nick);
+      tr.appendChild(element('td', '', row.best_quiz_score === null || row.best_quiz_score === undefined ? '—' : row.best_quiz_score + '/10'));
+      tr.appendChild(element('td', '', row.solved + '/24'));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    return table;
+  }
+
+  function groupCard(group) {
+    var card = element('article', 'groups-item');
+    var title = element('h3', '', group.name);
+    card.appendChild(title);
+    var meta = element('p', 'groups-meta', fill(t('accountPage.groups.meta', 'Код: {code} · участников: {n}'), { code: group.code, n: group.members }));
+    card.appendChild(meta);
+    var actions = element('div', 'groups-actions');
+    var copy = element('button', 'btn btn-ghost btn-small', t('accountPage.groups.copy', 'Скопировать код'));
+    copy.type = 'button';
+    copy.addEventListener('click', function () {
+      var done = function () { groupsSay(fill(t('accountPage.groups.copied', 'Код {code} скопирован.'), { code: group.code })); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(group.code).then(done, function () { groupsSay(group.code); });
+      } else {
+        groupsSay(group.code);
+      }
+    });
+    actions.appendChild(copy);
+    var leave = element('button', 'btn btn-ghost btn-small', t('accountPage.groups.leave', 'Выйти из группы'));
+    leave.type = 'button';
+    leave.addEventListener('click', function () {
+      window.ROS.confirm(fill(t('accountPage.groups.leaveConfirm', 'Выйти из группы «{name}»?'), { name: group.name })).then(function (yes) {
+        if (!yes) {
+          return;
+        }
+        CLOUD.groups.leave(group.id).then(function () {
+          groupsSay(fill(t('accountPage.groups.left', 'Ты вышел из группы «{name}».'), { name: group.name }));
+          renderGroups();
+        }, function (error) { groupsSay(groupError(error), true); });
+      });
+    });
+    actions.appendChild(leave);
+    card.appendChild(actions);
+    var tableBox = element('div', 'groups-table-wrap', t('accountPage.groups.loading', 'Загружаю…'));
+    card.appendChild(tableBox);
+    CLOUD.groups.leaderboard(group.id).then(function (rows) {
+      tableBox.textContent = '';
+      tableBox.appendChild(leaderboardTable(group, rows || []));
+    }, function (error) {
+      tableBox.textContent = groupError(error);
+    });
+    return card;
+  }
+
+  function renderGroups() {
+    if (!groupsApp) {
+      return;
+    }
+    var ready = signedIn && CLOUD && CLOUD.groups;
+    groupsGuest.hidden = !!ready;
+    groupsApp.hidden = !ready;
+    if (!ready) {
+      groupsList.textContent = '';
+      return;
+    }
+    groupsList.textContent = t('accountPage.groups.loading', 'Загружаю…');
+    CLOUD.groups.list().then(function (rows) {
+      groupsList.textContent = '';
+      if (!rows || !rows.length) {
+        groupsList.appendChild(element('p', 'hint', t('accountPage.groups.empty', 'Ты пока не состоишь ни в одной группе.')));
+        return;
+      }
+      rows.forEach(function (g) { groupsList.appendChild(groupCard(g)); });
+    }, function (error) {
+      groupsList.textContent = '';
+      groupsSay(groupError(error), true);
+    });
+  }
+
+  if (groupsCreate) {
+    groupsCreate.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var input = groupsCreate.elements.name;
+      var check = window.ROS_NAME_FILTER ? window.ROS_NAME_FILTER.check(input.value, blocked) : { ok: input.value.trim().length >= 3, value: input.value.trim(), reason: 'length' };
+      markInvalid(input, !check.ok);
+      if (!check.ok) {
+        groupsSay(t('accountPage.auth.err.nick_' + check.reason, ''), true);
+        return;
+      }
+      groupsSay(t('accountPage.groups.loading', 'Загружаю…'));
+      CLOUD.groups.create(check.value).then(function (rows) {
+        var g = (rows || [])[0] || {};
+        input.value = '';
+        groupsSay(fill(t('accountPage.groups.created', 'Группа создана. Код для друзей: {code}'), { code: g.code || '' }));
+        renderGroups();
+      }, function (error) { groupsSay(groupError(error), true); });
+    });
+    groupsJoin.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var input = groupsJoin.elements.code;
+      var code = input.value.trim().toUpperCase();
+      var ok = /^[A-HJ-NP-Z2-9]{6}$/.test(code);
+      markInvalid(input, !ok);
+      if (!ok) {
+        groupsSay(t('accountPage.groups.err.badCode', 'Код — это 6 латинских букв и цифр, например K7M2QX.'), true);
+        return;
+      }
+      groupsSay(t('accountPage.groups.loading', 'Загружаю…'));
+      CLOUD.groups.join(code).then(function (rows) {
+        var g = (rows || [])[0] || {};
+        input.value = '';
+        groupsSay(fill(t('accountPage.groups.joined', 'Ты в группе «{name}».'), { name: g.name || code }));
+        renderGroups();
+      }, function (error) { groupsSay(groupError(error), true); });
+    });
+    document.addEventListener('ros:langchange', function () {
+      if (signedIn) {
+        renderGroups();
+      }
+    });
+    renderGroups();
+  }
 
   fetch('data/blocked-words.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     blocked = data && Array.isArray(data.words) ? data.words : [];

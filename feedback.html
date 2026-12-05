@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="feedbackPage.meta.title">Отзыв о сайте — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:feedbackPage.meta.description" content="Напиши команде Rovers of Solar System: что понравилось, где ошибка, какую неточность в научных данных ты заметил и что добавить.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css?v=20261205-11">
+  <script src="i18n/ru.js?v=20261205-11" defer></script>
+  <script src="i18n/kk.js?v=20261205-11" defer></script>
+  <script src="i18n/en.js?v=20261205-11" defer></script>
+  <script src="js/main.js?v=20261205-11" defer></script>
+  <script src="data/glossary.js?v=20261205-11" defer></script>
+  <script src="js/glossary.js?v=20261205-11" defer></script>
+  <script src="js/config.js?v=20261205-11" defer></script>
+  <script src="js/cloud.js?v=20261205-11" defer></script>
+  <script src="js/feedback.js?v=20261205-11" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" aria-current="page" data-i18n="nav.feedback">Отзыв</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="feedbackPage.eyebrow">Обратная связь</p>
+        <h1 id="page-title" class="page-title" data-i18n="feedbackPage.title">Оставить отзыв</h1>
+        <p class="section-lead" data-i18n="feedbackPage.lead">Что понравилось, что было непонятно, где ошибка? Каждый отзыв читает команда проекта. Если заметил неточность в научных данных, укажи, на какой странице и какой аппарат или авария — мы сверим факт с источником.</p>
+        <p class="notice" data-i18n="feedbackPage.privacy">Отзыв видит только команда проекта, на сайте он не публикуется. Не пиши своё имя, фамилию, почту, телефон или школу: эти сведения не нужны.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="feedback-form-title">
+      <div class="container">
+        <h2 id="feedback-form-title" class="visually-hidden" data-i18n="feedbackPage.formTitle">Форма отзыва</h2>
+        <p id="feedback-off" class="notice" data-i18n="feedbackPage.off" hidden>Отправка отзывов на этом сайте ещё не настроена.</p>
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <fieldset class="feedback-rating">
+            <legend data-i18n="feedbackPage.ratingLegend">Оценка сайта (по желанию)</legend>
+            <div class="feedback-rating-options">
+              <label class="feedback-rating-option"><input type="radio" name="rating" value="1"> <span data-i18n="feedbackPage.rating.1">1 — совсем не понравилось</span></label>
+              <label class="feedback-rating-option"><input type="radio" name="rating" value="2"> <span data-i18n="feedbackPage.rating.2">2 — скорее не понравилось</span></label>
+              <label class="feedback-rating-option"><input type="radio" name="rating" value="3"> <span data-i18n="feedbackPage.rating.3">3 — нормально</span></label>
+              <label class="feedback-rating-option"><input type="radio" name="rating" value="4"> <span data-i18n="feedbackPage.rating.4">4 — понравилось</span></label>
+              <label class="feedback-rating-option"><input type="radio" name="rating" value="5"> <span data-i18n="feedbackPage.rating.5">5 — очень понравилось</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="feedback-topic" data-i18n="feedbackPage.topicLabel">О чём отзыв</label>
+            <select id="feedback-topic" name="topic">
+                <option value="general" data-i18n="feedbackPage.topic.general">Общее впечатление</option>
+                <option value="bug" data-i18n="feedbackPage.topic.bug">Что-то не работает</option>
+                <option value="science" data-i18n="feedbackPage.topic.science">Неточность в научных данных</option>
+                <option value="idea" data-i18n="feedbackPage.topic.idea">Идея: что добавить</option>
+                <option value="other" data-i18n="feedbackPage.topic.other">Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="feedback-message" data-i18n="feedbackPage.messageLabel">Твой отзыв</label>
+            <textarea id="feedback-message" name="message" rows="7" minlength="10" maxlength="2000" required aria-describedby="feedback-hint feedback-counter"></textarea>
+            <p class="hint"><span id="feedback-hint" data-i18n="feedbackPage.messageHint">От 10 до 2000 символов.</span> <span id="feedback-counter" aria-live="off">0 из 2000</span></p>
+          </div>
+          <div class="feedback-trap" aria-hidden="true">
+            <label for="feedback-website" data-i18n="feedbackPage.spam">Не заполняй это поле</label>
+            <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p><button type="submit" class="btn btn-primary" data-i18n="feedbackPage.send">Отправить отзыв</button></p>
+          <p id="feedback-status" class="feedback-status" role="status"></p>
+        </form>
+        <noscript>
+          <p class="notice" data-i18n="feedbackPage.noscript">Форма отзыва работает на JavaScript: включите его, чтобы отправить отзыв.</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" aria-current="page" data-i18n="nav.feedback">Отзыв</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

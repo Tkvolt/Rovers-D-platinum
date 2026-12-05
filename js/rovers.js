@@ -480,6 +480,22 @@
     return img ? img.getAttribute('src') : '';
   }
 
+  var WATCHED_KEY = 'ros-videos-watched';
+
+  function markWatched(id) {
+    try {
+      var list = JSON.parse(window.localStorage.getItem(WATCHED_KEY)) || [];
+      if (Array.isArray(list) && list.indexOf(id) === -1) {
+        list.push(id);
+        window.localStorage.setItem(WATCHED_KEY, JSON.stringify(list));
+        // Аккаунт (js/cloud.js) отправит обновлённый прогресс в облако.
+        document.dispatchEvent(new CustomEvent('ros:badge', { detail: { id: 'cinephile', video: id } }));
+      }
+    } catch (error) {
+      /* хранилище недоступно — значок просто не засчитается */
+    }
+  }
+
   function videoCard(video) {
     var figure = element('figure', 'video-card');
     var frame = element('div', 'video-frame');
@@ -534,6 +550,12 @@
         track.label = title;
         player.appendChild(track);
       }
+      // Значок «Киноман» (js/progress.js): ролик считается просмотренным с 90 % длительности.
+      player.addEventListener('timeupdate', function () {
+        if (player.duration && player.currentTime / player.duration >= 0.9) {
+          markWatched(video.id);
+        }
+      });
       player.addEventListener('error', function () {
         frame.innerHTML = '';
         frame.appendChild(element('p', 'video-error', t('roversPage.videos.error')));

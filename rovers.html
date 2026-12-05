@@ -6,17 +6,19 @@
   <title data-i18n="roversPage.meta.title">Роверы и исследовательские аппараты — Rovers of Solar System</title>
   <meta name="description" data-i18n-attr="content:roversPage.meta.description" content="Аппараты, работавшие на Луне и Марсе: конструкция, характеристики, приборы и результаты по данным архива NASA NSSDCA.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261128-7">
-  <script src="i18n/ru.js?v=20261128-7" defer></script>
-  <script src="i18n/kk.js?v=20261128-7" defer></script>
-  <script src="i18n/en.js?v=20261128-7" defer></script>
-  <script src="data/videos.js?v=20261128-7" defer></script>
-  <script src="js/main.js?v=20261128-7" defer></script>
-  <script src="js/rovers.js?v=20261128-7" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261205-11">
+  <script src="i18n/ru.js?v=20261205-11" defer></script>
+  <script src="i18n/kk.js?v=20261205-11" defer></script>
+  <script src="i18n/en.js?v=20261205-11" defer></script>
+  <script src="data/videos.js?v=20261205-11" defer></script>
+  <script src="js/main.js?v=20261205-11" defer></script>
+  <script src="data/glossary.js?v=20261205-11" defer></script>
+  <script src="js/glossary.js?v=20261205-11" defer></script>
+  <script src="js/rovers.js?v=20261205-11" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/globe.js?v=20261128-7" defer></script>
-  <script src="js/config.js?v=20261128-7" defer></script>
-  <script src="js/cloud.js?v=20261128-7" defer></script>
+  <script src="js/globe.js?v=20261205-11" defer></script>
+  <script src="js/config.js?v=20261205-11" defer></script>
+  <script src="js/cloud.js?v=20261205-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -40,8 +42,10 @@
           <li><a href="rovers.html" aria-current="page" data-i18n="nav.rovers">Роверы</a></li>
           <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
           <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
           <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
@@ -833,6 +837,95 @@
         <div id="compare-table" class="compare-table-wrap"></div>
         <button type="button" id="compare-clear" class="btn btn-ghost" hidden><span data-i18n="roversPage.compare.clear">Очистить сравнение</span></button>
       </section>
+
+      <section id="scale" class="compare-panel scale-panel" aria-labelledby="scale-title">
+        <h2 id="scale-title"><span data-i18n="roversPage.scale.title">Аппараты рядом с человеком</span></h2>
+        <p class="hint"><span data-i18n="roversPage.scale.hint">Высота показана в одном масштабе. Это схема: столбик — только высота, а не форма аппарата. У каждого подписано, что именно измерено.</span></p>
+        <ul class="scale-list">
+          <li class="scale-item scale-human" style="--h: 0.5312">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"><svg viewBox="0 0 20 60" preserveAspectRatio="none" focusable="false"><circle cx="10" cy="6" r="5"/><path d="M10 11v24M10 35l-7 24M10 35l7 24M10 17L1 30M10 17l9 13"/></svg></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.human.name">Человек</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.human.value">1,7 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.human.what">условный рост для сравнения</span></p>
+          </li>
+          <li class="scale-item scale-sojourner" style="--h: 0.0937">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.sojourner.name">Sojourner</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.sojourner.value">0,3 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.sojourner.what">высота в рабочем положении</span></p>
+          </li>
+          <li class="scale-item scale-pragyan" style="--h: 0.1241">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.pragyan.name">Прагьян</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.pragyan.value">0,4 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.pragyan.what">габариты по таблице ISRO: 917 × 750 × 397 мм</span></p>
+          </li>
+          <li class="scale-item scale-lrv" style="--h: 0.3562">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.lrv.name">Луноход LRV</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.lrv.value">1,14 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.lrv.what">высота; длина — 3,1 м</span></p>
+          </li>
+          <li class="scale-item scale-lunokhod2" style="--h: 0.4219">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.lunokhod2.name">Луноход-2</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.lunokhod2.value">1,35 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.lunokhod2.what">высота; длина — 1,7 м, ширина — 1,6 м</span></p>
+          </li>
+          <li class="scale-item scale-mer" style="--h: 0.4375">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.mer.name">Spirit и Opportunity</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.mer.value">1,4 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.mer.what">мачта камеры над основанием колёс</span></p>
+          </li>
+          <li class="scale-item scale-yutu" style="--h: 0.4688">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.yutu.name">Юйту</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.yutu.value">≈ 1,5 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.yutu.what">с мачтой камер и антенны</span></p>
+          </li>
+          <li class="scale-item scale-zhurong" style="--h: 0.5781">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.zhurong.name">Чжужун</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.zhurong.value">1,85 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.zhurong.what">высота</span></p>
+          </li>
+          <li class="scale-item scale-curiosity" style="--h: 0.6562">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.curiosity.name">Curiosity</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.curiosity.value">≈ 2,1 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.curiosity.what">7 футов в высоту, 10 футов (≈ 3 м) в длину</span></p>
+          </li>
+          <li class="scale-item scale-perseverance" style="--h: 0.6875">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.perseverance.name">Perseverance</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.perseverance.value">2,2 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.perseverance.what">высота; длина — 3 м</span></p>
+          </li>
+          <li class="scale-item scale-surveyor3" style="--h: 0.9375">
+            <div class="scale-track" aria-hidden="true"><div class="scale-bar"></div></div>
+            <p class="scale-name"><span data-i18n="roversPage.scale.item.surveyor3.name">Surveyor 3</span></p>
+            <p class="scale-value"><span data-i18n="roversPage.scale.item.surveyor3.value">≈ 3 м</span></p>
+            <p class="scale-what"><span data-i18n="roversPage.scale.item.surveyor3.what">высота посадочной станции</span></p>
+          </li>
+        </ul>
+        <p class="hint"><span data-i18n="roversPage.scale.note">Высота Прагьяна — меньший из габаритов в таблице ISRO; в каком положении аппарата он измерен, таблица не уточняет. Для Лунохода-1 и Юйту-2 отдельные размеры в источниках не найдены, поэтому их на схеме нет.</span></p>
+        <details class="source-record">
+          <summary><span data-i18n="roversPage.scale.sources">Источники размеров</span></summary>
+          <ul class="source-links">
+            <li><a class="ext-link" href="https://science.nasa.gov/mission/mars-pathfinder/" target="_blank" rel="noopener">NASA Science: Mars Pathfinder<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" target="_blank" rel="noopener">NSSDCA: Apollo Lunar Roving Vehicle<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A" target="_blank" rel="noopener">NSSDCA: Spirit (2003-027A)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://science.nasa.gov/mission/msl-curiosity/" target="_blank" rel="noopener">NASA Science: Mars Science Laboratory<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/" target="_blank" rel="noopener">NASA Science: Perseverance Rover Components<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://www.eoportal.org/satellite-missions/chandrayaan-3" target="_blank" rel="noopener">ESA eoPortal: Chandrayaan-3 (Table 2, по данным ISRO)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://www.lroc.asu.edu/images/699" target="_blank" rel="noopener">LROC / Arizona State University: Lunokhod 2 Revisited (M. Robinson, 2012)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://www.eoportal.org/satellite-missions/chang-e-3" target="_blank" rel="noopener">ESA eoPortal: Chang’e-3 Moon-landing Mission<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://www.eoportal.org/satellite-missions/tianwen-1" target="_blank" rel="noopener">ESA eoPortal: Tianwen-1<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A" target="_blank" rel="noopener">NSSDCA: Surveyor 3 (1967-035A)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+          </ul>
+        </details>
+      </section>
     </div>
   </main>
 
@@ -853,8 +946,10 @@
           <li><a href="rovers.html" aria-current="page" data-i18n="nav.rovers">Роверы</a></li>
           <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
           <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
           <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>

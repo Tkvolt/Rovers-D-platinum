@@ -3,12 +3,80 @@
  * как локального файла: браузеры запрещают fetch() для file://. */
 window.ROS_I18N = window.ROS_I18N || {};
 window.ROS_I18N.en = {
+  "feedbackPage": {
+    "meta": {
+      "title": "Feedback — Rovers of Solar System",
+      "description": "Write to the Rovers of Solar System team: what you liked, where something is broken, which inaccuracy in the science data you noticed and what to add."
+    },
+    "eyebrow": "Feedback",
+    "title": "Leave feedback",
+    "lead": "What did you like, what was unclear, where is something broken? The project team reads every message. If you noticed an inaccuracy in the science data, tell us the page and the spacecraft or failure — we will check the fact against the source.",
+    "privacy": "Only the project team sees your feedback; it is not published on the site. Do not write your name, surname, email, phone number or school: we do not need them.",
+    "formTitle": "Feedback form",
+    "ratingLegend": "Rate the site (optional)",
+    "rating": {
+      "1": "1 — did not like it at all",
+      "2": "2 — mostly did not like it",
+      "3": "3 — it is okay",
+      "4": "4 — liked it",
+      "5": "5 — loved it"
+    },
+    "topicLabel": "What is it about",
+    "topic": {
+      "general": "General impression",
+      "bug": "Something does not work",
+      "science": "Inaccuracy in the science data",
+      "idea": "Idea: what to add",
+      "other": "Other"
+    },
+    "messageLabel": "Your feedback",
+    "messageHint": "From 10 to 2000 characters.",
+    "counter": "{n} of 2000",
+    "send": "Send feedback",
+    "sending": "Sending…",
+    "sent": "Thank you! Your feedback was sent to the project team.",
+    "errLength": "Write from 10 to 2000 characters.",
+    "errRate": "Too many messages in the last hour. Please try later.",
+    "errCooldown": "Your feedback has been sent. You can send another one in a minute.",
+    "errNotInstalled": "Feedback is not switched on yet. Please try later.",
+    "errNetwork": "Could not send your feedback. Check your connection and try again.",
+    "off": "Sending feedback is not set up on this site yet.",
+    "noscript": "The feedback form needs JavaScript: turn it on to send feedback.",
+    "spam": "Do not fill in this field"
+  },
   "meta": {
     "title": "Rovers of Solar System — explore the Solar System",
     "description": "An educational popular-science website about the Solar System, space missions and robotic exploration vehicles for school students and teenagers."
   },
   "a11y": {
     "skip": "Skip to main content"
+  },
+  "glossary": {
+    "source": "Source:",
+    "what": "what is this?"
+  },
+  "landingGame": {
+    "title": "Seven minutes of terror",
+    "lead": "That is what engineers call landing on Mars: from atmospheric entry to stopping on the ground takes about seven minutes. A signal takes about 11 minutes to reach Earth, so nobody on Earth can help in time — the spacecraft decides everything itself. Try being its onboard computer.",
+    "note": "This is a simplified game, not an exact model. Stages and numbers follow JPL’s Perseverance landing press kit (2021). Situations with faulty sensors are marked as game situations; their outcomes follow the investigations of real failures on the Failures page.",
+    "eyebrow": "Game",
+    "appTitle": "Landing on Mars",
+    "meta": { "title": "“Seven minutes of terror” game — Rovers of Solar System", "description": "Be the on-board computer of a Mars lander and guide it through atmospheric entry, the parachute and touchdown. Stages and numbers follow the NASA JPL press kit." },
+    "sources": "Sources",
+    "noscript": "The game needs JavaScript: turn it on to try the landing."
+  },
+  "share": {
+    "button": "Share as a picture",
+    "shared": "Done!",
+    "downloaded": "Picture saved — send it to your friends.",
+    "error": "Could not make the picture in this browser.",
+    "profileEyebrow": "My progress",
+    "rankLine": "Rank: {rank}. Badges: {n} of {total}",
+    "solved": "Failures solved: {n} of {total}",
+    "quizBest": "Best quiz score: {n} of 10",
+    "landings": "Successful constructor landings: {n}",
+    "quizEyebrow": "Space quiz",
+    "quizCall": "Can you beat it? Test yourself!"
   },
   "nav": {
     "label": "Main navigation",
@@ -18,8 +86,10 @@ window.ROS_I18N.en = {
     "rovers": "Rovers",
     "constructor": "Mission builder",
     "quiz": "Quiz",
+    "game": "Game",
     "sources": "Sources",
     "about": "About",
+    "feedback": "Feedback",
     "account": "Profile"
   },
   "common": {
@@ -58,6 +128,10 @@ window.ROS_I18N.en = {
       "title": "Quiz",
       "text": "Test your knowledge of the site's materials and read an explanation for every answer."
     },
+    "game": {
+      "title": "“Seven minutes of terror” game",
+      "text": "Guide a spacecraft through atmospheric entry, the parachute and landing on Mars. Make a mistake and find out which real mission crashed the same way."
+    },
     "account": {
       "title": "Profile",
       "text": "Your rank, badges and progress: the quiz, solved failures, the time machine and your builder missions."
@@ -65,6 +139,10 @@ window.ROS_I18N.en = {
     "sources": {
       "title": "Scientific sources",
       "text": "The NSSDCA archive, the papers actually used, and image credits."
+    },
+    "feedback": {
+      "title": "Leave feedback",
+      "text": "Found a bug, an inaccuracy in the science data, or have an idea? Write to the project team."
     },
     "about": {
       "title": "About the project",
@@ -74,8 +152,10 @@ window.ROS_I18N.en = {
     "openRovers": "Open the rovers section",
     "openConstructor": "Open the builder",
     "openQuiz": "Open the quiz",
+    "openGame": "Open the game",
     "openAccount": "Open your profile",
     "openSources": "Open the sources",
+    "openFeedback": "Write feedback",
     "openAbout": "Open the about page"
   },
   "featured": {
@@ -437,6 +517,40 @@ window.ROS_I18N.en = {
     "units": { "kg": "kg", "days": "days", "sols": "sols", "lunarDays": "lunar days" }
   },
   "accountPage": {
+    "groups": {
+      "title": "Leaderboard with friends",
+      "intro": "Create a group and send the code to your friends or class. Group members see each other’s nicknames, best quiz score and number of solved failures — nothing else.",
+      "guest": "The leaderboard needs an account: sign in or sign up in the Account section below.",
+      "nameLabel": "Name of the new group",
+      "create": "Create",
+      "codeLabel": "Group code from a friend",
+      "join": "Join",
+      "loading": "Loading…",
+      "empty": "You are not in any group yet.",
+      "meta": "Code: {code} · members: {n}",
+      "copy": "Copy code",
+      "copied": "Code {code} copied.",
+      "leave": "Leave group",
+      "leaveConfirm": "Leave the group “{name}”?",
+      "left": "You left the group “{name}”.",
+      "created": "Group created. Code for your friends: {code}",
+      "joined": "You are in the group “{name}”.",
+      "tableCaption": "Leaderboard of the group “{name}”",
+      "you": "(you)",
+      "col": {
+        "place": "Place",
+        "nickname": "Nickname",
+        "quiz": "Quiz",
+        "solved": "Failures"
+      },
+      "err": {
+        "notFound": "There is no group with this code. Check the code.",
+        "tooMany": "You can be in at most 10 groups.",
+        "full": "The group already has 50 people — that is the maximum.",
+        "badCode": "A code is 6 Latin letters and digits, for example K7M2QX.",
+        "notInstalled": "The leaderboard is not enabled in the site database yet: the team needs to run the new supabase/schema.sql."
+      }
+    },
     "meta": {
       "title": "Profile — Rovers of Solar System",
       "description": "Your rank, badges and missions: progress in the quiz, failure investigations, the time machine and the mission builder."
@@ -464,7 +578,7 @@ window.ROS_I18N.en = {
       "newPassword": "New password",
       "passwordHint": "At least 8 characters.",
       "nickname": "Nickname",
-      "nicknameHint": "3–40 characters: letters, digits, space and hyphen. Do not use your real name. Only you can see your nickname.",
+      "nicknameHint": "3–40 characters: letters, digits, space and hyphen. Do not use your real name. Only you and members of leaderboard groups you join can see your nickname.",
       "privacy": "We keep only your nickname, your sign-in email, your progress and your missions. Age, school, phone and surname are not needed. You can delete your account and all data at any time.",
       "loginSubmit": "Sign in",
       "signupSubmit": "Create account",
@@ -569,6 +683,22 @@ window.ROS_I18N.en = {
       "historian": {
         "title": "Historian",
         "how": "Take the time machine on the Failures or Rovers page to the current year."
+      },
+      "perfect_quiz": {
+        "title": "Top of the class",
+        "how": "Answer all 10 questions correctly in a full quiz attempt."
+      },
+      "long_mission": {
+        "title": "Long-lived",
+        "how": "Save a constructor mission that, according to the model, worked for at least a year (365 Earth days)."
+      },
+      "cinephile": {
+        "title": "Film buff",
+        "how": "Watch all 24 vehicle videos on the Rovers page (at least 90 % of each)."
+      },
+      "soft_landing": {
+        "title": "Soft landing",
+        "how": "Land the spacecraft in the “Seven minutes of terror” game on the Game page."
       }
     },
     "stat": {
@@ -617,6 +747,69 @@ window.ROS_I18N.en = {
     ]
   },
   "roversPage": {
+    "scale": {
+      "title": "Spacecraft next to a person",
+      "hint": "Heights are drawn to the same scale. This is a diagram: each bar shows only height, not the shape of the spacecraft. Each one says what exactly was measured.",
+      "sources": "Sources of the dimensions",
+      "note": "Pragyan’s height is the smallest dimension in the ISRO table; the table does not say in which configuration it was measured. Separate dimensions for Lunokhod 1 and Yutu-2 were not found in the sources, so they are not on the diagram.",
+      "item": {
+        "human": {
+          "name": "Person",
+          "value": "1.7 m",
+          "what": "a typical height, for comparison"
+        },
+        "sojourner": {
+          "name": "Sojourner",
+          "value": "0.3 m",
+          "what": "standing height"
+        },
+        "lrv": {
+          "name": "LRV rover",
+          "value": "1.14 m",
+          "what": "height; length 3.1 m"
+        },
+        "mer": {
+          "name": "Spirit and Opportunity",
+          "value": "1.4 m",
+          "what": "camera mast above the wheel base"
+        },
+        "curiosity": {
+          "name": "Curiosity",
+          "value": "≈ 2.1 m",
+          "what": "7 feet tall, 10 feet (≈ 3 m) long"
+        },
+        "perseverance": {
+          "name": "Perseverance",
+          "value": "2.2 m",
+          "what": "height; length 3 m"
+        },
+        "pragyan": {
+          "name": "Pragyan",
+          "value": "0.4 m",
+          "what": "size from the ISRO table: 917 × 750 × 397 mm"
+        },
+        "lunokhod2": {
+          "name": "Lunokhod 2",
+          "value": "1.35 m",
+          "what": "height; 1.7 m long, 1.6 m wide"
+        },
+        "yutu": {
+          "name": "Yutu",
+          "value": "≈ 1.5 m",
+          "what": "including the camera and antenna mast"
+        },
+        "zhurong": {
+          "name": "Zhurong",
+          "value": "1.85 m",
+          "what": "height"
+        },
+        "surveyor3": {
+          "name": "Surveyor 3",
+          "value": "≈ 3 m",
+          "what": "height of the lander"
+        }
+      }
+    },
     "m": {
       "surveyor3": "A robotic mission of the Surveyor programme, which prepared the way for the crewed Apollo landings: its spacecraft tested how firm the lunar soil is.",
       "apollo11": "The first crewed landing on the Moon. Neil Armstrong and Edwin Aldrin descended to the surface in the lunar module Eagle.",

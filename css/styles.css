@@ -2640,3 +2640,155 @@ main:focus { outline: none; }
 .globe-time input[type="range"]:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .globe-time-hint { flex-basis: 100%; margin: 0; }
 .source-uses { color: var(--color-text-muted); font-size: var(--fs-small); }
+
+/* Кнопка «Поделиться картинкой» (js/share-card.js) */
+.share-card { margin-top: var(--space-4); }
+.share-card-status { margin: var(--space-2) 0 0; min-height: 1.5em; }
+
+/* Рейтинг с друзьями (account.html, js/account.js) */
+.groups-form { display: grid; gap: var(--space-1); margin-top: var(--space-3); }
+.groups-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.groups-row input { flex: 1 1 12rem; min-width: 0; }
+#groups-code { text-transform: uppercase; letter-spacing: 0.15em; font-family: ui-monospace, Consolas, monospace; }
+#groups-status.is-error { color: var(--color-danger, #ff8a80); }
+.groups-item { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.groups-item h3 { margin: 0; }
+.groups-meta { margin: var(--space-1) 0; color: var(--color-text-muted); }
+.groups-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.groups-table-wrap { overflow-x: auto; margin-top: var(--space-3); }
+.groups-table { width: 100%; border-collapse: collapse; }
+.groups-table th, .groups-table td { padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--color-border); text-align: left; }
+.groups-table tr.is-me { background: rgb(255 179 102 / 0.12); font-weight: 700; }
+
+/* Подсказки к терминам (js/glossary.js, data/glossary.js) */
+.gloss-term {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-accent);
+  cursor: help;
+}
+.gloss-term:hover, .gloss-term[aria-expanded="true"] { color: var(--color-accent-strong, var(--color-accent)); }
+.gloss-term:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+.gloss-pop {
+  position: fixed;
+  z-index: 1000;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.gloss-pop[hidden] { display: none; }
+.gloss-pop p { margin: 0 0 var(--space-2); }
+.gloss-pop p:last-child { margin-bottom: 0; }
+.gloss-pop-title { font-weight: 700; }
+.gloss-pop-source { color: var(--color-text-muted); font-size: 0.85rem; }
+
+/* Аппараты рядом с человеком (rovers.html#scale): --h — высота как доля от 3,2 м */
+.scale-panel { margin-top: var(--space-6); }
+.scale-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  align-items: start;
+  gap: var(--space-4) var(--space-3);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+  --scale-height: 16rem;
+}
+.scale-item { display: flex; flex-direction: column; }
+/* Дорожка одинаковой высоты у всех: основания столбиков на одной линии; пунктир — рост человека 1,7 м */
+.scale-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--scale-height);
+  border-bottom: 3px solid var(--color-text-muted);
+}
+.scale-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--scale-height) * 1.7 / 3.2);
+  border-top: 2px dashed rgb(255 255 255 / 0.35);
+}
+.scale-bar {
+  width: min(3.5rem, 60%);
+  height: calc(var(--scale-height) * var(--h));
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--color-accent), rgb(255 179 102 / 0.35));
+}
+.scale-human .scale-bar { width: 3rem; background: none; }
+.scale-human svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--color-text); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.scale-item p { margin: var(--space-1) 0 0; line-height: 1.3; text-align: center; }
+.scale-name { font-weight: 700; }
+.scale-value { color: var(--color-accent-strong, var(--color-accent)); font-weight: 700; }
+.scale-what { color: var(--color-text-muted); font-size: 0.85rem; }
+@media (max-width: 480px) { .scale-list { --scale-height: 11rem; grid-template-columns: repeat(3, 1fr); } }
+
+/* Игра «Семь минут ужаса» (game.html, js/landing-game.js) */
+.lg-app { margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.lg-progress { margin: 0; color: var(--color-text-muted); font-weight: 700; }
+.lg-bar { width: 100%; height: 0.5rem; margin: var(--space-2) 0 var(--space-3); accent-color: var(--color-accent); }
+.lg-telemetry { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-3); }
+.lg-telemetry div { padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: rgb(255 255 255 / 0.05); }
+.lg-telemetry dt { color: var(--color-text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.lg-telemetry dd { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1.1rem; font-weight: 700; }
+.lg-game-tag { display: inline-block; margin: 0 0 var(--space-2); }
+.lg-situation { font-size: 1.1rem; }
+.lg-options { display: grid; gap: var(--space-2); margin: var(--space-3) 0; }
+.lg-option { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; border-color: var(--color-border); background: var(--color-bg-alt); color: var(--color-text); }
+.lg-option:hover:not(:disabled) { border-color: var(--color-accent); }
+.lg-option:disabled { opacity: 0.6; cursor: default; }
+.lg-option.is-right:disabled, .lg-option.is-wrong:disabled { opacity: 1; }
+.lg-option.is-right { border-color: #5fd38d; box-shadow: inset 0 0 0 2px #5fd38d; }
+.lg-option.is-wrong { border-color: #ff8a80; box-shadow: inset 0 0 0 2px #ff8a80; text-decoration: line-through; }
+.lg-result { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius); }
+.lg-result h3, .lg-result-title { margin: 0 0 var(--space-2); font-weight: 700; }
+.lg-ok { background: rgb(95 211 141 / 0.12); }
+.lg-crash { background: rgb(255 138 128 / 0.12); }
+.lg-win { background: rgb(255 179 102 / 0.12); }
+.lg-badge { font-weight: 700; }
+.lg-sources { margin-top: var(--space-4); }
+
+/* Отзыв о сайте (feedback.html, js/feedback.js) */
+.feedback-form { display: grid; gap: var(--space-4); max-width: 40rem; }
+.feedback-form p { margin: 0; }
+.feedback-rating { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.feedback-rating legend { padding: 0 var(--space-1); font-weight: 700; font-size: var(--fs-small); }
+.feedback-rating-options { display: grid; gap: var(--space-1); }
+.feedback-rating-option { display: flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; cursor: pointer; }
+.feedback-rating-option input { width: 1.125rem; height: 1.125rem; accent-color: var(--color-accent); }
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+.feedback-form textarea { resize: vertical; line-height: 1.5; }
+.feedback-form textarea[aria-invalid="true"] { border-color: #e07a4f; }
+.feedback-form button[disabled] { opacity: 0.6; cursor: not-allowed; }
+.feedback-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.feedback-status:empty { display: none; }
+.feedback-status { padding: var(--space-2) var(--space-3); border-radius: var(--radius); border: 1px solid var(--color-border); }
+.feedback-status.is-ok { border-color: #7fe0b8; }
+.feedback-status.is-ok::before { content: "✓ "; color: #7fe0b8; font-weight: 700; }
+.feedback-status.is-error { border-color: #e07a4f; }
+.feedback-status.is-error::before { content: "! "; color: #e07a4f; font-weight: 700; }

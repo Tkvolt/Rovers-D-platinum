@@ -6,7 +6,8 @@
  *   hasSession()        — есть ли в браузере сохранённый вход (без загрузки библиотеки);
  *   client()            — Promise с клиентом supabase-js (библиотека грузится по требованию);
  *   sync()              — объединить локальный прогресс с облаком и записать в оба места;
- *   setMissionPublic(id, on), resetCloud(), publicMissions(limit), report(missionId).
+ *   setMissionPublic(id, on), resetCloud(), publicMissions(limit), report(missionId),
+ *   groups.*, sendFeedback({ rating, topic, message, lang }).
  *
  * Без входа ничего не происходит: библиотека не загружается, всё работает в localStorage.
  * После входа изменения прогресса (события ros:*) отправляются в облако.
@@ -21,7 +22,10 @@
 
   var LIB_SRC = 'js/vendor/supabase-2.119.2.min.js';
   var STORAGE_KEY = 'ros-auth';
-  var KEYS = { quiz: 'ros-quiz', solved: 'ros-solved-failures', historian: 'ros-badge-historian', missions: 'ros-missions' };
+  var KEYS = {
+    quiz: 'ros-quiz', solved: 'ros-solved-failures', historian: 'ros-badge-historian', missions: 'ros-missions',
+    videos: 'ros-videos-watched', landingGame: 'ros-landing-game'
+  };
   var OWNER_KEY = 'ros-cloud-owner';
   var MODES = ['mixed', 'vehicle', 'failure'];
   var PUSH_DELAY = 800;
@@ -30,6 +34,9 @@
   var clientPromise = null;
   var pushTimer = null;
   var syncing = null;
+  // Поля videos_watched и landing_game появились в декабре 2026. Если в базе ещё старая
+  // supabase/schema.sql, остальной прогресс отправляется без них (а значки остаются в браузере).
+  var extraColumns = true;
 
   function configured() {
     return typeof cfg.supabaseUrl === 'string' && /^https:\/\/[^\s/]+/.test(cfg.supabaseUrl) &&
@@ -115,14 +122,38 @@
     } catch (error) {
       historian = false;
     }
+    var landingGame = false;
+    try {
+      landingGame = window.localStorage.getItem(KEYS.landingGame) === '1';
+    } catch (error) {
+      landingGame = false;
+    }
     var missions = readJson(KEYS.missions, []);
     var solved = readJson(KEYS.solved, []);
+    var videos = readJson(KEYS.videos, []);
     return {
       quiz: quiz,
-      solved: Array.isArray(solved) ? solved.filter(function (id) { return typeof id === 'string'; }) : [],
+      solved: strings(solved),
       historian: historian,
-      missions: Array.isArray(missions) ? missions.filter(function (m) { return m && typeof m.id === 'string'; }) : []
+      missions: Array.isArray(missions) ? missions.filter(function (m) { return m && typeof m.id === 'string'; }) : [],
+      videos: strings(videos),
+      landingGame: landingGame
     };
+  }
+
+  function strings(list) {
+    return Array.isArray(list) ? list.filter(function (id) { return typeof id === 'string'; }) : [];
+  }
+
+  // Объединение двух списков id без повторов.
+  function union(a, b) {
+    var out = a.slice();
+    strings(b).forEach(function (id) {
+      if (out.indexOf(id) === -1) {
+        out.push(id);
+      }
+    });
+    return out;
   }
 
   function maxNum(a, b) {
@@ -163,12 +194,7 @@
       mergedQuiz.last = quiz.last;
     }
 
-    var solved = local.solved.slice();
-    (cloud.solved_failures || []).forEach(function (id) {
-      if (typeof id === 'string' && solved.indexOf(id) === -1) {
-        solved.push(id);
-      }
-    });
+    var solved = union(local.solved, cloud.solved_failures);
 
     var missions = local.missions.slice();
     (cloudMissions || []).forEach(function (r) {
@@ -184,19 +210,26 @@
     });
     missions.sort(function (a, b) { return String(a.created || '').localeCompare(String(b.created || '')); });
 
-    return { quiz: mergedQuiz, solved: solved, historian: local.historian || cloud.historian === true, missions: missions };
+    return {
+      quiz: mergedQuiz, solved: solved, historian: local.historian || cloud.historian === true, missions: missions,
+      videos: union(local.videos, cloud.videos_watched),
+      landingGame: local.landingGame || cloud.landing_game === true
+    };
   }
 
   function writeLocal(state) {
     writeJson(KEYS.quiz, state.quiz);
     writeJson(KEYS.solved, state.solved);
     writeJson(KEYS.missions, state.missions);
+    writeJson(KEYS.videos, state.videos);
     try {
-      if (state.historian) {
-        window.localStorage.setItem(KEYS.historian, '1');
-      } else {
-        window.localStorage.removeItem(KEYS.historian);
-      }
+      [[KEYS.historian, state.historian], [KEYS.landingGame, state.landingGame]].forEach(function (pair) {
+        if (pair[1]) {
+          window.localStorage.setItem(pair[0], '1');
+        } else {
+          window.localStorage.removeItem(pair[0]);
+        }
+      });
     } catch (error) {
       /* хранилище недоступно */
     }
@@ -222,10 +255,10 @@
     }
   }
 
-  var EMPTY_LOCAL = { quiz: {}, solved: [], historian: false, missions: [] };
+  var EMPTY_LOCAL = { quiz: {}, solved: [], historian: false, missions: [], videos: [], landingGame: false };
 
   function progressRow(uid, state) {
-    return {
+    var row = {
       user_id: uid,
       quiz_attempts: Math.min(100000, state.quiz.attempts || 0),
       best_quiz_score: typeof state.quiz.best === 'number' ? state.quiz.best : null,
@@ -235,6 +268,22 @@
       historian: !!state.historian,
       updated_at: new Date().toISOString()
     };
+    if (extraColumns) {
+      row.videos_watched = state.videos.slice(0, 100);
+      row.landing_game = !!state.landingGame;
+    }
+    return row;
+  }
+
+  // PGRST204 — PostgREST не знает такого столбца (схема в Supabase ещё старая).
+  function upsertProgress(sb, uid, state) {
+    return sb.from('progress').upsert(progressRow(uid, state), { onConflict: 'user_id' }).then(function (res) {
+      if (res && res.error && res.error.code === 'PGRST204' && extraColumns) {
+        extraColumns = false;
+        return upsertProgress(sb, uid, state);
+      }
+      return check(res);
+    });
   }
 
   function missionRows(uid, missions) {
@@ -306,7 +355,7 @@
 
   function upload(sb, uid, state) {
     var rows = missionRows(uid, state.missions);
-    var jobs = [sb.from('progress').upsert(progressRow(uid, state), { onConflict: 'user_id' }).then(check)];
+    var jobs = [upsertProgress(sb, uid, state)];
     if (rows.length) {
       jobs.push(sb.from('missions').upsert(rows, { onConflict: 'user_id,local_id' }).then(check));
     }
@@ -412,6 +461,51 @@
     });
   }
 
+  /* ---------- Рейтинг викторины с друзьями (группы по коду, supabase/schema.sql) ---------- */
+
+  function rpc(name, args) {
+    return client().then(function (sb) {
+      return sb.rpc(name, args || {}).then(check);
+    });
+  }
+
+  var groups = {
+    list: function () { return rpc('my_quiz_groups'); },
+    create: function (name) { return rpc('create_quiz_group', { p_name: name }); },
+    join: function (code) { return rpc('join_quiz_group', { p_code: code }); },
+    leave: function (id) { return rpc('leave_quiz_group', { p_group: id }); },
+    leaderboard: function (id) { return rpc('quiz_group_leaderboard', { p_group: id }); }
+  };
+
+  /* ---------- Отзыв о сайте (feedback.html, функция submit_feedback в supabase/schema.sql) ---------- */
+
+  // Гость отправляет через REST без загрузки библиотеки, вошедший — через клиент (с его id).
+  // Ошибка содержит code (PGRST202 — функции ещё нет в базе) и message (feedback_rate и т. п.).
+  function sendFeedback(data) {
+    var args = { p_rating: data.rating || null, p_topic: data.topic, p_message: data.message, p_lang: data.lang || null };
+    if (!configured()) {
+      return Promise.reject(new Error('not_configured'));
+    }
+    if (hasSession()) {
+      return rpc('submit_feedback', args);
+    }
+    var url = cfg.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/submit_feedback';
+    return fetch(url, {
+      method: 'POST',
+      headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args)
+    }).then(function (response) {
+      if (response.ok) {
+        return null;
+      }
+      return response.json().catch(function () { return {}; }).then(function (body) {
+        var error = new Error(body.message || ('HTTP ' + response.status));
+        error.code = body.code || String(response.status);
+        throw error;
+      });
+    });
+  }
+
   window.ROS_CLOUD = {
     configured: configured,
     hasSession: hasSession,
@@ -423,6 +517,8 @@
     resetCloud: resetCloud,
     publicMissions: publicMissions,
     report: report,
+    groups: groups,
+    sendFeedback: sendFeedback,
     forgetOwner: function () { setOwner(null); }
   };
 

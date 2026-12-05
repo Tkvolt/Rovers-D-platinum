@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="landingGame.meta.title">Игра «Семь минут ужаса» — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:landingGame.meta.description" content="Стань бортовым компьютером марсианского аппарата и проведи его через вход в атмосферу, парашют и посадку. Этапы и числа — по пресс-киту NASA JPL.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="css/styles.css?v=20261205-11">
+  <script src="i18n/ru.js?v=20261205-11" defer></script>
+  <script src="i18n/kk.js?v=20261205-11" defer></script>
+  <script src="i18n/en.js?v=20261205-11" defer></script>
+  <script src="js/main.js?v=20261205-11" defer></script>
+  <script src="data/glossary.js?v=20261205-11" defer></script>
+  <script src="js/glossary.js?v=20261205-11" defer></script>
+  <script src="js/config.js?v=20261205-11" defer></script>
+  <script src="js/cloud.js?v=20261205-11" defer></script>
+  <script src="js/landing-game.js?v=20261205-11" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Rovers of Solar System</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Меню</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" aria-current="page" data-i18n="nav.game">Игра</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="landingGame.eyebrow">Игра</p>
+        <h1 id="page-title" class="page-title" data-i18n="landingGame.title">Семь минут ужаса</h1>
+        <p class="section-lead" data-i18n="landingGame.lead">Так инженеры называют посадку на Марс: от входа в атмосферу до остановки на грунте проходит около семи минут. Сигнал до Земли идёт около 11 минут, поэтому помочь с Земли никто не успеет — аппарат всё решает сам. Попробуй стать его бортовым компьютером.</p>
+        <p class="notice" data-i18n="landingGame.note">Это упрощённая игра, а не точная модель. Этапы и числа — по пресс-киту JPL о посадке Perseverance (2021). Ситуации со сбоем датчиков помечены как игровые; их последствия описаны по расследованиям настоящих аварий на вкладке «Аварии».</p>
+      </div>
+    </section>
+
+    <section class="section section-tight landing-game" id="landing-game" aria-labelledby="lg-title">
+      <div class="container">
+        <h2 id="lg-title" class="visually-hidden" data-i18n="landingGame.appTitle">Посадка на Марс</h2>
+        <div id="landing-game-app" class="lg-app"></div>
+        <noscript>
+          <p class="notice" data-i18n="landingGame.noscript">Игра работает на JavaScript: включите его, чтобы пройти посадку.</p>
+        </noscript>
+        <details class="source-record lg-sources">
+          <summary><span data-i18n="landingGame.sources">Источники</span></summary>
+          <ul class="source-links">
+            <li><a class="ext-link" href="https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/" target="_blank" rel="noopener">NASA JPL: Mars 2020 Perseverance Landing Press Kit — Mission Overview<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+            <li><a class="ext-link" href="https://science.nasa.gov/planetary-science/programs/mars-exploration/mission-timeline/how-we-land-on-mars/" target="_blank" rel="noopener">NASA Science: How We Land on Mars<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" aria-current="page" data-i18n="nav.game">Игра</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
+          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>
