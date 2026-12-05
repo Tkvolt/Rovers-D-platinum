@@ -2742,7 +2742,7 @@ main:focus { outline: none; }
 .lg-app { margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
 .lg-progress { margin: 0; color: var(--color-text-muted); font-weight: 700; }
 .lg-bar { width: 100%; height: 0.5rem; margin: var(--space-2) 0 var(--space-3); accent-color: var(--color-accent); }
-.lg-telemetry { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-3); }
+.lg-telemetry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-3); }
 .lg-telemetry div { padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: rgb(255 255 255 / 0.05); }
 .lg-telemetry dt { color: var(--color-text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
 .lg-telemetry dd { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1.1rem; font-weight: 700; }
@@ -2762,6 +2762,57 @@ main:focus { outline: none; }
 .lg-win { background: rgb(255 179 102 / 0.12); }
 .lg-badge { font-weight: 700; }
 .lg-sources { margin-top: var(--space-4); }
+/* Таймер и условная «трансляция» спуска */
+.lg-timer-choice { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.lg-timer-choice legend { padding: 0 var(--space-1); font-weight: 700; }
+.lg-timer-option { display: flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; cursor: pointer; }
+.lg-timer-option input { width: 1.125rem; height: 1.125rem; accent-color: var(--color-accent); }
+.lg-timer-choice .hint { margin: var(--space-2) 0 0; }
+.lg-layout { display: grid; gap: var(--space-4); }
+@media (min-width: 900px) { .lg-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "live main" "log main"; align-items: start; } .lg-side { grid-area: live; } .lg-main { grid-area: main; } .lg-log-slot { grid-area: log; } }
+.lg-live { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; background: #05070f; }
+.lg-live-head { display: flex; justify-content: space-between; align-items: center; padding: var(--space-1) var(--space-3); font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; font-weight: 700; background: rgb(255 255 255 / 0.06); }
+.lg-live-tag { display: inline-flex; align-items: center; gap: 0.4rem; color: #ff8a80; letter-spacing: 0.08em; }
+.lg-live-tag::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ff5b4f; animation: lg-blink 1.2s steps(2, start) infinite; }
+.lg-live-clock { color: var(--color-text); }
+.lg-scene-svg { display: block; width: 100%; height: auto; }
+.lg-live-note { margin: 0; padding: var(--space-2) var(--space-3); color: var(--color-text-muted); font-size: 0.8rem; }
+.sc-star { fill: #fff; opacity: 0.8; }
+.sc-ground { fill: #7a3b22; }
+.sc-body { fill: #d9dee8; }
+.sc-panel { fill: #4f7bd9; }
+.sc-shield { fill: #8a6a52; }
+.sc-shield.is-hot { fill: #ffb366; }
+.sc-plasma { fill: #ff7a3d; opacity: 0.55; }
+.sc-chute { fill: #f2f2f2; stroke: #e05a3a; stroke-width: 1.5; }
+.sc-chute.is-far { opacity: 0.5; }
+.sc-line, .sc-cable { stroke: #cfd6e6; stroke-width: 0.8; }
+.sc-cable { stroke-dasharray: 2 2; }
+.sc-flame { fill: #ffd27a; }
+.sc-rover { fill: #f4f4f4; }
+.sc-wheel { fill: #2a2f3d; stroke: #cfd6e6; stroke-width: 0.6; }
+.sc-impact { fill: #ff8a3d; opacity: 0.45; }
+.sc-impact-core { fill: #ffd27a; }
+.sc-craft.is-moving { animation: lg-shake 0.35s ease-in-out infinite alternate; }
+.sc-flame { animation: lg-flicker 0.15s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top; }
+@keyframes lg-blink { to { opacity: 0.2; } }
+@keyframes lg-shake { from { transform: translate(-0.6px, 0); } to { transform: translate(0.6px, 0.6px); } }
+@keyframes lg-flicker { from { transform: scaleY(0.75); } to { transform: scaleY(1.1); } }
+.lg-still .lg-live-tag::before, .lg-still .sc-craft, .lg-still .sc-flame { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lg-live-tag::before, .sc-craft.is-moving, .sc-flame { animation: none; } }
+.lg-log { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: rgb(0 0 0 / 0.25); }
+.lg-log-title { margin: 0 0 var(--space-1); color: var(--color-text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.lg-log-list { margin: 0; padding: 0; list-style: none; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; line-height: 1.5; }
+.lg-log-time { color: #7fe0b8; }
+.lg-timer { margin: var(--space-3) 0 0; }
+.lg-timer-bar { width: 100%; height: 0.6rem; accent-color: #7fe0b8; }
+.lg-timer-text { margin: var(--space-1) 0 0; font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
+.lg-timer.is-low .lg-timer-bar { accent-color: #ff8a80; }
+.lg-timer.is-low .lg-timer-text { color: #ff8a80; }
+.lg-timer.is-low .lg-timer-text::before { content: "! "; }
+.lg-timeout { font-weight: 700; }
+@media (max-width: 480px) { .lg-telemetry div { padding: var(--space-1) var(--space-2); } .lg-telemetry dt { font-size: 0.7rem; } .lg-telemetry dd { font-size: 0.85rem; } }
+.lg-result .btn + .btn { margin-left: var(--space-2); }
 
 /* Отзыв о сайте (feedback.html, js/feedback.js) */
 .feedback-form { display: grid; gap: var(--space-4); max-width: 40rem; }

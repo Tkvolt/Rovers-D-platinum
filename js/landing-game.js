@@ -8,7 +8,13 @@
  *
  * Этапы и числа — по пресс-киту JPL о посадке Perseverance (2021). Ситуации со сбоем датчиков
  * (этапы 5 и 6) придуманы для игры и помечены так; их последствия описаны по расследованиям аварий
- * из data/failures.json. Игра пошаговая, без таймера: управлять можно с клавиатуры.
+ * из data/failures.json. Управлять можно с клавиатуры.
+ *
+ * Таймер на решение (25 с, 12 с или без таймера — выбирается перед стартом, WCAG 2.2.1): не успел —
+ * компьютер не принял решение, это авария. Пока вкладка скрыта, таймер стоит.
+ * «Трансляция» — условная схема спуска (SVG), часы эфира и журнал бортового компьютера.
+ * Схему рисует игра: это не видео с аппарата, и так подписано над ней. Движение отключается
+ * при prefers-reduced-motion.
  * Мягкая посадка ставит ros-landing-game = '1' (значок «Мягкая посадка», js/progress.js).
  */
 (function () {
@@ -40,8 +46,37 @@
     winText: T('Колёса на грунте, тросы перерезаны, платформа улетела в сторону. Примерно так 18 февраля 2021 года сел Perseverance — и всё это время на Земле ещё ничего не знали: сигнал шёл около 11 минут.',
       'Дөңгелектер топырақта, арқандар кесілді, платформа шетке ұшып кетті. Perseverance 2021 жылғы 18 ақпанда шамамен осылай қонды — ал Жерде бұл кезде әлі ештеңе білмеді: сигнал шамамен 11 минут жүрді.',
       'Wheels on the ground, cables cut, the platform flew off. That is roughly how Perseverance landed on 18 February 2021 — and Earth did not know yet: the signal took about 11 minutes.'),
-    badge: T('Значок «Мягкая посадка» засчитан — он виден в «Профиле».', '«Жұмсақ қону» белгісі есептелді — ол «Профильде» көрінеді.', 'The “Soft landing” badge is yours — see it in your Profile.')
+    badge: T('Значок «Мягкая посадка» засчитан — он виден в «Профиле».', '«Жұмсақ қону» белгісі есептелді — ол «Профильде» көрінеді.', 'The “Soft landing” badge is yours — see it in your Profile.'),
+    live: T('ЭФИР', 'ЭФИР', 'LIVE'),
+    liveNote: T('Условная трансляция: схему рисует игра, это не видео с аппарата.', 'Шартты трансляция: сызбаны ойын салады, бұл аппараттан түсірілген видео емес.', 'Simulated feed: the game draws this diagram; it is not video from the spacecraft.'),
+    sceneLabel: T('Схема спуска: {time}', 'Түсу сызбасы: {time}', 'Descent diagram: {time}'),
+    timerLegend: T('Таймер на решение', 'Шешім таймері', 'Decision timer'),
+    timerNormal: T('Обычный — 25 секунд', 'Қалыпты — 25 секунд', 'Normal — 25 seconds'),
+    timerHard: T('Сложный — 12 секунд', 'Қиын — 12 секунд', 'Hard — 12 seconds'),
+    timerOff: T('Без таймера', 'Таймерсіз', 'No timer'),
+    changeTimer: T('Сменить таймер', 'Таймерді ауыстыру', 'Change the timer'),
+    timerHint: T('Не успел выбрать — бортовой компьютер не принял решение, и это авария. Таймер можно отключить.',
+      'Таңдап үлгермесең — борттық компьютер шешім қабылдамады, бұл апат. Таймерді өшіруге болады.',
+      'If you do not choose in time, the on-board computer made no decision, and that is a crash. You can turn the timer off.'),
+    secondsLeft: T('Осталось {s} с', '{s} с қалды', '{s} s left'),
+    hurry: T('Осталось 5 секунд!', '5 секунд қалды!', '5 seconds left!'),
+    rightShown: T('Верный вариант подсвечен зелёной рамкой.', 'Дұрыс нұсқа жасыл жиекпен белгіленген.', 'The right choice is outlined in green.'),
+    timeUp: T('Время вышло: бортовой компьютер не принял решение.', 'Уақыт бітті: борттық компьютер шешім қабылдамады.', 'Time is up: the on-board computer made no decision.'),
+    logTitle: T('Журнал бортового компьютера', 'Борттық компьютер журналы', 'On-board computer log'),
+    logStart: T('начало спуска; сигнал до Земли идёт около 11 минут', 'түсу басталды; Жерге сигнал шамамен 11 минут жүреді', 'descent started; the signal takes about 11 minutes to reach Earth'),
+    logStage: T('этап {n}: {time}', '{n}-кезең: {time}', 'stage {n}: {time}'),
+    logAlt: T('высота {v}', 'биіктік {v}', 'altitude {v}'),
+    logSpeed: T('скорость {v}', 'жылдамдық {v}', 'speed {v}'),
+    logOk: T('решение принято, этап пройден', 'шешім қабылданды, кезең өтті', 'decision made, stage passed'),
+    logCrash: T('потеря сигнала', 'сигнал жоғалды', 'signal lost'),
+    logTimeout: T('нет решения — время вышло', 'шешім жоқ — уақыт бітті', 'no decision — time ran out'),
+    logLanded: T('касание! ровер на грунте', 'жанасу! ровер топырақта', 'touchdown! the rover is on the ground')
   };
+
+  // Вид схемы на каждом этапе и положение аппарата по высоте (0 — верх кадра, 1 — грунт). Условно.
+  var SCENES = ['cruise', 'entry', 'entry', 'shield', 'chute', 'chute', 'powered', 'crane'];
+  var DEPTH = [0.1, 0.22, 0.34, 0.44, 0.52, 0.58, 0.7, 0.78];
+  var TIMERS = { normal: 25, hard: 12, off: 0 };
 
   // correct — индекс верного варианта; варианты перемешиваются при каждом показе.
   var STAGES = [
@@ -161,7 +196,10 @@
     }
   ];
 
-  var state = { phase: 'intro', stage: 0, order: null, answered: null };
+  var timerMode = 'normal';
+  var state = { phase: 'intro' };
+  var tick = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function lang() {
     return document.documentElement.lang || 'ru';
@@ -195,6 +233,171 @@
     return a;
   }
 
+  function button(text, cls, onClick) {
+    var b = el('button', cls, text);
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  /* ---------- Часы эфира и журнал ---------- */
+
+  function elapsed() {
+    return Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
+  }
+  function clock(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return 'T+' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  // Запись журнала хранит функцию, чтобы при смене языка текст перевёлся.
+  function log(text) {
+    state.log.push({ t: elapsed(), text: text });
+  }
+  function logStage() {
+    var stage = STAGES[state.stage];
+    var n = state.stage + 1;
+    log(function () { return fill(L(UI.logStage), { n: n, time: L(stage.time) }); });
+    if (stage.alt || stage.speed) {
+      log(function () {
+        var parts = [];
+        if (stage.alt) { parts.push(fill(L(UI.logAlt), { v: L(stage.alt) })); }
+        if (stage.speed) { parts.push(fill(L(UI.logSpeed), { v: L(stage.speed) })); }
+        return parts.join(' · ');
+      });
+    }
+  }
+
+  /* ---------- Условная схема спуска (SVG) ---------- */
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) {
+      parent.appendChild(n);
+    }
+    return n;
+  }
+
+  function capsule(g, x, y) {
+    svg('path', { d: 'M' + (x - 14) + ' ' + (y + 8) + ' L' + (x - 7) + ' ' + (y - 10) + ' L' + (x + 7) + ' ' + (y - 10) + ' L' + (x + 14) + ' ' + (y + 8) + ' Z', 'class': 'sc-body' }, g);
+  }
+  function shield(g, x, y, cls) {
+    svg('path', { d: 'M' + (x - 17) + ' ' + y + ' Q' + x + ' ' + (y + 9) + ' ' + (x + 17) + ' ' + y + ' Z', 'class': cls || 'sc-shield' }, g);
+  }
+  function chute(g, x, y) {
+    svg('path', { d: 'M' + (x - 34) + ' ' + (y - 40) + ' Q' + x + ' ' + (y - 78) + ' ' + (x + 34) + ' ' + (y - 40) + ' Z', 'class': 'sc-chute' }, g);
+    [-34, -12, 12, 34].forEach(function (dx) {
+      svg('line', { x1: x + dx, y1: y - 40, x2: x + dx / 6, y2: y - 10, 'class': 'sc-line' }, g);
+    });
+  }
+  function flames(g, x, y, spread) {
+    [-spread, spread].forEach(function (dx) {
+      svg('path', { d: 'M' + (x + dx - 3) + ' ' + y + ' L' + (x + dx) + ' ' + (y + 14) + ' L' + (x + dx + 3) + ' ' + y + ' Z', 'class': 'sc-flame' }, g);
+    });
+  }
+  function rover(g, x, y) {
+    svg('rect', { x: x - 11, y: y - 9, width: 22, height: 7, rx: 1.5, 'class': 'sc-rover' }, g);
+    svg('line', { x1: x + 6, y1: y - 9, x2: x + 6, y2: y - 17, 'class': 'sc-line' }, g);
+    [-8, 0, 8].forEach(function (dx) { svg('circle', { cx: x + dx, cy: y, r: 2.6, 'class': 'sc-wheel' }, g); });
+  }
+
+  function scene(kind, depth, outcome) {
+    var W = 320;
+    var H = 180;
+    var GROUND = 158;
+    var root2 = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'lg-scene-svg', focusable: 'false' });
+    var defs = svg('defs', {}, root2);
+    var grad = svg('linearGradient', { id: 'lg-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    svg('stop', { offset: '0', 'stop-color': '#05070f' }, grad);
+    svg('stop', { offset: '0.55', 'stop-color': '#3a1d16' }, grad);
+    svg('stop', { offset: '1', 'stop-color': '#b5603a' }, grad);
+    svg('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#lg-sky)' }, root2);
+    [[24, 14], [70, 30], [130, 10], [205, 24], [262, 12], [300, 40], [45, 52]].forEach(function (p) {
+      svg('circle', { cx: p[0], cy: p[1], r: 0.9, 'class': 'sc-star' }, root2);
+    });
+    svg('path', { d: 'M0 ' + GROUND + ' Q40 148 80 154 T170 150 T250 155 T320 149 L320 180 L0 180 Z', 'class': 'sc-ground' }, root2);
+
+    var x = 160;
+    var y = 18 + depth * (GROUND - 30);
+    var craft = svg('g', { 'class': 'sc-craft' + (outcome ? '' : ' is-moving') }, root2);
+
+    if (outcome === 'crash') {
+      svg('circle', { cx: x, cy: GROUND - 4, r: 18, 'class': 'sc-impact' }, root2);
+      svg('circle', { cx: x, cy: GROUND - 4, r: 9, 'class': 'sc-impact-core' }, root2);
+      return root2;
+    }
+    if (outcome === 'win') {
+      rover(craft, x, GROUND - 3);
+      svg('path', { d: 'M262 40 l12 -4 l0 7 Z', 'class': 'sc-body' }, root2);
+      flames(root2, 268, 43, 3);
+      return root2;
+    }
+    if (kind === 'cruise') {
+      svg('rect', { x: x - 30, y: y - 22, width: 60, height: 6, rx: 2, 'class': 'sc-panel' }, craft);
+      capsule(craft, x, y);
+      shield(craft, x, y + 8);
+    } else if (kind === 'entry') {
+      svg('path', { d: 'M' + (x - 20) + ' ' + (y + 6) + ' Q' + x + ' ' + (y + 30) + ' ' + (x + 20) + ' ' + (y + 6) + ' Z', 'class': 'sc-plasma' }, craft);
+      capsule(craft, x, y);
+      shield(craft, x, y + 8, 'sc-shield is-hot');
+    } else if (kind === 'shield') {
+      chute(craft, x, y);
+      capsule(craft, x, y);
+      shield(craft, x - 6, y + 30);
+    } else if (kind === 'chute') {
+      chute(craft, x, y);
+      capsule(craft, x, y);
+    } else if (kind === 'powered') {
+      svg('path', { d: 'M' + (x + 40) + ' ' + (y - 52) + ' q14 -14 28 0 Z', 'class': 'sc-chute is-far' }, root2);
+      svg('rect', { x: x - 16, y: y - 6, width: 32, height: 8, rx: 2, 'class': 'sc-body' }, craft);
+      rover(craft, x, y + 10);
+      flames(craft, x, y + 2, 13);
+    } else if (kind === 'crane') {
+      svg('rect', { x: x - 16, y: y - 6, width: 32, height: 8, rx: 2, 'class': 'sc-body' }, craft);
+      flames(craft, x, y + 2, 13);
+      var ry = Math.min(GROUND - 3, y + 34);
+      svg('line', { x1: x - 6, y1: y + 2, x2: x - 6, y2: ry - 9, 'class': 'sc-cable' }, craft);
+      svg('line', { x1: x + 6, y1: y + 2, x2: x + 6, y2: ry - 9, 'class': 'sc-cable' }, craft);
+      rover(craft, x, ry);
+    }
+    return root2;
+  }
+
+  function broadcast(kind, depth, outcome, timeLabel) {
+    var box = el('figure', 'lg-live');
+    var head = el('div', 'lg-live-head');
+    var tag = el('span', 'lg-live-tag', L(UI.live));
+    tag.setAttribute('aria-hidden', 'true');
+    head.appendChild(tag);
+    var clk = el('span', 'lg-live-clock', clock(elapsed()));
+    clk.setAttribute('aria-hidden', 'true');
+    head.appendChild(clk);
+    box.appendChild(head);
+    var pic = scene(kind, depth, outcome);
+    pic.setAttribute('role', 'img');
+    pic.setAttribute('aria-label', fill(L(UI.sceneLabel), { time: timeLabel }));
+    box.appendChild(pic);
+    box.appendChild(el('figcaption', 'lg-live-note', L(UI.liveNote)));
+    return { node: box, clock: clk };
+  }
+
+  function logView() {
+    var wrap = el('section', 'lg-log');
+    wrap.setAttribute('aria-label', L(UI.logTitle));
+    wrap.appendChild(el('p', 'lg-log-title', L(UI.logTitle)));
+    var list = el('ol', 'lg-log-list');
+    state.log.slice(-6).forEach(function (row) {
+      var li = el('li');
+      li.appendChild(el('span', 'lg-log-time', clock(row.t)));
+      li.appendChild(document.createTextNode(' ' + row.text()));
+      list.appendChild(li);
+    });
+    wrap.appendChild(list);
+    return wrap;
+  }
+
   function telemetry(stage) {
     var dl = el('dl', 'lg-telemetry');
     [['time', stage.time], ['altitude', stage.alt], ['speed', stage.speed]].forEach(function (row) {
@@ -206,54 +409,171 @@
     return dl;
   }
 
-  function button(text, cls, onClick) {
-    var b = el('button', cls, text);
-    b.type = 'button';
-    b.addEventListener('click', onClick);
-    return b;
+  /* ---------- Таймер ---------- */
+
+  var refs = {};
+
+  function stopTimer() {
+    if (tick) {
+      window.clearInterval(tick);
+      tick = null;
+    }
   }
+
+  function startTimer() {
+    stopTimer();
+    var total = TIMERS[timerMode];
+    state.remaining = total * 1000;
+    state.deadline = total ? Date.now() + state.remaining : 0;
+    state.warned = false;
+    tick = window.setInterval(onTick, 200);
+  }
+
+  function onTick() {
+    if (refs.clock) {
+      refs.clock.textContent = clock(elapsed());
+    }
+    if (state.phase !== 'play' || !state.deadline || document.hidden) {
+      return;
+    }
+    var left = Math.max(0, state.deadline - Date.now());
+    state.remaining = left;
+    var sec = Math.ceil(left / 1000);
+    if (refs.timerBar) {
+      refs.timerBar.value = left / 1000;
+      refs.timerText.textContent = fill(L(UI.secondsLeft), { s: sec });
+      refs.timerWrap.classList.toggle('is-low', sec <= 5);
+    }
+    if (sec <= 5 && !state.warned && refs.timerLive) {
+      state.warned = true;
+      refs.timerLive.textContent = L(UI.hurry);
+    }
+    if (left <= 0) {
+      choose(-1);
+    }
+  }
+
+  // Пока вкладка скрыта, время на решение не идёт.
+  document.addEventListener('visibilitychange', function () {
+    if (state.phase !== 'play' || !state.deadline) {
+      return;
+    }
+    if (document.hidden) {
+      state.remaining = Math.max(0, state.deadline - Date.now());
+    } else {
+      state.deadline = Date.now() + state.remaining;
+    }
+  });
+
+  /* ---------- Ход игры ---------- */
 
   function startGame() {
-    state = { phase: 'play', stage: 0, order: shuffle(STAGES[0].options.length), answered: null };
+    state = { phase: 'play', stage: 0, order: shuffle(STAGES[0].options.length), answered: null, startedAt: Date.now(), log: [] };
+    log(function () { return L(UI.logStart); });
+    logStage();
     render(true);
+    startTimer();
   }
 
+  // index = -1 — время вышло.
   function choose(index) {
     var stage = STAGES[state.stage];
+    stopTimer();
     state.answered = index;
+    state.timedOut = index === -1;
     state.phase = index === stage.correct ? 'right' : 'crash';
+    if (state.phase === 'right') {
+      log(function () { return L(UI.logOk); });
+    } else {
+      if (state.timedOut) {
+        log(function () { return L(UI.logTimeout); });
+      }
+      log(function () { return L(UI.logCrash); });
+    }
     render(true);
+    tick = window.setInterval(onTick, 1000);   // часы эфира идут и между этапами
   }
 
   function nextStage() {
+    stopTimer();
     if (state.stage + 1 >= STAGES.length) {
       state.phase = 'win';
+      log(function () { return L(UI.logLanded); });
       try {
         window.localStorage.setItem(STORE_KEY, '1');
       } catch (error) {
         /* хранилище недоступно — значок просто не сохранится */
       }
       document.dispatchEvent(new CustomEvent('ros:badge', { detail: { id: 'soft_landing' } }));
-    } else {
-      state.stage += 1;
-      state.phase = 'play';
-      state.answered = null;
-      state.order = shuffle(STAGES[state.stage].options.length);
+      render(true);
+      return;
     }
+    state.stage += 1;
+    state.phase = 'play';
+    state.answered = null;
+    state.timedOut = false;
+    state.order = shuffle(STAGES[state.stage].options.length);
+    logStage();
     render(true);
+    startTimer();
+  }
+
+  function toIntro() {
+    stopTimer();
+    state = { phase: 'intro' };
+    render(false);
+    var first = root.querySelector('input[name="lg-timer"]:checked');
+    if (first) {
+      first.focus();
+    }
+  }
+
+  function timerChoice() {
+    var fs = el('fieldset', 'lg-timer-choice');
+    fs.appendChild(el('legend', '', L(UI.timerLegend)));
+    [['normal', UI.timerNormal], ['hard', UI.timerHard], ['off', UI.timerOff]].forEach(function (row) {
+      var label = el('label', 'lg-timer-option');
+      var input = el('input');
+      input.type = 'radio';
+      input.name = 'lg-timer';
+      input.value = row[0];
+      input.checked = timerMode === row[0];
+      input.addEventListener('change', function () { timerMode = row[0]; });
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(' ' + L(row[1])));
+      fs.appendChild(label);
+    });
+    fs.appendChild(el('p', 'hint', L(UI.timerHint)));
+    return fs;
   }
 
   function render(moveFocus) {
     root.innerHTML = '';
+    refs = {};
     var focusTarget = null;
 
     if (state.phase === 'intro') {
-      var startBtn = button(L(UI.start), 'btn btn-primary', startGame);
-      root.appendChild(startBtn);
+      root.appendChild(timerChoice());
+      root.appendChild(button(L(UI.start), 'btn btn-primary', startGame));
       return;
     }
 
+    // Порядок в разметке: трансляция, вопрос, журнал — на телефоне вопрос сразу под схемой.
+    var layout = el('div', 'lg-layout');
+    var side = el('div', 'lg-side');
+    var mainCol = el('div', 'lg-main');
+    var logSlot = el('div', 'lg-log-slot');
+    layout.appendChild(side);
+    layout.appendChild(mainCol);
+    layout.appendChild(logSlot);
+    root.appendChild(layout);
+
     if (state.phase === 'win') {
+      var lastStage = STAGES[STAGES.length - 1];
+      var bw = broadcast('crane', 1, 'win', L(lastStage.time));
+      refs.clock = bw.clock;
+      side.appendChild(bw.node);
+      logSlot.appendChild(logView());
       var win = el('div', 'lg-result lg-win');
       var h = el('h3', '', L(UI.winTitle));
       h.tabIndex = -1;
@@ -261,7 +581,8 @@
       win.appendChild(el('p', '', L(UI.winText)));
       win.appendChild(el('p', 'lg-badge', L(UI.badge)));
       win.appendChild(button(L(UI.again), 'btn btn-ghost', startGame));
-      root.appendChild(win);
+      win.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));
+      mainCol.appendChild(win);
       if (moveFocus) {
         h.focus();
       }
@@ -269,55 +590,84 @@
     }
 
     var stage = STAGES[state.stage];
-    var progress = el('p', 'lg-progress', fill(L(UI.stage), { n: state.stage + 1, total: STAGES.length }));
-    root.appendChild(progress);
+    var outcome = state.phase === 'crash' ? 'crash' : null;
+    var b = broadcast(SCENES[state.stage], DEPTH[state.stage], outcome, L(stage.time));
+    refs.clock = b.clock;
+    side.appendChild(b.node);
+    logSlot.appendChild(logView());
+
+    mainCol.appendChild(el('p', 'lg-progress', fill(L(UI.stage), { n: state.stage + 1, total: STAGES.length })));
     var bar = el('progress', 'lg-bar');
     bar.max = STAGES.length;
     bar.value = state.stage + (state.phase === 'play' ? 0 : 1);
     bar.setAttribute('aria-hidden', 'true');
-    root.appendChild(bar);
-    root.appendChild(telemetry(stage));
+    mainCol.appendChild(bar);
+    mainCol.appendChild(telemetry(stage));
     if (stage.game) {
-      root.appendChild(el('p', 'badge lg-game-tag', L(UI.gameSituation)));
+      mainCol.appendChild(el('p', 'badge lg-game-tag', L(UI.gameSituation)));
     }
     var situation = el('p', 'lg-situation', L(stage.text));
     situation.tabIndex = -1;
-    root.appendChild(situation);
+    mainCol.appendChild(situation);
     focusTarget = situation;
+
+    if (state.phase === 'play' && TIMERS[timerMode]) {
+      var tw = el('div', 'lg-timer');
+      var tb = el('progress', 'lg-timer-bar');
+      tb.max = TIMERS[timerMode];
+      tb.value = (state.remaining || TIMERS[timerMode] * 1000) / 1000;
+      tb.setAttribute('aria-hidden', 'true');
+      var tt = el('p', 'lg-timer-text', fill(L(UI.secondsLeft), { s: Math.ceil((state.remaining || TIMERS[timerMode] * 1000) / 1000) }));
+      tt.setAttribute('aria-hidden', 'true');
+      var live = el('p', 'visually-hidden');
+      live.setAttribute('role', 'status');
+      tw.appendChild(tb);
+      tw.appendChild(tt);
+      tw.appendChild(live);
+      mainCol.appendChild(tw);
+      refs.timerWrap = tw;
+      refs.timerBar = tb;
+      refs.timerText = tt;
+      refs.timerLive = live;
+    }
 
     var group = el('div', 'lg-options');
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', L(UI.choose));
     state.order.forEach(function (i) {
-      var b = button(L(stage.options[i]), 'btn lg-option', function () { choose(i); });
+      var opt = button(L(stage.options[i]), 'btn lg-option', function () { choose(i); });
       if (state.phase !== 'play') {
-        b.disabled = true;
+        opt.disabled = true;
         if (i === stage.correct) {
-          b.classList.add('is-right');
+          opt.classList.add('is-right');
         } else if (i === state.answered) {
-          b.classList.add('is-wrong');
+          opt.classList.add('is-wrong');
         }
       }
-      group.appendChild(b);
+      group.appendChild(opt);
     });
-    root.appendChild(group);
+    mainCol.appendChild(group);
 
     if (state.phase === 'right') {
       var ok = el('div', 'lg-result lg-ok');
       ok.setAttribute('role', 'status');
-      var okTitle = el('p', 'lg-result-title', '✓ ' + L(UI.correct));
-      ok.appendChild(okTitle);
+      ok.appendChild(el('p', 'lg-result-title', '✓ ' + L(UI.correct)));
       var nextBtn = button(L(UI.next), 'btn btn-primary', nextStage);
       ok.appendChild(nextBtn);
-      root.appendChild(ok);
+      mainCol.appendChild(ok);
       focusTarget = nextBtn;
     } else if (state.phase === 'crash') {
       var bad = el('div', 'lg-result lg-crash');
       var badTitle = el('h3', '', '✕ ' + L(UI.crash));
       badTitle.tabIndex = -1;
       bad.appendChild(badTitle);
-      bad.appendChild(el('p', '', L(stage.fail)));
-      if (stage.real) {
+      if (state.timedOut) {
+        bad.appendChild(el('p', 'lg-timeout', L(UI.timeUp)));
+        bad.appendChild(el('p', '', L(UI.rightShown)));
+      } else {
+        bad.appendChild(el('p', '', L(stage.fail)));
+      }
+      if (stage.real && !state.timedOut) {
         var p = el('p', 'lg-real');
         p.appendChild(el('strong', '', L(UI.real) + ' '));
         p.appendChild(document.createTextNode(L(stage.real.name) + ' — ' + L(stage.real.text) + ' '));
@@ -327,7 +677,8 @@
         bad.appendChild(p);
       }
       bad.appendChild(button(L(UI.again), 'btn btn-primary', startGame));
-      root.appendChild(bad);
+      bad.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));
+      mainCol.appendChild(bad);
       focusTarget = badTitle;
     }
     if (moveFocus && focusTarget) {
@@ -335,6 +686,9 @@
     }
   }
 
+  if (reduceMotion) {
+    root.classList.add('lg-still');
+  }
   document.addEventListener('ros:langchange', function () { render(false); });
   render(false);
 })();
