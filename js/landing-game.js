@@ -2,7 +2,7 @@
  * Rovers of Solar System — игра «Семь минут ужаса» (game.html; аварии — failures.html).
  *
  * Игрок — бортовой компьютер аппарата вроде Perseverance: сигнал до Земли идёт около 11 минут,
- * поэтому решения на спуске аппарат принимает сам. На каждом из 8 этапов — время, высота,
+ * поэтому решения на спуске аппарат принимает сам. На каждом этапе — время, высота,
  * скорость и 2–3 варианта действия. Ошибка — авария с объяснением; если похожая беда случилась
  * с настоящим аппаратом, есть ссылка на его расследование на этой же странице.
  *
@@ -15,6 +15,9 @@
  * «Трансляция» — условная схема спуска (SVG), часы эфира и журнал бортового компьютера.
  * Схему рисует игра: это не видео с аппарата, и так подписано над ней. Движение отключается
  * при prefers-reduced-motion.
+ * Каждая игра — новый набор: 6 обязательных этапов (CORE) + EXTRA_PER_RUN случайных аварийных ситуаций
+ * из POOL (по мотивам аварий из data/failures.json, все помечены «Игровая ситуация»).
+ * Очки: 100 за верное решение + 10 за каждую оставшуюся секунду; рекорд по режимам — ros-landing-best.
  * Мягкая посадка ставит ros-landing-game = '1' (значок «Мягкая посадка», js/progress.js).
  */
 (function () {
@@ -54,6 +57,12 @@
     timerNormal: T('Обычный — 25 секунд', 'Қалыпты — 25 секунд', 'Normal — 25 seconds'),
     timerHard: T('Сложный — 12 секунд', 'Қиын — 12 секунд', 'Hard — 12 seconds'),
     timerOff: T('Без таймера', 'Таймерсіз', 'No timer'),
+    variety: T('В каждой игре 6 обязательных этапов посадки и 3 случайные аварийные ситуации из 8 — по мотивам настоящих аварий. За верное решение 100 очков и бонус за каждую оставшуюся секунду.',
+      'Әр ойында қонудың 6 міндетті кезеңі және 8-ден 3 кездейсоқ апаттық жағдай бар — нақты апаттар желісі бойынша. Дұрыс шешімге 100 ұпай және қалған әр секунд үшін бонус.',
+      'Every game has 6 required landing stages and 3 random emergencies out of 8, based on real failures. A right decision gives 100 points plus a bonus for every second left.'),
+    score: T('Очки: {n}', 'Ұпай: {n}', 'Points: {n}'),
+    best: T('Рекорд в этом браузере —', 'Осы браузердегі рекорд —', 'Best in this browser —'),
+    newRecord: T('новый рекорд!', 'жаңа рекорд!', 'new record!'),
     changeTimer: T('Сменить таймер', 'Таймерді ауыстыру', 'Change the timer'),
     timerHint: T('Не успел выбрать — бортовой компьютер не принял решение, и это авария. Таймер можно отключить.',
       'Таңдап үлгермесең — борттық компьютер шешім қабылдамады, бұл апат. Таймерді өшіруге болады.',
@@ -74,8 +83,9 @@
   };
 
   // Вид схемы на каждом этапе и положение аппарата по высоте (0 — верх кадра, 1 — грунт). Условно.
-  var SCENES = ['cruise', 'entry', 'entry', 'shield', 'chute', 'chute', 'powered', 'crane'];
-  var DEPTH = [0.1, 0.22, 0.34, 0.44, 0.52, 0.58, 0.7, 0.78];
+  var SLOT_SCENE = { cruise: 'cruise', chute: 'chute', powered: 'powered' };
+  var EXTRA_PER_RUN = 3;
+  var BEST_KEY = 'ros-landing-best';
   var TIMERS = { normal: 25, hard: 12, off: 0 };
 
   // correct — индекс верного варианта; варианты перемешиваются при каждом показе.
@@ -196,6 +206,164 @@
     }
   ];
 
+  // Обязательные этапы посадки (по пресс-киту JPL) и вид схемы для каждого.
+  var CORE = [0, 1, 2, 3, 6, 7].map(function (i) { return STAGES[i]; });
+  ['cruise', 'entry', 'entry', 'shield', 'powered', 'crane'].forEach(function (scene, i) { CORE[i].scene = scene; });
+  STAGES[4].slot = 'chute';
+  STAGES[5].slot = 'chute';
+
+  // Аварийные ситуации по мотивам настоящих аварий (data/failures.json). Все помечены как игровые:
+  // аппарат в игре — марсианский, а сами аварии случались и на Луне. Блок real пересказывает
+  // вывод расследования из каталога аварий; в каждой игре выбираются EXTRA_PER_RUN случайных.
+  var EXTRA = [
+    {
+      game: true, slot: 'cruise',
+      time: T('коррекция курса', 'бағытты түзету', 'course correction'), alt: null, speed: null,
+      text: T('Перед входом в атмосферу нужна коррекция курса. Из трёх рулевых двигателей один не включился, и неравная тяга начинает закручивать аппарат.',
+        'Атмосфераға кірер алдында бағытты түзету керек. Үш рульдік қозғалтқыштың біреуі қосылмады, ал тең емес тарту аппаратты айналдыра бастады.',
+        'Before entry you need a course correction. One of the three steering engines did not start, and the uneven thrust starts to spin the spacecraft.'),
+      options: [
+        T('Прекратить коррекцию и погасить вращение', 'Түзетуді тоқтатып, айналуды басу', 'Stop the correction and kill the spin'),
+        T('Продолжать: двух двигателей вполне хватит', 'Жалғастыру: екі қозғалтқыш әбден жетеді', 'Keep going: two engines are surely enough')
+      ],
+      correct: 0,
+      fail: T('Неравная тяга раскрутила аппарат, и связь пропала.', 'Тең емес тарту аппаратты айналдырып жіберді, байланыс үзілді.', 'The uneven thrust spun the spacecraft up, and contact was lost.'),
+      real: { id: 'surveyor-2', name: T('Surveyor-2 (1966)', 'Surveyor-2 (1966)', 'Surveyor 2 (1966)'),
+        text: T('при коррекции курса не запустился верньерный двигатель № 3, аппарат закрутился примерно на 1,22 оборота в секунду, сигнал пропал, и он разбился о Луну.',
+          'бағытты түзету кезінде № 3 верньерлік қозғалтқыш іске қосылмады, аппарат секундына шамамен 1,22 айналымға дейін айналды, сигнал жоғалып, ол Айға құлады.',
+          'during a course correction vernier engine No. 3 did not fire, the spacecraft spun at about 1.22 revolutions per second, the signal was lost and it crashed on the Moon.') }
+    },
+    {
+      game: true, slot: 'cruise',
+      time: T('манёвр перед входом', 'кіру алдындағы маневр', 'pre-entry manoeuvre'), alt: null, speed: null,
+      text: T('Двигатель включён для манёвра: по расчёту ему нужно проработать 84 секунды. Но акселерометры не включились и передают одни нули — набор скорости не измеряется.',
+        'Қозғалтқыш маневр үшін қосылды: есеп бойынша ол 84 секунд жұмыс істеуі керек. Бірақ акселерометрлер қосылмай, тек нөлдер береді — жылдамдық өлшенбейді.',
+        'The engine is firing for a manoeuvre: by the plan it must run for 84 seconds. But the accelerometers did not switch on and send only zeros — the speed gain is not measured.'),
+      options: [
+        T('Выключить двигатель по расчётному времени — через 84 секунды', 'Қозғалтқышты есептік уақыт бойынша — 84 секундтан кейін өшіру', 'Shut the engine down on the planned time — after 84 seconds'),
+        T('Ждать, пока акселерометры покажут нужную скорость', 'Акселерометрлер қажетті жылдамдықты көрсеткенше күту', 'Wait until the accelerometers show the right speed')
+      ],
+      correct: 0,
+      fail: T('Нужную скорость так и не зафиксировали: двигатель проработал слишком долго, и аппарат ушёл на неверную траекторию.',
+        'Қажетті жылдамдық тіркелмеді: қозғалтқыш тым ұзақ жұмыс істеп, аппарат қате траекторияға кетті.',
+        'The right speed was never registered: the engine ran too long and the spacecraft went onto the wrong path.'),
+      real: { id: 'luna-25', name: T('«Луна-25» (2023)', '«Луна-25» (2023)', 'Luna 25 (2023)'),
+        text: T('блок акселерометров не включился и передавал нули, двигатель выключился только по запасной уставке времени — через 127 секунд вместо 84, и станция столкнулась с Луной.',
+          'акселерометрлер блогы қосылмай, нөлдер берді, қозғалтқыш тек уақыттың қосалқы шегі бойынша — 84 орнына 127 секундтан кейін сөнді, станция Аймен соқтығысты.',
+          'the accelerometer unit did not switch on and sent zeros; the engine shut down only on the backup timer — after 127 seconds instead of 84 — and the probe crashed into the Moon.') }
+    },
+    {
+      game: true, slot: 'powered',
+      time: T('торможение двигателями', 'қозғалтқыштармен тежеу', 'powered braking'), alt: null, speed: null,
+      text: T('Двигатели гасят скорость сильнее, чем было рассчитано: ты уже медленнее, чем нужно на этом этапе.',
+        'Қозғалтқыштар жылдамдықты есептегіден көбірек басып жатыр: бұл кезеңде қажеттен баяусың.',
+        'The engines are taking off more speed than planned: you are already slower than you should be at this stage.'),
+      options: [
+        T('Вернуться к расчётному профилю торможения', 'Есептік тежеу профиліне оралу', 'Return to the planned braking profile'),
+        T('Тормозить ещё сильнее: медленнее — значит безопаснее', 'Одан да қатты тежеу: баяу болса — қауіпсіз', 'Brake even harder: slower means safer'),
+        T('Выключить двигатели до следующего этапа', 'Келесі кезеңге дейін қозғалтқыштарды өшіру', 'Shut the engines off until the next stage')
+      ],
+      correct: 0,
+      fail: T('Начальные условия последнего торможения вышли за расчётные пределы, и посадка получилась жёсткой.',
+        'Соңғы тежеудің бастапқы шарттары есептік шектен шығып кетті, қону қатты болды.',
+        'The starting conditions of the final braking went outside the planned limits, and the landing was hard.'),
+      real: { id: 'chandrayaan-2-vikram', name: T('«Викрам», Chandrayaan-2 (2019)', '«Викрам», Chandrayaan-2 (2019)', 'Vikram, Chandrayaan-2 (2019)'),
+        text: T('на втором этапе спуска скорость снизилась сильнее расчётной, условия точного торможения вышли за пределы, и аппарат жёстко сел в пределах 500 м от расчётной точки.',
+          'түсудің екінші кезеңінде жылдамдық есептегіден көп төмендеді, дәл тежеу шарттары шектен шықты, аппарат есептік нүктеден 500 м шегінде қатты қонды.',
+          'in the second descent phase the speed dropped more than planned, the conditions for fine braking went out of limits, and the lander hit hard within 500 m of the target point.') }
+    },
+    {
+      game: true, slot: 'powered',
+      time: T('торможение двигателями', 'қозғалтқыштармен тежеу', 'powered braking'), alt: null, speed: null,
+      text: T('Инерциальный измерительный блок выдаёт ошибку. Есть команда перезапустить его прямо сейчас — посреди торможения главным двигателем.',
+        'Инерциялық өлшеу блогы қате береді. Оны дәл қазір — бас қозғалтқышпен тежеу ортасында қайта қосу командасы бар.',
+        'The inertial measurement unit reports an error. There is a command to restart it right now — in the middle of braking with the main engine.'),
+      options: [
+        T('Не трогать двигатель: тормозить дальше, разбираться после посадки', 'Қозғалтқышқа тиіспеу: тежеуді жалғастырып, қонғаннан кейін тексеру', 'Leave the engine alone: keep braking, sort it out after landing'),
+        T('Выполнить перезапуск блока прямо сейчас', 'Блокты дәл қазір қайта қосу', 'Restart the unit right now')
+      ],
+      correct: 0,
+      fail: T('Перезапуск запустил цепочку сбоев: главный двигатель выключился и больше не включился.',
+        'Қайта қосу ақаулар тізбегін тудырды: бас қозғалтқыш сөніп, қайта қосылмады.',
+        'The restart set off a chain of failures: the main engine shut down and never restarted.'),
+      real: { id: 'beresheet', name: T('Beresheet (2019)', 'Beresheet (2019)', 'Beresheet (2019)'),
+        text: T('по предварительному расследованию SpaceIL, команда, отправленная, чтобы исправить ошибку инерциального блока, запустила цепочку сбоев; главный двигатель выключился, и аппарат врезался в Луну.',
+          'SpaceIL алдын ала тергеуі бойынша инерциялық блок қатесін түзету үшін жіберілген команда ақаулар тізбегін тудырды; бас қозғалтқыш сөніп, аппарат Айға соғылды.',
+          'according to SpaceIL’s preliminary investigation, a command sent to fix an inertial unit error set off a chain of failures; the main engine shut down and the lander hit the Moon.') }
+    },
+    {
+      game: true, slot: 'powered',
+      time: T('выпуск посадочных опор', 'қону тіректерін шығару', 'landing legs deploy'), alt: null, speed: null,
+      text: T('Выпускаются посадочные опоры. Датчик на опоре вдруг сообщает «касание», а радар показывает, что до грунта ещё далеко.',
+        'Қону тіректері шығарылып жатыр. Тіректегі датчик кенет «жанасу» дейді, ал радар жерге дейін әлі алыс екенін көрсетеді.',
+        'The landing legs are deploying. A leg sensor suddenly reports “touchdown”, while the radar shows the ground is still far away.'),
+      options: [
+        T('Не выключать двигатели: «касание» засчитывать только у самой земли', 'Қозғалтқыштарды өшірмеу: «жанасуды» тек жерге жеткенде есептеу', 'Keep the engines on: count “touchdown” only right at the ground'),
+        T('Касание есть — выключить двигатели', 'Жанасу бар — қозғалтқыштарды өшіру', 'Touchdown detected — shut the engines off')
+      ],
+      correct: 0,
+      fail: T('Двигатели выключились высоко над грунтом, и аппарат упал.', 'Қозғалтқыштар жерден жоғарыда сөніп, аппарат құлады.', 'The engines shut off high above the ground and the lander fell.'),
+      real: { id: 'mars-polar-lander', name: T('Mars Polar Lander (1999)', 'Mars Polar Lander (1999)', 'Mars Polar Lander (1999)'),
+        text: T('наиболее вероятная причина по выводу группы оценки NASA — при выпуске опор датчики дали ложный сигнал «касание», и компьютер рано выключил двигатели. Телеметрии спуска не было, поэтому это не доказано.',
+          'NASA бағалау тобының қорытындысы бойынша ең ықтимал себеп — тіректер шыққанда датчиктер жалған «жанасу» сигналын берді, компьютер қозғалтқыштарды ерте өшірді. Түсу телеметриясы болмағандықтан, бұл дәлелденбеген.',
+          'the most likely cause, according to NASA’s assessment team: when the legs deployed, the sensors gave a false “touchdown” signal and the computer shut the engines off early. There was no descent telemetry, so this is not proven.') }
+    },
+    {
+      game: true, slot: 'powered',
+      time: T('последние метры', 'соңғы метрлер', 'final metres'), alt: null, speed: null,
+      text: T('Лазерные дальномеры молчат: точной высоты и скорости у самого грунта у тебя нет.',
+        'Лазерлік қашықтық өлшегіштер үнсіз: жер бетіндегі нақты биіктік пен жылдамдық сенде жоқ.',
+        'The laser rangefinders are silent: you have no precise altitude or speed right above the ground.'),
+      options: [
+        T('Снижаться медленнее и сверять высоту по навигационной камере', 'Баяуырақ түсіп, биіктікті навигациялық камерамен салыстыру', 'Descend more slowly and check altitude with the navigation camera'),
+        T('Садиться по старому плану, как будто всё в порядке', 'Бәрі дұрыс сияқты, ескі жоспармен қону', 'Land on the old plan as if everything were fine')
+      ],
+      correct: 0,
+      fail: T('Касание вышло слишком быстрым и с боковым сносом: опора сломалась, и аппарат лёг на бок.',
+        'Жанасу тым жылдам әрі бүйірлік ығысумен болды: тірек сынып, аппарат бүйіріне жатты.',
+        'The touchdown was too fast and drifting sideways: a leg broke and the lander tipped over.'),
+      real: { id: 'im-1-odysseus', name: T('Odysseus, IM-1 (2024)', 'Odysseus, IM-1 (2024)', 'Odysseus, IM-1 (2024)'),
+        text: T('во время спуска выяснилось, что лазерные дальномеры не работают; аппарат коснулся грунта со скоростью около 3 м/с вместо 1 м/с, сломал опору и лёг на склон, но всё же передал данные приборов.',
+          'түсу кезінде лазерлік қашықтық өлшегіштердің істемейтіні анықталды; аппарат жерге 1 м/с орнына шамамен 3 м/с жылдамдықпен тиіп, тірегін сындырып, беткейге жатты, бірақ аспаптар деректерін жіберді.',
+          'during descent it turned out the laser rangefinders were not working; the lander touched down at about 3 m/s instead of 1 m/s, broke a leg and came to rest on a slope, but still sent back its instrument data.') }
+    }
+  ];
+  var POOL = [STAGES[4], STAGES[5]].concat(EXTRA);
+
+  // Новый набор этапов на каждую игру: обязательные этапы + случайные аварийные ситуации на своих местах.
+  function buildRun() {
+    var order = shuffle(POOL.length).slice(0, EXTRA_PER_RUN).map(function (i) { return POOL[i]; });
+    function pick(slot) {
+      return order.filter(function (x) { return x.slot === slot; }).map(function (x) {
+        x.scene = SLOT_SCENE[slot];
+        return x;
+      });
+    }
+    return [CORE[0]].concat(pick('cruise'), CORE[1], CORE[2], CORE[3], pick('chute'), CORE[4], pick('powered'), CORE[5]);
+  }
+
+  function readBest() {
+    try {
+      var v = JSON.parse(window.localStorage.getItem(BEST_KEY));
+      return v && typeof v === 'object' ? v : {};
+    } catch (error) {
+      return {};
+    }
+  }
+  function saveBest(mode, points) {
+    var best = readBest();
+    if (!(best[mode] >= points)) {
+      best[mode] = points;
+      try {
+        window.localStorage.setItem(BEST_KEY, JSON.stringify(best));
+      } catch (error) {
+        /* хранилище недоступно — рекорд не сохранится */
+      }
+      return true;
+    }
+    return false;
+  }
+
   var timerMode = 'normal';
   var state = { phase: 'intro' };
   var tick = null;
@@ -255,7 +423,7 @@
     state.log.push({ t: elapsed(), text: text });
   }
   function logStage() {
-    var stage = STAGES[state.stage];
+    var stage = state.stages[state.stage];
     var n = state.stage + 1;
     log(function () { return fill(L(UI.logStage), { n: n, time: L(stage.time) }); });
     if (stage.alt || stage.speed) {
@@ -468,7 +636,8 @@
   /* ---------- Ход игры ---------- */
 
   function startGame() {
-    state = { phase: 'play', stage: 0, order: shuffle(STAGES[0].options.length), answered: null, startedAt: Date.now(), log: [] };
+    var stages = buildRun();
+    state = { phase: 'play', stages: stages, stage: 0, order: shuffle(stages[0].options.length), answered: null, startedAt: Date.now(), log: [], points: 0 };
     log(function () { return L(UI.logStart); });
     logStage();
     render(true);
@@ -477,12 +646,16 @@
 
   // index = -1 — время вышло.
   function choose(index) {
-    var stage = STAGES[state.stage];
+    var stage = state.stages[state.stage];
+    var secondsLeft = TIMERS[timerMode] ? Math.ceil(Math.max(0, state.deadline - Date.now()) / 1000) : 0;
     stopTimer();
     state.answered = index;
     state.timedOut = index === -1;
     state.phase = index === stage.correct ? 'right' : 'crash';
     if (state.phase === 'right') {
+      // 100 очков за верное решение и по 10 за каждую оставшуюся секунду таймера.
+      state.gained = 100 + secondsLeft * 10;
+      state.points += state.gained;
       log(function () { return L(UI.logOk); });
     } else {
       if (state.timedOut) {
@@ -496,8 +669,9 @@
 
   function nextStage() {
     stopTimer();
-    if (state.stage + 1 >= STAGES.length) {
+    if (state.stage + 1 >= state.stages.length) {
       state.phase = 'win';
+      state.record = saveBest(timerMode, state.points);
       log(function () { return L(UI.logLanded); });
       try {
         window.localStorage.setItem(STORE_KEY, '1');
@@ -512,7 +686,7 @@
     state.phase = 'play';
     state.answered = null;
     state.timedOut = false;
-    state.order = shuffle(STAGES[state.stage].options.length);
+    state.order = shuffle(state.stages[state.stage].options.length);
     logStage();
     render(true);
     startTimer();
@@ -526,6 +700,16 @@
     if (first) {
       first.focus();
     }
+  }
+
+  function realNote(real) {
+    var p = el('p', 'lg-real');
+    p.appendChild(el('strong', '', L(UI.real) + ' '));
+    p.appendChild(document.createTextNode(L(real.name) + ' — ' + L(real.text) + ' '));
+    var a = el('a', '', L(UI.openCase));
+    a.href = 'failures.html#failure-' + real.id;
+    p.appendChild(a);
+    return p;
   }
 
   function timerChoice() {
@@ -553,7 +737,14 @@
     var focusTarget = null;
 
     if (state.phase === 'intro') {
+      root.appendChild(el('p', 'lg-intro', L(UI.variety)));
       root.appendChild(timerChoice());
+      var best = readBest();
+      var rec = [['normal', UI.timerNormal], ['hard', UI.timerHard], ['off', UI.timerOff]].filter(function (r) { return best[r[0]] > 0; })
+        .map(function (r) { return L(r[1]).split(' — ')[0] + ': ' + best[r[0]]; });
+      if (rec.length) {
+        root.appendChild(el('p', 'lg-best', L(UI.best) + ' ' + rec.join(' · ')));
+      }
       root.appendChild(button(L(UI.start), 'btn btn-primary', startGame));
       return;
     }
@@ -569,7 +760,7 @@
     root.appendChild(layout);
 
     if (state.phase === 'win') {
-      var lastStage = STAGES[STAGES.length - 1];
+      var lastStage = state.stages[state.stages.length - 1];
       var bw = broadcast('crane', 1, 'win', L(lastStage.time));
       refs.clock = bw.clock;
       side.appendChild(bw.node);
@@ -579,6 +770,7 @@
       h.tabIndex = -1;
       win.appendChild(h);
       win.appendChild(el('p', '', L(UI.winText)));
+      win.appendChild(el('p', 'lg-score', fill(L(UI.score), { n: state.points }) + (state.record ? ' — ' + L(UI.newRecord) : '')));
       win.appendChild(el('p', 'lg-badge', L(UI.badge)));
       win.appendChild(button(L(UI.again), 'btn btn-ghost', startGame));
       win.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));
@@ -589,16 +781,18 @@
       return;
     }
 
-    var stage = STAGES[state.stage];
+    var stage = state.stages[state.stage];
     var outcome = state.phase === 'crash' ? 'crash' : null;
-    var b = broadcast(SCENES[state.stage], DEPTH[state.stage], outcome, L(stage.time));
+    var depth = 0.1 + 0.68 * state.stage / Math.max(1, state.stages.length - 1);
+    var b = broadcast(stage.scene, depth, outcome, L(stage.time));
     refs.clock = b.clock;
     side.appendChild(b.node);
     logSlot.appendChild(logView());
 
-    mainCol.appendChild(el('p', 'lg-progress', fill(L(UI.stage), { n: state.stage + 1, total: STAGES.length })));
+    var progressText = fill(L(UI.stage), { n: state.stage + 1, total: state.stages.length }) + ' · ' + fill(L(UI.score), { n: state.points });
+    mainCol.appendChild(el('p', 'lg-progress', progressText));
     var bar = el('progress', 'lg-bar');
-    bar.max = STAGES.length;
+    bar.max = state.stages.length;
     bar.value = state.stage + (state.phase === 'play' ? 0 : 1);
     bar.setAttribute('aria-hidden', 'true');
     mainCol.appendChild(bar);
@@ -651,7 +845,10 @@
     if (state.phase === 'right') {
       var ok = el('div', 'lg-result lg-ok');
       ok.setAttribute('role', 'status');
-      ok.appendChild(el('p', 'lg-result-title', '✓ ' + L(UI.correct)));
+      ok.appendChild(el('p', 'lg-result-title', '✓ ' + L(UI.correct) + ' +' + state.gained));
+      if (stage.real) {
+        ok.appendChild(realNote(stage.real));
+      }
       var nextBtn = button(L(UI.next), 'btn btn-primary', nextStage);
       ok.appendChild(nextBtn);
       mainCol.appendChild(ok);
@@ -668,13 +865,7 @@
         bad.appendChild(el('p', '', L(stage.fail)));
       }
       if (stage.real && !state.timedOut) {
-        var p = el('p', 'lg-real');
-        p.appendChild(el('strong', '', L(UI.real) + ' '));
-        p.appendChild(document.createTextNode(L(stage.real.name) + ' — ' + L(stage.real.text) + ' '));
-        var a = el('a', '', L(UI.openCase));
-        a.href = 'failures.html#failure-' + stage.real.id;
-        p.appendChild(a);
-        bad.appendChild(p);
+        bad.appendChild(realNote(stage.real));
       }
       bad.appendChild(button(L(UI.again), 'btn btn-primary', startGame));
       bad.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));

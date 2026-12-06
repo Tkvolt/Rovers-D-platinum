@@ -2811,6 +2811,9 @@ main:focus { outline: none; }
 .lg-timer.is-low .lg-timer-text { color: #ff8a80; }
 .lg-timer.is-low .lg-timer-text::before { content: "! "; }
 .lg-timeout { font-weight: 700; }
+.lg-intro { margin: 0 0 var(--space-3); }
+.lg-best { margin: 0 0 var(--space-3); font-weight: 700; color: var(--color-accent); }
+.lg-score { font-family: ui-monospace, Consolas, monospace; font-size: 1.2rem; font-weight: 700; }
 @media (max-width: 480px) { .lg-telemetry div { padding: var(--space-1) var(--space-2); } .lg-telemetry dt { font-size: 0.7rem; } .lg-telemetry dd { font-size: 0.85rem; } }
 .lg-result .btn + .btn { margin-left: var(--space-2); }
 
