@@ -333,7 +333,18 @@
   if (forwardAuthLink()) {
     return;
   }
+  // Ссылка «подробнее» на закрытый блок <details> открывает его (например, #ctor-more).
+  function openDetailsFromHash() {
+    var id = window.location.hash.slice(1);
+    var target = id && document.getElementById(decodeURIComponent(id));
+    if (target && target.tagName === 'DETAILS') {
+      target.open = true;
+    }
+  }
+
   initPreview();
   initNavigation();
   initLanguageSwitch();
+  openDetailsFromHash();
+  window.addEventListener('hashchange', openDetailsFromHash);
 })();

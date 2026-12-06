@@ -6,17 +6,18 @@
   <title data-i18n="quiz.metaTitle">Викторина — Rovers of Solar System</title>
   <meta name="description" data-i18n-attr="content:quiz.metaDescription" content="Викторина по выбранной теме — аппараты, аварии или смешанная — об исследовании Луны и Марса, с объяснениями и ссылками на материалы сайта.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261206-1">
-  <script src="i18n/ru.js?v=20261206-1" defer></script>
-  <script src="i18n/kk.js?v=20261206-1" defer></script>
-  <script src="i18n/en.js?v=20261206-1" defer></script>
-  <script src="js/main.js?v=20261206-1" defer></script>
-  <script src="data/glossary.js?v=20261206-1" defer></script>
-  <script src="js/glossary.js?v=20261206-1" defer></script>
-  <script src="js/config.js?v=20261206-1" defer></script>
-  <script src="js/cloud.js?v=20261206-1" defer></script>
-  <script src="js/share-card.js?v=20261206-1" defer></script>
-  <script src="js/quiz.js?v=20261206-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261206-11">
+  <script src="i18n/ru.js?v=20261206-11" defer></script>
+  <script src="i18n/kk.js?v=20261206-11" defer></script>
+  <script src="i18n/en.js?v=20261206-11" defer></script>
+  <script src="js/main.js?v=20261206-11" defer></script>
+  <script src="data/glossary.js?v=20261206-11" defer></script>
+  <script src="js/glossary.js?v=20261206-11" defer></script>
+  <script src="js/config.js?v=20261206-11" defer></script>
+  <script src="js/cloud.js?v=20261206-11" defer></script>
+  <script src="js/share-card.js?v=20261206-11" defer></script>
+  <script src="js/daily.js?v=20261206-11" defer></script>
+  <script src="js/quiz.js?v=20261206-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -69,6 +70,13 @@
           <p class="notice" data-i18n="quiz.noscript">Викторина работает на JavaScript: вопросы загружаются из файла data/quiz.json. Включите JavaScript, чтобы пройти её.</p>
         </noscript>
         <div id="quiz-app" class="quiz-app" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="daily-title">
+      <div class="container">
+        <h2 id="daily-title" data-i18n="daily.questionSection">Вопрос дня</h2>
+        <article id="daily-question" class="card daily-card" hidden></article>
       </div>
     </section>
   </main>

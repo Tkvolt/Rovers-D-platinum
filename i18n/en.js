@@ -61,12 +61,16 @@ window.ROS_I18N.en = {
     "note": "This is a simplified game, not an exact model. Stages and numbers follow JPL’s Perseverance landing press kit (2021). Situations with faulty sensors are marked as game situations; their outcomes follow the investigations of real failures on the Failures page.",
     "eyebrow": "Game",
     "appTitle": "Landing on Mars",
-    "meta": { "title": "“Seven minutes of terror” game — Rovers of Solar System", "description": "Be the on-board computer of a Mars lander and guide it through atmospheric entry, the parachute and touchdown. Stages and numbers follow the NASA JPL press kit." },
+    "meta": {
+      "title": "“Seven minutes of terror” game — Rovers of Solar System",
+      "description": "Be the on-board computer of a Mars lander and guide it through atmospheric entry, the parachute and touchdown. Stages and numbers follow the NASA JPL press kit."
+    },
     "sources": "Sources",
-    "noscript": "The game needs JavaScript: turn it on to try the landing."
+    "noscript": "The game needs JavaScript: turn it on to try the landing.",
+    "shortNote": "A simplified game based on the JPL press kit, not an exact model"
   },
   "share": {
-    "button": "Share as a picture",
+    "button": "Share",
     "shared": "Done!",
     "downloaded": "Picture saved — send it to your friends.",
     "error": "Could not make the picture in this browser.",
@@ -76,7 +80,17 @@ window.ROS_I18N.en = {
     "quizBest": "Best quiz score: {n} of 10",
     "landings": "Successful constructor landings: {n}",
     "quizEyebrow": "Space quiz",
-    "quizCall": "Can you beat it? Test yourself!"
+    "quizCall": "Can you beat it? Test yourself!",
+    "download": "Download image",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "copyManual": "Copy the link manually: {url}",
+    "useButtons": "Could not open the share menu — download the image or copy the link.",
+    "player": "Player: {name}",
+    "ctorEyebrow": "Mission builder · science points",
+    "ctorLanded": "Landing succeeded: {body}",
+    "ctorCrashed": "Landing failed: {body}",
+    "ctorModel": "Simplified model, not a NASA calculation"
   },
   "nav": {
     "label": "Main navigation",
@@ -97,21 +111,26 @@ window.ROS_I18N.en = {
     "confirmNo": "Cancel",
     "soon": "soon",
     "inProgress": "Section in progress",
-    "newTab": " (opens in a new tab)"
+    "newTab": " (opens in a new tab)",
+    "moreInfo": "How it works and where the data comes from",
+    "moreLink": "details",
+    "badgeModel": "Model",
+    "badgeGame": "Game"
   },
   "lang": {
     "label": "Site language",
     "changed": "Site language: English"
   },
   "hero": {
-    "eyebrow": "An educational project about space",
-    "lead": "Explore the planets, their moons and the small bodies of the Solar System. Learn about the space missions and robotic vehicles that study other worlds, and about how scientists gain new knowledge about space.",
-    "cta": "Start exploring",
-    "ctaSecondary": "Where the data comes from"
+    "eyebrow": "The Moon and Mars: landings and failures",
+    "lead": "Investigate real failures using space agency documents, land a spacecraft yourself and build your own mission.",
+    "title": "Some made it. Others crashed. Find out why.",
+    "ctaGame": "Land a spacecraft on Mars",
+    "ctaFailures": "Investigate a failure",
+    "ctaConstructor": "Build your own mission"
   },
   "sections": {
-    "title": "Site sections",
-    "lead": "Choose where to start.",
+    "title": "What you can do",
     "failures": {
       "title": "Failures: missions that went wrong",
       "text": "Failed missions to the Moon and Mars: find the cause from the timeline and the clues, then compare your explanation with the review board."
@@ -247,7 +266,10 @@ window.ROS_I18N.en = {
       "count": "Showing {shown} of {total} failures",
       "empty": "No failures match the selected filters. Change the options or reset the filters."
     },
-    "body": { "moon": "Moon", "mars": "Mars" },
+    "body": {
+      "moon": "Moon",
+      "mars": "Mars"
+    },
     "phase": {
       "launch": "Launch",
       "cruise": "Cruise",
@@ -267,7 +289,12 @@ window.ROS_I18N.en = {
       "aborted": "Mission aborted in flight",
       "unknown": "Outcome to be confirmed"
     },
-    "label": { "body": "Body", "country": "Country", "year": "Year", "phase": "Phase" },
+    "label": {
+      "body": "Body",
+      "country": "Country",
+      "year": "Year",
+      "phase": "Phase"
+    },
     "pending": "to be confirmed",
     "notVerified": "Details in preparation: the team is checking the cause against the official report.",
     "investigate": "Investigate",
@@ -348,14 +375,30 @@ window.ROS_I18N.en = {
     "noscript": "The mission builder needs JavaScript: turn it on to build a mission and get the calculation.",
     "stepsLabel": "Builder steps",
     "stepOf": "Step {n} of {total}",
-    "steps": { "goal": "Goal", "body": "Moon or Mars", "build": "Build", "name": "Name", "site": "Landing site", "result": "Result" },
-    "nav": { "back": "Back", "next": "Next", "calculate": "Calculate", "edit": "Change parameters", "restart": "Build a new mission" },
+    "steps": {
+      "goal": "Goal",
+      "body": "Moon or Mars",
+      "build": "Build",
+      "name": "Name",
+      "site": "Landing site",
+      "result": "Result"
+    },
+    "nav": {
+      "back": "Back",
+      "next": "Next",
+      "calculate": "Calculate",
+      "edit": "Change parameters",
+      "restart": "Build a new mission"
+    },
     "goal": {
       "title": "What is the mission's goal?",
       "hint": "The goal decides which instruments earn more science points.",
       "legend": "Mission goal"
     },
-    "bodyName": { "moon": "Moon", "mars": "Mars" },
+    "bodyName": {
+      "moon": "Moon",
+      "mars": "Mars"
+    },
     "public": {
       "title": "Missions by other participants",
       "lead": "Missions that participants marked “Show to everyone”. The results come from the builder's simplified model, not real flights. Authors' nicknames are not shown.",
@@ -423,12 +466,22 @@ window.ROS_I18N.en = {
       "globeHint": "Click the globe to choose a point, or type the coordinates. Stars are your saved missions; the crosshair is the chosen point.",
       "noWebgl": "The 3D globe is not available on this device: type the coordinates as numbers.",
       "layers": "Globe layer",
-      "layer": { "surface": "Surface images", "height": "Elevation", "light": "Sunlight" },
+      "layer": {
+        "surface": "Surface images",
+        "height": "Elevation",
+        "light": "Sunlight"
+      },
       "heightLegend": "Elevation layer: blue is low ground, white is high peaks ({lo} to {hi} m).",
       "lightLegend": "Sunlight layer: the lighter it is, the more power a solar panel gives at noon (model: cosine of latitude).",
       "mapSource": "Elevation map: {name}, NASA PDS Geosciences Node.",
-      "mapName": { "mars": "MGS MOLA MEGDR, 4 pixels per degree", "moon": "LRO LOLA LDEM_4, 4 pixels per degree" },
-      "ref": { "mars": "the areoid (the level taken as “zero” on Mars)", "moon": "a sphere of radius 1,737.4 km" },
+      "mapName": {
+        "mars": "MGS MOLA MEGDR, 4 pixels per degree",
+        "moon": "LRO LOLA LDEM_4, 4 pixels per degree"
+      },
+      "ref": {
+        "mars": "the areoid (the level taken as “zero” on Mars)",
+        "moon": "a sphere of radius 1,737.4 km"
+      },
       "elevation": "Elevation: {m} m relative to {ref}.",
       "slope": "Average slope (over ~{km} km): {deg}°.",
       "markerVehicle": "{name} — a real spacecraft",
@@ -466,14 +519,16 @@ window.ROS_I18N.en = {
       "compareTitle": "Comparison with real spacecraft",
       "compareNote": "The table lists spacecraft on the same body that have checked data on this site. Real lifetime runs from landing to the last contact or last event in the NSSDCA record. Your mission's lifetime is a model result.",
       "yourMission": "“{name}” (model)",
-      "col": { "name": "Spacecraft", "type": "Type", "power": "Power", "mass": "Mass", "worked": "Worked" },
+      "col": {
+        "name": "Spacecraft",
+        "type": "Type",
+        "power": "Power",
+        "mass": "Mass",
+        "worked": "Worked"
+      },
       "save": "Save mission",
       "saved": "Mission saved: it appears on the globe in the “Landing site” step and in “My missions”.",
       "alreadySaved": "This mission is already saved.",
-      "share": "Share",
-      "shareLabel": "Link to the mission",
-      "shareCopied": "Link copied. It opens this same calculation.",
-      "shareManual": "Copy the link from the field below.",
       "badLink": "The mission link is damaged or out of date — build the mission again."
     },
     "reason": {
@@ -512,9 +567,27 @@ window.ROS_I18N.en = {
       "open": "Open",
       "delete": "Delete",
       "confirmDelete": "Delete the mission “{name}”?"
-    },    "vtype": { "rover": "Rover", "lander": "Lander", "crewed": "Crewed mission", "sample_return": "Sample return", "helicopter": "Helicopter" },
-    "powerKind": { "solar": "Solar panels", "rtg": "RTG", "battery": "Batteries", "fuel_cell": "Fuel cells" },
-    "units": { "kg": "kg", "days": "days", "sols": "sols", "lunarDays": "lunar days" }
+    },
+    "vtype": {
+      "rover": "Rover",
+      "lander": "Lander",
+      "crewed": "Crewed mission",
+      "sample_return": "Sample return",
+      "helicopter": "Helicopter"
+    },
+    "powerKind": {
+      "solar": "Solar panels",
+      "rtg": "RTG",
+      "battery": "Batteries",
+      "fuel_cell": "Fuel cells"
+    },
+    "units": {
+      "kg": "kg",
+      "days": "days",
+      "sols": "sols",
+      "lunarDays": "lunar days"
+    },
+    "shortNote": "A simplified model, not a NASA calculation"
   },
   "accountPage": {
     "groups": {
@@ -699,6 +772,10 @@ window.ROS_I18N.en = {
       "soft_landing": {
         "title": "Soft landing",
         "how": "Land the spacecraft in the “Seven minutes of terror” game on the Game page."
+      },
+      "daily_streak": {
+        "title": "A week without a break",
+        "how": "For 7 days in a row, open the failure of the day or answer the question of the day (on the home page and in the quiz)."
       }
     },
     "stat": {
@@ -883,13 +960,33 @@ window.ROS_I18N.en = {
       "noCoords": "Checked NASA materials do not give numbers for the final position of:",
       "ingenuityNote": "Point 6 is the end of Ingenuity flight 72 from the NASA flight-path file, not the first airfield. The coordinates are rounded and are a route reconstruction.",
       "labelMoon": "Diagram of vehicle landing sites on the Moon",
-      "labelMars": "Diagram of vehicle landing sites on Mars"
+      "labelMars": "Diagram of vehicle landing sites on Mars",
+      "show": "Map of landing sites"
     },
     "list": {
       "title": "Vehicles"
     },
-    "time": {"label": "Time machine: year", "play": "Play", "pause": "Pause", "hint": "Move the slider: only vehicles that landed by the selected year stay on the Moon and Mars."},
-    "dataCard": {"body": "Body", "country": "Country", "launchDate": "Launch date", "landingDate": "Landing date", "site": "Landing site", "coords": "Coordinates (latitude, longitude)", "planned": "Planned lifetime", "lifetime": "Worked for", "end": "End of mission", "kg": "{n} kg", "massLanding": "{n} kg at landing", "massApprox": "about {n} kg", "km": "{n} km"},
+    "time": {
+      "label": "Time machine: year",
+      "play": "Play",
+      "pause": "Pause",
+      "hint": "Move the slider: only vehicles that landed by the selected year stay on the Moon and Mars."
+    },
+    "dataCard": {
+      "body": "Body",
+      "country": "Country",
+      "launchDate": "Launch date",
+      "landingDate": "Landing date",
+      "site": "Landing site",
+      "coords": "Coordinates (latitude, longitude)",
+      "planned": "Planned lifetime",
+      "lifetime": "Worked for",
+      "end": "End of mission",
+      "kg": "{n} kg",
+      "massLanding": "{n} kg at landing",
+      "massApprox": "about {n} kg",
+      "km": "{n} km"
+    },
     "card": {
       "mission": "Mission:",
       "more": "Details",
@@ -1239,6 +1336,18 @@ window.ROS_I18N.en = {
           "caption": "The Ingenuity helicopter on the surface of Mars."
         }
       }
+    },
+    "anchors": {
+      "label": "Page sections",
+      "scene": "3D scene",
+      "catalog": "Catalog",
+      "time": "Time machine",
+      "compare": "Comparison",
+      "scale": "Next to a person"
+    },
+    "switch": {
+      "title": "Vehicle catalog",
+      "both": "Moon and Mars"
     }
   },
   "quiz": {
@@ -1254,7 +1363,20 @@ window.ROS_I18N.en = {
     "progressMode": "{mode} · question {current} of {total}",
     "chooseTitle": "Choose a topic",
     "chooseLead": "Choose what the questions will be about. You can change the topic after every attempt.",
-    "mode": {"mixed": {"title": "Mixed", "desc": "Five questions about failures and five about spacecraft."}, "vehicle": {"title": "Spacecraft", "desc": "Ten questions about rovers and landers on the Moon and Mars."}, "failure": {"title": "Failures", "desc": "Ten questions about missions that went wrong."}},
+    "mode": {
+      "mixed": {
+        "title": "Mixed",
+        "desc": "Five questions about failures and five about spacecraft."
+      },
+      "vehicle": {
+        "title": "Spacecraft",
+        "desc": "Ten questions about rovers and landers on the Moon and Mars."
+      },
+      "failure": {
+        "title": "Failures",
+        "desc": "Ten questions about missions that went wrong."
+      }
+    },
     "modeDefault": "Default.",
     "modeReady": "10 questions.",
     "modeFewer": "{count} of 10 questions are ready.",
@@ -1280,8 +1402,16 @@ window.ROS_I18N.en = {
     "mistakesTitle": "Mistakes",
     "noMistakes": "No mistakes — every answer is correct.",
     "rightAnswer": "Correct answer:",
-    "level": { "easy": "Easier", "medium": "Medium", "hard": "Harder" },
-    "cat": { "failure": "Failures", "vehicle": "Spacecraft", "general": "General questions" }
+    "level": {
+      "easy": "Easier",
+      "medium": "Medium",
+      "hard": "Harder"
+    },
+    "cat": {
+      "failure": "Failures",
+      "vehicle": "Spacecraft",
+      "general": "General questions"
+    }
   },
   "sourcesPage": {
     "metaTitle": "Sources — Rovers of Solar System",
@@ -1364,5 +1494,67 @@ window.ROS_I18N.en = {
     "m4role": "Designer",
     "m6": "Nurdaulet Faizolda",
     "m6role": "Analyst"
+  },
+  "home": {
+    "dataLink": "Where our data comes from →",
+    "globe": {
+      "vehicle": "spacecraft on the surface",
+      "failure": "failure site",
+      "stop": "Stop rotation",
+      "start": "Start rotation",
+      "label": "Globe of Mars with spacecraft and failure markers. Arrow keys rotate the globe.",
+      "staticAlt": "Mars: a still picture from the Viking image mosaic",
+      "moreTitle": "What the globe shows",
+      "more": "The surface is a global mosaic of Viking images (NASA/JPL-Caltech, processed by USGS). Markers use the coordinates from the site records: a circle is a landing site, a diamond is a failure site. For Mars 2, Mars 6 and Mars Polar Lander it is the approximate landing area; for Beagle 2 and Schiaparelli it is where the spacecraft lies. Failures with no place on the surface (launch, cruise, orbit) are not marked."
+    }
+  },
+  "photo": {
+    "kind": {
+      "photo": "Photograph",
+      "orbital": "Image from orbit",
+      "illustration": "Illustration"
+    },
+    "credit": "Source:",
+    "license": "Terms of use:"
+  },
+  "gameBoard": {
+    "title": "Leaderboard",
+    "period": "Period",
+    "week": "Best this week",
+    "all": "Best of all time",
+    "note": "One best result per player. Only the nickname is shown — email is never displayed.",
+    "hiddenName": "Player",
+    "me": "(you)",
+    "points": "{n} pts",
+    "landed": "landed",
+    "mode": {
+      "normal": "25 s timer",
+      "hard": "12 s timer",
+      "off": "no timer"
+    },
+    "empty": "Nothing here yet — be the first!",
+    "loading": "Loading the leaderboard…",
+    "error": "The leaderboard is not available right now.",
+    "yourResult": "Your result: {n} pts",
+    "signIn": "Sign in to your profile",
+    "signInWhy": "— then you can send your result to the leaderboard under your nickname.",
+    "submit": "Send to the leaderboard",
+    "sending": "Sending…",
+    "sent": "Done! Your result is on the board.",
+    "rate": "Too many results in an hour. Try again later.",
+    "sendError": "Could not send the result."
+  },
+  "daily": {
+    "title": "Today on the site",
+    "questionSection": "Question of the day",
+    "failureTitle": "Failure of the day",
+    "failureOpen": "Open the investigation",
+    "failureNote": "Open the failure of the day and it counts as solved. A new one comes tomorrow.",
+    "questionTitle": "Question of the day",
+    "right": "Correct!",
+    "wrong": "Not quite.",
+    "more": "Learn more",
+    "source": "Source:",
+    "tomorrow": "A new question comes tomorrow."
   }
 };

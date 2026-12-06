@@ -6,19 +6,20 @@
   <title data-i18n="roversPage.meta.title">Роверы и исследовательские аппараты — Rovers of Solar System</title>
   <meta name="description" data-i18n-attr="content:roversPage.meta.description" content="Аппараты, работавшие на Луне и Марсе: конструкция, характеристики, приборы и результаты по данным архива NASA NSSDCA.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261206-1">
-  <script src="i18n/ru.js?v=20261206-1" defer></script>
-  <script src="i18n/kk.js?v=20261206-1" defer></script>
-  <script src="i18n/en.js?v=20261206-1" defer></script>
-  <script src="data/videos.js?v=20261206-1" defer></script>
-  <script src="js/main.js?v=20261206-1" defer></script>
-  <script src="data/glossary.js?v=20261206-1" defer></script>
-  <script src="js/glossary.js?v=20261206-1" defer></script>
-  <script src="js/rovers.js?v=20261206-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261206-11">
+  <script src="i18n/ru.js?v=20261206-11" defer></script>
+  <script src="i18n/kk.js?v=20261206-11" defer></script>
+  <script src="i18n/en.js?v=20261206-11" defer></script>
+  <script src="data/videos.js?v=20261206-11" defer></script>
+  <script src="js/main.js?v=20261206-11" defer></script>
+  <script src="data/glossary.js?v=20261206-11" defer></script>
+  <script src="js/glossary.js?v=20261206-11" defer></script>
+  <script src="js/photo.js?v=20261206-11" defer></script>
+  <script src="js/rovers.js?v=20261206-11" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/globe.js?v=20261206-1" defer></script>
-  <script src="js/config.js?v=20261206-1" defer></script>
-  <script src="js/cloud.js?v=20261206-1" defer></script>
+  <script src="js/globe.js?v=20261206-11" defer></script>
+  <script src="js/config.js?v=20261206-11" defer></script>
+  <script src="js/cloud.js?v=20261206-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -66,6 +67,15 @@
         <p class="eyebrow"><span data-i18n="roversPage.eyebrow">Аппараты</span></p>
         <h1 id="page-title" class="page-title" data-i18n="roversPage.title">Роверы и исследовательские аппараты</h1>
         <p class="section-lead"><span data-i18n="roversPage.lead">Выбери Землю, Луну или Марс на объёмной модели, найди отметки аппаратов и узнай, как они устроены и что успели сделать.</span></p>
+        <nav class="page-anchors" aria-label="Разделы страницы" data-i18n-attr="aria-label:roversPage.anchors.label">
+          <ul>
+            <li><a href="#globe-scene" data-fallback="explorer"><span data-i18n="roversPage.anchors.scene">3D-сцена</span></a></li>
+            <li><a href="#explorer"><span data-i18n="roversPage.anchors.catalog">Каталог</span></a></li>
+            <li><a href="#globe-time" data-fallback="globe-scene"><span data-i18n="roversPage.anchors.time">Машина времени</span></a></li>
+            <li><a href="#compare" data-fallback="explorer"><span data-i18n="roversPage.anchors.compare">Сравнение</span></a></li>
+            <li><a href="#scale"><span data-i18n="roversPage.anchors.scale">Рядом с человеком</span></a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
@@ -109,16 +119,27 @@
           <div class="globe-legend-body" data-body="mars" hidden><h3 class="legend-title"><span data-i18n="roversPage.scene.legend">Аппараты на модели</span>: <span data-i18n="roversPage.body.mars">Марс</span></h3><p class="legend-hint"><span data-i18n="roversPage.scene.legendHint">Нажми на название, чтобы повернуть модель к месту посадки.</span></p><ol class="legend-list"><li><button type="button" class="legend-btn" data-id="viking1Lander"><span class="map-num" aria-hidden="true">1</span> <span lang="en">Viking 1 Lander</span></button></li><li><button type="button" class="legend-btn" data-id="sojourner"><span class="map-num" aria-hidden="true">2</span> <span lang="en">Sojourner</span></button></li><li><button type="button" class="legend-btn" data-id="spirit"><span class="map-num" aria-hidden="true">3</span> <span lang="en">Spirit</span></button></li><li><button type="button" class="legend-btn" data-id="opportunity"><span class="map-num" aria-hidden="true">4</span> <span lang="en">Opportunity</span></button></li><li><button type="button" class="legend-btn" data-id="insightLander"><span class="map-num" aria-hidden="true">5</span> <span lang="en">InSight Lander</span></button></li><li><button type="button" class="legend-btn" data-id="ingenuity"><span class="map-num" aria-hidden="true">6</span> <span lang="en">Ingenuity</span></button></li></ol></div>
         </div>
       </div>
-      <div class="container globe-notes">
+      <div class="container">
+        <details class="more-info globe-notes">
+          <summary data-i18n="common.moreInfo">Как это устроено и откуда данные</summary>
         <p><span data-i18n="roversPage.scene.disclaimer">Поверхность моделей — глобальные мозаики снимков NASA. Рельеф Луны визуально усилен, облака у Земли не показаны, размеры тел и расстояния между ними на сцене условные. Звёздный фон декоративный.</span></p>
         <p><span data-i18n="roversPage.scene.markerNote">Отметки стоят по координатам мест посадки из NSSDCA. Для луноходов LRV и комплекса ALSEP отмечено место посадки лунного модуля их миссии; Surveyor 3 и ALSEP находятся в 180 м друг от друга и показаны одной отметкой.</span></p>
         <p class="globe-credits-title"><span data-i18n="roversPage.scene.credits">Текстуры:</span></p>
         <ul class="globe-credits"><li><span data-i18n="roversPage.body.earth">Земля</span>: <a class="ext-link" href="https://svs.gsfc.nasa.gov/2915" target="_blank" rel="noopener"><span lang="en">NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble Next Generation: Reto Stöckli (NASA/GSFC), NASA Earth Observatory</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li><li><span data-i18n="roversPage.body.moon">Луна</span>: <a class="ext-link" href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener"><span lang="en">NASA&#x27;s Scientific Visualization Studio, CGI Moon Kit (LRO LROC WAC, LOLA)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li><li><span data-i18n="roversPage.body.mars">Марс</span>: <a class="ext-link" href="https://science.nasa.gov/3d-resources/mars/" target="_blank" rel="noopener"><span lang="en">NASA/Jet Propulsion Laboratory &amp; Caltech (Viking images processed by USGS)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li></ul>
+        </details>
       </div>
     </section>
 
     <div class="container explorer" id="explorer">
-      <div class="notice"><p><span data-i18n="roversPage.dataNote">Все характеристики и результаты взяты из архива NASA NSSDCA. Если сведения в архиве не найдены, они не указаны.</span></p></div>
+      <div><p class="short-note"><span data-i18n="roversPage.dataNote">Все характеристики и результаты взяты из архива NASA NSSDCA. Если сведения в архиве не найдены, они не указаны.</span></p></div>
+      <div class="catalog-switch" role="group" aria-labelledby="catalog-switch-title">
+        <h2 id="catalog-switch-title" class="catalog-switch-title"><span data-i18n="roversPage.switch.title">Каталог аппаратов</span></h2>
+        <div class="catalog-switch-buttons">
+          <button type="button" class="globe-body-btn catalog-switch-btn" data-body="overview" aria-pressed="true"><span data-i18n="roversPage.switch.both">Луна и Марс</span></button>
+          <button type="button" class="globe-body-btn catalog-switch-btn" data-body="moon" aria-pressed="false"><span data-i18n="roversPage.body.moon">Луна</span></button>
+          <button type="button" class="globe-body-btn catalog-switch-btn" data-body="mars" aria-pressed="false"><span data-i18n="roversPage.body.mars">Марс</span></button>
+        </div>
+      </div>
       <form id="vehicle-filters" class="filters filters-rovers" aria-labelledby="vehicle-filters-title" hidden>
         <h2 id="vehicle-filters-title" class="filters-title"><span data-i18n="roversPage.filters.title">Поиск и фильтры</span></h2>
         <div class="filter-field filter-search">
@@ -147,6 +168,8 @@
       <section id="body-moon" class="body-panel" data-body="moon" aria-labelledby="body-title-moon">
         <h2 id="body-title-moon" class="body-title"><span data-i18n="roversPage.body.moon">Луна</span></h2>
         <div class="body-layout">
+          <details class="site-map-details">
+            <summary><span data-i18n="roversPage.map.show">Схема мест посадки</span></summary>
           <figure class="site-map">
             <figcaption class="site-map-title"><span data-i18n="roversPage.map.title">Места посадки</span></figcaption>
             <svg class="site-map-svg" viewBox="0 0 560 440" role="img" aria-labelledby="map-title-moon">
@@ -195,6 +218,7 @@
             <ol class="map-legend"><li><span class="map-num" aria-hidden="true">1</span> <span lang="en">Surveyor 3 Lander</span> — <span data-i18n="roversPage.v.surveyor3.coords">3,02° ю. ш., 23,42° з. д.</span></li><li><span class="map-num" aria-hidden="true">2</span> <span lang="en">Lunar Module Eagle</span> — <span data-i18n="roversPage.v.eagle.coords">0,67° с. ш., 23,47° в. д.</span></li><li><span class="map-num" aria-hidden="true">3</span> <span lang="en">ALSEP</span> — <span data-i18n="roversPage.v.alsep.coords">3,01° ю. ш., 23,42° з. д.</span></li><li><span class="map-num" aria-hidden="true">4</span> <span lang="en">Lunar Roving Vehicle (LRV-1)</span> — <span data-i18n="roversPage.v.lrv1.coords">26,13° с. ш., 3,63° в. д.</span></li><li><span class="map-num" aria-hidden="true">5</span> <span lang="en">Lunar Roving Vehicle (LRV-2)</span> — <span data-i18n="roversPage.v.lrv2.coords">8,97° ю. ш., 15,50° в. д.</span></li><li><span class="map-num" aria-hidden="true">6</span> <span lang="en">Lunar Roving Vehicle (LRV-3)</span> — <span data-i18n="roversPage.v.lrv3.coords">20,19° с. ш., 30,77° в. д.</span></li></ol>
             
           </figure>
+          </details>
           <div class="vehicle-area">
             <h3 class="list-title"><span data-i18n="roversPage.list.title">Аппараты</span></h3>
             <ul class="vehicle-list">
@@ -474,6 +498,8 @@
       <section id="body-mars" class="body-panel" data-body="mars" aria-labelledby="body-title-mars">
         <h2 id="body-title-mars" class="body-title"><span data-i18n="roversPage.body.mars">Марс</span></h2>
         <div class="body-layout">
+          <details class="site-map-details">
+            <summary><span data-i18n="roversPage.map.show">Схема мест посадки</span></summary>
           <figure class="site-map">
             <figcaption class="site-map-title"><span data-i18n="roversPage.map.title">Места посадки</span></figcaption>
             <svg class="site-map-svg" viewBox="0 0 720 360" role="img" aria-labelledby="map-title-mars">
@@ -531,6 +557,7 @@
             <ol class="map-legend"><li><span class="map-num" aria-hidden="true">1</span> <span lang="en">Viking 1 Lander</span> — <span data-i18n="roversPage.v.viking1Lander.coords">22,27° с. ш., 47,95° з. д.</span></li><li><span class="map-num" aria-hidden="true">2</span> <span lang="en">Sojourner</span> — <span data-i18n="roversPage.v.sojourner.coords">19,33° с. ш., 33,55° з. д.</span></li><li><span class="map-num" aria-hidden="true">3</span> <span lang="en">Spirit</span> — <span data-i18n="roversPage.v.spirit.coords">14,57° ю. ш., 175,48° в. д.</span></li><li><span class="map-num" aria-hidden="true">4</span> <span lang="en">Opportunity</span> — <span data-i18n="roversPage.v.opportunity.coords">1,95° ю. ш., 5,53° з. д.</span></li><li><span class="map-num" aria-hidden="true">5</span> <span lang="en">InSight Lander</span> — <span data-i18n="roversPage.v.insightLander.coords">4,502384° с. ш., 135,623447° в. д.</span></li><li><span class="map-num" aria-hidden="true">6</span> <span lang="en">Ingenuity</span> — <span data-i18n="roversPage.v.ingenuity.coords">18,4973° с. ш., 77,3225° в. д.</span></li></ol>
             <p class="map-note"><span data-i18n="roversPage.map.ingenuityNote">Точка 6 — конец 72-го полёта Ingenuity по файлу маршрута NASA, а не первая площадка. Координаты округлены и являются реконструкцией маршрута.</span></p>
           </figure>
+          </details>
           <div class="vehicle-area">
             <h3 class="list-title"><span data-i18n="roversPage.list.title">Аппараты</span></h3>
             <ul class="vehicle-list">

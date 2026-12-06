@@ -6,23 +6,24 @@
   <title data-i18n="constructorPage.meta.title">Конструктор миссий — Rovers of Solar System</title>
   <meta name="description" data-i18n-attr="content:constructorPage.meta.description" content="Спроектируй свою миссию на Луну или Марс, выбери место посадки и узнай результат по упрощённой физической модели.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261206-1">
-  <script src="i18n/ru.js?v=20261206-1" defer></script>
-  <script src="i18n/kk.js?v=20261206-1" defer></script>
-  <script src="i18n/en.js?v=20261206-1" defer></script>
-  <script src="js/main.js?v=20261206-1" defer></script>
-  <script src="data/glossary.js?v=20261206-1" defer></script>
-  <script src="js/glossary.js?v=20261206-1" defer></script>
-  <script src="js/physics.js?v=20261206-1" defer></script>
-  <script src="js/name-filter.js?v=20261206-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261206-11">
+  <script src="i18n/ru.js?v=20261206-11" defer></script>
+  <script src="i18n/kk.js?v=20261206-11" defer></script>
+  <script src="i18n/en.js?v=20261206-11" defer></script>
+  <script src="js/main.js?v=20261206-11" defer></script>
+  <script src="data/glossary.js?v=20261206-11" defer></script>
+  <script src="js/glossary.js?v=20261206-11" defer></script>
+  <script src="js/physics.js?v=20261206-11" defer></script>
+  <script src="js/name-filter.js?v=20261206-11" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261206-1" defer></script>
-  <script src="js/elevation.js?v=20261206-1" defer></script>
-  <script src="js/progress.js?v=20261206-1" defer></script>
-  <script src="js/config.js?v=20261206-1" defer></script>
-  <script src="js/cloud.js?v=20261206-1" defer></script>
-  <script src="js/constructor.js?v=20261206-1" defer></script>
-  <script src="js/public-missions.js?v=20261206-1" defer></script>
+  <script src="js/body-globe.js?v=20261206-11" defer></script>
+  <script src="js/elevation.js?v=20261206-11" defer></script>
+  <script src="js/progress.js?v=20261206-11" defer></script>
+  <script src="js/config.js?v=20261206-11" defer></script>
+  <script src="js/cloud.js?v=20261206-11" defer></script>
+  <script src="js/share-card.js?v=20261206-11" defer></script>
+  <script src="js/constructor.js?v=20261206-11" defer></script>
+  <script src="js/public-missions.js?v=20261206-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -65,9 +66,7 @@
         <p class="eyebrow" data-i18n="constructorPage.eyebrow">Сделай сам</p>
         <h1 id="page-title" class="page-title" data-i18n="constructorPage.title">Конструктор миссий</h1>
         <p class="section-lead" data-i18n="constructorPage.lead">Спроектируй свою миссию на Луну или Марс: выбери цель, собери аппарат, назови миссию и выбери место посадки. Каждое решение влияет на результат, а кнопка «Почему?» объясняет, как именно.</p>
-        <div class="notice">
-          <p data-i18n="constructorPage.modelNotice">Это упрощённая модель, а не точный расчёт NASA. Константы Луны и Марса взяты из архива NASA NSSDCA, а массы деталей и коэффициенты модели — условные значения, подобранные командой.</p>
-        </div>
+        <p class="short-note"><span class="badge badge-model" data-i18n="common.badgeModel">Модель</span> <span data-i18n="constructorPage.shortNote">Упрощённая модель, не расчёт NASA</span> · <a href="#ctor-more" data-i18n="common.moreLink">подробнее</a></p>
       </div>
     </section>
 
@@ -89,6 +88,10 @@
           <ul id="ctor-public-list" class="ctor-public-list"></ul>
           <p id="ctor-public-status" class="acc-status" role="status"></p>
         </section>
+        <details id="ctor-more" class="more-info">
+          <summary data-i18n="common.moreInfo">Как это устроено и откуда данные</summary>
+          <p data-i18n="constructorPage.modelNotice">Это упрощённая модель, а не точный расчёт NASA. Константы Луны и Марса взяты из архива NASA NSSDCA, а массы деталей и коэффициенты модели — условные значения, подобранные командой.</p>
+        </details>
       </div>
     </section>
   </main>

@@ -95,6 +95,20 @@
     });
   }
 
+  // Ник из таблицы profiles (для картинки «Поделиться»). Почту не возвращает.
+  function nickname() {
+    return currentUser().then(function (user) {
+      if (!user) {
+        return '';
+      }
+      return client().then(function (sb) {
+        return sb.from('profiles').select('nickname').eq('id', user.id).maybeSingle();
+      }).then(function (res) {
+        return (res && res.data && res.data.nickname) || '';
+      });
+    });
+  }
+
   /* ---------- Локальные данные ---------- */
 
   function readJson(key, fallback) {
@@ -477,6 +491,48 @@
     leaderboard: function (id) { return rpc('quiz_group_leaderboard', { p_group: id }); }
   };
 
+  /* ---------- Таблица рекордов игры (game.html; game_scores и game_leaderboard в supabase/schema.sql) ---------- */
+
+  // Гость читает топ через REST без загрузки библиотеки; вошедший — через клиент (тогда is_me работает).
+  function anonRpc(name, args) {
+    var url = cfg.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/' + name;
+    return fetch(url, {
+      method: 'POST',
+      headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    }).then(function (response) {
+      return response.json().catch(function () { return null; }).then(function (body) {
+        if (response.ok) {
+          return body;
+        }
+        var error = new Error((body && body.message) || ('HTTP ' + response.status));
+        error.code = (body && body.code) || String(response.status);
+        throw error;
+      });
+    });
+  }
+
+  var gameScores = {
+    // record: { score, timer_mode, passed, landed }. Проверку диапазона очков делает база.
+    submit: function (record) {
+      return client().then(function (sb) {
+        return sb.from('game_scores').insert({
+          score: record.score,
+          timer_mode: record.timer_mode,
+          passed: record.passed,
+          landed: record.landed
+        }).then(check);
+      });
+    },
+    leaderboard: function (period) {
+      var args = { p_period: period === 'all' ? 'all' : 'week' };
+      if (!configured()) {
+        return Promise.reject(new Error('not_configured'));
+      }
+      return hasSession() ? rpc('game_leaderboard', args) : anonRpc('game_leaderboard', args);
+    }
+  };
+
   /* ---------- Отзыв о сайте (feedback.html, функция submit_feedback в supabase/schema.sql) ---------- */
 
   // Гость отправляет через REST без загрузки библиотеки, вошедший — через клиент (с его id).
@@ -511,6 +567,7 @@
     hasSession: hasSession,
     client: client,
     currentUser: currentUser,
+    nickname: nickname,
     sync: sync,
     push: push,
     setMissionPublic: setMissionPublic,
@@ -519,6 +576,7 @@
     report: report,
     groups: groups,
     sendFeedback: sendFeedback,
+    gameScores: gameScores,
     forgetOwner: function () { setOwner(null); }
   };
 

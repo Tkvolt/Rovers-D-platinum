@@ -101,7 +101,8 @@
     perfect_quiz: '<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',
     long_mission: '<rect x="2.5" y="3" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11M5.5 1.5v3M10.5 1.5v3M5.5 9.5h2"/>',
     cinephile: '<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M6.5 6v4l3.5-2z"/>',
-    soft_landing: '<path d="M8 1.5v6M5 5l3 3 3-3"/><path d="M4 10.5l-2 4M12 10.5l2 4M4 10.5h8"/>'
+    soft_landing: '<path d="M8 1.5v6M5 5l3 3 3-3"/><path d="M4 10.5l-2 4M12 10.5l2 4M4 10.5h8"/>',
+    daily_streak: '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3M5.5 10l1.8 1.8L11 8.5"/>'
   };
 
   function renderBadges(sum) {

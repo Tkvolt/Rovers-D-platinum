@@ -653,6 +653,38 @@
   }
   window.addEventListener('hashchange', applyHash);
 
+  // 3D-сцена выше каталога достраивается после загрузки страницы и сдвигает карточки вниз.
+  // Если человек ещё не прокручивал страницу сам, возвращаем карточку из адреса в центр экрана.
+  var userScrolled = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+    window.addEventListener(type, function () { userScrolled = true; }, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () {
+    window.setTimeout(function () {
+      var match = /^#vehicle-([\w-]+)$/.exec(window.location.hash);
+      var heading = match && document.getElementById('vehicle-title-' + match[1]);
+      if (heading && !userScrolled) {
+        heading.scrollIntoView({ block: 'center' });
+      }
+    }, 800);
+  });
+
+  // Навигация по разделам: если раздел скрыт (например, 3D-сцена не запустилась),
+  // ссылка ведёт к соседнему разделу из data-fallback.
+  document.querySelectorAll('.page-anchors a[data-fallback]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (event) {
+      var target = document.getElementById(anchor.getAttribute('href').slice(1));
+      if (target && target.getClientRects().length) {
+        return;
+      }
+      event.preventDefault();
+      var fallback = document.getElementById(anchor.getAttribute('data-fallback'));
+      if (fallback) {
+        fallback.scrollIntoView();
+      }
+    });
+  });
+
   /* ---------- Карточки аппаратов из data/vehicles.json ---------- */
 
   // Из 24 аппаратов data/vehicles.json полные карточки в HTML есть у 12 (поле site_card).
@@ -820,7 +852,9 @@
     figure.appendChild(img);
     var caption = document.createElement('figcaption');
     caption.appendChild(element('span', 'badge badge-image', t('roversPage.image.' + image.kind, image.kind)));
-    caption.appendChild(document.createTextNode(' ' + localName(image.caption) + ' '));
+    caption.appendChild(document.createTextNode(' '));
+    caption.appendChild(element('span', 'photo-caption', localName(image.caption)));
+    caption.appendChild(document.createTextNode(' '));
     caption.appendChild(imageCredit(image.credit));
     figure.appendChild(caption);
     return figure;
@@ -864,12 +898,25 @@
   }
 
   // Содержимое «Подробнее»: его копирует подробная панель (openDetails), её же открывает 3D-сцена.
+  function photoFigure(photo, className) {
+    return window.ROS_PHOTO.figure(photo, 'vehicle-figure ' + className + ' is-photo');
+  }
+
+  function hasPhotos(vehicle) {
+    return Boolean(window.ROS_PHOTO && vehicle.photos && vehicle.photos.length);
+  }
+
   function dataDetails(vehicle) {
     var content = element('div', 'details-content');
-    if (vehicle.image) {
+    if (vehicle.image || hasPhotos(vehicle)) {
       content.appendChild(heading('roversPage.panel.gallery', 'Изображения'));
       var gallery = element('div', 'vehicle-gallery');
-      gallery.appendChild(dataFigure(vehicle, 'gallery-figure'));
+      if (hasPhotos(vehicle)) {
+        vehicle.photos.forEach(function (photo) { gallery.appendChild(photoFigure(photo, 'gallery-figure')); });
+      }
+      if (vehicle.image) {
+        gallery.appendChild(dataFigure(vehicle, 'gallery-figure'));
+      }
       content.appendChild(gallery);
     }
     content.appendChild(heading('roversPage.panel.facts', 'Основные сведения'));
@@ -922,7 +969,9 @@
     var article = element('article', 'vehicle-card');
     article.id = 'vehicle-' + vehicle.id;
     article.setAttribute('aria-labelledby', 'vehicle-title-' + vehicle.id);
-    if (vehicle.image) {
+    if (hasPhotos(vehicle)) {
+      article.appendChild(photoFigure(window.ROS_PHOTO.main(vehicle), 'vehicle-thumb'));
+    } else if (vehicle.image) {
       article.appendChild(dataFigure(vehicle, 'vehicle-thumb'));
     }
     var body = element('div', 'vehicle-body');
@@ -942,6 +991,9 @@
     title.id = 'vehicle-title-' + vehicle.id;
     title.tabIndex = -1;
     body.appendChild(title);
+    if (localName(vehicle.hook)) {
+      body.appendChild(element('p', 'card-hook', localName(vehicle.hook)));
+    }
 
     var mission = element('p', 'vehicle-mission', t('roversPage.card.mission', 'Миссия:') + ' ');
     mission.appendChild(element('span', 'vehicle-mission-name', localName(vehicle.mission)));
@@ -1016,7 +1068,41 @@
     document.dispatchEvent(new CustomEvent('ros:vehicles-ready'));
   }
 
+  // Карточки из HTML получают из data/vehicles.json «крючок» (поле hook) под названием
+  // и фото NASA с проверенной лицензией (поле photos): они заменяют превью и открывают
+  // список изображений в «Подробнее». Прежние файлы команды остаются в галерее.
+  var photoVehicles = [];
+  function applyCardPhotos() {
+    photoVehicles.forEach(function (vehicle) {
+      var card = document.getElementById(vehicle.site_card);
+      if (!card) {
+        return;
+      }
+      card.querySelectorAll('.card-hook').forEach(function (node) { node.remove(); });
+      var name = card.querySelector('.vehicle-name');
+      if (name && localName(vehicle.hook)) {
+        name.insertAdjacentElement('afterend', element('p', 'card-hook', localName(vehicle.hook)));
+      }
+      if (!hasPhotos(vehicle)) {
+        return;
+      }
+      card.querySelectorAll('.is-photo').forEach(function (node) { node.remove(); });
+      var thumb = card.querySelector('.vehicle-thumb');
+      if (thumb) {
+        thumb.hidden = true;
+        thumb.parentNode.insertBefore(photoFigure(window.ROS_PHOTO.main(vehicle), 'vehicle-thumb'), thumb);
+      }
+      var gallery = card.querySelector('.vehicle-gallery');
+      if (gallery) {
+        vehicle.photos.slice().reverse().forEach(function (photo) {
+          gallery.insertBefore(photoFigure(photo, 'gallery-figure'), gallery.firstChild);
+        });
+      }
+    });
+  }
+
   document.addEventListener('ros:langchange', function () {
+    applyCardPhotos();
     if (!dataVehicles.length) {
       return;
     }
@@ -1039,6 +1125,10 @@
       return response.json();
     })
     .then(function (data) {
+      photoVehicles = (data.vehicles || []).filter(function (v) {
+        return v.site_card;
+      });
+      applyCardPhotos();
       dataVehicles = (data.vehicles || []).filter(function (v) {
         return !v.site_card && (v.body === 'moon' || v.body === 'mars') && (v.verified !== false || PREVIEW);
       });

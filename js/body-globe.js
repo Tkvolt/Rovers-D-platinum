@@ -11,6 +11,9 @@
  *   globe.rotateTo(lat, lon);  globe.flash(id);  globe.showLabel(id, text, ms);
  *   globe.setOverlay(canvas | null) — временно заменить поверхность слоем (карта высот и т. п.);
  *   options.onPick(lat, lon) — щелчок по поверхности без перетаскивания (выбор места посадки).
+ *   options.spin — медленное вращение, градусов долготы в секунду (главная страница).
+ *   Вращение останавливается, пока пользователь двигает глобус, при prefers-reduced-motion
+ *   и через globe.setSpin(false) (кнопка «Остановить вращение», WCAG 2.2.2).
  *   Виды отметок: vehicle, failure, mine (миссия пользователя), pick (выбранная точка).
  *
  * Поверхность — те же глобальные мозаики NASA, что на rovers.html (подписи на странице).
@@ -65,6 +68,7 @@
       showLabel: noop,
       setOverlay: noop,
       setLabel: noop,
+      setSpin: noop,
       setFallbackText: function (text) { note.textContent = text; }
     };
   }
@@ -141,6 +145,10 @@
 
     // Ориентация: точка (lat, lon) обращена к камере (+Z). Та же формула, что в js/globe.js.
     var view = { lat: 10, lon: bodyName === 'moon' ? 0 : -20 };
+    var spin = Number(options.spin) || 0;
+    var spinOn = spin > 0;
+    var lastFrame = 0;
+    var lastTouch = 0; // время последнего действия пользователя: после него вращение ждёт 4 с
     var target = { lat: view.lat, lon: view.lon };
     function applyOrientation() {
       mesh.rotation.set(view.lat * DEG, -Math.PI / 2 - view.lon * DEG, 0);
@@ -275,6 +283,7 @@
 
     function rotateBy(dLat, dLon) {
       anim = null;
+      lastTouch = performance.now();
       view.lat = Math.max(-80, Math.min(80, view.lat + dLat));
       view.lon += dLon;
       applyOrientation();
@@ -432,6 +441,7 @@
     function requestRender() {
       if (!inView || document.hidden) {
         deferred = true;
+        lastFrame = 0;
         return;
       }
       if (!pending) {
@@ -458,6 +468,15 @@
     function frame(now) {
       pending = false;
       resize();
+      var dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
+      lastFrame = now;
+      if (spinOn && !anim && !drag && !reduceMotion.matches) {
+        if (now - lastTouch > 4000) {
+          view.lon += spin * dt;
+          applyOrientation();
+        }
+        requestRender();
+      }
       if (anim) {
         var k = Math.min(1, (now - anim.start) / anim.duration);
         var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -489,6 +508,11 @@
       showLabel: showLabel,
       setOverlay: setOverlay,
       setLabel: function (text) { viewport.setAttribute('aria-label', text); },
+      setSpin: function (on) {
+        spinOn = Boolean(on) && spin > 0;
+        lastFrame = 0;
+        requestRender();
+      },
       setFallbackText: noop
     };
   }

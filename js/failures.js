@@ -211,10 +211,18 @@
     }
     article.appendChild(badges);
 
+    // Снимок места аварии с орбиты или фото аппарата до запуска (поле photos, js/photo.js).
+    if (window.ROS_PHOTO && item.photos && item.photos.length) {
+      article.insertBefore(window.ROS_PHOTO.figure(item.photos[0], 'failure-photo'), badges);
+    }
+
     var title = element('h3', 'failure-name', local(item.name));
     title.id = titleId;
     title.setAttribute('tabindex', '-1');
     article.appendChild(title);
+    if (local(item.hook)) {
+      article.appendChild(element('p', 'card-hook', local(item.hook)));
+    }
 
     var facts = element('dl', 'facts');
     var verified = isVerified(item);
@@ -590,6 +598,16 @@
     var match = /^#failure-([a-z0-9-]+)$/.exec(window.location.hash);
     if (!match) {
       return;
+    }
+    // Авария дня (js/daily.js), открытая в тот же день, засчитывается как раскрытая.
+    var daily = window.ROS_DAILY && window.ROS_DAILY.pickFailure(failures);
+    if (daily && daily.id === match[1]) {
+      var wasSolved = readSolved().indexOf(daily.id) !== -1;
+      markSolved(daily.id);
+      window.ROS_DAILY.markDay();
+      if (!wasSolved) {
+        render();
+      }
     }
     var card = document.getElementById('failure-' + match[1]);
     if (card) {

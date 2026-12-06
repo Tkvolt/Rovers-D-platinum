@@ -11,6 +11,8 @@
  *   ros-missions          — сохранённые миссии конструктора                          (js/constructor.js)
  *   ros-videos-watched    — id роликов, досмотренных хотя бы до 90 %                 (js/rovers.js)
  *   ros-landing-game      — '1', если в игре «Семь минут ужаса» была мягкая посадка   (js/landing-game.js)
+ *   ros-daily-days        — даты (ГГГГ-ММ-ДД), когда открыта авария дня или дан ответ на вопрос дня (js/daily.js);
+ *                           хранится только в этом браузере, в облако не переносится
  * Работает без аккаунта. При входе в аккаунт (этап 9.2) эти данные переносятся в облако.
  *
  * Условия званий и значков — в RANKS и BADGES ниже; команда может их менять (account.md).
@@ -25,8 +27,11 @@
     historian: 'ros-badge-historian',
     missions: 'ros-missions',
     videos: 'ros-videos-watched',
-    landingGame: 'ros-landing-game'
+    landingGame: 'ros-landing-game',
+    daily: 'ros-daily-days'
   };
+  // Значок «Неделя без пропусков»: столько дней подряд с аварией или вопросом дня.
+  var DAILY_STREAK = 7;
   var TOTAL_FAILURES = 24;
   // Роликов в data/videos.js — по одному на каждый из 24 аппаратов (ноябрь 2026).
   var TOTAL_VIDEOS = 24;
@@ -53,8 +58,24 @@
     { id: 'perfect_quiz', test: function (s) { return s.quizBest === 10; } },
     { id: 'long_mission', test: function (s) { return s.longMission; } },
     { id: 'cinephile', test: function (s) { return s.videosWatched >= TOTAL_VIDEOS; } },
-    { id: 'soft_landing', test: function (s) { return s.landingGame; } }
+    { id: 'soft_landing', test: function (s) { return s.landingGame; } },
+    { id: 'daily_streak', test: function (s) { return s.dailyBest >= DAILY_STREAK; } }
   ];
+
+  // Самая длинная серия дней подряд в списке дат ГГГГ-ММ-ДД.
+  function longestRun(dates) {
+    var days = dates.map(function (d) {
+      var p = d.split('-');
+      return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+    }).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return a - b; });
+    var best = 0;
+    var run = 0;
+    days.forEach(function (n, i) {
+      run = i > 0 && n === days[i - 1] + 1 ? run + 1 : (i > 0 && n === days[i - 1] ? run : 1);
+      best = Math.max(best, run);
+    });
+    return best;
+  }
 
   function flag(key) {
     try {
@@ -106,7 +127,11 @@
       historian: historian,
       missions: Array.isArray(missions) ? missions : [],
       videos: Array.isArray(videos) ? videos.filter(function (id) { return typeof id === 'string'; }) : [],
-      landingGame: flag(KEYS.landingGame)
+      landingGame: flag(KEYS.landingGame),
+      daily: (function () {
+        var days = readJson(KEYS.daily, []);
+        return Array.isArray(days) ? days.filter(function (d) { return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d); }) : [];
+      })()
     };
   }
 
@@ -128,7 +153,9 @@
       historian: d.historian,
       videosWatched: d.videos.length,
       totalVideos: TOTAL_VIDEOS,
-      landingGame: d.landingGame
+      landingGame: d.landingGame,
+      dailyBest: longestRun(d.daily),
+      dailyStreak: DAILY_STREAK
     };
   }
 

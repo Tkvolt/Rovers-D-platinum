@@ -6,16 +6,19 @@
   <title data-i18n="landingGame.meta.title">Игра «Семь минут ужаса» — Rovers of Solar System</title>
   <meta name="description" data-i18n-attr="content:landingGame.meta.description" content="Стань бортовым компьютером марсианского аппарата и проведи его через вход в атмосферу, парашют и посадку. Этапы и числа — по пресс-киту NASA JPL.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261206-1">
-  <script src="i18n/ru.js?v=20261206-1" defer></script>
-  <script src="i18n/kk.js?v=20261206-1" defer></script>
-  <script src="i18n/en.js?v=20261206-1" defer></script>
-  <script src="js/main.js?v=20261206-1" defer></script>
-  <script src="data/glossary.js?v=20261206-1" defer></script>
-  <script src="js/glossary.js?v=20261206-1" defer></script>
-  <script src="js/config.js?v=20261206-1" defer></script>
-  <script src="js/cloud.js?v=20261206-1" defer></script>
-  <script src="js/landing-game.js?v=20261206-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261206-11">
+  <script src="i18n/ru.js?v=20261206-11" defer></script>
+  <script src="i18n/kk.js?v=20261206-11" defer></script>
+  <script src="i18n/en.js?v=20261206-11" defer></script>
+  <script src="js/main.js?v=20261206-11" defer></script>
+  <script src="data/glossary.js?v=20261206-11" defer></script>
+  <script src="js/glossary.js?v=20261206-11" defer></script>
+  <script src="js/config.js?v=20261206-11" defer></script>
+  <script src="js/cloud.js?v=20261206-11" defer></script>
+  <script src="js/share-card.js?v=20261206-11" defer></script>
+  <script src="js/name-filter.js?v=20261206-11" defer></script>
+  <script src="js/landing-game.js?v=20261206-11" defer></script>
+  <script src="js/game-board.js?v=20261206-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -63,7 +66,7 @@
         <p class="eyebrow" data-i18n="landingGame.eyebrow">Игра</p>
         <h1 id="page-title" class="page-title" data-i18n="landingGame.title">Семь минут ужаса</h1>
         <p class="section-lead" data-i18n="landingGame.lead">Так инженеры называют посадку на Марс: от входа в атмосферу до остановки на грунте проходит около семи минут. Сигнал до Земли идёт около 11 минут, поэтому помочь с Земли никто не успеет — аппарат всё решает сам. Попробуй стать его бортовым компьютером.</p>
-        <p class="notice" data-i18n="landingGame.note">Это упрощённая игра, а не точная модель. Этапы и числа — по пресс-киту JPL о посадке Perseverance (2021). Ситуации со сбоем датчиков помечены как игровые; их последствия описаны по расследованиям настоящих аварий на вкладке «Аварии».</p>
+        <p class="short-note"><span class="badge badge-model" data-i18n="common.badgeGame">Игра</span> <span data-i18n="landingGame.shortNote">Упрощённая игра по пресс-киту JPL, не точная модель</span> · <a href="#lg-more" data-i18n="common.moreLink">подробнее</a></p>
       </div>
     </section>
 
@@ -74,6 +77,10 @@
         <noscript>
           <p class="notice" data-i18n="landingGame.noscript">Игра работает на JavaScript: включите его, чтобы пройти посадку.</p>
         </noscript>
+        <details id="lg-more" class="more-info">
+          <summary data-i18n="common.moreInfo">Как это устроено и откуда данные</summary>
+          <p data-i18n="landingGame.note">Это упрощённая игра, а не точная модель. Этапы и числа — по пресс-киту JPL о посадке Perseverance (2021). Ситуации со сбоем датчиков помечены как игровые; их последствия описаны по расследованиям настоящих аварий на вкладке «Аварии».</p>
+        </details>
         <details class="source-record lg-sources">
           <summary><span data-i18n="landingGame.sources">Источники</span></summary>
           <ul class="source-links">
@@ -81,6 +88,20 @@
             <li><a class="ext-link" href="https://science.nasa.gov/planetary-science/programs/mars-exploration/mission-timeline/how-we-land-on-mars/" target="_blank" rel="noopener">NASA Science: How We Land on Mars<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
           </ul>
         </details>
+      </div>
+    </section>
+
+    <section class="section section-alt lg-board" id="lg-board" aria-labelledby="lg-board-title" hidden>
+      <div class="container">
+        <h2 id="lg-board-title" data-i18n="gameBoard.title">Таблица рекордов</h2>
+        <div class="lg-board-periods" role="group" aria-label="Период" data-i18n-attr="aria-label:gameBoard.period">
+          <button type="button" class="globe-body-btn" data-period="week" aria-pressed="true"><span data-i18n="gameBoard.week">Лучшие за неделю</span></button>
+          <button type="button" class="globe-body-btn" data-period="all" aria-pressed="false"><span data-i18n="gameBoard.all">Лучшие за всё время</span></button>
+        </div>
+        <ol id="lg-board-list" class="lg-board-list"></ol>
+        <p id="lg-board-status" class="hint" role="status"></p>
+        <div id="lg-board-submit" class="lg-board-submit" hidden></div>
+        <p class="hint" data-i18n="gameBoard.note">Один лучший результат на игрока. В таблице виден только ник — почта никому не показывается.</p>
       </div>
     </section>
   </main>

@@ -920,37 +920,24 @@
       status.textContent = t('constructorPage.result.saved', 'Миссия сохранена: она видна на глобусе на шаге «Место посадки» и в списке «Мои миссии».');
       renderSavedList();
     });
-    var shareBtn = element('button', 'btn btn-ghost', t('constructorPage.result.share', 'Поделиться'));
-    shareBtn.type = 'button';
-    var linkField = element('div', 'ctor-field ctor-share-link');
-    linkField.hidden = true;
-    var linkLabel = element('label', '', t('constructorPage.result.shareLabel', 'Ссылка на миссию'));
-    linkLabel.setAttribute('for', 'ctor-share-url');
-    var linkInput = element('input');
-    linkInput.id = 'ctor-share-url';
-    linkInput.type = 'url';
-    linkInput.readOnly = true;
-    linkField.appendChild(linkLabel);
-    linkField.appendChild(linkInput);
-    shareBtn.addEventListener('click', function () {
-      var url = shareUrl();
-      linkInput.value = url;
-      linkField.hidden = false;
-      linkInput.select();
-      var copied = navigator.clipboard && typeof navigator.clipboard.writeText === 'function'
-        ? navigator.clipboard.writeText(url) : Promise.reject(new Error('no clipboard'));
-      copied.then(function () {
-        status.textContent = t('constructorPage.result.shareCopied', 'Ссылка скопирована. По ней откроется этот же расчёт.');
-      }, function () {
-        status.textContent = t('constructorPage.result.shareManual', 'Скопируй ссылку из поля ниже.');
-      });
-    });
     var shareActions = element('div', 'ctor-actions');
     shareActions.appendChild(saveBtn);
-    shareActions.appendChild(shareBtn);
     shareBox.appendChild(shareActions);
     shareBox.appendChild(status);
-    shareBox.appendChild(linkField);
+    if (window.ROS_SHARE) {
+      var bodyName = t('roversPage.body.' + state.body, state.body);
+      shareBox.appendChild(window.ROS_SHARE.button(function () {
+        return {
+          eyebrow: t('share.ctorEyebrow', 'Конструктор миссий · научные очки'),
+          big: r.landed ? num(r.points, 0) : '0',
+          title: fill(r.landed ? t('share.ctorLanded', 'Посадка удалась: {body}') : t('share.ctorCrashed', 'Посадка не удалась: {body}'), { body: bodyName }),
+          lines: [
+            fill(t('constructorPage.result.chance', 'шанс по модели {pct} %'), { pct: num(r.chance * 100, 0) }),
+            t('share.ctorModel', 'Упрощённая модель, не расчёт NASA')
+          ]
+        };
+      }, { url: shareUrl }));
+    }
     section.appendChild(shareBox);
 
     section.appendChild(comparison(r));

@@ -19,6 +19,9 @@
  * из POOL (по мотивам аварий из data/failures.json, все помечены «Игровая ситуация»).
  * Очки: 100 за верное решение + 10 за каждую оставшуюся секунду; рекорд по режимам — ros-landing-best.
  * Мягкая посадка ставит ros-landing-game = '1' (значок «Мягкая посадка», js/progress.js).
+ * Неверные варианты — типичные ошибки (по плану спуска JPL) или то, что случилось с настоящими
+ * аппаратами; после такой аварии показывается «Это случилось с …» и ссылка на расследование.
+ * В конце игры (посадка или авария) — разбор полёта: выбор на каждом этапе и верный вариант.
  */
 (function () {
   'use strict';
@@ -44,6 +47,18 @@
     crash: T('Авария', 'Апат', 'Crash'),
     real: T('Так было на самом деле:', 'Шын мәнінде былай болған:', 'This really happened:'),
     openCase: T('открыть расследование', 'тергеуді ашу', 'open the investigation'),
+    happened: T('Это случилось с {name}.', 'Бұл {name} аппаратымен болған.', 'This happened to {name}.'),
+    openReal: T('Открыть настоящее расследование', 'Нақты тергеуді ашу', 'Open the real investigation'),
+    shareEyebrow: T('Игра «Семь минут ужаса» · очки', '«Жеті минут үрей» ойыны · ұпай', '“Seven minutes of terror” game · points'),
+    shareCrash: T('Авария на этапе {n} из {total}', '{total} кезеңнің {n}-інде апат', 'Crashed at stage {n} of {total}'),
+    sharePassed: T('Пройдено этапов: {n} из {total}', 'Өтілген кезеңдер: {total}-тің {n}-і', 'Stages passed: {n} of {total}'),
+    toBoard: T('Таблица рекордов ↓', 'Рекордтар кестесі ↓', 'Leaderboard ↓'),
+    shareCall: T('Сможешь посадить ровер? Попробуй!', 'Роверді қондыра аласың ба? Байқап көр!', 'Can you land the rover? Give it a try!'),
+    reviewTitle: T('Разбор полёта', 'Ұшуды талдау', 'Flight review'),
+    reviewYou: T('Твой выбор:', 'Сенің таңдауың:', 'Your choice:'),
+    reviewRight: T('Верно было:', 'Дұрысы:', 'The right choice:'),
+    reviewNone: T('решение не принято — время вышло', 'шешім қабылданбады — уақыт бітті', 'no decision — time ran out'),
+    reviewSkipped: T('Дальше спуск не дошёл.', 'Түсу бұдан әрі жетпеді.', 'The descent did not get this far.'),
     gameSituation: T('Игровая ситуация', 'Ойын жағдайы', 'Game situation'),
     winTitle: T('Мягкая посадка!', 'Жұмсақ қону!', 'Soft landing!'),
     winText: T('Колёса на грунте, тросы перерезаны, платформа улетела в сторону. Примерно так 18 февраля 2021 года сел Perseverance — и всё это время на Земле ещё ничего не знали: сигнал шёл около 11 минут.',
@@ -57,9 +72,9 @@
     timerNormal: T('Обычный — 25 секунд', 'Қалыпты — 25 секунд', 'Normal — 25 seconds'),
     timerHard: T('Сложный — 12 секунд', 'Қиын — 12 секунд', 'Hard — 12 seconds'),
     timerOff: T('Без таймера', 'Таймерсіз', 'No timer'),
-    variety: T('В каждой игре 6 обязательных этапов посадки и 3 случайные аварийные ситуации из 8 — по мотивам настоящих аварий. За верное решение 100 очков и бонус за каждую оставшуюся секунду.',
-      'Әр ойында қонудың 6 міндетті кезеңі және 8-ден 3 кездейсоқ апаттық жағдай бар — нақты апаттар желісі бойынша. Дұрыс шешімге 100 ұпай және қалған әр секунд үшін бонус.',
-      'Every game has 6 required landing stages and 3 random emergencies out of 8, based on real failures. A right decision gives 100 points plus a bonus for every second left.'),
+    variety: T('В каждой игре 6 обязательных этапов посадки и 3 случайные аварийные ситуации из 10 — по мотивам настоящих аварий. Неверные варианты — типичные ошибки или то, что случилось с настоящими аппаратами. За верное решение 100 очков и бонус за каждую оставшуюся секунду.',
+      'Әр ойында қонудың 6 міндетті кезеңі және 10-нан 3 кездейсоқ апаттық жағдай бар — нақты апаттар желісі бойынша. Қате нұсқалар — жиі кездесетін қателер немесе нақты аппараттармен болған оқиғалар. Дұрыс шешімге 100 ұпай және қалған әр секунд үшін бонус.',
+      'Every game has 6 required landing stages and 3 random emergencies out of 10, based on real failures. Wrong options are typical mistakes or what happened to real spacecraft. A right decision gives 100 points plus a bonus for every second left.'),
     score: T('Очки: {n}', 'Ұпай: {n}', 'Points: {n}'),
     best: T('Рекорд в этом браузере —', 'Осы браузердегі рекорд —', 'Best in this browser —'),
     newRecord: T('новый рекорд!', 'жаңа рекорд!', 'new record!'),
@@ -97,7 +112,7 @@
         'Ten minutes to the Martian atmosphere. The cruise stage brought you from Earth. What do you do with it?'),
       options: [
         T('Отделить ступень: дальше летит только капсула', 'Сатыны бөлу: әрі қарай тек капсула ұшады', 'Separate it: only the capsule flies on'),
-        T('Оставить ступень: её панели пригодятся внизу', 'Сатыны қалдыру: оның панельдері төменде керек', 'Keep it: its panels will help below')
+        T('Не отделять пока: её двигатели ещё пригодятся для поправки курса', 'Әзірге бөлмеу: оның қозғалтқыштары бағытты түзетуге әлі керек', 'Keep it for now: its engines may still be needed for a course fix')
       ],
       correct: 0,
       fail: T('По плану JPL перелётную ступень сбрасывают за 10 минут до входа в атмосферу. Игра засчитывает аварию.',
@@ -111,9 +126,11 @@
         'The capsule slams into the upper atmosphere. Peak heating comes in ~75 seconds: the shield surface will reach about 1,300 °C. How do you hold the capsule?'),
       options: [
         T('Теплозащитным экраном вперёд, по расчётной траектории', 'Жылу қорғаныс экранымен алға, есептік траекториямен', 'Heat shield first, on the planned path'),
-        T('Развернуть боком и войти круче, чтобы быстрее тормозить', 'Бүйірімен бұрып, тезірек тежеу үшін тік кіру', 'Turn sideways and dive steeper to brake faster')
+        T('Довернуть капсулу: программа заранее ждёт отклонения курса и «исправляет» его', 'Капсуланы бұру: бағдарлама бағыттың ауытқуын алдын ала күтіп, оны «түзетеді»', 'Turn the capsule: the software expects a course error in advance and “fixes” it'),
+        T('Войти круче по старым расчётам: так быстрее погаснет скорость', 'Ескі есеппен тігірек кіру: жылдамдық тезірек сөнеді', 'Dive in steeper on old figures: speed will drop faster')
       ],
       correct: 0,
+      realOption: 1,
       fail: T('Слишком крутой вход — и парашют уже не спасёт.', 'Тым тік кіру — енді парашют құтқармайды.', 'Too steep an entry — the parachute can no longer save you.'),
       real: { id: 'mars-2', name: T('«Марс-2» (1971)', '«Марс-2» (1971)', 'Mars 2 (1971)'),
         text: T('программа развернула аппарат неправильно, вход вышел слишком крутым, и парашют не раскрылся.',
@@ -125,8 +142,8 @@
       text: T('Атмосфера уже погасила бо́льшую часть скорости. Когда раскрыть парашют?', 'Атмосфера жылдамдықтың көп бөлігін сөндірді. Парашютті қашан ашу керек?', 'The atmosphere has taken off most of your speed. When do you open the parachute?'),
       options: [
         T('Сейчас: высота около 11 км, скорость около 1500 км/ч', 'Қазір: биіктік шамамен 11 км, жылдамдық шамамен 1500 км/сағ', 'Now: about 11 km up, about 1,500 km/h'),
-        T('Позже, на высоте 1 км, чтобы не снесло ветром', 'Кейін, 1 км биіктікте, жел ұшырмас үшін', 'Later, at 1 km, so the wind does not blow you away'),
-        T('Раньше, сразу при входе, на полной скорости', 'Ертерек, кірген бойда, толық жылдамдықта', 'Earlier, right at entry, at full speed')
+        T('Подождать до 1 км: чем ниже раскроешь, тем меньше снесёт ветром', '1 км-ге дейін күту: неғұрлым төмен ашсаң, жел соғұрлым аз ұшырады', 'Wait until 1 km: the lower you open it, the less the wind drifts you'),
+        T('Как можно раньше: чем дольше висишь на парашюте, тем лучше', 'Мүмкіндігінше ерте: парашютте ұзақ ілінсең, соғұрлым жақсы', 'As early as possible: the longer you hang on the chute, the better')
       ],
       correct: 0,
       fail: T('По плану JPL парашют раскрывается примерно через 240 секунд после входа, на высоте около 11 км и скорости около 1500 км/ч. Слишком рано или слишком поздно — игра засчитывает аварию.',
@@ -138,7 +155,7 @@
       text: T('Парашют раскрыт. Под тобой всё ещё теплозащитный экран. Что дальше?', 'Парашют ашылды. Астыңда әлі жылу қорғаныс экраны тұр. Әрі қарай не?', 'The parachute is open. The heat shield is still under you. What next?'),
       options: [
         T('Сбросить экран, чтобы радар начал мерить высоту', 'Радар биіктікті өлшей бастауы үшін экранды тастау', 'Drop the shield so the radar can measure altitude'),
-        T('Оставить экран до самой земли: он защитит от камней', 'Экранды жерге дейін қалдыру: ол тастардан қорғайды', 'Keep the shield to the ground: it protects from rocks')
+        T('Подержать экран ещё: пусть капсула сначала перестанет качаться', 'Экранды тағы ұстау: алдымен капсула тербелуін тоқтатсын', 'Keep the shield a bit longer: let the capsule stop swinging first')
       ],
       correct: 0,
       fail: T('По плану JPL экран сбрасывают через 20 секунд после раскрытия парашюта, и радар работает с этого момента до самой посадки. Без радара ты не знаешь высоту — авария.',
@@ -184,7 +201,7 @@
       text: T('На парашюте ты всё ещё летишь около 300 км/ч. Как тормозить дальше?', 'Парашютпен әлі шамамен 300 км/сағ ұшып келесің. Әрі қарай қалай тежеу керек?', 'On the parachute you are still doing about 300 km/h. How do you brake from here?'),
       options: [
         T('Отделиться от парашюта и включить тормозные двигатели', 'Парашюттан бөлініп, тежегіш қозғалтқыштарды қосу', 'Leave the parachute and fire the braking engines'),
-        T('Висеть на парашюте до земли и не включать двигатели', 'Жерге дейін парашютте ілініп, қозғалтқыштарды қоспау', 'Stay on the parachute to the ground, engines off')
+        T('Остаться на парашюте ниже, чтобы сберечь топливо для посадки', 'Отынды қонуға үнемдеу үшін парашютте төменірек қалу', 'Stay on the parachute lower down to save fuel for landing')
       ],
       correct: 0,
       fail: T('Атмосфера Марса очень разрежённая, и одного парашюта мало. По плану JPL на высоте около 2,1 км аппарат отделяется от задней оболочки с парашютом и тормозит двигателями.',
@@ -196,7 +213,7 @@
       text: T('Платформа с двигателями почти зависла над площадкой. Как поставить ровер на грунт?', 'Қозғалтқышы бар платформа алаң үстінде қалықтап тұр. Роверді топыраққа қалай қою керек?', 'The engine platform is almost hovering over the site. How do you put the rover on the ground?'),
       options: [
         T('Опустить на тросах на 7,6 м, после касания перерезать', 'Арқанмен 7,6 м түсіріп, жанасқаннан кейін кесу', 'Lower it 7.6 m on cables, cut them after touchdown'),
-        T('Перерезать тросы сразу, прямо с высоты 20 метров', 'Арқандарды бірден, тура 20 метр биіктіктен кесу', 'Cut the cables right away, straight from 20 m up'),
+        T('Перерезать тросы, как только ровер опустится на всю длину, не дожидаясь касания', 'Ровер толық ұзындыққа түскен бойда, жанасуды күтпей арқандарды кесу', 'Cut the cables as soon as the rover is fully lowered, without waiting for touchdown'),
         T('Посадить платформу на грунт вместе с ровером', 'Платформаны ровермен бірге топыраққа қондыру', 'Land the platform on the ground with the rover')
       ],
       correct: 0,
@@ -224,7 +241,7 @@
         'Before entry you need a course correction. One of the three steering engines did not start, and the uneven thrust starts to spin the spacecraft.'),
       options: [
         T('Прекратить коррекцию и погасить вращение', 'Түзетуді тоқтатып, айналуды басу', 'Stop the correction and kill the spin'),
-        T('Продолжать: двух двигателей вполне хватит', 'Жалғастыру: екі қозғалтқыш әбден жетеді', 'Keep going: two engines are surely enough')
+        T('Продолжать: может, третий двигатель включится с задержкой', 'Жалғастыру: үшінші қозғалтқыш кешігіп қосылуы мүмкін', 'Keep going: the third engine may start late')
       ],
       correct: 0,
       fail: T('Неравная тяга раскрутила аппарат, и связь пропала.', 'Тең емес тарту аппаратты айналдырып жіберді, байланыс үзілді.', 'The uneven thrust spun the spacecraft up, and contact was lost.'),
@@ -260,8 +277,7 @@
         'The engines are taking off more speed than planned: you are already slower than you should be at this stage.'),
       options: [
         T('Вернуться к расчётному профилю торможения', 'Есептік тежеу профиліне оралу', 'Return to the planned braking profile'),
-        T('Тормозить ещё сильнее: медленнее — значит безопаснее', 'Одан да қатты тежеу: баяу болса — қауіпсіз', 'Brake even harder: slower means safer'),
-        T('Выключить двигатели до следующего этапа', 'Келесі кезеңге дейін қозғалтқыштарды өшіру', 'Shut the engines off until the next stage')
+        T('Продолжать как есть: медленнее — значит безопаснее', 'Осылай жалғастыру: баяу болса — қауіпсіз', 'Carry on as is: slower means safer')
       ],
       correct: 0,
       fail: T('Начальные условия последнего торможения вышли за расчётные пределы, и посадка получилась жёсткой.',
@@ -326,6 +342,40 @@
         text: T('во время спуска выяснилось, что лазерные дальномеры не работают; аппарат коснулся грунта со скоростью около 3 м/с вместо 1 м/с, сломал опору и лёг на склон, но всё же передал данные приборов.',
           'түсу кезінде лазерлік қашықтық өлшегіштердің істемейтіні анықталды; аппарат жерге 1 м/с орнына шамамен 3 м/с жылдамдықпен тиіп, тірегін сындырып, беткейге жатты, бірақ аспаптар деректерін жіберді.',
           'during descent it turned out the laser rangefinders were not working; the lander touched down at about 3 m/s instead of 1 m/s, broke a leg and came to rest on a slope, but still sent back its instrument data.') }
+    },
+    {
+      game: true, slot: 'cruise',
+      time: T('навигация перед входом', 'кіру алдындағы навигация', 'navigation before entry'), alt: null, speed: null,
+      text: T('С Земли пришла поправка траектории. По ней ты войдёшь в атмосферу заметно ниже, чем рассчитывает бортовой навигатор.',
+        'Жерден траектория түзетуі келді. Ол бойынша сен атмосфераға борттық навигатор есептегеннен едәуір төмен кіресің.',
+        'A trajectory update arrived from Earth. With it you would enter the atmosphere noticeably lower than the on-board navigator expects.'),
+      options: [
+        T('Не выполнять, пока команда не сверит расчёт и единицы измерения', 'Команда есеп пен өлшем бірліктерін тексермейінше орындамау', 'Hold it until the team rechecks the numbers and units'),
+        T('Выполнить: на Земле считают точнее, чем на борту', 'Орындау: Жерде бортқа қарағанда дәлірек есептейді', 'Apply it: Earth computes more precisely than the spacecraft')
+      ],
+      correct: 0,
+      fail: T('Аппарат прошёл слишком низко и разрушился в атмосфере.', 'Аппарат тым төмен өтіп, атмосферада қирады.', 'The spacecraft passed too low and broke up in the atmosphere.'),
+      real: { id: 'mars-climate-orbiter', name: T('Mars Climate Orbiter (1999)', 'Mars Climate Orbiter (1999)', 'Mars Climate Orbiter (1999)'),
+        text: T('часть команд для навигации передавали в английских единицах (фунтах и футах), а не в метрических, и ошибку никто не заметил. Аппарат подошёл к Марсу на высоте около 57 км вместо 140–150 км и, по оценке, разрушился в атмосфере.',
+          'навигацияға арналған командалардың бір бөлігі метрлік емес, ағылшын бірліктерімен (фунт пен фут) берілді, және қатені ешкім байқамады. Аппарат Марсқа 140–150 км орнына шамамен 57 км биіктікте жақындап, бағалау бойынша атмосферада қирады.',
+          'some navigation commands were sent in English units (pounds and feet) instead of metric, and no one caught the error. The spacecraft approached Mars at about 57 km altitude instead of 140–150 km and was probably destroyed in the atmosphere.') }
+    },
+    {
+      game: true, slot: 'powered',
+      time: T('последний этап торможения', 'тежеудің соңғы кезеңі', 'final braking'), alt: null, speed: null,
+      text: T('Лазерный дальномер должен был уже давать высоту, но его данные пока неустойчивые. Скорость снижения выше расчётной.',
+        'Лазерлік қашықтық өлшегіш биіктікті беруі керек еді, бірақ оның деректері әлі тұрақсыз. Түсу жылдамдығы есептегіден жоғары.',
+        'The laser rangefinder should already be giving altitude, but its data are still unstable. The descent speed is higher than planned.'),
+      options: [
+        T('Тормозить сильнее по запасным датчикам, не дожидаясь дальномера', 'Қашықтық өлшегішті күтпей, қосалқы датчиктермен қаттырақ тежеу', 'Brake harder using backup sensors, without waiting for the rangefinder'),
+        T('Ждать, пока дальномер выдаст надёжную высоту, и тормозить по нему', 'Қашықтық өлшегіш сенімді биіктік бергенше күтіп, сол бойынша тежеу', 'Wait for the rangefinder to give a reliable altitude, then brake by it')
+      ],
+      correct: 0,
+      fail: T('Надёжная высота пришла слишком поздно: затормозить не успел, посадка вышла жёсткой.', 'Сенімді биіктік тым кеш келді: тежеп үлгермедің, қону қатты болды.', 'The reliable altitude came too late: you could not slow down in time, and the landing was hard.'),
+      real: { id: 'hakuto-r-m2', name: T('RESILIENCE, HAKUTO-R Mission 2 (2025)', 'RESILIENCE, HAKUTO-R Mission 2 (2025)', 'RESILIENCE, HAKUTO-R Mission 2 (2025)'),
+        text: T('лазерный дальномер слишком поздно начал выдавать правильные измерения, и аппарат не успел затормозить до нужной скорости — произошла жёсткая посадка. По анализу ispace, вероятнее всего, характеристики дальномера в полёте ухудшились или изначально были ниже ожидаемых.',
+          'лазерлік қашықтық өлшегіш дұрыс өлшемдерді тым кеш бере бастады, және аппарат қажетті жылдамдыққа дейін тежеп үлгермеді — қатты қону болды. ispace талдауы бойынша, ең ықтималы, қашықтық өлшегіштің сипаттамалары ұшу кезінде нашарлаған немесе бастапқыдан күтілгеннен төмен болған.',
+          'the laser rangefinder started giving valid measurements too late, and the lander could not slow to the required speed, resulting in a hard landing. According to ispace’s analysis, most likely the rangefinder’s performance degraded in flight or was lower than expected from the start.') }
     }
   ];
   var POOL = [STAGES[4], STAGES[5]].concat(EXTRA);
@@ -637,7 +687,7 @@
 
   function startGame() {
     var stages = buildRun();
-    state = { phase: 'play', stages: stages, stage: 0, order: shuffle(stages[0].options.length), answered: null, startedAt: Date.now(), log: [], points: 0 };
+    state = { phase: 'play', stages: stages, stage: 0, order: shuffle(stages[0].options.length), answered: null, startedAt: Date.now(), log: [], points: 0, history: [] };
     log(function () { return L(UI.logStart); });
     logStage();
     render(true);
@@ -652,6 +702,7 @@
     state.answered = index;
     state.timedOut = index === -1;
     state.phase = index === stage.correct ? 'right' : 'crash';
+    state.history.push({ stage: stage, answered: index });
     if (state.phase === 'right') {
       // 100 очков за верное решение и по 10 за каждую оставшуюся секунду таймера.
       state.gained = 100 + secondsLeft * 10;
@@ -664,6 +715,9 @@
       log(function () { return L(UI.logCrash); });
     }
     render(true);
+    if (state.phase === 'crash') {
+      gameEnd(false);
+    }
     tick = window.setInterval(onTick, 1000);   // часы эфира идут и между этапами
   }
 
@@ -680,6 +734,7 @@
       }
       document.dispatchEvent(new CustomEvent('ros:badge', { detail: { id: 'soft_landing' } }));
       render(true);
+      gameEnd(true);
       return;
     }
     state.stage += 1;
@@ -692,6 +747,14 @@
     startTimer();
   }
 
+  // Итог игры для таблицы рекордов (js/game-board.js): отправляет его сам игрок по кнопке.
+  function gameEnd(landed) {
+    var passed = state.history.filter(function (row) { return row.answered === row.stage.correct; }).length;
+    document.dispatchEvent(new CustomEvent('ros:game-end', {
+      detail: { score: state.points, timerMode: timerMode, passed: passed, landed: landed }
+    }));
+  }
+
   function toIntro() {
     stopTimer();
     state = { phase: 'intro' };
@@ -702,14 +765,89 @@
     }
   }
 
-  function realNote(real) {
+  // После верного решения — «Так было на самом деле», после аварии — «Это случилось с …».
+  function realNote(real, crashed) {
     var p = el('p', 'lg-real');
-    p.appendChild(el('strong', '', L(UI.real) + ' '));
-    p.appendChild(document.createTextNode(L(real.name) + ' — ' + L(real.text) + ' '));
-    var a = el('a', '', L(UI.openCase));
+    if (crashed) {
+      p.appendChild(el('strong', '', fill(L(UI.happened), { name: L(real.name) }) + ' '));
+      p.appendChild(document.createTextNode(upperFirst(L(real.text)) + ' '));
+    } else {
+      p.appendChild(el('strong', '', L(UI.real) + ' '));
+      p.appendChild(document.createTextNode(L(real.name) + ' — ' + L(real.text) + ' '));
+    }
+    var a = el('a', '', crashed ? L(UI.openReal) : L(UI.openCase));
     a.href = 'failures.html#failure-' + real.id;
     p.appendChild(a);
     return p;
+  }
+
+  // Настоящая авария для неверного варианта: у этапа со «вторым» неверным вариантом
+  // (realOption) история показывается только для него. Время вышло — истории нет.
+  function crashReal(stage, answered) {
+    if (!stage.real || answered === -1) {
+      return null;
+    }
+    if (typeof stage.realOption === 'number' && stage.realOption !== answered) {
+      return null;
+    }
+    return stage.real;
+  }
+
+  function upperFirst(text) {
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+  }
+
+  // «Поделиться» (js/share-card.js): очки, итог и число пройденных этапов.
+  function shareView(won) {
+    var board = document.getElementById('lg-board');
+    var frag = document.createDocumentFragment();
+    if (board && !board.hidden) {
+      var toBoard = el('a', 'lg-board-link', L(UI.toBoard));
+      toBoard.href = '#lg-board';
+      var p = el('p');
+      p.appendChild(toBoard);
+      frag.appendChild(p);
+    }
+    if (!window.ROS_SHARE) {
+      return frag;
+    }
+    var passed = state.history.filter(function (row) { return row.answered === row.stage.correct; }).length;
+    var total = state.stages.length;
+    var points = state.points;
+    frag.insertBefore(window.ROS_SHARE.button(function () {
+      return {
+        eyebrow: L(UI.shareEyebrow),
+        big: String(points),
+        title: won ? L(UI.winTitle) : fill(L(UI.shareCrash), { n: passed + 1, total: total }),
+        lines: [fill(L(UI.sharePassed), { n: passed, total: total }), L(UI.shareCall)]
+      };
+    }), frag.firstChild);
+    return frag;
+  }
+
+  // Разбор полёта: каждый пройденный этап, выбор игрока и верный вариант.
+  function reviewView() {
+    var box = el('section', 'lg-review');
+    var title = el('h3', '', L(UI.reviewTitle));
+    box.appendChild(title);
+    var list = el('ol', 'lg-review-list');
+    state.history.forEach(function (row) {
+      var ok = row.answered === row.stage.correct;
+      var li = el('li', ok ? 'is-ok' : 'is-bad');
+      li.appendChild(el('strong', '', (ok ? '✓ ' : '✕ ') + upperFirst(L(row.stage.time))));
+      var you = row.answered === -1 ? L(UI.reviewNone) : L(row.stage.options[row.answered]);
+      li.appendChild(el('p', '', L(UI.reviewYou) + ' ' + you));
+      if (!ok) {
+        li.appendChild(el('p', '', L(UI.reviewRight) + ' ' + L(row.stage.options[row.stage.correct])));
+        li.appendChild(el('p', 'hint', L(row.stage.fail)));
+      }
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+    if (state.history.length < state.stages.length) {
+      box.appendChild(el('p', 'hint', L(UI.reviewSkipped)));
+    }
+    return box;
   }
 
   function timerChoice() {
@@ -775,6 +913,8 @@
       win.appendChild(button(L(UI.again), 'btn btn-ghost', startGame));
       win.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));
       mainCol.appendChild(win);
+      mainCol.appendChild(shareView(true));
+      mainCol.appendChild(reviewView());
       if (moveFocus) {
         h.focus();
       }
@@ -847,7 +987,7 @@
       ok.setAttribute('role', 'status');
       ok.appendChild(el('p', 'lg-result-title', '✓ ' + L(UI.correct) + ' +' + state.gained));
       if (stage.real) {
-        ok.appendChild(realNote(stage.real));
+        ok.appendChild(realNote(stage.real, false));
       }
       var nextBtn = button(L(UI.next), 'btn btn-primary', nextStage);
       ok.appendChild(nextBtn);
@@ -864,12 +1004,15 @@
       } else {
         bad.appendChild(el('p', '', L(stage.fail)));
       }
-      if (stage.real && !state.timedOut) {
-        bad.appendChild(realNote(stage.real));
+      var realCase = crashReal(stage, state.answered);
+      if (realCase) {
+        bad.appendChild(realNote(realCase, true));
       }
       bad.appendChild(button(L(UI.again), 'btn btn-primary', startGame));
       bad.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));
       mainCol.appendChild(bad);
+      mainCol.appendChild(shareView(false));
+      mainCol.appendChild(reviewView());
       focusTarget = badTitle;
     }
     if (moveFocus && focusTarget) {

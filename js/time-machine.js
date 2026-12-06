@@ -280,7 +280,9 @@
     var pendingNote = element('p', 'hint tm-pending');
     root.appendChild(pendingNote);
 
-    var notes = element('div', 'globe-notes tm-notes');
+    // Пояснения к шкале и глобусам свёрнуты под компонентом: «Как это устроено и откуда данные».
+    var notes = element('details', 'more-info globe-notes tm-notes');
+    notes.appendChild(i18n('summary', '', 'common.moreInfo', 'Как это устроено и откуда данные'));
     src.notes.forEach(function (k) {
       notes.appendChild(i18n('p', '', 'timeMachine.' + k, ''));
     });

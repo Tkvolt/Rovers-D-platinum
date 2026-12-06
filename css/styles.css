@@ -999,8 +999,6 @@ main:focus { outline: none; }
 .ctor-share { margin-bottom: var(--space-5); }
 .ctor-share-status { margin: var(--space-2) 0 0; font-weight: 700; }
 .ctor-share-status:empty { display: none; }
-.ctor-share-link[hidden] { display: none; }
-.ctor-share-link input { max-width: 100%; }
 .ctor-bad-link { margin-bottom: var(--space-4); }
 
 .ctor-public[hidden] { display: none; }
@@ -1980,10 +1978,6 @@ main:focus { outline: none; }
   align-items: start;
 }
 
-@media (min-width: 64em) {
-  .body-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .site-map { position: sticky; top: calc(var(--header-h) + 3rem); }
-}
 
 /* Схема мест посадки */
 .site-map {
@@ -2643,6 +2637,7 @@ main:focus { outline: none; }
 
 /* Кнопка «Поделиться картинкой» (js/share-card.js) */
 .share-card { margin-top: var(--space-4); }
+.share-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .share-card-status { margin: var(--space-2) 0 0; min-height: 1.5em; }
 
 /* Рейтинг с друзьями (account.html, js/account.js) */
@@ -2846,3 +2841,160 @@ main:focus { outline: none; }
 .feedback-status.is-ok::before { content: "✓ "; color: #7fe0b8; font-weight: 700; }
 .feedback-status.is-error { border-color: #e07a4f; }
 .feedback-status.is-error::before { content: "! "; color: #e07a4f; font-weight: 700; }
+
+/* Раскрывающийся блок «Как это устроено и откуда данные» (все страницы) */
+.more-info {
+  margin-top: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.more-info > summary {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.more-info > summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.more-info > :not(summary) { margin-inline: var(--space-4); }
+.more-info > :last-child { margin-bottom: var(--space-4); }
+.more-info p, .more-info li { color: var(--color-text-muted); font-size: var(--fs-small); }
+.more-info .notice { color: inherit; }
+.short-note { margin: var(--space-2) 0 0; color: var(--color-text-muted); font-size: var(--fs-small); }
+
+/* Главная: первый экран с глобусом Марса (js/home.js) */
+.home-hero { padding-block: var(--space-6) var(--space-7, 3rem); }
+.home-hero-inner { display: grid; gap: var(--space-5); align-items: center; }
+.home-hero .hero-title { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
+.home-actions { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; max-width: 26rem; }
+.btn-big { width: 100%; min-height: 3.5rem; font-size: 1.125rem; }
+.home-globe { margin: 0; }
+.home-globe-view { position: relative; aspect-ratio: 1; width: min(100%, 22rem); margin: 0 auto; }
+.home-globe-static {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: url("../img/textures/mars-viking-1440.jpg") 35% center / 200% 100%;
+  box-shadow: inset -2.5rem -1.5rem 3rem rgb(0 0 0 / 0.65), 0 0 3rem rgb(224 122 79 / 0.25);
+}
+.home-globe-view.is-3d .home-globe-static { display: none; }
+.home-globe-3d { position: absolute; inset: 0; }
+.home-globe-caption { display: grid; gap: var(--space-2); justify-items: center; margin-top: var(--space-3); }
+.home-globe-legend { justify-content: center; margin: 0; }
+.home-globe-more { width: 100%; max-width: 30rem; margin-top: 0; }
+.home-globe-failure-icon { display: inline-block; width: 0.9rem; height: 0.9rem; background: #e07a4f; border: 2px solid #05070f; transform: rotate(45deg); }
+.home-cards .card-big h3 { font-size: 1.375rem; }
+.home-cards .card-big { padding: var(--space-6, 2rem) var(--space-5); }
+.home-data-line { margin-top: var(--space-4); font-weight: 700; }
+.home-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.home-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (min-width: 64em) {
+  .home-hero-inner { grid-template-columns: 1.1fr 1fr; }
+  .home-globe-view { width: min(100%, 32rem); }
+}
+@media (min-width: 64em) {
+  .home-cards { grid-template-columns: repeat(3, 1fr); }
+}
+.more-info.globe-notes { padding-top: 0; }
+.badge-model { border-color: var(--color-link); }
+
+/* Фото с подписью из data/*.json (js/photo.js) */
+.ros-photo { margin: 0; }
+.ros-photo img { display: block; width: 100%; height: auto; background: var(--color-bg); }
+.ros-photo figcaption { padding-top: var(--space-2); color: var(--color-text-muted); font-size: 0.8125rem; }
+.failure-photo { margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4); }
+.failure-photo img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+.failure-photo figcaption { padding: var(--space-2) var(--space-5) 0; }
+.vehicle-gallery .ros-photo img { aspect-ratio: auto; object-fit: contain; }
+
+/* «Крючок» — короткий факт крупно в начале карточки (поле hook в data/*.json) */
+.card-hook { margin: 0 0 var(--space-3); color: var(--color-text); font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+
+/* Роверы: навигация по разделам, переключатель каталога, компактные карточки */
+.page-anchors ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page-anchors a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: var(--fs-small);
+  text-decoration: none;
+}
+.page-anchors a:hover { border-color: var(--color-accent); }
+
+.catalog-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.catalog-switch-title { margin: 0; font-size: 1.5rem; }
+.catalog-switch-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.site-map-details { margin-bottom: var(--space-4); }
+.site-map-details > summary {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.site-map-details .site-map { margin-top: var(--space-3); }
+
+.vehicle-card .vehicle-body > .vehicle-short,
+.vehicle-card .vehicle-body > .vehicle-mass,
+.vehicle-thumb .photo-caption,
+.vehicle-thumb figcaption > [data-i18n$=".caption"] { display: none; }
+.vehicle-card .card-hook { font-size: 1rem; }
+
+@media (min-width: 64em) {
+  .vehicle-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Игра: разбор полёта */
+.lg-review { margin-top: var(--space-5); }
+.lg-review h3 { margin-bottom: var(--space-3); }
+.lg-review-list { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.25rem; }
+.lg-review-list li { padding-left: var(--space-2); }
+.lg-review-list p { margin: var(--space-1) 0 0; }
+.lg-review-list .is-ok > strong { color: var(--color-success, #7bd389); }
+.lg-review-list .is-bad > strong { color: var(--color-danger, #ff8a80); }
+
+/* Игра: таблица рекордов (js/game-board.js) */
+.lg-board-periods { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.lg-board-list { display: grid; gap: var(--space-2); max-width: 40rem; margin: 0 0 var(--space-3); padding-left: 1.75rem; }
+.lg-board-list li { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.lg-board-list li > span { display: inline-block; margin-right: var(--space-3); }
+.lg-board-list .is-me { border-color: var(--color-accent); }
+.lg-board-name { font-weight: 700; overflow-wrap: anywhere; }
+.lg-board-score { font-variant-numeric: tabular-nums; }
+.lg-board-mode { color: var(--color-text-muted); font-size: var(--fs-small); }
+.lg-board-submit { margin-bottom: var(--space-3); }
+
+/* «Авария дня» и «Вопрос дня» (js/daily.js) */
+.daily-grid { display: grid; gap: var(--space-4); }
+@media (min-width: 48em) {
+  .daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.daily-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.daily-card[hidden] { display: none; }
+.daily-card > * { margin: 0; }
+.daily-name, .daily-question { font-size: 1.25rem; }
+.daily-options { display: grid; gap: var(--space-2); width: 100%; }
+.daily-result { width: 100%; }
+.daily-result > p { margin: var(--space-2) 0 0; }
+.daily-verdict { font-weight: 700; }
+.daily-verdict.is-ok { color: var(--color-success, #7bd389); }
+.daily-verdict.is-bad { color: var(--color-danger, #ff8a80); }

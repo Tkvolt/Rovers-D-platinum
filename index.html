@@ -6,13 +6,15 @@
   <title data-i18n="meta.title">Rovers of Solar System — исследуй Солнечную систему</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="Научно-популярный образовательный сайт о Солнечной системе, космических миссиях и роботизированных исследовательских аппаратах для школьников и подростков.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261206-1">
-  <script src="i18n/ru.js?v=20261206-1" defer></script>
-  <script src="i18n/kk.js?v=20261206-1" defer></script>
-  <script src="i18n/en.js?v=20261206-1" defer></script>
-  <script src="js/main.js?v=20261206-1" defer></script>
-  <script src="data/glossary.js?v=20261206-1" defer></script>
-  <script src="js/glossary.js?v=20261206-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261206-11">
+  <script src="i18n/ru.js?v=20261206-11" defer></script>
+  <script src="i18n/kk.js?v=20261206-11" defer></script>
+  <script src="i18n/en.js?v=20261206-11" defer></script>
+  <script src="js/main.js?v=20261206-11" defer></script>
+  <script src="data/glossary.js?v=20261206-11" defer></script>
+  <script src="js/glossary.js?v=20261206-11" defer></script>
+  <script src="js/daily.js?v=20261206-11" defer></script>
+  <script src="js/home.js?v=20261206-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -55,84 +57,95 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero home-hero" aria-labelledby="hero-title">
       <div class="hero-sky" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Образовательный проект о космосе</p>
-        <h1 id="hero-title" class="hero-title">Rovers of Solar System</h1>
-        <p class="hero-lead" data-i18n="hero.lead">Исследуй планеты, их спутники и малые тела Солнечной системы. Узнавай о космических миссиях и роботизированных аппаратах, которые изучают другие миры, и о том, как учёные получают новые знания о космосе.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#sections" data-i18n="hero.cta">Начать исследование</a>
-          <a class="btn btn-ghost" href="#science" data-i18n="hero.ctaSecondary">Откуда берутся данные</a>
+      <div class="container home-hero-inner">
+        <div class="home-hero-text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Луна и Марс: посадки и аварии</p>
+          <h1 id="hero-title" class="hero-title" data-i18n="hero.title">Одни долетели. Другие разбились. Узнай почему.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">Расследуй настоящие аварии по документам агентств, посади аппарат сам и собери свою миссию.</p>
+          <ul class="home-actions">
+            <li><a class="btn btn-primary btn-big" href="game.html" data-i18n="hero.ctaGame">Посадить аппарат на Марс</a></li>
+            <li><a class="btn btn-ghost btn-big" href="failures.html" data-i18n="hero.ctaFailures">Расследовать аварию</a></li>
+            <li><a class="btn btn-ghost btn-big" href="constructor.html" data-i18n="hero.ctaConstructor">Собрать свою миссию</a></li>
+          </ul>
         </div>
+        <figure class="home-globe" aria-labelledby="home-globe-caption">
+          <div id="home-globe" class="home-globe-view">
+            <div class="home-globe-static" role="img" aria-label="Марс: статичная картинка из мозаики снимков Viking" data-i18n-attr="aria-label:home.globe.staticAlt"></div>
+          </div>
+          <figcaption id="home-globe-caption" class="home-globe-caption">
+            <ul class="tm-legend home-globe-legend">
+              <li class="tm-legend-item"><span class="body-globe-dot" aria-hidden="true"></span> <span data-i18n="home.globe.vehicle">аппарат на поверхности</span></li>
+              <li class="tm-legend-item"><span class="home-globe-failure-icon" aria-hidden="true"></span> <span data-i18n="home.globe.failure">место аварии</span></li>
+            </ul>
+            <button type="button" id="home-globe-spin" class="btn btn-ghost btn-small" aria-pressed="true" hidden data-i18n="home.globe.stop">Остановить вращение</button>
+            <details class="more-info home-globe-more">
+              <summary data-i18n="home.globe.moreTitle">Что показывает глобус</summary>
+              <p data-i18n="home.globe.more">Поверхность — глобальная мозаика снимков Viking (NASA/JPL-Caltech, обработка USGS). Отметки стоят по координатам из записей сайта: круг — место посадки аппарата, ромб — место падения или последнего сигнала. Часть координат приблизительная — подробности в карточках. Аварии без места на поверхности (запуск, перелёт, орбита) не отмечены.</p>
+              <p><a class="ext-link" href="https://science.nasa.gov/3d-resources/mars/" target="_blank" rel="noopener"><span lang="en">NASA/Jet Propulsion Laboratory &amp; Caltech (Viking images processed by USGS)</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></p>
+            </details>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="sections" class="section" aria-labelledby="sections-title">
       <div class="container">
-        <h2 id="sections-title" data-i18n="sections.title">Разделы сайта</h2>
-        <p class="section-lead" data-i18n="sections.lead">Выбери, с чего начать.</p>
+        <h2 id="sections-title" data-i18n="sections.title">Что можно сделать</h2>
 
-        <ul class="card-grid">
-          <li class="card">
-            <span class="card-icon icon-missions" aria-hidden="true"></span>
-            <h3 data-i18n="sections.failures.title">Аварии: миссии, которые пошли не так</h3>
-            <p data-i18n="sections.failures.text">Аварии миссий к Луне и Марсу: найди причину по хронологии и уликам, а потом сравни свою версию с выводом комиссии.</p>
-            <p class="card-status"><a class="card-link" href="failures.html" data-i18n="sections.openFailures">Открыть разбор аварий</a></p>
-          </li>
-          <li class="card">
-            <span class="card-icon icon-rovers" aria-hidden="true"></span>
-            <h3 data-i18n="sections.rovers.title">Роверы и исследовательские аппараты</h3>
-            <p data-i18n="sections.rovers.text">Как устроены роботизированные аппараты, какие задачи они решают и что узнали учёные благодаря их работе.</p>
-            <p class="card-status"><a class="card-link" href="rovers.html" data-i18n="sections.openRovers">Открыть раздел роверов</a></p>
-          </li>
-          <li class="card">
-            <span class="card-icon icon-timeline" aria-hidden="true"></span>
-            <h3 data-i18n="sections.constructor.title">Конструктор миссий</h3>
-            <p data-i18n="sections.constructor.text">Собери свой аппарат для Луны или Марса, выбери место посадки и узнай результат по упрощённой модели.</p>
-            <p class="card-status"><a class="card-link" href="constructor.html" data-i18n="sections.openConstructor">Открыть конструктор</a></p>
-          </li>
-          <li class="card">
-            <span class="card-icon icon-quiz" aria-hidden="true"></span>
-            <h3 data-i18n="sections.quiz.title">Викторина</h3>
-            <p data-i18n="sections.quiz.text">Проверь свои знания по материалам сайта и узнай объяснение каждого ответа.</p>
-            <p class="card-status"><a class="card-link" href="quiz.html" data-i18n="sections.openQuiz">Открыть викторину</a></p>
-          </li>
-          <li class="card">
+        <ul class="card-grid home-cards">
+          <li class="card card-big">
             <span class="card-icon icon-missions" aria-hidden="true"></span>
             <h3 data-i18n="sections.game.title">Игра «Семь минут ужаса»</h3>
             <p data-i18n="sections.game.text">Проведи аппарат через вход в атмосферу, парашют и посадку на Марс. Ошибёшься — узнаешь, какая настоящая миссия разбилась так же.</p>
             <p class="card-status"><a class="card-link" href="game.html" data-i18n="sections.openGame">Открыть игру</a></p>
           </li>
-          <li class="card">
+          <li class="card card-big">
+            <span class="card-icon icon-missions" aria-hidden="true"></span>
+            <h3 data-i18n="sections.failures.title">Аварии: миссии, которые пошли не так</h3>
+            <p data-i18n="sections.failures.text">Аварии миссий к Луне и Марсу: найди причину по хронологии и уликам, а потом сравни свою версию с выводом комиссии.</p>
+            <p class="card-status"><a class="card-link" href="failures.html" data-i18n="sections.openFailures">Открыть разбор аварий</a></p>
+          </li>
+          <li class="card card-big">
+            <span class="card-icon icon-timeline" aria-hidden="true"></span>
+            <h3 data-i18n="sections.constructor.title">Конструктор миссий</h3>
+            <p data-i18n="sections.constructor.text">Собери свой аппарат для Луны или Марса, выбери место посадки и узнай результат по упрощённой модели.</p>
+            <p class="card-status"><a class="card-link" href="constructor.html" data-i18n="sections.openConstructor">Открыть конструктор</a></p>
+          </li>
+          <li class="card card-big">
+            <span class="card-icon icon-rovers" aria-hidden="true"></span>
+            <h3 data-i18n="sections.rovers.title">Роверы и исследовательские аппараты</h3>
+            <p data-i18n="sections.rovers.text">Как устроены роботизированные аппараты, какие задачи они решают и что узнали учёные благодаря их работе.</p>
+            <p class="card-status"><a class="card-link" href="rovers.html" data-i18n="sections.openRovers">Открыть раздел роверов</a></p>
+          </li>
+          <li class="card card-big">
+            <span class="card-icon icon-quiz" aria-hidden="true"></span>
+            <h3 data-i18n="sections.quiz.title">Викторина</h3>
+            <p data-i18n="sections.quiz.text">Проверь свои знания по материалам сайта и узнай объяснение каждого ответа.</p>
+            <p class="card-status"><a class="card-link" href="quiz.html" data-i18n="sections.openQuiz">Открыть викторину</a></p>
+          </li>
+          <li class="card card-big">
             <span class="card-icon icon-quiz" aria-hidden="true"></span>
             <h3 data-i18n="sections.account.title">Профиль</h3>
             <p data-i18n="sections.account.text">Твоё звание, значки и прогресс: викторина, раскрытые аварии, машина времени и миссии из конструктора.</p>
             <p class="card-status"><a class="card-link" href="account.html" data-i18n="sections.openAccount">Открыть профиль</a></p>
           </li>
-          <li class="card">
-            <span class="card-icon icon-missions" aria-hidden="true"></span>
-            <h3 data-i18n="sections.sources.title">Научные источники</h3>
-            <p data-i18n="sections.sources.text">Архив NSSDCA, использованные статьи и подписи к изображениям.</p>
-            <p class="card-status"><a class="card-link" href="sources.html" data-i18n="sections.openSources">Открыть источники</a></p>
-          </li>
-          <li class="card">
-            <span class="card-icon icon-rovers" aria-hidden="true"></span>
-            <h3 data-i18n="sections.about.title">О проекте</h3>
-            <p data-i18n="sections.about.text">Зачем сделан сайт, для кого он и как отбираются сведения.</p>
-            <p class="card-status"><a class="card-link" href="about.html" data-i18n="sections.openAbout">Открыть страницу о проекте</a></p>
-          </li>
-          <li class="card">
-            <span class="card-icon icon-quiz" aria-hidden="true"></span>
-            <h3 data-i18n="sections.feedback.title">Оставить отзыв</h3>
-            <p data-i18n="sections.feedback.text">Нашёл ошибку, неточность в научных данных или есть идея? Напиши команде проекта.</p>
-            <p class="card-status"><a class="card-link" href="feedback.html" data-i18n="sections.openFeedback">Написать отзыв</a></p>
-          </li>
         </ul>
       </div>
     </section>
 
-    <section id="featured" class="section section-alt" aria-labelledby="featured-title">
+    <section id="daily" class="section section-alt" aria-labelledby="daily-title">
+      <div class="container">
+        <h2 id="daily-title" data-i18n="daily.title">Сегодня на сайте</h2>
+        <div class="daily-grid">
+          <article id="daily-failure" class="card daily-card" hidden></article>
+          <article id="daily-question" class="card daily-card" hidden></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="section" aria-labelledby="featured-title">
       <div class="container">
         <h2 id="featured-title" data-i18n="featured.title">Избранные миссии и роверы</h2>
         <div class="notice">
@@ -146,33 +159,17 @@
       </div>
     </section>
 
-    <section id="science" class="section" aria-labelledby="science-title">
-      <div class="container">
-        <h2 id="science-title" data-i18n="science.title">Научная достоверность</h2>
-        <p class="section-lead" data-i18n="science.lead">Каждое научное утверждение на сайте опирается на надёжный источник. Сначала — официальные материалы космических агентств и компаний — владельцев миссий, затем отчёты комиссий по авариям, научные статьи, материалы университетов и авторитетные энциклопедические издания.</p>
-
-        <ol class="source-list">
-          <li class="source-item">
-            <h3 data-i18n="science.nssdca.title">Архив NASA NSSDCA</h3>
-            <p data-i18n="science.nssdca.text">Основной источник проекта — Координированный архив данных NASA по космическим наукам (NSSDCA). В нём собраны сведения о небесных телах, космических миссиях и аппаратах, а также результаты научных наблюдений.</p>
-            <p><a class="ext-link" href="https://nssdc.gsfc.nasa.gov/" rel="noopener" target="_blank"><span data-i18n="science.nssdca.link">Перейти на сайт NSSDCA</span><span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></p>
-          </li>
-          <li class="source-item">
-            <h3 data-i18n="science.articles.title">Другие проверяемые источники</h3>
-            <p data-i18n="science.articles.text">Кроме архива NASA, мы берём официальные материалы ESA, Роскосмоса, CNSA, ISRO, JAXA и компаний — владельцев миссий, отчёты комиссий по расследованию аварий, научные статьи, материалы университетов и научных институтов, авторитетные энциклопедические и научно-популярные издания. Блоги, форумы, соцсети и сайты без автора источниками не считаются. Из Википедии берётся только факт со ссылкой, и на сайте указывается сам первоисточник.</p>
-          </li>
-        </ol>
-
-        <p data-i18n="science.labels">Мы отдельно отмечаем, где показаны реальные измерения, а где — модели, схемы или художественные иллюстрации.</p>
-        <p data-i18n="science.exception">Координаты InSight взяты из статьи Golombek et al. (2020), потому что в NSSDCA этих чисел нет. Конец 72-го полёта Ingenuity взят из файла маршрута NASA и подписан как реконструкция, а не как орбитальная съёмка.</p>
-      </div>
-    </section>
-
     <section id="about" class="section section-alt" aria-labelledby="about-title">
       <div class="container">
         <h2 id="about-title" data-i18n="about.title">О проекте</h2>
         <p data-i18n="about.text">Rovers of Solar System создан в рамках международного конкурса NASA Space Apps Challenge и сейчас представлен на World Space Olympiad: Inventors. Наша цель — сделать изучение космоса доступным, увлекательным и научно достоверным для школьников и подростков.</p>
         <p class="disclaimer" data-i18n="about.disclaimer">Сайт не является официальным ресурсом NASA.</p>
+        <p class="home-data-line"><a href="sources.html#science" data-i18n="home.dataLink">Откуда мы берём данные →</a></p>
+        <ul class="home-links">
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
+        </ul>
       </div>
     </section>
   </main>
