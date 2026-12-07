@@ -1,9 +1,10 @@
 /*
  * Rovers of Solar System — фото с подписью из поля photos в data/vehicles.json и data/failures.json.
  *
- * window.ROS_PHOTO.figure(photo, className) возвращает <figure>: изображение (loading="lazy"),
- * пометку вида (фотография, снимок с орбиты, иллюстрация), подпись на языке сайта,
- * правообладателя, ссылку на страницу источника и лицензию.
+ * window.ROS_PHOTO.figure(photo, className) возвращает <figure>: изображение (loading="lazy")
+ * и подпись. Под снимком видна одна строка — вид снимка и правообладатель («Снимок с орбиты · NASA/…»);
+ * по нажатию (<details>) раскрываются подпись на языке сайта, ссылка на страницу источника и лицензия.
+ * window.ROS_PHOTO.caption(kind, holder, text, credit) — та же подпись для других изображений (js/rovers.js).
  * window.ROS_PHOTO.main(record) — главное фото записи (фото аппарата, если есть, иначе первое).
  */
 (function () {
@@ -59,20 +60,33 @@
     img.alt = local(photo.alt);
     fig.appendChild(img);
 
-    var caption = document.createElement('figcaption');
     var kind = KIND[photo.kind] || KIND.photo;
-    caption.appendChild(element('span', 'badge badge-image', t(kind[0], kind[1])));
-    caption.appendChild(document.createTextNode(' '));
-    caption.appendChild(element('span', 'photo-caption', local(photo.caption)));
-    caption.appendChild(document.createTextNode(' '));
     var credit = element('span', 'image-credit', t('photo.credit', 'Источник:') + ' ' + photo.credit + ', ');
     credit.appendChild(link(photo.source.title, photo.source.url));
     credit.appendChild(document.createTextNode('. ' + t('photo.license', 'Условия использования:') + ' '));
     credit.appendChild(link(photo.license, photo.license_url));
     credit.appendChild(document.createTextNode('.'));
-    caption.appendChild(credit);
-    fig.appendChild(caption);
+    fig.appendChild(caption(t(kind[0], kind[1]), photo.credit, local(photo.caption), credit));
     return fig;
+  }
+
+  // Короткая строка (вид · правообладатель) и полная атрибуция под <details>.
+  function caption(kindText, holder, text, credit) {
+    var figcaption = document.createElement('figcaption');
+    var details = element('details', 'photo-attr');
+    var summary = document.createElement('summary');
+    summary.appendChild(element('span', 'badge badge-image', kindText));
+    summary.appendChild(element('span', 'photo-holder', holder || t('photo.holderUnknown', 'автор уточняется')));
+    summary.appendChild(element('span', 'visually-hidden', t('photo.more', '— подпись, источник и лицензия')));
+    details.appendChild(summary);
+    var body = element('div', 'photo-attr-body');
+    if (text) {
+      body.appendChild(element('span', 'photo-caption', text));
+    }
+    body.appendChild(credit);
+    details.appendChild(body);
+    figcaption.appendChild(details);
+    return figcaption;
   }
 
   function main(record) {
@@ -80,5 +94,5 @@
     return list.filter(function (p) { return p.role === 'vehicle'; })[0] || list[0] || null;
   }
 
-  window.ROS_PHOTO = { figure: figure, main: main };
+  window.ROS_PHOTO = { figure: figure, main: main, caption: caption };
 })();

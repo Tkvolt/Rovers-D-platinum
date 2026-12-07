@@ -225,7 +225,32 @@
         }
       ],
       "needs_data_note": "Урок (lesson) в открытых источниках не сформулирован; отчёт комиссии 1964 года не найден в открытом виде.",
-      "lesson_type": "project_conclusion"
+      "lesson_type": "project_conclusion",
+      "photos": [
+        {
+          "file": "img/photos/failure-ranger-6.webp",
+          "width": 768,
+          "height": 578,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Рисунок художника: аппарат Ranger у Луны. Это иллюстрация, а не фотография.",
+            "kk": "Суретшінің суреті: Ай маңындағы Ranger аппараты. Бұл фотосурет емес, иллюстрация.",
+            "en": "Artist's concept: a Ranger spacecraft at the Moon. This is an illustration, not a photograph."
+          },
+          "alt": {
+            "ru": "Аппарат с двумя синими солнечными панелями, тарелкой антенны и конической башней камер на фоне Луны с кратерами.",
+            "kk": "Екі көк күн панелі, антенна табағы және камералардың конус мұнарасы бар аппарат, артында кратерлі Ай.",
+            "en": "A spacecraft with two blue solar panels, a dish antenna and a conical camera tower against the cratered Moon."
+          },
+          "credit": "NASA/JPL-Caltech",
+          "source": {
+            "title": "NASA Science: Ranger 6 — Artist's concept of spacecraft at the Moon",
+            "url": "https://science.nasa.gov/mission/ranger-6/"
+          },
+          "license": "NASA Images and Media Usage Guidelines",
+          "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        }
+      ]
     },
     {
       "id": "surveyor-2",
@@ -451,7 +476,32 @@
         "kk": "Бүкіләлемдік уақытпен (UTC): тежеу қозғалтқыштары 22 қыркүйекте UT 09:34:17-де қосылып, сигнал шамамен UT 09:35-те жоғалды.",
         "en": "In UTC: the retro-rockets fired at 09:34:17 UT on 22 September and the signal was lost at about 09:35 UT."
       },
-      "lesson_type": "project_conclusion"
+      "lesson_type": "project_conclusion",
+      "photos": [
+        {
+          "file": "img/photos/failure-surveyor-2.webp",
+          "width": 1020,
+          "height": 765,
+          "kind": "photo",
+          "caption": {
+            "ru": "Фотография NASA: аппарат серии Surveyor на Земле. Это не снимок самого Surveyor 2.",
+            "kk": "NASA фотосуреті: Жердегі Surveyor сериясының аппараты. Бұл Surveyor 2-нің өз суреті емес.",
+            "en": "NASA photograph: a Surveyor-series spacecraft on Earth. This is not a picture of Surveyor 2 itself."
+          },
+          "alt": {
+            "ru": "Чёрно-белое фото: трёхногий посадочный аппарат с антенной-тарелкой и баками в испытательном зале.",
+            "kk": "Ақ-қара фото: сынақ залындағы антенна-табағы мен бактары бар үш аяқты қону аппараты.",
+            "en": "Black-and-white photo: a three-legged lander with a dish antenna and tanks in a test hall."
+          },
+          "credit": "NASA",
+          "source": {
+            "title": "NASA Science: Surveyor 2 — NASA's Surveyor spacecraft",
+            "url": "https://science.nasa.gov/mission/surveyor-2/"
+          },
+          "license": "NASA Images and Media Usage Guidelines",
+          "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        }
+      ]
     },
     {
       "id": "luna-15",
@@ -697,7 +747,32 @@
         }
       ],
       "needs_data_note": "Причина падения в открытых источниках не названа; запись NSSDCA 1969-058A не открылась (ошибка каталога). Без причины формат «угадай причину» не заполнен. Фраза «связь пропала при спуске» убрана из short_cause (ноябрь 2026): прямо её ни один источник не называет. Значок итога lost_contact — по общему правилу SPEC.md, раздел 9.5.",
-      "lesson_type": "project_conclusion"
+      "lesson_type": "project_conclusion",
+      "photos": [
+        {
+          "file": "img/photos/failure-luna-15.webp",
+          "width": 680,
+          "height": 964,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Почтовая марка СССР 1970 года со станцией «Луна-16». Это не «Луна-15»: изображений самой «Луны-15» мы не нашли.",
+            "kk": "«Луна-16» станциясы бейнеленген КСРО-ның 1970 жылғы пошта маркасы. Бұл «Луна-15» емес: «Луна-15»-тің өз суретін таппадық.",
+            "en": "A 1970 USSR postage stamp showing the Luna 16 station. This is not Luna 15: we found no pictures of Luna 15 itself."
+          },
+          "alt": {
+            "ru": "Зелёная марка «Почта СССР»: посадочная станция с баками и опорами в космосе.",
+            "kk": "«Почта СССР» жасыл маркасы: ғарыштағы бактары мен тіректері бар қону станциясы.",
+            "en": "A green “Pochta SSSR” stamp: a landing station with tanks and legs in space."
+          },
+          "credit": "USSR Post",
+          "source": {
+            "title": "Wikimedia Commons: The Soviet Union 1970 CPA 3951 stamp (Luna 16 in Flight (1970.09.12)).jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1970_CPA_3951_stamp_(Luna_16_in_Flight_(1970.09.12)).jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1970_CPA_3951_stamp_(Luna_16_in_Flight_(1970.09.12)).jpg"
+        }
+      ]
     },
     {
       "id": "apollo-13",
@@ -1138,7 +1213,32 @@
         }
       ],
       "needs_data_note": "Записи NSSDCA 1971-045A и 1971-045D не открылись (ошибка каталога). Причина известна только как предположение, поэтому формат «угадай причину» не заполнен.",
-      "lesson_type": "project_conclusion"
+      "lesson_type": "project_conclusion",
+      "photos": [
+        {
+          "file": "img/photos/failure-mars-2.webp",
+          "width": 1200,
+          "height": 853,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Почтовая марка СССР 1972 года: станция «Марс-2» и надпись «вымпел на планете 27-11-71». Это рисунок на марке, а не фотография.",
+            "kk": "КСРО-ның 1972 жылғы пошта маркасы: «Марс-2» станциясы және «вымпел на планете 27-11-71» жазуы. Бұл фотосурет емес, маркадағы сурет.",
+            "en": "A 1972 USSR postage stamp: the Mars 2 station and the words “pennant on the planet 27-11-71”. This is a stamp drawing, not a photograph."
+          },
+          "alt": {
+            "ru": "Фиолетовая марка «Почта СССР»: аппарат с солнечными панелями летит к Марсу.",
+            "kk": "«Почта СССР» күлгін маркасы: күн панельдері бар аппарат Марсқа ұшып барады.",
+            "en": "A purple “Pochta SSSR” stamp: a spacecraft with solar panels flying towards Mars."
+          },
+          "credit": "USSR Post",
+          "source": {
+            "title": "Wikimedia Commons: 1972 CPA 4113.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:1972_CPA_4113.jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:1972_CPA_4113.jpg"
+        }
+      ]
     },
     {
       "id": "mars-6",
@@ -1338,7 +1438,32 @@
         }
       ],
       "needs_data_note": "Запись NSSDCA 1973-052A не открылась (ошибка каталога). Причина не установлена в открытых источниках.",
-      "lesson_type": "project_conclusion"
+      "lesson_type": "project_conclusion",
+      "photos": [
+        {
+          "file": "img/photos/failure-mars-6.webp",
+          "width": 250,
+          "height": 303,
+          "kind": "photo",
+          "caption": {
+            "ru": "Станция «Марс-6» — так фото подписано на Wikimedia Commons (источник — NASA). Где и когда сделан снимок, не указано.",
+            "kk": "«Марс-6» станциясы — Wikimedia Commons-та фото осылай қол қойылған (дереккөз — NASA). Қай жерде және қашан түсірілгені көрсетілмеген.",
+            "en": "The Mars 6 station, as the photo is labelled on Wikimedia Commons (source: NASA). Where and when it was taken is not stated."
+          },
+          "alt": {
+            "ru": "Аппарат с большой белой антенной-тарелкой и коническим верхом на подставке в зале.",
+            "kk": "Залдағы тұғырда тұрған үлкен ақ антенна-табағы мен конус төбесі бар аппарат.",
+            "en": "A spacecraft with a large white dish antenna and a conical top on a stand in a hall."
+          },
+          "credit": "NASA (Wikimedia Commons)",
+          "source": {
+            "title": "Wikimedia Commons: Mars 6.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Mars_6.jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Mars_6.jpg"
+        }
+      ]
     },
     {
       "id": "phobos-1",
@@ -1497,7 +1622,32 @@
         "ru": "Авария произошла в космосе, вне поверхности Марса.",
         "kk": "Апат Марс бетінен тыс, ғарышта болды.",
         "en": "The failure happened in space, not on the surface of Mars."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-phobos-program.webp",
+          "width": 420,
+          "height": 356,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Рисунок художника: аппарат программы «Фобос» у Марса. Автор рисунка на Wikimedia Commons не указан.",
+            "kk": "Суретшінің суреті: Марс маңындағы «Фобос» бағдарламасының аппараты. Wikimedia Commons-та сурет авторы көрсетілмеген.",
+            "en": "Artist's painting: a Phobos programme spacecraft near Mars. Wikimedia Commons does not name the artist."
+          },
+          "alt": {
+            "ru": "Рисунок: аппарат с тарелкой антенны и солнечными панелями в космосе, сверху — край Марса.",
+            "kk": "Сурет: ғарыштағы антенна табағы мен күн панельдері бар аппарат, жоғарыда — Марстың шеті.",
+            "en": "Painting: a spacecraft with a dish antenna and solar panels in space, the edge of Mars above."
+          },
+          "credit": "author unknown (Wikimedia Commons)",
+          "source": {
+            "title": "Wikimedia Commons: Phobos Marte.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Phobos_Marte.jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Phobos_Marte.jpg"
+        }
+      ]
     },
     {
       "id": "phobos-2",
@@ -1677,7 +1827,32 @@
         "ru": "Авария произошла в космосе, вне поверхности Марса.",
         "kk": "Апат Марс бетінен тыс, ғарышта болды.",
         "en": "The failure happened in space, not on the surface of Mars."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-phobos-program.webp",
+          "width": 420,
+          "height": 356,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Рисунок художника: аппарат программы «Фобос» у Марса. Автор рисунка на Wikimedia Commons не указан.",
+            "kk": "Суретшінің суреті: Марс маңындағы «Фобос» бағдарламасының аппараты. Wikimedia Commons-та сурет авторы көрсетілмеген.",
+            "en": "Artist's painting: a Phobos programme spacecraft near Mars. Wikimedia Commons does not name the artist."
+          },
+          "alt": {
+            "ru": "Рисунок: аппарат с тарелкой антенны и солнечными панелями в космосе, сверху — край Марса.",
+            "kk": "Сурет: ғарыштағы антенна табағы мен күн панельдері бар аппарат, жоғарыда — Марстың шеті.",
+            "en": "Painting: a spacecraft with a dish antenna and solar panels in space, the edge of Mars above."
+          },
+          "credit": "author unknown (Wikimedia Commons)",
+          "source": {
+            "title": "Wikimedia Commons: Phobos Marte.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Phobos_Marte.jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Phobos_Marte.jpg"
+        }
+      ]
     },
     {
       "id": "mars-observer",
@@ -1855,7 +2030,32 @@
         "ru": "Аппарат потерян в космосе на подлёте к Марсу; места на поверхности нет.",
         "kk": "Аппарат Марсқа жақындағанда ғарышта жоғалды; бетте орны жоқ.",
         "en": "The spacecraft was lost in space while approaching Mars; there is no site on the surface."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-mars-observer.webp",
+          "width": 1000,
+          "height": 563,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Рисунок художника: Mars Observer на орбите Марса — так, как планировалось. Это иллюстрация, а не фотография.",
+            "kk": "Суретшінің суреті: жоспар бойынша Марс орбитасындағы Mars Observer. Бұл фотосурет емес, иллюстрация.",
+            "en": "Artist's image: Mars Observer in orbit over Mars, as it was planned. This is an illustration, not a photograph."
+          },
+          "alt": {
+            "ru": "Аппарат в золотистой изоляции с большой синей солнечной батареей и длинными штангами над краем Марса.",
+            "kk": "Үлкен көк күн батареясы мен ұзын штангалары бар алтын түсті оқшаулағыштағы аппарат, астында Марс шеті.",
+            "en": "A gold-insulated spacecraft with a large blue solar array and long booms above the edge of Mars."
+          },
+          "credit": "NASA",
+          "source": {
+            "title": "NASA Science: Mars Observer — Artist's image of the spacecraft in orbit over Mars",
+            "url": "https://science.nasa.gov/mission/mars-observer/"
+          },
+          "license": "NASA Images and Media Usage Guidelines",
+          "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        }
+      ]
     },
     {
       "id": "mars-96",
@@ -2048,7 +2248,32 @@
         "ru": "Аппарат не ушёл с орбиты Земли и упал на Землю (вероятно, над югом Чили); места на Марсе нет.",
         "kk": "Аппарат Жер орбитасынан кетпей, Жерге құлады (шамасы, Чилидің оңтүстігінде); Марста орны жоқ.",
         "en": "The spacecraft never left Earth orbit and fell back to Earth (probably over southern Chile); there is no site on Mars."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-mars-96.webp",
+          "width": 707,
+          "height": 989,
+          "kind": "photo",
+          "caption": {
+            "ru": "Станция «Марс-96» в монтажном корпусе — так фото подписано на Wikimedia Commons. Автор не указан.",
+            "kk": "«Марс-96» станциясы құрастыру ғимаратында — Wikimedia Commons-та фото осылай қол қойылған. Авторы көрсетілмеген.",
+            "en": "The Mars 96 station in the assembly building, as the photo is labelled on Wikimedia Commons. The author is not named."
+          },
+          "alt": {
+            "ru": "Большой аппарат с раскрытыми солнечными панелями в цеху, внизу рядом стоит человек.",
+            "kk": "Цехтағы күн панельдері ашылған үлкен аппарат, төменде қасында адам тұр.",
+            "en": "A large spacecraft with open solar panels in a workshop, with a person standing beside it."
+          },
+          "credit": "author unknown (Wikimedia Commons)",
+          "source": {
+            "title": "Wikimedia Commons: Mars96 Assembly.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Mars96_Assembly.jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Mars96_Assembly.jpg"
+        }
+      ]
     },
     {
       "id": "nozomi",
@@ -2249,7 +2474,32 @@
         "ru": "Аппарат не вышел на орбиту Марса и пролетел мимо; места на поверхности нет.",
         "kk": "Аппарат Марс орбитасына шықпай, жанынан ұшып өтті; бетте орны жоқ.",
         "en": "The spacecraft did not enter Mars orbit and flew past; there is no site on the surface."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-nozomi.webp",
+          "width": 566,
+          "height": 527,
+          "kind": "illustration",
+          "caption": {
+            "ru": "Рисунок художника: Nozomi на орбите Марса — так, как планировалось. Это иллюстрация, а не фотография.",
+            "kk": "Суретшінің суреті: жоспар бойынша Марс орбитасындағы Nozomi. Бұл фотосурет емес, иллюстрация.",
+            "en": "Artist's concept: Nozomi in orbit around Mars, as it was planned. This is an illustration, not a photograph."
+          },
+          "alt": {
+            "ru": "Золотистый аппарат с двумя солнечными панелями и антенной на фоне оранжевого Марса.",
+            "kk": "Қызғылт сары Марс аясындағы екі күн панелі мен антеннасы бар алтын түсті аппарат.",
+            "en": "A gold spacecraft with two solar panels and an antenna against orange Mars."
+          },
+          "credit": "NASA/NSSDC",
+          "source": {
+            "title": "Wikimedia Commons: Planet B.gif",
+            "url": "https://commons.wikimedia.org/wiki/File:Planet_B.gif"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Planet_B.gif"
+        }
+      ]
     },
     {
       "id": "mars-climate-orbiter",
@@ -3074,7 +3324,32 @@
         "ru": "Аппарат не ушёл с орбиты Земли и вошёл в атмосферу Земли 15 января 2012 года; места на Марсе нет.",
         "kk": "Аппарат Жер орбитасынан кетпей, 2012 жылғы 15 қаңтарда Жер атмосферасына енді; Марста орны жоқ.",
         "en": "The spacecraft never left Earth orbit and re-entered Earth's atmosphere on 15 January 2012; there is no site on Mars."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-phobos-grunt.webp",
+          "width": 1200,
+          "height": 1282,
+          "kind": "photo",
+          "caption": {
+            "ru": "Макет станции «Фобос-Грунт» на авиасалоне в Ле Бурже, 2011 год. Это модель, а не сам аппарат.",
+            "kk": "2011 жылы Ле Бурже әуе салонындағы «Фобос-Грунт» станциясының макеті. Бұл аппараттың өзі емес, үлгісі.",
+            "en": "A model of the Phobos-Grunt station at the 2011 Paris Air Show. This is a model, not the spacecraft itself."
+          },
+          "alt": {
+            "ru": "Макет аппарата: белые шаровые баки внизу, решётчатая конструкция и солнечные панели сверху.",
+            "kk": "Аппарат макеті: төменде ақ шар тәрізді бактар, жоғарыда тор құрылым мен күн панельдері.",
+            "en": "A spacecraft model: white spherical tanks at the bottom, a lattice frame and solar panels on top."
+          },
+          "credit": "Pline",
+          "source": {
+            "title": "Wikimedia Commons: Model of Phobos-Grunt spacecraft without labels.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Model_of_Phobos-Grunt_spacecraft_without_labels.jpg"
+          },
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "id": "schiaparelli",
@@ -4237,7 +4512,32 @@
         "ru": "Аппарат не долетел до Луны и был управляемо возвращён в атмосферу Земли; места на Луне нет.",
         "kk": "Аппарат Айға жетпей, Жер атмосферасына басқарылып қайтарылды; Айда орны жоқ.",
         "en": "The spacecraft never reached the Moon and was returned to Earth's atmosphere in a controlled re-entry; there is no site on the Moon."
-      }
+      },
+      "photos": [
+        {
+          "file": "img/photos/failure-peregrine.webp",
+          "width": 1200,
+          "height": 800,
+          "kind": "photo",
+          "caption": {
+            "ru": "Посадочный модуль Peregrine в чистой комнате перед запуском, 14 ноября 2023 года: команда Astrobotic наклеила на него эмблему NASA.",
+            "kk": "Peregrine қону модулі ұшыру алдында таза бөлмеде, 2023 жылғы 14 қараша: Astrobotic командасы оған NASA эмблемасын жапсырды.",
+            "en": "The Peregrine lander in a clean room before launch, 14 November 2023: the Astrobotic team has put a NASA emblem on it."
+          },
+          "alt": {
+            "ru": "Четырёхногий посадочный аппарат в серебристой изоляции на подставке в белом зале.",
+            "kk": "Ақ залдағы тұғырда тұрған күміс түсті оқшаулағыштағы төрт аяқты қону аппараты.",
+            "en": "A four-legged lander in silver insulation on a stand in a white room."
+          },
+          "credit": "NASA/Isaac Watson",
+          "source": {
+            "title": "Wikimedia Commons: Astrobotic Lunar Lander NASA Meatball Install (KSC-20231114-PH-ILW01 0100).jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Astrobotic_Lunar_Lander_NASA_Meatball_Install_(KSC-20231114-PH-ILW01_0100).jpg"
+          },
+          "license": "Public domain (Wikimedia Commons)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Astrobotic_Lunar_Lander_NASA_Meatball_Install_(KSC-20231114-PH-ILW01_0100).jpg"
+        }
+      ]
     },
     {
       "id": "im-1-odysseus",

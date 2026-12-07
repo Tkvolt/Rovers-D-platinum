@@ -22,6 +22,11 @@
  * Неверные варианты — типичные ошибки (по плану спуска JPL) или то, что случилось с настоящими
  * аппаратами; после такой аварии показывается «Это случилось с …» и ссылка на расследование.
  * В конце игры (посадка или авария) — разбор полёта: выбор на каждом этапе и верный вариант.
+ * Режим «Новичок» (декабрь 2026): одна «резервная система» на игру. Первая ошибка (или истёкшее время)
+ * не заканчивает спуск: в журнал пишется предупреждение, снимается BACKUP_PENALTY очков
+ * (если очков пока меньше, остаток штрафа вычитается из следующих верных решений).
+ * Игры в режиме «Новичок» не идут в таблицу рекордов (js/game-board.js) и в рекорд браузера;
+ * значок «Мягкая посадка» засчитывается, только если резервная система не понадобилась.
  */
 (function () {
   'use strict';
@@ -94,8 +99,26 @@
     logOk: T('решение принято, этап пройден', 'шешім қабылданды, кезең өтті', 'decision made, stage passed'),
     logCrash: T('потеря сигнала', 'сигнал жоғалды', 'signal lost'),
     logTimeout: T('нет решения — время вышло', 'шешім жоқ — уақыт бітті', 'no decision — time ran out'),
-    logLanded: T('касание! ровер на грунте', 'жанасу! ровер топырақта', 'touchdown! the rover is on the ground')
+    logLanded: T('касание! ровер на грунте', 'жанасу! ровер топырақта', 'touchdown! the rover is on the ground'),
+    modeLegend: T('Режим', 'Режим', 'Mode'),
+    modeNormal: T('Обычный — ошибка заканчивает спуск', 'Қалыпты — қате түсуді аяқтайды', 'Normal — a mistake ends the descent'),
+    modeNovice: T('Новичок — одна резервная система', 'Жаңадан бастаушы — бір резервтік жүйе', 'Beginner — one backup system'),
+    modeHint: T('Резервная система спасёт от одной ошибки за игру, но снимет 100 очков. Результаты режима «Новичок» не попадают в таблицу рекордов.',
+      'Резервтік жүйе ойында бір қатеден құтқарады, бірақ 100 ұпайды алып тастайды. «Жаңадан бастаушы» режимінің нәтижелері рекордтар кестесіне түспейді.',
+      'The backup system saves you from one mistake per game but takes away 100 points. Beginner results do not go to the leaderboard.'),
+    backupReady: T('Резервная система: готова', 'Резервтік жүйе: дайын', 'Backup system: ready'),
+    backupUsedTag: T('Резервная система: израсходована', 'Резервтік жүйе: жұмсалды', 'Backup system: used'),
+    savedTitle: T('Резервная система спасла спуск', 'Резервтік жүйе түсуді құтқарды', 'The backup system saved the descent'),
+    savedText: T('Без неё здесь была бы авария. Резервов больше нет: следующая ошибка закончит спуск. Снято {n} очков.',
+      'Онсыз мұнда апат болар еді. Резерв енді жоқ: келесі қате түсуді аяқтайды. {n} ұпай алынды.',
+      'Without it, this would have been a crash. No backups left: the next mistake ends the descent. {n} points taken away.'),
+    logBackup: T('ВНИМАНИЕ: ошибка, включена резервная система; −{n} очков', 'НАЗАР: қате, резервтік жүйе қосылды; −{n} ұпай', 'WARNING: error, backup system engaged; −{n} points'),
+    penaltyWord: T('штраф резервной системы', 'резервтік жүйе айыппұлы', 'backup system penalty'),
+    reviewSaved: T('выручила резервная система', 'резервтік жүйе құтқарды', 'the backup system saved you'),
+    noviceNote: T('Режим «Новичок»: результат не идёт в таблицу рекордов и в рекорд браузера.', '«Жаңадан бастаушы» режимі: нәтиже рекордтар кестесіне және браузер рекордына түспейді.', 'Beginner mode: the result does not go to the leaderboard or the browser best.'),
+    noviceBadge: T('Значок «Мягкая посадка» даётся за посадку без резервной системы.', '«Жұмсақ қону» белгісі резервтік жүйесіз қонғаны үшін беріледі.', 'The “Soft landing” badge is for a landing without the backup system.')
   };
+  var BACKUP_PENALTY = 100;
 
   // Вид схемы на каждом этапе и положение аппарата по высоте (0 — верх кадра, 1 — грунт). Условно.
   var SLOT_SCENE = { cruise: 'cruise', chute: 'chute', powered: 'powered' };
@@ -415,6 +438,7 @@
   }
 
   var timerMode = 'normal';
+  var novice = false;
   var state = { phase: 'intro' };
   var tick = null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -687,7 +711,8 @@
 
   function startGame() {
     var stages = buildRun();
-    state = { phase: 'play', stages: stages, stage: 0, order: shuffle(stages[0].options.length), answered: null, startedAt: Date.now(), log: [], points: 0, history: [] };
+    state = { phase: 'play', stages: stages, stage: 0, order: shuffle(stages[0].options.length), answered: null, startedAt: Date.now(), log: [], points: 0, history: [],
+      novice: novice, backup: novice ? 1 : 0 };
     log(function () { return L(UI.logStart); });
     logStage();
     render(true);
@@ -702,11 +727,29 @@
     state.answered = index;
     state.timedOut = index === -1;
     state.phase = index === stage.correct ? 'right' : 'crash';
-    state.history.push({ stage: stage, answered: index });
-    if (state.phase === 'right') {
+    // «Новичок»: первая ошибка не заканчивает спуск — включается резервная система.
+    if (state.phase === 'crash' && state.backup > 0) {
+      state.backup -= 1;
+      state.phase = 'saved';
+      var now = Math.min(state.points, BACKUP_PENALTY);
+      state.points -= now;
+      state.debt = BACKUP_PENALTY - now;
+      state.lost = BACKUP_PENALTY;
+    }
+    state.history.push({ stage: stage, answered: index, saved: state.phase === 'saved' });
+    if (state.phase === 'saved') {
+      var lost = state.lost;
+      if (state.timedOut) {
+        log(function () { return L(UI.logTimeout); });
+      }
+      log(function () { return fill(L(UI.logBackup), { n: lost }); });
+    } else if (state.phase === 'right') {
       // 100 очков за верное решение и по 10 за каждую оставшуюся секунду таймера.
       state.gained = 100 + secondsLeft * 10;
-      state.points += state.gained;
+      // Остаток штрафа резервной системы списывается из этого решения.
+      state.paid = Math.min(state.debt || 0, state.gained);
+      state.debt = (state.debt || 0) - state.paid;
+      state.points += state.gained - state.paid;
       log(function () { return L(UI.logOk); });
     } else {
       if (state.timedOut) {
@@ -725,14 +768,18 @@
     stopTimer();
     if (state.stage + 1 >= state.stages.length) {
       state.phase = 'win';
-      state.record = saveBest(timerMode, state.points);
+      // Рекорд браузера и значок — только за игру без помощи резервной системы.
+      state.clean = !state.history.some(function (row) { return row.saved; });
+      state.record = state.novice ? false : saveBest(timerMode, state.points);
       log(function () { return L(UI.logLanded); });
-      try {
-        window.localStorage.setItem(STORE_KEY, '1');
-      } catch (error) {
-        /* хранилище недоступно — значок просто не сохранится */
+      if (state.clean) {
+        try {
+          window.localStorage.setItem(STORE_KEY, '1');
+        } catch (error) {
+          /* хранилище недоступно — значок просто не сохранится */
+        }
+        document.dispatchEvent(new CustomEvent('ros:badge', { detail: { id: 'soft_landing' } }));
       }
-      document.dispatchEvent(new CustomEvent('ros:badge', { detail: { id: 'soft_landing' } }));
       render(true);
       gameEnd(true);
       return;
@@ -751,7 +798,7 @@
   function gameEnd(landed) {
     var passed = state.history.filter(function (row) { return row.answered === row.stage.correct; }).length;
     document.dispatchEvent(new CustomEvent('ros:game-end', {
-      detail: { score: state.points, timerMode: timerMode, passed: passed, landed: landed }
+      detail: { score: state.points, timerMode: timerMode, passed: passed, landed: landed, novice: state.novice }
     }));
   }
 
@@ -833,8 +880,9 @@
     var list = el('ol', 'lg-review-list');
     state.history.forEach(function (row) {
       var ok = row.answered === row.stage.correct;
-      var li = el('li', ok ? 'is-ok' : 'is-bad');
-      li.appendChild(el('strong', '', (ok ? '✓ ' : '✕ ') + upperFirst(L(row.stage.time))));
+      var li = el('li', ok ? 'is-ok' : row.saved ? 'is-saved' : 'is-bad');
+      li.appendChild(el('strong', '', (ok ? '✓ ' : row.saved ? '⚠ ' : '✕ ') + upperFirst(L(row.stage.time)) +
+        (row.saved ? ' — ' + L(UI.reviewSaved) : '')));
       var you = row.answered === -1 ? L(UI.reviewNone) : L(row.stage.options[row.answered]);
       li.appendChild(el('p', '', L(UI.reviewYou) + ' ' + you));
       if (!ok) {
@@ -869,6 +917,25 @@
     return fs;
   }
 
+  function modeChoice() {
+    var fs = el('fieldset', 'lg-timer-choice');
+    fs.appendChild(el('legend', '', L(UI.modeLegend)));
+    [[false, UI.modeNormal], [true, UI.modeNovice]].forEach(function (row) {
+      var label = el('label', 'lg-timer-option');
+      var input = el('input');
+      input.type = 'radio';
+      input.name = 'lg-mode';
+      input.value = row[0] ? 'novice' : 'normal';
+      input.checked = novice === row[0];
+      input.addEventListener('change', function () { novice = row[0]; });
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(' ' + L(row[1])));
+      fs.appendChild(label);
+    });
+    fs.appendChild(el('p', 'hint', L(UI.modeHint)));
+    return fs;
+  }
+
   function render(moveFocus) {
     root.innerHTML = '';
     refs = {};
@@ -876,6 +943,7 @@
 
     if (state.phase === 'intro') {
       root.appendChild(el('p', 'lg-intro', L(UI.variety)));
+      root.appendChild(modeChoice());
       root.appendChild(timerChoice());
       var best = readBest();
       var rec = [['normal', UI.timerNormal], ['hard', UI.timerHard], ['off', UI.timerOff]].filter(function (r) { return best[r[0]] > 0; })
@@ -909,7 +977,10 @@
       win.appendChild(h);
       win.appendChild(el('p', '', L(UI.winText)));
       win.appendChild(el('p', 'lg-score', fill(L(UI.score), { n: state.points }) + (state.record ? ' — ' + L(UI.newRecord) : '')));
-      win.appendChild(el('p', 'lg-badge', L(UI.badge)));
+      win.appendChild(el('p', 'lg-badge', L(state.clean ? UI.badge : UI.noviceBadge)));
+      if (state.novice) {
+        win.appendChild(el('p', 'hint', L(UI.noviceNote)));
+      }
       win.appendChild(button(L(UI.again), 'btn btn-ghost', startGame));
       win.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));
       mainCol.appendChild(win);
@@ -929,7 +1000,8 @@
     side.appendChild(b.node);
     logSlot.appendChild(logView());
 
-    var progressText = fill(L(UI.stage), { n: state.stage + 1, total: state.stages.length }) + ' · ' + fill(L(UI.score), { n: state.points });
+    var progressText = fill(L(UI.stage), { n: state.stage + 1, total: state.stages.length }) + ' · ' + fill(L(UI.score), { n: state.points }) +
+      (state.novice ? ' · ' + L(state.backup > 0 ? UI.backupReady : UI.backupUsedTag) : '');
     mainCol.appendChild(el('p', 'lg-progress', progressText));
     var bar = el('progress', 'lg-bar');
     bar.max = state.stages.length;
@@ -982,10 +1054,29 @@
     });
     mainCol.appendChild(group);
 
-    if (state.phase === 'right') {
+    if (state.phase === 'saved') {
+      var warn = el('div', 'lg-result lg-saved');
+      var warnTitle = el('h3', '', '⚠ ' + L(UI.savedTitle));
+      warnTitle.tabIndex = -1;
+      warn.appendChild(warnTitle);
+      if (state.timedOut) {
+        warn.appendChild(el('p', 'lg-timeout', L(UI.timeUp)));
+      } else {
+        warn.appendChild(el('p', '', L(stage.fail)));
+      }
+      var savedReal = crashReal(stage, state.answered);
+      if (savedReal) {
+        warn.appendChild(realNote(savedReal, true));
+      }
+      warn.appendChild(el('p', 'lg-penalty', fill(L(UI.savedText), { n: state.lost })));
+      warn.appendChild(button(L(UI.next), 'btn btn-primary', nextStage));
+      mainCol.appendChild(warn);
+      focusTarget = warnTitle;
+    } else if (state.phase === 'right') {
       var ok = el('div', 'lg-result lg-ok');
       ok.setAttribute('role', 'status');
-      ok.appendChild(el('p', 'lg-result-title', '✓ ' + L(UI.correct) + ' +' + state.gained));
+      ok.appendChild(el('p', 'lg-result-title', '✓ ' + L(UI.correct) + ' +' + state.gained +
+        (state.paid ? ' − ' + state.paid + ' (' + L(UI.penaltyWord) + ')' : '')));
       if (stage.real) {
         ok.appendChild(realNote(stage.real, false));
       }

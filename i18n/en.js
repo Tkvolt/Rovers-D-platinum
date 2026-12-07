@@ -45,8 +45,8 @@ window.ROS_I18N.en = {
     "spam": "Do not fill in this field"
   },
   "meta": {
-    "title": "Rovers of Solar System — explore the Solar System",
-    "description": "An educational popular-science website about the Solar System, space missions and robotic exploration vehicles for school students and teenagers."
+    "title": "Some made it. Others crashed. Find out why. — Rovers of Solar System",
+    "description": "Real crashes and landings on the Moon and Mars: investigate the causes using space agency documents, land a spacecraft yourself and build your own mission."
   },
   "a11y": {
     "skip": "Skip to main content"
@@ -176,13 +176,6 @@ window.ROS_I18N.en = {
     "openSources": "Open the sources",
     "openFeedback": "Write feedback",
     "openAbout": "Open the about page"
-  },
-  "featured": {
-    "title": "Featured missions and rovers",
-    "notice": "The Rovers page has cards for spacecraft on the Moon and Mars. Three examples with links to the cards are below.",
-    "ex1": "Apollo 11 — the Lunar Module Eagle landed on 20 July 1969.",
-    "ex2": "Viking 1 — landed on Mars on 20 July 1976.",
-    "ex3": "InSight — landed on 26 November 2018; the numeric coordinates come from a paper, not from NSSDCA."
   },
   "science": {
     "title": "Scientific reliability",
@@ -316,7 +309,8 @@ window.ROS_I18N.en = {
     "cause": "What went wrong",
     "lesson": "Lesson for engineers",
     "lessonProject": "Project team's conclusion based on the official cause",
-    "sources": "Sources"
+    "sources": "Sources",
+    "noPhoto": "No photo"
   },
   "preview": {
     "banner": "Preview mode: unverified data are shown",
@@ -1506,6 +1500,13 @@ window.ROS_I18N.en = {
       "staticAlt": "Mars: a still picture from the Viking image mosaic",
       "moreTitle": "What the globe shows",
       "more": "The surface is a global mosaic of Viking images (NASA/JPL-Caltech, processed by USGS). Markers use the coordinates from the site records: a circle is a landing site, a diamond is a failure site. For Mars 2, Mars 6 and Mars Polar Lander it is the approximate landing area; for Beagle 2 and Schiaparelli it is where the spacecraft lies. Failures with no place on the surface (launch, cruise, orbit) are not marked."
+    },
+    "try": {
+      "title": "Try this",
+      "lead": "Three random facts about failures and spacecraft. Pick one that interests you to open its card with details.",
+      "more": "Show others",
+      "failure": "Failure",
+      "vehicle": "Spacecraft"
     }
   },
   "photo": {
@@ -1515,7 +1516,9 @@ window.ROS_I18N.en = {
       "illustration": "Illustration"
     },
     "credit": "Source:",
-    "license": "Terms of use:"
+    "license": "Terms of use:",
+    "holderUnknown": "author to be confirmed",
+    "more": "— caption, source and licence"
   },
   "gameBoard": {
     "title": "Leaderboard",
@@ -1542,7 +1545,8 @@ window.ROS_I18N.en = {
     "sending": "Sending…",
     "sent": "Done! Your result is on the board.",
     "rate": "Too many results in an hour. Try again later.",
-    "sendError": "Could not send the result."
+    "sendError": "Could not send the result.",
+    "noviceNote": "This was a Beginner game: only results without the backup system go to the leaderboard."
   },
   "daily": {
     "title": "Today on the site",

@@ -332,6 +332,18 @@ main:focus { outline: none; }
   .nav-soon { width: 100%; }
 }
 
+/* До 600 px: шапка в одну строку (логотип и «Меню»), языки — внизу открытого меню (js/main.js). */
+@media (max-width: 37.49em) {
+  .js .lang-switch { display: none; }
+  .js .header-inner.is-menu-open .lang-switch:not([hidden]) {
+    display: inline-flex;
+    order: 5;
+    margin-bottom: var(--space-3);
+  }
+  .js .header-inner { flex-wrap: wrap; column-gap: var(--space-3); }
+  .logo-text { font-size: 0.9375rem; }
+}
+
 @media (min-width: 75em) {
   html { scroll-padding-top: 8rem; }
   .header-inner { row-gap: 0; }
@@ -1460,11 +1472,28 @@ main:focus { outline: none; }
   font-size: 1.25rem;
 }
 
-.failure-card .facts { margin-bottom: var(--space-3); }
-.failure-card .facts div { min-width: 6rem; }
 .facts dd.is-pending { color: var(--color-text-muted); font-weight: 400; font-style: italic; }
 
-.failure-cause { color: var(--color-text-muted); }
+.failure-meta { margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: 0.9375rem; }
+.failure-card .card-hook { margin-bottom: var(--space-4); }
+.failure-card .failure-open { margin-top: auto; align-self: flex-start; }
+
+/* Заглушка, если у аварии нет фото с проверенной лицензией */
+.failure-photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 12px, rgb(255 255 255 / 0.03) 12px 24px),
+    var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
 
 .failure-pending {
   margin: auto 0 0;
@@ -2754,6 +2783,8 @@ main:focus { outline: none; }
 .lg-result h3, .lg-result-title { margin: 0 0 var(--space-2); font-weight: 700; }
 .lg-ok { background: rgb(95 211 141 / 0.12); }
 .lg-crash { background: rgb(255 138 128 / 0.12); }
+.lg-saved { background: rgb(255 179 102 / 0.12); }
+.lg-penalty { font-weight: 700; }
 .lg-win { background: rgb(255 179 102 / 0.12); }
 .lg-badge { font-weight: 700; }
 .lg-sources { margin-top: var(--space-4); }
@@ -2905,6 +2936,40 @@ main:focus { outline: none; }
 .ros-photo { margin: 0; }
 .ros-photo img { display: block; width: 100%; height: auto; background: var(--color-bg); }
 .ros-photo figcaption { padding-top: var(--space-2); color: var(--color-text-muted); font-size: 0.8125rem; }
+
+/* Подпись к изображению: одна строка «вид · правообладатель», полная атрибуция по нажатию (js/photo.js) */
+.photo-attr > summary {
+  display: flex;
+  align-items: center;
+  /* длинное имя правообладателя не должно расширять карточку: строка обрезается многоточием */
+  contain: inline-size;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 1.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-text-muted);
+}
+.photo-attr > summary::-webkit-details-marker { display: none; }
+.photo-attr > summary::after {
+  content: "i";
+  content: "i" / "";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: auto;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: italic 700 0.75rem/1 Georgia, serif;
+}
+.photo-attr[open] > summary::after { content: "×"; content: "×" / ""; font-style: normal; }
+.photo-attr > summary .badge { flex: none; }
+.photo-holder { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.photo-attr > summary:hover .photo-holder { color: var(--color-text); }
+.photo-attr-body { padding-top: var(--space-2); color: var(--color-text-muted); }
+.photo-attr-body .image-credit { margin-top: var(--space-1); }
 .failure-photo { margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4); }
 .failure-photo img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
 .failure-photo figcaption { padding: var(--space-2) var(--space-5) 0; }
@@ -2954,9 +3019,7 @@ main:focus { outline: none; }
 .site-map-details .site-map { margin-top: var(--space-3); }
 
 .vehicle-card .vehicle-body > .vehicle-short,
-.vehicle-card .vehicle-body > .vehicle-mass,
-.vehicle-thumb .photo-caption,
-.vehicle-thumb figcaption > [data-i18n$=".caption"] { display: none; }
+.vehicle-card .vehicle-body > .vehicle-mass { display: none; }
 .vehicle-card .card-hook { font-size: 1rem; }
 
 @media (min-width: 64em) {
@@ -2971,6 +3034,7 @@ main:focus { outline: none; }
 .lg-review-list p { margin: var(--space-1) 0 0; }
 .lg-review-list .is-ok > strong { color: var(--color-success, #7bd389); }
 .lg-review-list .is-bad > strong { color: var(--color-danger, #ff8a80); }
+.lg-review-list .is-saved > strong { color: var(--color-accent); }
 
 /* Игра: таблица рекордов (js/game-board.js) */
 .lg-board-periods { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
@@ -2998,3 +3062,25 @@ main:focus { outline: none; }
 .daily-verdict { font-weight: 700; }
 .daily-verdict.is-ok { color: var(--color-success, #7bd389); }
 .daily-verdict.is-bad { color: var(--color-danger, #ff8a80); }
+
+/* Главная: блок «Попробуй» — три случайных крючка (js/home.js) */
+.try-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48em) {
+  .try-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.try-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.try-card:hover { border-color: var(--color-accent); }
+.try-card .card-hook { flex: 1; }
+.try-name { color: var(--color-accent); font-weight: 700; }

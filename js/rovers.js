@@ -850,13 +850,9 @@
     img.decoding = 'async';
     img.alt = localName(image.alt);
     figure.appendChild(img);
-    var caption = document.createElement('figcaption');
-    caption.appendChild(element('span', 'badge badge-image', t('roversPage.image.' + image.kind, image.kind)));
-    caption.appendChild(document.createTextNode(' '));
-    caption.appendChild(element('span', 'photo-caption', localName(image.caption)));
-    caption.appendChild(document.createTextNode(' '));
-    caption.appendChild(imageCredit(image.credit));
-    figure.appendChild(caption);
+    var holder = image.credit && typeof image.credit === 'object' ? image.credit.author : '';
+    figure.appendChild(window.ROS_PHOTO.caption(t('roversPage.image.' + image.kind, image.kind), holder,
+      localName(image.caption), imageCredit(image.credit)));
     return figure;
   }
 

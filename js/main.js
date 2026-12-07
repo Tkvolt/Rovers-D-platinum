@@ -177,9 +177,38 @@
   }
 
   // Доступ к текущему словарю для скриптов отдельных страниц.
+  // Порядок вариантов ответа, одинаковый для всех в один день (по местной дате) и для одного ключа.
+  // seededOrder(4, 'quiz-q12') → например [2, 0, 3, 1]: на первом месте показывается вариант 2.
+  function seededOrder(count, key) {
+    var d = new Date();
+    var seed = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + '|' + key;
+    var h = 2166136261;
+    for (var c = 0; c < seed.length; c++) {
+      h = Math.imul(h ^ seed.charCodeAt(c), 16777619) >>> 0;
+    }
+    function next() { // mulberry32
+      h = (h + 0x6D2B79F5) >>> 0;
+      var x = Math.imul(h ^ (h >>> 15), h | 1);
+      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    }
+    var order = [];
+    for (var i = 0; i < count; i++) {
+      order.push(i);
+    }
+    for (var j = count - 1; j > 0; j--) {
+      var k = Math.floor(next() * (j + 1));
+      var tmp = order[j];
+      order[j] = order[k];
+      order[k] = tmp;
+    }
+    return order;
+  }
+
   window.ROS = {
     preview: PREVIEW,
     confirm: confirmAction,
+    seededOrder: seededOrder,
     t: function (key) {
       var dictionary = getDictionary(currentLang);
       return dictionary ? lookup(dictionary, key) : null;
@@ -221,9 +250,18 @@
 
     toggle.hidden = false;
 
+    // На узком экране (до 600 px) переключатель языков живёт в меню: шапка остаётся в одну строку.
+    var header = toggle.parentElement;
+    var langs = header.querySelector('.lang-switch');
+    if (langs) {
+      langs.id = langs.id || 'lang-switch';
+      toggle.setAttribute('aria-controls', nav.id + ' ' + langs.id);
+    }
+
     function setOpen(isOpen) {
       toggle.setAttribute('aria-expanded', String(isOpen));
       nav.classList.toggle('is-open', isOpen);
+      header.classList.toggle('is-menu-open', isOpen);
     }
 
     toggle.addEventListener('click', function () {

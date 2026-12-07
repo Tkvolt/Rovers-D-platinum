@@ -9,6 +9,7 @@
  * Игра (js/landing-game.js) по окончании присылает событие ros:game-end с итогом.
  * Отправить его в таблицу может только вошедший пользователь, и только по своей кнопке:
  * в таблице будет виден его ник. Диапазон очков проверяет база.
+ * Игры в режиме «Новичок» (резервная система) в таблицу не отправляются: правила другие.
  */
 (function () {
   'use strict';
@@ -111,6 +112,10 @@
     submitBox.appendChild(el('p', '', fill(t('gameBoard.yourResult', 'Твой результат: {n} очк.'), { n: lastResult.score })));
     var note = el('p', 'hint share-card-status');
     note.setAttribute('role', 'status');
+    if (lastResult.novice) {
+      submitBox.appendChild(el('p', 'hint', t('gameBoard.noviceNote', 'Это игра в режиме «Новичок»: в таблицу рекордов идут только результаты без резервной системы.')));
+      return;
+    }
     if (!CLOUD.hasSession()) {
       var link = el('a', '', t('gameBoard.signIn', 'Войди в профиль'));
       link.href = 'account.html';
@@ -149,7 +154,7 @@
 
   document.addEventListener('ros:game-end', function (event) {
     var d = event.detail || {};
-    lastResult = { score: d.score, timer_mode: d.timerMode, passed: d.passed, landed: !!d.landed };
+    lastResult = { score: d.score, timer_mode: d.timerMode, passed: d.passed, landed: !!d.landed, novice: !!d.novice };
     sent = false;
     renderSubmit();
   });

@@ -3,18 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta.title">Rovers of Solar System — исследуй Солнечную систему</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="Научно-популярный образовательный сайт о Солнечной системе, космических миссиях и роботизированных исследовательских аппаратах для школьников и подростков.">
+  <title data-i18n="meta.title">Одни долетели. Другие разбились. Узнай почему. — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Настоящие аварии и посадки на Луне и Марсе: расследуй причины по документам агентств, посади аппарат сам и собери свою миссию.">
   <meta name="theme-color" content="#0b1020">
-  <link rel="stylesheet" href="css/styles.css?v=20261206-11">
-  <script src="i18n/ru.js?v=20261206-11" defer></script>
-  <script src="i18n/kk.js?v=20261206-11" defer></script>
-  <script src="i18n/en.js?v=20261206-11" defer></script>
-  <script src="js/main.js?v=20261206-11" defer></script>
-  <script src="data/glossary.js?v=20261206-11" defer></script>
-  <script src="js/glossary.js?v=20261206-11" defer></script>
-  <script src="js/daily.js?v=20261206-11" defer></script>
-  <script src="js/home.js?v=20261206-11" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rovers of Solar System">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Одни долетели. Другие разбились. Узнай почему. — Rovers of Solar System">
+  <meta property="og:description" content="Настоящие аварии и посадки на Луне и Марсе: расследуй причины по документам агентств, посади аппарат сам и собери свою миссию.">
+  <meta property="og:url" content="https://tkvolt.github.io/Rovers-D-platinum/">
+  <meta property="og:image" content="https://tkvolt.github.io/Rovers-D-platinum/img/og/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Превью сайта Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/styles.css?v=20261207-8">
+  <script src="i18n/ru.js?v=20261207-8" defer></script>
+  <script src="i18n/kk.js?v=20261207-8" defer></script>
+  <script src="i18n/en.js?v=20261207-8" defer></script>
+  <script src="js/main.js?v=20261207-8" defer></script>
+  <script src="data/glossary.js?v=20261207-8" defer></script>
+  <script src="js/glossary.js?v=20261207-8" defer></script>
+  <script src="js/daily.js?v=20261207-8" defer></script>
+  <script src="js/home.js?v=20261207-8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -145,17 +160,12 @@
       </div>
     </section>
 
-    <section id="featured" class="section" aria-labelledby="featured-title">
+    <section id="try" class="section" aria-labelledby="try-title">
       <div class="container">
-        <h2 id="featured-title" data-i18n="featured.title">Избранные миссии и роверы</h2>
-        <div class="notice">
-          <p data-i18n="featured.notice">На вкладке «Роверы» — карточки аппаратов на Луне и Марсе. Ниже — три примера со ссылками на карточки.</p>
-          <ul>
-            <li><a href="rovers.html#vehicle-eagle"><span data-i18n="featured.ex1">Apollo 11 — посадка лунного модуля Eagle 20 июля 1969 года.</span></a></li>
-            <li><a href="rovers.html#vehicle-viking1Lander"><span data-i18n="featured.ex2">Viking 1 — посадка на Марс 20 июля 1976 года.</span></a></li>
-            <li><a href="rovers.html#vehicle-insightLander"><span data-i18n="featured.ex3">InSight — посадка 26 ноября 2018 года; числовые координаты взяты из статьи, а не из NSSDCA.</span></a></li>
-          </ul>
-        </div>
+        <h2 id="try-title" data-i18n="home.try.title">Попробуй</h2>
+        <p class="section-lead" data-i18n="home.try.lead">Три случайных факта об авариях и аппаратах. Выбери, что интересно, — откроется карточка с подробностями.</p>
+        <ul id="home-try" class="try-list" hidden></ul>
+        <button id="home-try-more" class="btn btn-ghost btn-small" type="button" hidden data-i18n="home.try.more">Показать другие</button>
       </div>
     </section>
 

@@ -157,6 +157,13 @@
 
   /* ---------- Вопрос дня ---------- */
 
+  function optionOrder(q) {
+    if (window.ROS && window.ROS.seededOrder) {
+      return window.ROS.seededOrder(q.options.length, 'daily-' + q.id);
+    }
+    return q.options.map(function (o, i) { return i; });
+  }
+
   function renderQuestion(container) {
     if (!container) {
       return;
@@ -177,7 +184,9 @@
         var group = el('div', 'daily-options');
         group.setAttribute('role', 'group');
         group.setAttribute('aria-label', local(q.question));
-        q.options.forEach(function (opt, i) {
+        // Порядок вариантов перемешан по дате: одинаков у всех сегодня, правильный не всегда первый.
+        optionOrder(q).forEach(function (i) {
+          var opt = q.options[i];
           var b = el('button', 'btn lg-option', local(opt));
           b.type = 'button';
           if (answer !== null) {

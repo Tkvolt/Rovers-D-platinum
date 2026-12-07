@@ -212,8 +212,14 @@
     article.appendChild(badges);
 
     // Снимок места аварии с орбиты или фото аппарата до запуска (поле photos, js/photo.js).
+    // Если фото с проверенной лицензией нет — заглушка «Фото нет».
     if (window.ROS_PHOTO && item.photos && item.photos.length) {
       article.insertBefore(window.ROS_PHOTO.figure(item.photos[0], 'failure-photo'), badges);
+    } else {
+      var empty = element('div', 'failure-photo failure-photo-empty');
+      empty.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/><path d="M3 3l18 18"/></svg>';
+      empty.appendChild(element('span', '', t('failuresPage.noPhoto', 'Фото нет')));
+      article.insertBefore(empty, badges);
     }
 
     var title = element('h3', 'failure-name', local(item.name));
@@ -224,15 +230,10 @@
       article.appendChild(element('p', 'card-hook', local(item.hook)));
     }
 
-    var facts = element('dl', 'facts');
-    var verified = isVerified(item);
-    facts.appendChild(fact('failuresPage.label.country', 'Страна', local(item.country)));
-    facts.appendChild(fact('failuresPage.label.year', 'Год', verified && item.year ? String(item.year) : ''));
-    facts.appendChild(fact('failuresPage.label.phase', 'Этап', verified && item.phase ? t('failuresPage.phase.' + item.phase, item.phase) : ''));
-    article.appendChild(facts);
-
-    if (verified && local(item.short_cause)) {
-      article.appendChild(element('p', 'failure-cause', local(item.short_cause)));
+    // Компактная карточка: страна и год; этап, хронология и причина — в расследовании (<dialog>).
+    var meta = [local(item.country), isVerified(item) && item.year ? String(item.year) : ''].filter(Boolean).join(' · ');
+    if (meta) {
+      article.appendChild(element('p', 'failure-meta', meta));
     }
 
     if (hasDetails(item)) {
@@ -421,7 +422,12 @@
     var answerForm = element('form', 'investigation-form');
     var fieldset = element('fieldset');
     fieldset.appendChild(element('legend', '', t('failuresPage.question', 'Какая версия причины верна?')));
-    item.answer_options.forEach(function (option, index) {
+    // Версии перемешаны по дате и id аварии: порядок стабилен весь день, верная не всегда первая.
+    var order = window.ROS && window.ROS.seededOrder
+      ? window.ROS.seededOrder(item.answer_options.length, 'failure-' + item.id)
+      : item.answer_options.map(function (o, i) { return i; });
+    order.forEach(function (index) {
+      var option = item.answer_options[index];
       var id = 'answer-' + item.id + '-' + index;
       var row = element('div', 'answer-option');
       var input = element('input');
@@ -571,6 +577,10 @@
   dialog.addEventListener('close', function () {
     var id = current && current.id;
     current = null;
+    // Убираем #failure-… из адреса, чтобы та же ссылка снова открывала расследование.
+    if (/^#failure-/.test(window.location.hash) && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     dialogBody.innerHTML = '';
     // Обновляем отметку «Раскрыто» и возвращаем фокус на карточку.
     render();
@@ -616,6 +626,11 @@
       if (heading) {
         heading.focus({ preventScroll: true });
       }
+    }
+    // Ссылка ведёт прямо в расследование; после закрытия фокус вернётся на кнопку карточки.
+    var target = findFailure(match[1]);
+    if (target && hasDetails(target) && !(current && current.id === target.id)) {
+      openInvestigation(target.id);
     }
   }
 
