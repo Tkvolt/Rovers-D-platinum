@@ -8,6 +8,7 @@
  *    (PUBLISH.md, раздел «Режим предпросмотра»).
  * 4. Ссылка из письма входа, пришедшая не на «Профиль», передаётся на account.html.
  * 5. window.ROS.confirm(текст) — окно подтверждения на <dialog> (Promise<boolean>).
+ * 6. Офлайн-режим: регистрирует sw.js?v=<штамп> (страница «Приложение», SPEC.md 4.16).
  *
  * Тексты на русском языке уже есть в HTML, поэтому без JavaScript
  * сайт остаётся полностью доступным на языке по умолчанию.
@@ -35,6 +36,8 @@
   var dictionaries = window.ROS_I18N || {};
   var currentLang = DEFAULT_LANG;
   var PREVIEW = new URLSearchParams(window.location.search).get('preview') === '1';
+  // Штамп версии из адреса этого скрипта (js/main.js?v=…) — им же помечается sw.js.
+  var SCRIPT_VERSION = (/[?&]v=([^&]+)/.exec((document.currentScript && document.currentScript.src) || '') || [])[1] || '';
 
   /* ---------- Хранилище выбранного языка ---------- */
 
@@ -380,9 +383,22 @@
     }
   }
 
+  // Офлайн-режим работает только по http(s) и только если у страницы есть штамп версии.
+  function registerOffline() {
+    if (!('serviceWorker' in navigator) || !SCRIPT_VERSION || !/^https?:$/.test(window.location.protocol)) {
+      return;
+    }
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js?v=' + encodeURIComponent(SCRIPT_VERSION)).catch(function () {
+        /* без офлайн-режима сайт работает как обычно */
+      });
+    });
+  }
+
   initPreview();
   initNavigation();
   initLanguageSwitch();
+  registerOffline();
   openDetailsFromHash();
   window.addEventListener('hashchange', openDetailsFromHash);
 })();

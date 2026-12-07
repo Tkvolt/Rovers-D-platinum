@@ -794,8 +794,8 @@
       },
       "agency": "NASA",
       "year": 1970,
-      "lat": null,
-      "lon": null,
+      "lat": -2.555,
+      "lon": -27.8875,
       "phase": "cruise",
       "outcome": "crew_return",
       "short_cause": {
@@ -935,6 +935,16 @@
             "official_conclusion",
             "lesson"
           ]
+        },
+        {
+          "title": "NSSDCA: Lunar Impact Sites — Impact Sites of Apollo LM Ascent and SIVB Stages (D. R. Williams, обновлено 28.03.2023)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_impact.html",
+          "kind": "nssdca",
+          "fields": [
+            "lat",
+            "lon",
+            "coords_note"
+          ]
         }
       ],
       "verified": true,
@@ -950,14 +960,35 @@
         "en": "The explosion: 14 April 1970 at 03:07:53 UTC; in Houston it was still the evening of 13 April."
       },
       "coords_approximate": false,
-      "conflicts": [],
-      "needs_data_note": "Координат нет: авария произошла на пути к Луне.",
+      "conflicts": [
+        {
+          "field": "lat, lon",
+          "values": [
+            {
+              "value": "2.5550° S, 27.8875° W, 15.04.1970 01:09:41 UT (по снимкам LRO и Wagner et al., 2017)",
+              "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_impact.html"
+            },
+            {
+              "value": "2.75° S, 27.86° W, 14.04.1970 01:09:41",
+              "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-029A"
+            }
+          ],
+          "resolved": "2.5550° S, 27.8875° W",
+          "resolution": "Выбрано более свежее значение по снимкам LRO (таблица NSSDCA обновлена в 2023 году). Даты в двух записях NSSDCA расходятся на сутки при одинаковом времени удара; в таблице указано UT."
+        }
+      ],
+      "needs_data_note": "Места аварии на Луне нет: авария произошла на пути к Луне. На глобусе — место удара ступени S-IVB. Статья Wagner et al. (2017) не открывалась, координаты взяты из таблицы NSSDCA, которая на неё ссылается.",
       "lesson_type": "official",
-      "coords_na": true,
+      "coords_na": false,
       "coords_note": {
-        "ru": "Экипаж облетел Луну и вернулся на Землю; места аварии на поверхности Луны нет.",
-        "kk": "Экипаж Айды айналып ұшып, Жерге оралды; Ай бетінде апат орны жоқ.",
-        "en": "The crew flew around the Moon and returned to Earth; there is no failure site on the lunar surface."
+        "ru": "Сам корабль на Луну не садился: экипаж облетел её и вернулся на Землю. Отметка — место, куда 15 апреля 1970 года (01:09 UT) специально направили третью ступень ракеты, S-IVB. Координаты — по снимкам Lunar Reconnaissance Orbiter (таблица NSSDCA, по работе Wagner et al., 2017).",
+        "kk": "Кеменің өзі Айға қонған жоқ: экипаж Айды айналып ұшып, Жерге оралды. Белгі — 1970 жылғы 15 сәуірде (01:09 UT) зымыранның үшінші сатысы S-IVB әдейі бағытталып соғылған орын. Координаттар — Lunar Reconnaissance Orbiter суреттері бойынша (NSSDCA кестесі, Wagner et al., 2017 жұмысы бойынша).",
+        "en": "The spacecraft itself never landed: the crew flew around the Moon and returned to Earth. The marker shows where the rocket's third stage, the S-IVB, was deliberately sent to hit the Moon on 15 April 1970 (01:09 UT). Coordinates are from Lunar Reconnaissance Orbiter images (NSSDCA table, based on Wagner et al., 2017)."
+      },
+      "coords_object": {
+        "ru": "место удара ступени S-IVB, а не корабля",
+        "kk": "кеменің емес, S-IVB сатысының соғылған орны",
+        "en": "S-IVB stage impact site, not the spacecraft"
       },
       "photos": [
         {
@@ -984,7 +1015,9 @@
           "license": "NASA Images and Media Usage Guidelines",
           "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
-      ]
+      ],
+      "coord_system": "unknown",
+      "coord_system_note": "Таблица NSSDCA даёт широту S и долготу W без названия системы; пересчёт не делался."
     },
     {
       "id": "mars-2",

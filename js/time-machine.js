@@ -9,7 +9,8 @@
  * Засечки шкалы — годы аварий; место аварии появляется на глобусе в её год. Раскрытые
  * в расследовании аварии (ros-solved-failures) показаны с названием, остальные — серые
  * силуэты; клик открывает карточку расследования. Аварии без места на поверхности —
- * в коллекции и на шкале с подписью «место неизвестно».
+ * в коллекции и на шкале с подписью «место неизвестно». Если отметка стоит не на самом
+ * аппарате (Apollo 13 — место удара ступени S-IVB), подпись берётся из coords_object.
  *
  * Непроверенные записи (verified не true) на шкалу и глобусы не попадают и показаны
  * силуэтом «ждёт проверки»; в режиме предпросмотра (?preview=1) видны везде.
@@ -78,6 +79,11 @@
 
   function hasCoords(item) {
     return typeof item.lat === 'number' && typeof item.lon === 'number';
+  }
+
+  // Если отметка стоит не на самом аппарате (например, ступень ракеты Apollo 13), — coords_object.
+  function objectText(item) {
+    return item.coords_object ? local(item.coords_object) : '';
   }
 
   function isPreview() {
@@ -333,9 +339,10 @@
       });
     }
 
-    // Подпись на глобусе: название, год и, если место приблизительное, пометка.
+    // Подпись на глобусе: название, год и пометки о месте (что именно отмечено, приблизительно ли).
     function labelText(item) {
-      return src.name(item) + ', ' + src.itemYear(item) + (item.coords_approximate ? ' (' + approxText(item) + ')' : '');
+      var notes = [objectText(item), item.coords_approximate ? approxText(item) : ''].filter(Boolean);
+      return src.name(item) + ', ' + src.itemYear(item) + (notes.length ? ' (' + notes.join('; ') + ')' : '');
     }
 
     function position(y) {
@@ -384,7 +391,7 @@
       if (!hasCoords(item)) {
         return t('timeMachine.placeUnknown', 'место неизвестно');
       }
-      return approxText(item);
+      return [objectText(item), approxText(item)].filter(Boolean).join('; ');
     }
 
     // Аварии: раскрытые — карточка с названием; нераскрытые — серый силуэт;
