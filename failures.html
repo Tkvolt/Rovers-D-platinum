@@ -21,21 +21,21 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью раздела «Аварии» на сайте Rovers of Solar System">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261207-15">
-  <script src="i18n/ru.js?v=20261207-15" defer></script>
-  <script src="i18n/kk.js?v=20261207-15" defer></script>
-  <script src="i18n/en.js?v=20261207-15" defer></script>
-  <script src="js/main.js?v=20261207-15" defer></script>
-  <script src="data/glossary.js?v=20261207-15" defer></script>
-  <script src="js/glossary.js?v=20261207-15" defer></script>
-  <script src="js/photo.js?v=20261207-15" defer></script>
-  <script src="js/daily.js?v=20261207-15" defer></script>
-  <script src="js/failures.js?v=20261207-15" defer></script>
-  <script src="js/config.js?v=20261207-15" defer></script>
-  <script src="js/cloud.js?v=20261207-15" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261207-20">
+  <script src="i18n/ru.js?v=20261207-20" defer></script>
+  <script src="i18n/kk.js?v=20261207-20" defer></script>
+  <script src="i18n/en.js?v=20261207-20" defer></script>
+  <script src="js/main.js?v=20261207-20" defer></script>
+  <script src="data/glossary.js?v=20261207-20" defer></script>
+  <script src="js/glossary.js?v=20261207-20" defer></script>
+  <script src="js/photo.js?v=20261207-20" defer></script>
+  <script src="js/daily.js?v=20261207-20" defer></script>
+  <script src="js/failures.js?v=20261207-20" defer></script>
+  <script src="js/config.js?v=20261207-20" defer></script>
+  <script src="js/cloud.js?v=20261207-20" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261207-15" defer></script>
-  <script src="js/time-machine.js?v=20261207-15" defer></script>
+  <script src="js/body-globe.js?v=20261207-20" defer></script>
+  <script src="js/time-machine.js?v=20261207-20" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -64,10 +64,15 @@
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
           <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
 
+      <div class="header-auth">
+        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+      </div>
       <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
         <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
@@ -83,73 +88,73 @@
       <div class="container">
         <p class="eyebrow" data-i18n="failuresPage.eyebrow">Разбор аварий</p>
         <h1 id="page-title" class="page-title" data-i18n="failuresPage.title">Аварии: миссии, которые пошли не так</h1>
-        <p class="section-lead" data-i18n="failuresPage.lead">Не каждый полёт к Луне и Марсу заканчивается удачно. После аварии инженеры восстанавливают ход событий по телеметрии — данным, которые аппарат передавал на Землю, — находят причину и меняют конструкцию или правила работы. Так ошибки одной миссии помогают следующим долететь и сесть.</p>
-        <p class="short-note" data-i18n="failuresPage.howTo">Выбери аварию и попробуй сам найти причину: изучи хронологию событий и улики, выбери версию и сравни её с выводом официальной комиссии.</p>
+        <p class="section-lead" data-i18n="failuresPage.leadShort">Не каждый полёт к Луне и Марсу заканчивается удачно. Выбери аварию и попробуй сам найти её причину.</p>
+        <details class="intro-more">
+          <summary data-i18n="failuresPage.leadMore">Как расследуют аварии</summary>
+          <p data-i18n="failuresPage.lead">После аварии инженеры восстанавливают ход событий по телеметрии — данным, которые аппарат передавал на Землю, — находят причину и меняют конструкцию или правила работы. Так ошибки одной миссии помогают следующим долететь и сесть.</p>
+          <p data-i18n="failuresPage.howTo">В расследовании изучи хронологию событий и улики, выбери версию и сравни её с выводом официальной комиссии.</p>
+        </details>
       </div>
     </section>
-
-    <section class="section section-alt time-machine" id="time-machine" aria-labelledby="tm-title">
-      <div class="container">
-        <h2 id="tm-title" data-i18n="timeMachine.title">Машина времени</h2>
-        <p class="section-lead" data-i18n="timeMachine.leadFailures">Двигай ползунок от 1959 года до сегодняшнего дня: на Луне и Марсе отмечаются места аварий в год, когда они случились. Раскрой аварию в расследовании ниже — и она займёт своё место в коллекции.</p>
-
-        <div data-time-machine data-source="failures"></div>
-        <noscript>
-          <p class="notice" data-i18n="timeMachine.noscript">Машина времени работает на JavaScript: включите его, чтобы двигать ползунок и видеть аппараты на глобусах.</p>
-        </noscript>
-      </div>
-    </section>
-
 
     <section class="section section-tight" aria-labelledby="catalog-title">
       <div class="container">
         <h2 id="catalog-title" class="visually-hidden" data-i18n="failuresPage.catalogTitle">Каталог аварий</h2>
 
-        <form id="failure-filters" class="filters filters-failures" aria-labelledby="filters-title" hidden>
-          <h3 id="filters-title" class="filters-title" data-i18n="failuresPage.filters.title">Фильтры</h3>
-          <fieldset class="filter-field">
-            <legend data-i18n="failuresPage.filters.body">Небесное тело</legend>
-            <div class="segmented">
-              <input type="radio" id="body-all" name="body" value="all" checked>
-              <label for="body-all" data-i18n="failuresPage.filters.all">Все</label>
-              <input type="radio" id="body-moon" name="body" value="moon">
-              <label for="body-moon" data-i18n="failuresPage.body.moon">Луна</label>
-              <input type="radio" id="body-mars" name="body" value="mars">
-              <label for="body-mars" data-i18n="failuresPage.body.mars">Марс</label>
+        <div id="quick-filters" class="quick-filters" role="group" aria-label="Небесное тело" data-i18n-attr="aria-label:failuresPage.filters.body" hidden>
+          <button type="button" class="btn btn-ghost btn-small" data-body="all" aria-pressed="true" data-i18n="failuresPage.filters.all">Все</button>
+          <button type="button" class="btn btn-ghost btn-small" data-body="moon" aria-pressed="false" data-i18n="failuresPage.body.moon">Луна</button>
+          <button type="button" class="btn btn-ghost btn-small" data-body="mars" aria-pressed="false" data-i18n="failuresPage.body.mars">Марс</button>
+        </div>
+
+        <details id="filters-more" class="filters-more" hidden>
+          <summary data-i18n="failuresPage.filters.more">Ещё фильтры: страна, этап, десятилетие</summary>
+          <form id="failure-filters" class="filters filters-failures" aria-labelledby="filters-title" hidden>
+            <h3 id="filters-title" class="filters-title" data-i18n="failuresPage.filters.title">Фильтры</h3>
+            <fieldset class="filter-field filter-body">
+              <legend data-i18n="failuresPage.filters.body">Небесное тело</legend>
+              <div class="segmented">
+                <input type="radio" id="body-all" name="body" value="all" checked>
+                <label for="body-all" data-i18n="failuresPage.filters.all">Все</label>
+                <input type="radio" id="body-moon" name="body" value="moon">
+                <label for="body-moon" data-i18n="failuresPage.body.moon">Луна</label>
+                <input type="radio" id="body-mars" name="body" value="mars">
+                <label for="body-mars" data-i18n="failuresPage.body.mars">Марс</label>
+              </div>
+            </fieldset>
+            <div class="filter-field">
+              <label for="country-filter" data-i18n="failuresPage.filters.country">Страна</label>
+              <select id="country-filter" name="country">
+                <option value="all" data-i18n="failuresPage.filters.allCountries">Все страны</option>
+              </select>
             </div>
-          </fieldset>
-          <div class="filter-field">
-            <label for="country-filter" data-i18n="failuresPage.filters.country">Страна</label>
-            <select id="country-filter" name="country">
-              <option value="all" data-i18n="failuresPage.filters.allCountries">Все страны</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label for="phase-filter" data-i18n="failuresPage.filters.phase">Этап аварии</label>
-            <select id="phase-filter" name="phase">
-              <option value="all" data-i18n="failuresPage.filters.allPhases">Все этапы</option>
-              <option value="launch" data-i18n="failuresPage.phase.launch">Запуск</option>
-              <option value="cruise" data-i18n="failuresPage.phase.cruise">Перелёт</option>
-              <option value="orbit_insertion" data-i18n="failuresPage.phase.orbit_insertion">Выход на орбиту</option>
-              <option value="orbit" data-i18n="failuresPage.phase.orbit">На орбите</option>
-              <option value="landing" data-i18n="failuresPage.phase.landing">Посадка</option>
-              <option value="surface" data-i18n="failuresPage.phase.surface">Работа на поверхности</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label for="decade-filter" data-i18n="failuresPage.filters.decade">Десятилетие</label>
-            <select id="decade-filter" name="decade">
-              <option value="all" data-i18n="failuresPage.filters.allDecades">Все годы</option>
-            </select>
-          </div>
-          <div class="filter-actions">
-            <button type="reset" class="btn btn-ghost" data-i18n="failuresPage.filters.reset">Сбросить фильтры</button>
-          </div>
-        </form>
+            <div class="filter-field">
+              <label for="phase-filter" data-i18n="failuresPage.filters.phase">Этап аварии</label>
+              <select id="phase-filter" name="phase">
+                <option value="all" data-i18n="failuresPage.filters.allPhases">Все этапы</option>
+                <option value="launch" data-i18n="failuresPage.phase.launch">Запуск</option>
+                <option value="cruise" data-i18n="failuresPage.phase.cruise">Перелёт</option>
+                <option value="orbit_insertion" data-i18n="failuresPage.phase.orbit_insertion">Выход на орбиту</option>
+                <option value="orbit" data-i18n="failuresPage.phase.orbit">На орбите</option>
+                <option value="landing" data-i18n="failuresPage.phase.landing">Посадка</option>
+                <option value="surface" data-i18n="failuresPage.phase.surface">Работа на поверхности</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="decade-filter" data-i18n="failuresPage.filters.decade">Десятилетие</label>
+              <select id="decade-filter" name="decade">
+                <option value="all" data-i18n="failuresPage.filters.allDecades">Все годы</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="reset" class="btn btn-ghost" data-i18n="failuresPage.filters.reset">Сбросить фильтры</button>
+            </div>
+          </form>
+        </details>
 
         <p id="results-count" class="results-count" role="status"></p>
         <p id="no-results" class="notice notice-empty" data-i18n="failuresPage.results.empty" hidden>Нет аварий, которые подходят под выбранные фильтры. Измените условия или сбросьте фильтры.</p>
-        <p id="failures-error" class="notice notice-empty" role="alert" data-i18n="failuresPage.loadError" hidden>Не удалось загрузить данные об авариях. Обновите страницу. Если сайт открыт файлом с диска, запустите его через веб-сервер (см. PUBLISH.md).</p>
+        <p id="failures-error" class="notice notice-empty" role="alert" data-i18n="failuresPage.loadError" hidden>Не удалось загрузить данные об авариях. Обновите страницу. Если сайт открыт файлом с диска, запустите его через веб-сервер (см. docs/PUBLISH.md).</p>
         <noscript>
           <p class="notice" data-i18n="failuresPage.noscript">Каталог аварий строится скриптом из файла data/failures.json. Включите JavaScript, чтобы увидеть карточки и расследования. Источники проекта перечислены на странице «Источники».</p>
         </noscript>
@@ -160,6 +165,18 @@
           <summary data-i18n="common.moreInfo">Как это устроено и откуда данные</summary>
           <p data-i18n="failuresPage.dataNote">Причины аварий берутся из материалов космических агентств и компаний — владельцев миссий, отчётов комиссий по расследованию, научных статей и истории NASA «Beyond Earth». Если источники расходятся, выбирается значение более официального и свежего источника, а второе записывается в данные. Если причина официально не установлена, так и сказано.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="section section-alt time-machine" id="time-machine" aria-labelledby="tm-title">
+      <div class="container">
+        <h2 id="tm-title" data-i18n="timeMachine.title">Машина времени</h2>
+        <p class="section-lead" data-i18n="timeMachine.leadFailures">Двигай ползунок от 1959 года до сегодняшнего дня: на Луне и Марсе отмечаются места аварий в год, когда они случились. Раскрой аварию в расследовании — и она займёт своё место в коллекции.</p>
+
+        <div data-time-machine data-source="failures"></div>
+        <noscript>
+          <p class="notice" data-i18n="timeMachine.noscript">Машина времени работает на JavaScript: включите его, чтобы двигать ползунок и видеть аппараты на глобусах.</p>
+        </noscript>
       </div>
     </section>
   </main>
@@ -186,7 +203,7 @@
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
           <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
       <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>

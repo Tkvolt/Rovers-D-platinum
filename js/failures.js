@@ -1,7 +1,7 @@
 /*
  * Rovers of Solar System — вкладка «Аварии»: каталог аварий и расследования (failures.html).
  *
- * Данные: data/failures.json (формат — SPEC.md, раздел 9.5).
+ * Данные: data/failures.json (формат — docs/SPEC.md, раздел 9.5).
  * 1. Карточки аварий и фильтры: тело, страна, этап, десятилетие.
  * 2. Расследование в <dialog>: хронология и улики → выбор причины → официальный вывод,
  *    урок для инженеров и источники. «Показать ответ» открывает вывод без выбора.
@@ -325,12 +325,53 @@
       .replace('{total}', String(failures.length));
   }
 
-  form.addEventListener('change', render);
+  // Быстрые фильтры «Все / Луна / Марс» над каталогом (на телефоне, до 768 px) —
+  // те же радиокнопки формы, только кнопками.
+  var quick = document.getElementById('quick-filters');
+
+  // На телефоне форма фильтров свёрнута в «Ещё фильтры», на экранах от 768 px всегда открыта.
+  var filtersMore = document.getElementById('filters-more');
+  var wide = window.matchMedia('(min-width: 48em)');
+  function syncFiltersMore() {
+    if (wide.matches) {
+      filtersMore.open = true;
+    }
+  }
+  syncFiltersMore();
+  if (wide.addEventListener) {
+    wide.addEventListener('change', syncFiltersMore);
+  }
+
+  function syncQuick() {
+    var checked = form.querySelector('input[name="body"]:checked');
+    var value = checked ? checked.value : 'all';
+    Array.prototype.forEach.call(quick.querySelectorAll('[data-body]'), function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-body') === value));
+    });
+  }
+
+  quick.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-body]');
+    var radio = btn && form.querySelector('input[name="body"][value="' + btn.getAttribute('data-body') + '"]');
+    if (radio) {
+      radio.checked = true;
+      syncQuick();
+      render();
+    }
+  });
+
+  form.addEventListener('change', function () {
+    syncQuick();
+    render();
+  });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
   });
   form.addEventListener('reset', function () {
-    window.setTimeout(render, 0);
+    window.setTimeout(function () {
+      syncQuick();
+      render();
+    }, 0);
   });
 
   /* ---------- Расследование ---------- */
@@ -653,6 +694,8 @@
     failures = data && Array.isArray(data.failures) ? data.failures : [];
     numberFailures();
     form.hidden = false;
+    quick.hidden = false;
+    filtersMore.hidden = false;
     buildFilterOptions();
     render();
     applyHash();

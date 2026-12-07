@@ -15,7 +15,7 @@
  *                           хранится только в этом браузере, в облако не переносится
  * Работает без аккаунта. При входе в аккаунт (этап 9.2) эти данные переносятся в облако.
  *
- * Условия званий и значков — в RANKS и BADGES ниже; команда может их менять (account.md).
+ * Условия званий и значков — в RANKS и BADGES ниже; команда может их менять (docs/account.md).
  * window.ROS_PROGRESS: read(), summary(), rank(), badges(), reset(), encodeMission(), decodeMission().
  */
 (function () {

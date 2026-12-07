@@ -5,10 +5,15 @@
  * 3. Режим предпросмотра для команды (?preview=1): window.ROS.preview = true и плашка
  *    вверху страницы. Скрипты страниц показывают непроверенные записи и черновики
  *    и ничего не записывают в прогресс. Параметр действует только на открытой странице
- *    (PUBLISH.md, раздел «Режим предпросмотра»).
+ *    (docs/PUBLISH.md, раздел «Режим предпросмотра»).
  * 4. Ссылка из письма входа, пришедшая не на «Профиль», передаётся на account.html.
  * 5. window.ROS.confirm(текст) — окно подтверждения на <dialog> (Promise<boolean>).
- * 6. Офлайн-режим: регистрирует sw.js?v=<штамп> (страница «Приложение», SPEC.md 4.16).
+ * 6. Офлайн-режим: регистрирует sw.js?v=<штамп> (страница «Приложение», docs/SPEC.md 4.16).
+ * 7. В установленном сайте (окно приложения) пункт «Приложение» убирается из меню и подвала.
+ * 8. Вход: без аккаунта в шапке кнопки «Войти» и «Регистрация», пункта «Профиль» нет;
+ *    после входа — кнопка и пункт «Профиль». Вход определяется по сессии Supabase
+ *    в localStorage (ключ ros-auth, js/cloud.js); account.js сообщает о входе и выходе
+ *    событием ros:authchange.
  *
  * Тексты на русском языке уже есть в HTML, поэтому без JavaScript
  * сайт остаётся полностью доступным на языке по умолчанию.
@@ -395,6 +400,48 @@
     });
   }
 
+  // Сайт открыт как установленное приложение: инструкция по установке там не нужна.
+  function hideAppLinkInApp() {
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if (!standalone) {
+      return;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="app.html"]'), function (link) {
+      var item = link.closest('li');
+      (item || link).remove();
+    });
+  }
+
+  function signedIn() {
+    try {
+      return !!window.localStorage.getItem('ros-auth');
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function renderAuthLinks(isUser) {
+    var user = typeof isUser === 'boolean' ? isUser : signedIn();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-auth]'), function (node) {
+      node.hidden = node.getAttribute('data-auth') !== (user ? 'user' : 'guest');
+    });
+  }
+
+  function initAuthLinks() {
+    renderAuthLinks();
+    document.addEventListener('ros:authchange', function (event) {
+      renderAuthLinks(!!(event.detail && event.detail.signedIn));
+    });
+    // Вход или выход в другой вкладке.
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'ros-auth' || event.key === null) {
+        renderAuthLinks();
+      }
+    });
+  }
+
+  hideAppLinkInApp();
+  initAuthLinks();
   initPreview();
   initNavigation();
   initLanguageSwitch();

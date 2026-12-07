@@ -154,7 +154,7 @@ window.ROS_I18N.en = {
     },
     "account": {
       "title": "Profile",
-      "text": "Your rank, badges and progress: the quiz, solved failures, the time machine and your builder missions."
+      "text": "After you sign in: your rank, badges and progress — the quiz, solved failures, the time machine and missions from the constructor."
     },
     "sources": {
       "title": "Scientific sources",
@@ -237,12 +237,12 @@ window.ROS_I18N.en = {
     },
     "eyebrow": "Failure analysis",
     "title": "Failures: missions that went wrong",
-    "lead": "Not every flight to the Moon or Mars ends well. After a failure, engineers rebuild the sequence of events from telemetry — the data the spacecraft sent to Earth — find the cause and change the design or the way they operate. In this way the mistakes of one mission help the next ones reach their target and land.",
-    "howTo": "Pick a failure and try to find the cause yourself: study the timeline and the clues, choose an explanation and compare it with the official review board's conclusion.",
+    "lead": "After a failure, engineers rebuild the sequence of events from telemetry — the data the spacecraft sent to Earth — find the cause and change the design or the way they operate. In this way the mistakes of one mission help the next ones reach their target and land.",
+    "howTo": "In the investigation, study the timeline and the clues, choose an explanation and compare it with the official review board's conclusion.",
     "catalogTitle": "Failure catalogue",
     "dataNote": "Failure causes come from materials of space agencies and the companies that own the missions, review board reports, scientific papers and NASA's history \"Beyond Earth\". When sources disagree, the value from the more official and more recent source is used and the other is recorded in the data. If a cause has not been officially established, the card says so.",
     "noscript": "The failure catalogue is built by a script from data/failures.json. Turn on JavaScript to see the cards and investigations. The project's sources are listed on the Sources page.",
-    "loadError": "The failure data could not be loaded. Please reload the page. If the site is opened as a file from disk, run it through a web server (see PUBLISH.md).",
+    "loadError": "The failure data could not be loaded. Please reload the page. If the site is opened as a file from disk, run it through a web server (see docs/PUBLISH.md).",
     "filters": {
       "title": "Filters",
       "body": "Celestial body",
@@ -254,7 +254,8 @@ window.ROS_I18N.en = {
       "decade": "Decade",
       "allDecades": "All years",
       "decadeLabel": "{decade}s",
-      "reset": "Reset filters"
+      "reset": "Reset filters",
+      "more": "More filters: country, phase, decade"
     },
     "results": {
       "count": "Showing {shown} of {total} failures",
@@ -311,7 +312,9 @@ window.ROS_I18N.en = {
     "lesson": "Lesson for engineers",
     "lessonProject": "Project team's conclusion based on the official cause",
     "sources": "Sources",
-    "noPhoto": "No photo"
+    "noPhoto": "No photo",
+    "leadShort": "Not every flight to the Moon or Mars ends well. Pick a failure and try to find its cause yourself.",
+    "leadMore": "How failures are investigated"
   },
   "preview": {
     "banner": "Preview mode: unverified data are shown",
@@ -329,7 +332,7 @@ window.ROS_I18N.en = {
     "toStart": "Back to start",
     "moon": "Moon",
     "mars": "Mars",
-    "loadError": "The time machine data could not be loaded. Please reload the page or run the site through a web server (see PUBLISH.md).",
+    "loadError": "The time machine data could not be loaded. Please reload the page or run the site through a web server (see docs/PUBLISH.md).",
     "noscript": "The time machine needs JavaScript: turn it on to move the slider and see spacecraft on the globes.",
     "approx": "approximate location",
     "approxKm": "approximate location, the error may be {km} km or more",
@@ -337,7 +340,7 @@ window.ROS_I18N.en = {
     "erasNote": "The eras on the scale are a convention chosen by the team, not a scientific classification.",
     "disclaimer": "The globe surfaces are global mosaics of NASA images; the Moon's relief is exaggerated for visibility.",
     "no3d": "3D globes are turned off: this device does not support WebGL or is in a power-saving mode. The slider, counter and collection work as usual.",
-    "leadFailures": "Move the slider from 1959 to today: failure sites appear on the Moon and Mars in the year each failure happened. Solve a failure in the investigation below and it takes its place in the collection.",
+    "leadFailures": "Move the slider from 1959 to today: failure sites appear on the Moon and Mars in the year each failure happened. Solve a failure in the investigation and it takes its place in the collection.",
     "collectionTitleFailures": "Failure collection",
     "collectionHintFailures": "Solved failures show their names; unsolved ones are grey silhouettes. Select a failure to open its investigation card.",
     "globeLabelFailures": {
@@ -366,7 +369,7 @@ window.ROS_I18N.en = {
     "title": "Mission builder",
     "lead": "Design your own mission to the Moon or Mars: pick a goal, build a spacecraft, name the mission and choose a landing site. Every decision changes the result, and the “Why?” button explains how.",
     "modelNotice": "This is a simplified model, not an exact NASA calculation. The Moon and Mars constants come from the NASA NSSDCA archive; part masses and model coefficients are conventional values chosen by the team.",
-    "loadError": "The builder data could not be loaded. Please reload the page or run the site through a web server (see PUBLISH.md).",
+    "loadError": "The builder data could not be loaded. Please reload the page or run the site through a web server (see docs/PUBLISH.md).",
     "noscript": "The mission builder needs JavaScript: turn it on to build a mission and get the calculation.",
     "stepsLabel": "Builder steps",
     "stepOf": "Step {n} of {total}",
@@ -557,7 +560,7 @@ window.ROS_I18N.en = {
     },
     "saved": {
       "title": "My missions",
-      "hint": "Missions are stored only in this browser.",
+      "hint": "Missions are saved on this device and, once you sign in, in your account.",
       "landed": "landed, worked {days} Earth days, {points} points",
       "open": "Open",
       "delete": "Delete",
@@ -588,7 +591,7 @@ window.ROS_I18N.en = {
     "groups": {
       "title": "Leaderboard with friends",
       "intro": "Create a group and send the code to your friends or class. Group members see each other’s nicknames, best quiz score and number of solved failures — nothing else.",
-      "guest": "The leaderboard needs an account: sign in or sign up in the Account section below.",
+      "guest": "The leaderboard works only with an account: sign in or sign up.",
       "nameLabel": "Name of the new group",
       "create": "Create",
       "codeLabel": "Group code from a friend",
@@ -625,7 +628,7 @@ window.ROS_I18N.en = {
     },
     "eyebrow": "Your progress",
     "title": "Profile",
-    "lead": "See what you have already learned on the site: quiz results, solved failures, the time machine you watched and your missions from the builder. Progress is saved in this browser and works without signing up.",
+    "lead": "Your profile opens after you sign in: rank, badges, statistics, the friends leaderboard and your missions. Progress is stored in your account, so you can see it on any device.",
     "noscript": "The profile needs JavaScript: turn it on to see your rank, badges and missions.",
     "rankTitle": "Rank",
     "badgesTitle": "Badges",
@@ -633,11 +636,11 @@ window.ROS_I18N.en = {
     "missionsTitle": "My missions",
     "missionsEmpty": "No saved missions yet.",
     "toConstructor": "Build a mission in the mission builder",
-    "accountTitle": "Account",
+    "accountTitle": "Sign in or sign up",
     "auth": {
-      "off": "Sign-in is not set up yet. Progress and missions are kept in this browser only and work without an account.",
+      "off": "Signing in is not available right now, so the profile cannot be opened. The rest of the site works as usual.",
       "loading": "Checking sign-in…",
-      "guestLead": "Sign in to keep your progress and missions in the cloud and continue on another device. Without signing in everything works as before.",
+      "guestLead": "Sign in or sign up to open your profile. Everything you have already done on the site from this device will move to your account.",
       "switchLabel": "Sign in or sign up",
       "tabLogin": "Sign in",
       "tabSignup": "Sign up",
@@ -658,7 +661,7 @@ window.ROS_I18N.en = {
       "recoverySubmit": "Save password",
       "logout": "Sign out",
       "deleteTitle": "Delete my account and data",
-      "deleteText": "Your account, nickname, progress and missions in the cloud will be deleted, including public ones. This cannot be undone. Data in this browser stays — you can clear it with “Reset progress in this browser”.",
+      "deleteText": "Your account, nickname, progress and missions, including public ones, will be deleted. This cannot be undone.",
       "deleteSubmit": "Delete account permanently",
       "deleteConfirm": "Delete your account and all data in the cloud? This cannot be undone.",
       "deleted": "Your account and cloud data have been deleted.",
@@ -703,13 +706,11 @@ window.ROS_I18N.en = {
         "unknown": "Something went wrong. Please try again a bit later."
       }
     },
-    "resetConfirmCloud": "Delete progress and missions from this browser and from your account? This cannot be undone.",
-    "resetDoneCloud": "Progress deleted from this browser and from your account. You can start again.",
+    "resetConfirmCloud": "Delete progress and missions from your account? This cannot be undone.",
+    "resetDoneCloud": "Progress has been deleted from your account. You can start again.",
     "resetTitle": "Start over",
-    "resetHint": "Removes your quiz results, solved failures, the Historian badge and saved missions from this browser. This cannot be undone.",
-    "reset": "Reset progress in this browser",
-    "resetConfirm": "Remove your progress and saved missions from this browser? This cannot be undone.",
-    "resetDone": "Progress removed. You can start over.",
+    "resetHint": "Removes quiz results, solved failures, badges and saved missions from your account. The account itself stays. This cannot be undone.",
+    "reset": "Reset progress",
     "rank": {
       "trainee": "Trainee",
       "engineer": "Engineer",
@@ -799,7 +800,8 @@ window.ROS_I18N.en = {
     "body": {
       "moon": "Moon",
       "mars": "Mars"
-    }
+    },
+    "accountTitleUser": "Account"
   },
   "date": {
     "pattern": "{d} {month} {y}",
@@ -1352,7 +1354,7 @@ window.ROS_I18N.en = {
     "title": "Quiz",
     "lead": "Choose a topic: spacecraft, failures or mixed (five plus five). An attempt has up to ten random questions; every answer comes with an explanation and a link to the details.",
     "transitional": "The question bank is growing: while the team checks the questions about failures and spacecraft, some questions come from the general set.",
-    "loadError": "The questions could not be loaded. Please reload the page or run the site through a web server (see PUBLISH.md).",
+    "loadError": "The questions could not be loaded. Please reload the page or run the site through a web server (see docs/PUBLISH.md).",
     "noscript": "The quiz needs JavaScript: the questions are loaded from data/quiz.json. Turn on JavaScript to take it.",
     "empty": "The quiz questions are still being prepared. Come back later.",
     "progressMode": "{mode} · question {current} of {total}",
@@ -1606,5 +1608,10 @@ window.ROS_I18N.en = {
     "offlineNeeds1": "Videos — they are too large to save in advance.",
     "offlineNeeds2": "Signing in and syncing progress to the cloud, feedback, the game leaderboard and public missions in the constructor.",
     "offlineNeeds3": "Site updates: they will download when you are back online."
+  },
+  "header": {
+    "login": "Sign in",
+    "signup": "Sign up",
+    "profile": "Profile"
   }
 };

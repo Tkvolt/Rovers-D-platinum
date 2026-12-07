@@ -1,9 +1,13 @@
 /*
  * Rovers of Solar System — вкладка «Профиль» (account.html).
  * Звание с полосой прогресса, значки, статистика и «Мои миссии» с глобусом.
- * Данные — window.ROS_PROGRESS (js/progress.js); правила — account.md.
+ * Данные — window.ROS_PROGRESS (js/progress.js); правила — docs/account.md.
  * Аккаунт (Supabase): вход, регистрация, сброс пароля, удаление, «Показывать всем» — js/cloud.js,
- * настройки — js/config.js, правила — account.md, раздел 7. Без настроек всё работает в localStorage.
+ * настройки — js/config.js, правила — docs/account.md, раздел 7.
+ * Профиль (звание, значки, статистика, группы, миссии, сброс) виден только после входа
+ * (карточки с data-member). Без входа на странице только вход и регистрация;
+ * account.html#login и #signup открывают нужную форму. О входе и выходе account.js
+ * сообщает шапке событием ros:authchange (js/main.js).
  */
 (function () {
   'use strict';
@@ -271,23 +275,15 @@
     }).then(function () { resetBtn.disabled = false; });
   }
 
+  // Сброс доступен только с аккаунтом (карточка видна после входа).
   resetBtn.addEventListener('click', function () {
-    if (signedIn) {
-      window.ROS.confirm(t('accountPage.resetConfirmCloud', 'Удалить прогресс и миссии из этого браузера и из аккаунта? Отменить это нельзя.')).then(function (yes) {
-        if (yes) {
-          resetCloudAndLocal();
-        }
-      });
+    if (!signedIn) {
       return;
     }
-    window.ROS.confirm(t('accountPage.resetConfirm', 'Удалить прогресс и сохранённые миссии из этого браузера? Отменить это нельзя.')).then(function (yes) {
-      if (!yes) {
-        return;
+    window.ROS.confirm(t('accountPage.resetConfirmCloud', 'Удалить прогресс и миссии из аккаунта? Отменить это нельзя.')).then(function (yes) {
+      if (yes) {
+        resetCloudAndLocal();
       }
-      PR.reset();
-      shown = null;
-      render();
-      resetStatus.textContent = t('accountPage.resetDone', 'Прогресс удалён. Можно начинать заново.');
     });
   });
 
@@ -405,7 +401,16 @@
     });
   }
 
+  var authTitle = document.getElementById('account-title');
+  var memberCards = document.querySelectorAll('[data-member]');
+
   function show(state) {
+    var member = state === 'user';
+    Array.prototype.forEach.call(memberCards, function (card) { card.hidden = !member; });
+    var titleKey = member ? 'accountPage.accountTitleUser' : 'accountPage.accountTitle';
+    authTitle.setAttribute('data-i18n', titleKey);
+    authTitle.textContent = t(titleKey, member ? 'Аккаунт' : 'Вход и регистрация');
+    document.getElementById('acc-app').classList.toggle('is-member', member);
     authOff.hidden = state !== 'off';
     authLoading.hidden = state !== 'loading';
     authGuest.hidden = state !== 'guest';
@@ -436,8 +441,13 @@
     });
   }
 
+  function announce() {
+    document.dispatchEvent(new CustomEvent('ros:authchange', { detail: { signedIn: signedIn } }));
+  }
+
   function enterUser(user, isRecovery) {
     signedIn = true;
+    announce();
     userEmail = user.email || '';
     lastSync = null;
     if (isRecovery) {
@@ -468,6 +478,7 @@
 
   function leaveUser() {
     signedIn = false;
+    announce();
     userEmail = '';
     nickname = '';
     show('guest');
@@ -502,7 +513,7 @@
     if (!fromLink && !CLOUD.hasSession()) {
       if (!linkError) {
         show('guest');
-        setView('login');
+        setView(window.location.hash === '#signup' ? 'signup' : 'login');
       }
       return;
     }
@@ -999,6 +1010,17 @@
   }).catch(function () { blocked = []; });
 
   startAuth();
+  // Кнопки «Войти» и «Регистрация» в шапке на этой же странице меняют только адрес после #.
+  window.addEventListener('hashchange', function () {
+    var hash = window.location.hash;
+    if (!signedIn && !authGuest.hidden && (hash === '#signup' || hash === '#login')) {
+      setView(hash === '#signup' ? 'signup' : 'login');
+      var field = forms[view].querySelector('input');
+      if (field) {
+        field.focus();
+      }
+    }
+  });
 
   document.addEventListener('ros:langchange', render);
   // Прогресс мог измениться в другой вкладке браузера.

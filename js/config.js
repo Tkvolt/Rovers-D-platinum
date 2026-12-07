@@ -1,5 +1,5 @@
 /*
- * Rovers of Solar System — настройки подключения к Supabase (аккаунты, account.md, раздел 7).
+ * Rovers of Solar System — настройки подключения к Supabase (аккаунты, docs/account.md, раздел 7).
  *
  * Вставьте сюда значения из Supabase → Project Settings → API:
  *   supabaseUrl     — Project URL, вида https://<проект>.supabase.co

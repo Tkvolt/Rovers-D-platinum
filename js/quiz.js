@@ -1,7 +1,7 @@
 /*
  * Rovers of Solar System — викторина (quiz.html).
  *
- * Банк вопросов — data/quiz.json (формат — SPEC.md, раздел 4.7; правила — quiz.md).
+ * Банк вопросов — data/quiz.json (формат — docs/SPEC.md, раздел 4.7; правила — docs/quiz.md).
  * Перед попыткой выбирается тема (MODES):
  *   mixed   — «Смешанный», по умолчанию: 5 вопросов про аварии + 5 про аппараты;
  *   vehicle — «Аппараты»: 10 вопросов category: vehicle;

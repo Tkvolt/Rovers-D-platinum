@@ -21,21 +21,21 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью сайта Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261207-15">
-  <script src="i18n/ru.js?v=20261207-15" defer></script>
-  <script src="i18n/kk.js?v=20261207-15" defer></script>
-  <script src="i18n/en.js?v=20261207-15" defer></script>
-  <script src="js/main.js?v=20261207-15" defer></script>
-  <script src="data/glossary.js?v=20261207-15" defer></script>
-  <script src="js/glossary.js?v=20261207-15" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261207-20">
+  <script src="i18n/ru.js?v=20261207-20" defer></script>
+  <script src="i18n/kk.js?v=20261207-20" defer></script>
+  <script src="i18n/en.js?v=20261207-20" defer></script>
+  <script src="js/main.js?v=20261207-20" defer></script>
+  <script src="data/glossary.js?v=20261207-20" defer></script>
+  <script src="js/glossary.js?v=20261207-20" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261207-15" defer></script>
-  <script src="js/share-card.js?v=20261207-15" defer></script>
-  <script src="js/progress.js?v=20261207-15" defer></script>
-  <script src="js/name-filter.js?v=20261207-15" defer></script>
-  <script src="js/config.js?v=20261207-15" defer></script>
-  <script src="js/cloud.js?v=20261207-15" defer></script>
-  <script src="js/account.js?v=20261207-15" defer></script>
+  <script src="js/body-globe.js?v=20261207-20" defer></script>
+  <script src="js/share-card.js?v=20261207-20" defer></script>
+  <script src="js/progress.js?v=20261207-20" defer></script>
+  <script src="js/name-filter.js?v=20261207-20" defer></script>
+  <script src="js/config.js?v=20261207-20" defer></script>
+  <script src="js/cloud.js?v=20261207-20" defer></script>
+  <script src="js/account.js?v=20261207-20" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -61,9 +61,14 @@
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
           <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
+          <li data-auth="user"><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
+      <div class="header-auth">
+        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+      </div>
       <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
         <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
@@ -78,7 +83,7 @@
       <div class="container">
         <p class="eyebrow" data-i18n="accountPage.eyebrow">Твой прогресс</p>
         <h1 id="page-title" class="page-title" data-i18n="accountPage.title">Профиль</h1>
-        <p class="section-lead" data-i18n="accountPage.lead">Здесь видно, чему ты уже научился на сайте: результаты викторины, раскрытые аварии, просмотренная машина времени и миссии из конструктора. Прогресс сохраняется в этом браузере и работает без регистрации.</p>
+        <p class="section-lead" data-i18n="accountPage.lead">Профиль открывается после входа: звание, значки, статистика, рейтинг с друзьями и твои миссии. Прогресс хранится в аккаунте, поэтому его видно на любом устройстве.</p>
       </div>
     </section>
 
@@ -88,66 +93,14 @@
           <p class="notice" data-i18n="accountPage.noscript">Профиль работает на JavaScript: включите его, чтобы увидеть звание, значки и миссии.</p>
         </noscript>
         <div id="acc-app" class="acc-app">
-          <article class="acc-card acc-rank" aria-labelledby="rank-title">
-            <h2 id="rank-title" data-i18n="accountPage.rankTitle">Звание</h2>
-            <div id="acc-rank"></div>
-            <div id="acc-share"></div>
-          </article>
-
-          <section class="acc-card" aria-labelledby="badges-title">
-            <h2 id="badges-title" data-i18n="accountPage.badgesTitle">Значки</h2>
-            <ul id="acc-badges" class="acc-badges"></ul>
-          </section>
-
-          <section class="acc-card" aria-labelledby="stats-title">
-            <h2 id="stats-title" data-i18n="accountPage.statsTitle">Статистика</h2>
-            <dl id="acc-stats" class="facts acc-stats"></dl>
-          </section>
-
-          <section class="acc-card" aria-labelledby="groups-title">
-            <h2 id="groups-title" data-i18n="accountPage.groups.title">Рейтинг с друзьями</h2>
-            <p class="hint" data-i18n="accountPage.groups.intro">Создай группу и отправь код друзьям или классу. Участники группы видят никнеймы, лучший результат викторины и число раскрытых аварий друг друга — и больше ничего.</p>
-            <p id="groups-guest" class="notice" data-i18n="accountPage.groups.guest">Рейтинг работает только с аккаунтом: войди или зарегистрируйся в разделе «Аккаунт» ниже.</p>
-            <div id="groups-app" hidden>
-              <form id="groups-create" class="groups-form" novalidate>
-                <label for="groups-name" data-i18n="accountPage.groups.nameLabel">Название новой группы</label>
-                <div class="groups-row">
-                  <input id="groups-name" name="name" type="text" minlength="3" maxlength="40" required autocomplete="off">
-                  <button type="submit" class="btn btn-primary btn-small" data-i18n="accountPage.groups.create">Создать</button>
-                </div>
-              </form>
-              <form id="groups-join" class="groups-form" novalidate>
-                <label for="groups-code" data-i18n="accountPage.groups.codeLabel">Код группы от друга</label>
-                <div class="groups-row">
-                  <input id="groups-code" name="code" type="text" minlength="6" maxlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false">
-                  <button type="submit" class="btn btn-primary btn-small" data-i18n="accountPage.groups.join">Вступить</button>
-                </div>
-              </form>
-              <p id="groups-status" class="hint" role="status"></p>
-              <div id="groups-list"></div>
-            </div>
-          </section>
-
-          <section class="acc-card" aria-labelledby="missions-title">
-            <h2 id="missions-title" data-i18n="accountPage.missionsTitle">Мои миссии</h2>
-            <p id="acc-missions-empty" class="hint" hidden><span data-i18n="accountPage.missionsEmpty">Сохранённых миссий пока нет.</span> <a href="constructor.html" data-i18n="accountPage.toConstructor">Собрать миссию в конструкторе</a></p>
-            <div class="acc-missions-layout">
-              <ul id="acc-missions" class="acc-missions"></ul>
-              <figure id="acc-globe-wrap" class="acc-globe" hidden>
-                <div id="acc-globe" class="acc-globe-view"></div>
-                <figcaption id="acc-globe-caption"></figcaption>
-              </figure>
-            </div>
-          </section>
-
-          <section class="acc-card" aria-labelledby="account-title">
-            <h2 id="account-title" data-i18n="accountPage.accountTitle">Аккаунт</h2>
+          <section class="acc-card acc-auth-card" aria-labelledby="account-title">
+            <h2 id="account-title" data-i18n="accountPage.accountTitle">Вход и регистрация</h2>
             <div id="acc-auth" class="acc-auth">
-              <p id="auth-off" class="hint" data-i18n="accountPage.auth.off">Вход ещё не настроен. Прогресс и миссии хранятся только в этом браузере и работают без регистрации.</p>
+              <p id="auth-off" class="hint" data-i18n="accountPage.auth.off">Вход сейчас недоступен, поэтому профиль открыть нельзя. Остальные разделы сайта работают как обычно.</p>
               <p id="auth-loading" class="hint" data-i18n="accountPage.auth.loading" hidden>Проверяем вход…</p>
 
               <div id="auth-guest" hidden>
-                <p data-i18n="accountPage.auth.guestLead">Войди, чтобы сохранить прогресс и миссии в облаке и продолжить на другом устройстве. Без входа всё работает как раньше.</p>
+                <p data-i18n="accountPage.auth.guestLead">Войди или зарегистрируйся, чтобы открыть профиль. Всё, что ты уже сделал на сайте с этого устройства, перенесётся в аккаунт.</p>
                 <div class="auth-switch" role="group" aria-label="Вход или регистрация" data-i18n-attr="aria-label:accountPage.auth.switchLabel">
                   <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" aria-pressed="true" data-i18n="accountPage.auth.tabLogin">Вход</button>
                   <button type="button" class="btn btn-ghost btn-small" data-auth-view="signup" aria-pressed="false" data-i18n="accountPage.auth.tabSignup">Регистрация</button>
@@ -223,7 +176,7 @@
                 </div>
                 <details class="acc-danger">
                   <summary data-i18n="accountPage.auth.deleteTitle">Удалить аккаунт и мои данные</summary>
-                  <p data-i18n="accountPage.auth.deleteText">Будут удалены аккаунт, никнейм, прогресс и миссии в облаке, в том числе публичные. Отменить это нельзя. Данные в этом браузере останутся — их можно стереть кнопкой «Сбросить прогресс в этом браузере».</p>
+                  <p data-i18n="accountPage.auth.deleteText">Будут удалены аккаунт, никнейм, прогресс и миссии, в том числе публичные. Отменить это нельзя.</p>
                   <button type="button" id="auth-delete" class="btn btn-ghost" data-i18n="accountPage.auth.deleteSubmit">Удалить аккаунт навсегда</button>
                 </details>
               </div>
@@ -233,10 +186,62 @@
             </div>
           </section>
 
-          <section class="acc-card" aria-labelledby="reset-title">
+          <article class="acc-card acc-rank" aria-labelledby="rank-title" data-member hidden>
+            <h2 id="rank-title" data-i18n="accountPage.rankTitle">Звание</h2>
+            <div id="acc-rank"></div>
+            <div id="acc-share"></div>
+          </article>
+
+          <section class="acc-card" aria-labelledby="badges-title" data-member hidden>
+            <h2 id="badges-title" data-i18n="accountPage.badgesTitle">Значки</h2>
+            <ul id="acc-badges" class="acc-badges"></ul>
+          </section>
+
+          <section class="acc-card" aria-labelledby="stats-title" data-member hidden>
+            <h2 id="stats-title" data-i18n="accountPage.statsTitle">Статистика</h2>
+            <dl id="acc-stats" class="facts acc-stats"></dl>
+          </section>
+
+          <section class="acc-card" aria-labelledby="groups-title" data-member hidden>
+            <h2 id="groups-title" data-i18n="accountPage.groups.title">Рейтинг с друзьями</h2>
+            <p class="hint" data-i18n="accountPage.groups.intro">Создай группу и отправь код друзьям или классу. Участники группы видят никнеймы, лучший результат викторины и число раскрытых аварий друг друга — и больше ничего.</p>
+            <p id="groups-guest" class="notice" data-i18n="accountPage.groups.guest">Рейтинг работает только с аккаунтом: войди или зарегистрируйся.</p>
+            <div id="groups-app" hidden>
+              <form id="groups-create" class="groups-form" novalidate>
+                <label for="groups-name" data-i18n="accountPage.groups.nameLabel">Название новой группы</label>
+                <div class="groups-row">
+                  <input id="groups-name" name="name" type="text" minlength="3" maxlength="40" required autocomplete="off">
+                  <button type="submit" class="btn btn-primary btn-small" data-i18n="accountPage.groups.create">Создать</button>
+                </div>
+              </form>
+              <form id="groups-join" class="groups-form" novalidate>
+                <label for="groups-code" data-i18n="accountPage.groups.codeLabel">Код группы от друга</label>
+                <div class="groups-row">
+                  <input id="groups-code" name="code" type="text" minlength="6" maxlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false">
+                  <button type="submit" class="btn btn-primary btn-small" data-i18n="accountPage.groups.join">Вступить</button>
+                </div>
+              </form>
+              <p id="groups-status" class="hint" role="status"></p>
+              <div id="groups-list"></div>
+            </div>
+          </section>
+
+          <section class="acc-card" aria-labelledby="missions-title" data-member hidden>
+            <h2 id="missions-title" data-i18n="accountPage.missionsTitle">Мои миссии</h2>
+            <p id="acc-missions-empty" class="hint" hidden><span data-i18n="accountPage.missionsEmpty">Сохранённых миссий пока нет.</span> <a href="constructor.html" data-i18n="accountPage.toConstructor">Собрать миссию в конструкторе</a></p>
+            <div class="acc-missions-layout">
+              <ul id="acc-missions" class="acc-missions"></ul>
+              <figure id="acc-globe-wrap" class="acc-globe" hidden>
+                <div id="acc-globe" class="acc-globe-view"></div>
+                <figcaption id="acc-globe-caption"></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="acc-card" aria-labelledby="reset-title" data-member hidden>
             <h2 id="reset-title" data-i18n="accountPage.resetTitle">Начать заново</h2>
-            <p class="hint" data-i18n="accountPage.resetHint">Удалит из этого браузера результаты викторины, раскрытые аварии, значок «Историк» и сохранённые миссии. Отменить это нельзя.</p>
-            <button type="button" id="acc-reset" class="btn btn-ghost" data-i18n="accountPage.reset">Сбросить прогресс в этом браузере</button>
+            <p class="hint" data-i18n="accountPage.resetHint">Удалит из аккаунта результаты викторины, раскрытые аварии, значки и сохранённые миссии. Аккаунт останется. Отменить это нельзя.</p>
+            <button type="button" id="acc-reset" class="btn btn-ghost" data-i18n="accountPage.reset">Сбросить прогресс</button>
             <p id="acc-reset-status" class="acc-status" role="status"></p>
           </section>
         </div>
@@ -257,7 +262,7 @@
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
           <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
+          <li data-auth="user"><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
       <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>

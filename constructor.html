@@ -21,24 +21,24 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью конструктора миссий на сайте Rovers of Solar System">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261207-15">
-  <script src="i18n/ru.js?v=20261207-15" defer></script>
-  <script src="i18n/kk.js?v=20261207-15" defer></script>
-  <script src="i18n/en.js?v=20261207-15" defer></script>
-  <script src="js/main.js?v=20261207-15" defer></script>
-  <script src="data/glossary.js?v=20261207-15" defer></script>
-  <script src="js/glossary.js?v=20261207-15" defer></script>
-  <script src="js/physics.js?v=20261207-15" defer></script>
-  <script src="js/name-filter.js?v=20261207-15" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261207-20">
+  <script src="i18n/ru.js?v=20261207-20" defer></script>
+  <script src="i18n/kk.js?v=20261207-20" defer></script>
+  <script src="i18n/en.js?v=20261207-20" defer></script>
+  <script src="js/main.js?v=20261207-20" defer></script>
+  <script src="data/glossary.js?v=20261207-20" defer></script>
+  <script src="js/glossary.js?v=20261207-20" defer></script>
+  <script src="js/physics.js?v=20261207-20" defer></script>
+  <script src="js/name-filter.js?v=20261207-20" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261207-15" defer></script>
-  <script src="js/elevation.js?v=20261207-15" defer></script>
-  <script src="js/progress.js?v=20261207-15" defer></script>
-  <script src="js/config.js?v=20261207-15" defer></script>
-  <script src="js/cloud.js?v=20261207-15" defer></script>
-  <script src="js/share-card.js?v=20261207-15" defer></script>
-  <script src="js/constructor.js?v=20261207-15" defer></script>
-  <script src="js/public-missions.js?v=20261207-15" defer></script>
+  <script src="js/body-globe.js?v=20261207-20" defer></script>
+  <script src="js/elevation.js?v=20261207-20" defer></script>
+  <script src="js/progress.js?v=20261207-20" defer></script>
+  <script src="js/config.js?v=20261207-20" defer></script>
+  <script src="js/cloud.js?v=20261207-20" defer></script>
+  <script src="js/share-card.js?v=20261207-20" defer></script>
+  <script src="js/constructor.js?v=20261207-20" defer></script>
+  <script src="js/public-missions.js?v=20261207-20" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -64,9 +64,14 @@
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
           <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
+      <div class="header-auth">
+        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+      </div>
       <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
         <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
@@ -89,7 +94,7 @@
     <section class="section section-tight" aria-labelledby="builder-title">
       <div class="container ctor-layout">
         <h2 id="builder-title" class="visually-hidden" data-i18n="constructorPage.title">Конструктор миссий</h2>
-        <p id="ctor-error" class="notice notice-empty" role="alert" data-i18n="constructorPage.loadError" hidden>Не удалось загрузить данные конструктора. Обновите страницу или запустите сайт через веб-сервер (см. PUBLISH.md).</p>
+        <p id="ctor-error" class="notice notice-empty" role="alert" data-i18n="constructorPage.loadError" hidden>Не удалось загрузить данные конструктора. Обновите страницу или запустите сайт через веб-сервер (см. docs/PUBLISH.md).</p>
         <noscript>
           <p class="notice" data-i18n="constructorPage.noscript">Конструктор работает на JavaScript: включите его, чтобы собрать миссию и получить расчёт.</p>
         </noscript>
@@ -125,7 +130,7 @@
           <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
           <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
           <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
       <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>

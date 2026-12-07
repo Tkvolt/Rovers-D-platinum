@@ -3,7 +3,7 @@
  *
  * Шаги: цель → Луна или Марс → сборка аппарата → название → место посадки → результат.
  * Расчёт — упрощённая модель js/physics.js (window.ROS_PHYSICS); детали — data/components.json
- * (условные значения модели); сравнение — data/vehicles.json. Правила — constructor.md.
+ * (условные значения модели); сравнение — data/vehicles.json. Правила — docs/constructor.md.
  */
 (function () {
   'use strict';
@@ -1088,7 +1088,7 @@
     var h = element('h2', '', t('constructorPage.saved.title', 'Мои миссии'));
     h.id = 'ctor-saved-title';
     savedSection.appendChild(h);
-    savedSection.appendChild(element('p', 'hint', t('constructorPage.saved.hint', 'Миссии хранятся только в этом браузере.')));
+    savedSection.appendChild(element('p', 'hint', t('constructorPage.saved.hint', 'Миссии сохраняются на этом устройстве, а после входа — в аккаунте.')));
     var ul = element('ul', 'ctor-saved-list');
     list.slice().reverse().forEach(function (m) {
       var li = element('li');

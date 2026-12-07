@@ -53,9 +53,9 @@
         {
           "date": "1964-01-30",
           "text": {
-            "ru": "Примерно через 2 минуты после старта, при отделении ускорителей, система питания телекамер на 67 секунд включилась сама.",
-            "kk": "Ұшырудан шамамен 2 минуттан кейін, үдеткіштер бөлінгенде, телекамералардың қорек жүйесі 67 секундқа өздігінен қосылды.",
-            "en": "About 2 minutes after launch, during booster separation, the TV camera power system switched itself on for 67 seconds."
+            "ru": "Примерно через 2 минуты после старта, при отделении ускорителей, телеметрия зафиксировала необычное событие в системе питания телекамер.",
+            "kk": "Ұшырудан шамамен 2 минуттан кейін, үдеткіштер бөлінген кезде телеметрия телекамералардың қуат жүйесінде әдеттен тыс оқиғаны тіркеді.",
+            "en": "About 2 minutes after launch, as the boosters separated, telemetry recorded an unusual event in the TV camera power system."
           }
         },
         {
@@ -87,9 +87,9 @@
           "en": "The cameras had two independent channels with their own power supplies, but neither sent a signal."
         },
         {
-          "ru": "Телеметрия: через 2 минуты после старта система питания камер включилась на 67 секунд, хотя по плану не должна была.",
-          "kk": "Телеметрия: ұшырудан 2 минуттан кейін камералардың қорек жүйесі жоспарда болмаса да 67 секундқа қосылды.",
-          "en": "Telemetry: 2 minutes after launch the camera power system turned on for 67 seconds, although it was not supposed to."
+          "ru": "Телеметрия зафиксировала странное событие в системе питания камер вскоре после старта — задолго до того, как камеры должны были включиться.",
+          "kk": "Телеметрия ұшырудан кейін көп ұзамай, камералар қосылуы тиіс уақыттан әлдеқайда бұрын, камералардың қуат жүйесінде оғаш оқиғаны тіркеді.",
+          "en": "Telemetry recorded something strange in the camera power system soon after launch — long before the cameras were supposed to switch on."
         }
       ],
       "answer_options": [
@@ -99,9 +99,9 @@
           "en": "An arc-over in the camera power system after it switched on by accident during launch"
         },
         {
-          "ru": "Аппарат промахнулся мимо Луны",
-          "kk": "Аппарат Айдан жаңылыс өтті",
-          "en": "The spacecraft missed the Moon"
+          "ru": "Не раскрылась антенна, по которой должны были идти снимки",
+          "kk": "Суреттер берілуі тиіс антенна ашылмады",
+          "en": "The antenna meant to send the pictures did not deploy"
         },
         {
           "ru": "Камеры смотрели в сторону от Луны из-за ошибки ориентации",
@@ -293,17 +293,17 @@
         {
           "date": "1966-09-21",
           "text": {
-            "ru": "В 05:00 UT при коррекции курса один из трёх верньерных двигателей не запустился; аппарат начал вращаться.",
-            "kk": "UT 05:00-де бағытты түзету кезінде үш верньерлік қозғалтқыштың біреуі іске қосылмады; аппарат айнала бастады.",
-            "en": "At 05:00 UT, during the course correction, one of the three vernier engines did not ignite; the spacecraft began to spin."
+            "ru": "В 05:00 UT, во время коррекции курса, аппарат начал вращаться.",
+            "kk": "05:00 UT-те, бағыт түзету кезінде аппарат айнала бастады.",
+            "en": "At 05:00 UT, during the course correction, the spacecraft began to spin."
           }
         },
         {
           "date": "",
           "text": {
-            "ru": "Двигатель пытались запустить снова — по данным NASA Science, до 39 раз, — но безуспешно.",
-            "kk": "Қозғалтқышты қайта қосуға тырысты — NASA Science деректері бойынша 39 ретке дейін, — бірақ нәтижесіз.",
-            "en": "Controllers tried to fire the engine again — up to 39 times according to NASA Science — without success."
+            "ru": "С Земли пытались исправить неполадку — по данным NASA Science, до 39 раз, — но безуспешно.",
+            "kk": "Жерден ақаулықты түзетуге тырысты — NASA Science деректері бойынша 39 ретке дейін, — бірақ нәтиже болмады.",
+            "en": "Controllers tried to fix the problem — according to NASA Science, up to 39 times — without success."
           }
         },
         {
@@ -322,9 +322,9 @@
           "en": "The spacecraft began to spin exactly during the 9.8-second course-correction burn."
         },
         {
-          "ru": "Из трёх рулевых двигателей тягу дали только два.",
-          "kk": "Үш рульдік қозғалтқыштың тек екеуі тарту күшін берді.",
-          "en": "Only two of the three vernier engines produced thrust."
+          "ru": "Рулевых (верньерных) двигателей было три: чтобы аппарат летел ровно, они должны были работать вместе.",
+          "kk": "Рульдік (верньерлік) қозғалтқыштар үшеу еді: аппарат түзу ұшуы үшін олар бірге жұмыс істеуі тиіс еді.",
+          "en": "There were three steering (vernier) engines: for the spacecraft to fly straight, they all had to work together."
         },
         {
           "ru": "Азотные двигатели ориентации смогли лишь немного замедлить вращение.",
@@ -608,9 +608,9 @@
           "en": "The propellant tanks overheated and exploded"
         },
         {
-          "ru": "Аппарат столкнулся с модулем Apollo 11",
-          "kk": "Аппарат Apollo 11 модулімен соқтығысты",
-          "en": "The spacecraft collided with the Apollo 11 module"
+          "ru": "Высотомер ошибся над неровным рельефом, и торможение началось слишком поздно",
+          "kk": "Биіктік өлшегіш тегіс емес жер бедерінде қателесіп, тежеу тым кеш басталды",
+          "en": "The altimeter was fooled by the rugged terrain, and braking started too late"
         },
         {
           "ru": "Топливо кончилось ещё на орбите",
@@ -782,9 +782,9 @@
         "en": "Apollo 13"
       },
       "hook": {
-        "ru": "Взрыв на пути к Луне — и экипаж всё-таки вернулся домой",
-        "kk": "Айға бара жатқанда жарылыс болды — бірақ экипаж бәрібір үйге оралды",
-        "en": "An explosion on the way to the Moon — and the crew still made it home"
+        "ru": "Экипаж так и не сел на Луну, но вернулся домой. Что заставило отменить посадку?",
+        "kk": "Экипаж Айға қонбады, бірақ үйге оралды. Қонуды не себепті тоқтатты?",
+        "en": "The crew never landed on the Moon, but they made it home. What forced them to cancel the landing?"
       },
       "body": "moon",
       "country": {
@@ -862,9 +862,9 @@
           "en": "The temperature gauge in the tank read only up to 80 °F, so the extreme heating went unnoticed."
         },
         {
-          "ru": "Взрыв произошёл через полторы минуты после включения вентиляторов перемешивания.",
-          "kk": "Жарылыс араластыру желдеткіштері қосылғаннан кейін бір жарым минуттан соң болды.",
-          "en": "The explosion came about a minute and a half after the stirring fans were switched on."
+          "ru": "Неполадка началась вскоре после того, как экипаж включил вентиляторы перемешивания в кислородных баках.",
+          "kk": "Ақаулық экипаж оттек бактарындағы араластыру желдеткіштерін қосқаннан кейін көп ұзамай басталды.",
+          "en": "The trouble began shortly after the crew switched on the stirring fans in the oxygen tanks."
         }
       ],
       "answer_options": [
@@ -884,9 +884,9 @@
           "en": "The early shutdown of a second-stage engine damaged the tank at launch"
         },
         {
-          "ru": "Экипаж ошибся при стыковке с лунным модулем",
-          "kk": "Экипаж ай модулімен түйіскенде қателесті",
-          "en": "The crew made a mistake while docking with the lunar module"
+          "ru": "Отказал главный двигатель служебного модуля, и лететь к Луне стало нельзя",
+          "kk": "Қызмет модулінің негізгі қозғалтқышы істен шығып, Айға ұшу мүмкін болмады",
+          "en": "The service module's main engine failed, so the flight to the Moon could not continue"
         }
       ],
       "correct_option": 0,
@@ -1027,9 +1027,9 @@
         "en": "Mars 2"
       },
       "hook": {
-        "ru": "По истории NASA, его погубила слишком точная коррекция курса",
-        "kk": "NASA тарихы бойынша, оны тым дәл бағыт түзету құртты",
-        "en": "According to NASA’s history, a course correction that was too accurate doomed it"
+        "ru": "Последняя коррекция курса была почти идеальной. Почему же посадка не удалась?",
+        "kk": "Соңғы бағыт түзетуі мінсіз дерлік болды. Неге қону сәтсіз аяқталды?",
+        "en": "The final course correction was almost perfect. So why did the landing fail?"
       },
       "body": "mars",
       "country": {
@@ -1506,9 +1506,9 @@
         "en": "Phobos 1"
       },
       "hook": {
-        "ru": "Его погубила программа, загруженная на борт с Земли",
-        "kk": "Оны Жерден бортқа жүктелген бағдарлама құртты",
-        "en": "It was lost because of software uploaded from Earth"
+        "ru": "Аппарат работал исправно — и вдруг замолчал. Что произошло в начале сентября 1988 года?",
+        "kk": "Аппарат ақаусыз жұмыс істеп тұрды — кенет үнсіз қалды. 1988 жылғы қыркүйектің басында не болды?",
+        "en": "The spacecraft was working fine — and then it fell silent. What happened in early September 1988?"
       },
       "body": "mars",
       "country": {
@@ -1582,9 +1582,9 @@
           "en": "A collision with a meteoroid"
         },
         {
-          "ru": "Авария ракеты-носителя при старте",
-          "kk": "Ұшыру кезіндегі зымыран-тасығыштың апаты",
-          "en": "A launch vehicle failure"
+          "ru": "Солнечная вспышка повредила солнечные батареи",
+          "kk": "Күн жарқылы күн батареяларын зақымдады",
+          "en": "A solar flare damaged the solar panels"
         },
         {
           "ru": "Отказ бортового компьютера на орбите Марса",
@@ -1976,9 +1976,9 @@
           "en": "English and metric units were mixed up"
         },
         {
-          "ru": "Аппарат врезался в Фобос",
-          "kk": "Аппарат Фобосқа соғылды",
-          "en": "The spacecraft hit Phobos"
+          "ru": "Аппарат слишком рано вошёл в атмосферу Марса и сгорел",
+          "kk": "Аппарат Марс атмосферасына тым ерте кіріп, жанып кетті",
+          "en": "The spacecraft entered Mars' atmosphere too early and burned up"
         },
         {
           "ru": "Аппарат ушёл в тень Марса и замёрз",
@@ -2179,9 +2179,9 @@
           "en": "The Proton rocket exploded at launch"
         },
         {
-          "ru": "Аппарат долетел до Марса, но разбился при посадке",
-          "kk": "Аппарат Марсқа жетті, бірақ қону кезінде қирады",
-          "en": "The spacecraft reached Mars but crashed on landing"
+          "ru": "Аппарат столкнулся с космическим мусором на орбите Земли",
+          "kk": "Аппарат Жер орбитасында ғарыш қоқысымен соқтығысты",
+          "en": "The spacecraft collided with space debris in Earth orbit"
         },
         {
           "ru": "Перепутали единицы измерения в навигации",
@@ -2349,25 +2349,25 @@
         {
           "date": "1998-12-20",
           "text": {
-            "ru": "При уходе от Земли клапан у бака окислителя открылся не полностью; тяги не хватило, топлива ушло слишком много. Прибытие к Марсу перенесли с 1999 на конец 2003 года.",
-            "kk": "Жерден кету кезінде тотықтырғыш багінің клапаны толық ашылмады; тарту күші жетпей, отын тым көп жұмсалды. Марсқа жету 1999 жылдан 2003 жылдың соңына ауыстырылды.",
-            "en": "On leaving Earth the valve at the oxidiser tank did not open fully; thrust was insufficient and too much propellant was used. Arrival at Mars was moved from 1999 to the end of 2003."
+            "ru": "При уходе от Земли манёвр прошёл не по плану: топлива ушло слишком много. Прибытие к Марсу перенесли с 1999 на конец 2003 года.",
+            "kk": "Жерден кету кезінде маневр жоспар бойынша өтпеді: отын тым көп жұмсалды. Марсқа жету 1999 жылдан 2003 жылдың соңына ауыстырылды.",
+            "en": "The Earth departure manoeuvre did not go to plan: too much fuel was used. Arrival at Mars was moved from 1999 to the end of 2003."
           }
         },
         {
           "date": "2002-04-26",
           "text": {
-            "ru": "Короткое замыкание в общем блоке питания: связь почти пропала, обогрев перестал работать, топливо замёрзло.",
-            "kk": "Ортақ қорек блогындағы қысқа тұйықталу: байланыс жоғалуға жақын болды, жылыту жұмысын тоқтатып, отын қатып қалды.",
-            "en": "A short circuit in the common power unit: communications nearly failed, heating stopped working and the propellant froze."
+            "ru": "Новая неполадка: связь почти пропала, обогрев перестал работать, топливо замёрзло.",
+            "kk": "Жаңа ақаулық: байланыс жоғалуға жақын болды, жылыту жұмысын тоқтатты, отын қатып қалды.",
+            "en": "A new fault: communication was almost lost, heating stopped working and the fuel froze."
           }
         },
         {
           "date": "2003-07-09",
           "text": {
-            "ru": "Во время попыток «выжечь» замыкание связь снова пропала.",
-            "kk": "Тұйықталуды «күйдіріп жіберу» әрекеттері кезінде байланыс тағы үзілді.",
-            "en": "During attempts to \"burn out\" the short circuit, contact was lost again."
+            "ru": "Во время попыток устранить неполадку связь снова пропала.",
+            "kk": "Ақаулықты жоюға тырысу кезінде байланыс қайтадан жоғалды.",
+            "en": "While trying to clear the fault, contact was lost again."
           }
         },
         {
@@ -2408,14 +2408,14 @@
           "en": "A units error in navigation commands"
         },
         {
-          "ru": "Столкновение с Фобосом при подлёте",
-          "kk": "Жақындағанда Фобоспен соқтығысу",
-          "en": "A collision with Phobos on approach"
+          "ru": "Двигатель сломался в 2003 году прямо во время выхода на орбиту Марса",
+          "kk": "Қозғалтқыш 2003 жылы Марс орбитасына шығу кезінде бұзылды",
+          "en": "The engine broke down in 2003, right during the Mars orbit insertion"
         },
         {
-          "ru": "Авария ракеты при старте",
-          "kk": "Ұшыру кезіндегі зымыран апаты",
-          "en": "A launch vehicle failure"
+          "ru": "Ракета вывела аппарат на неправильную траекторию, и он не смог догнать Марс",
+          "kk": "Зымыран аппаратты дұрыс емес траекторияға шығарып, ол Марсқа жете алмады",
+          "en": "The rocket put the spacecraft on the wrong trajectory, and it could not catch up with Mars"
         }
       ],
       "correct_option": 0,
@@ -2591,9 +2591,9 @@
         {
           "date": "1999-09-30",
           "text": {
-            "ru": "JPL сообщила о предварительной причине: путаница английских и метрических единиц.",
-            "kk": "JPL алдын ала себеп туралы хабарлады: ағылшын және метрлік бірліктердің шатасуы.",
-            "en": "JPL announced the preliminary cause: a mix-up of English and metric units."
+            "ru": "JPL сообщила о предварительной причине.",
+            "kk": "JPL алдын ала себебін хабарлады.",
+            "en": "JPL announced the preliminary cause."
           }
         }
       ],
@@ -2609,9 +2609,9 @@
           "en": "Two teams worked on the spacecraft: one in Colorado and the navigation team in California."
         },
         {
-          "ru": "Одна команда использовала дюймы, футы и фунты, другая — метрические единицы.",
-          "kk": "Бір команда дюйм, фут және фунтты, екіншісі метрлік бірліктерді қолданды.",
-          "en": "One team used inches, feet and pounds; the other used metric units."
+          "ru": "Данные для навигации готовила одна команда, а использовала другая — и никто не проверил, одинаково ли они их понимают.",
+          "kk": "Навигацияға арналған деректерді бір команда дайындады, ал екіншісі пайдаланды — және олардың деректерді бірдей түсінетінін ешкім тексермеді.",
+          "en": "One team prepared the navigation data and another used it — and nobody checked that both understood the data the same way."
         }
       ],
       "answer_options": [
@@ -2626,9 +2626,9 @@
           "en": "A propellant tank explosion during braking"
         },
         {
-          "ru": "Столкновение с Фобосом",
-          "kk": "Фобоспен соқтығысу",
-          "en": "A collision with Phobos"
+          "ru": "Двигатель для выхода на орбиту включился слишком поздно",
+          "kk": "Орбитаға шығуға арналған қозғалтқыш тым кеш қосылды",
+          "en": "The orbit insertion engine fired too late"
         },
         {
           "ru": "Отказ солнечной батареи перед выходом на орбиту",
@@ -2955,9 +2955,9 @@
         "en": "Beagle 2"
       },
       "hook": {
-        "ru": "Его нашли на снимках с орбиты — с не до конца раскрытыми панелями",
-        "kk": "Оны орбитадан түсірілген суреттерден тапты — панельдері толық ашылмаған",
-        "en": "It was found in images from orbit — with its panels not fully open"
+        "ru": "Через 11 лет после посадки его нашли на снимках с орбиты. Почему он молчал?",
+        "kk": "Қонғаннан кейін 11 жыл өткенде оны орбитадан түсірілген суреттерден тапты. Неге ол үнсіз қалды?",
+        "en": "Eleven years after landing, it was found in orbital images. Why had it been silent?"
       },
       "body": "mars",
       "country": {
@@ -3004,9 +3004,9 @@
         {
           "date": "2015-01-16",
           "text": {
-            "ru": "ESA и NASA сообщили: аппарат найден на снимках HiRISE, частично раскрытым.",
-            "kk": "ESA мен NASA хабарлады: аппарат HiRISE суреттерінен ішінара ашылған күйде табылды.",
-            "en": "ESA and NASA announced that the lander had been found in HiRISE images, partially deployed."
+            "ru": "ESA и NASA сообщили: аппарат найден на снимках HiRISE.",
+            "kk": "ESA мен NASA хабарлады: аппарат HiRISE суреттерінен табылды.",
+            "en": "ESA and NASA announced that the lander had been found in HiRISE images."
           }
         }
       ],
@@ -3017,14 +3017,14 @@
           "en": "Orbital images show the parachute and rear cover next to the lander — the descent went as planned."
         },
         {
-          "ru": "Открыты одна, две или максимум три из четырёх солнечных панелей.",
-          "kk": "Төрт күн панелінің біреуі, екеуі немесе ең көбі үшеуі ашық.",
-          "en": "One, two or at most three of the four solar panels are open."
+          "ru": "На снимках с орбиты аппарат выглядит раскрытым не полностью.",
+          "kk": "Орбитадан түсірілген суреттерде аппарат толық ашылмаған болып көрінеді.",
+          "en": "In the orbital images, the lander does not look fully deployed."
         },
         {
-          "ru": "Антенна аппарата была под панелями и открывалась только при их полном раскрытии.",
-          "kk": "Аппарат антеннасы панельдердің астында болып, олар толық ашылғанда ғана ашылатын.",
-          "en": "The lander's antenna was under the panels and was exposed only when all of them were open."
+          "ru": "Антенна аппарата была спрятана и становилась доступной, только когда аппарат раскрывался полностью.",
+          "kk": "Аппараттың антеннасы жасырын тұрды және аппарат толық ашылғанда ғана қолжетімді болатын.",
+          "en": "The lander's antenna was tucked away and only became usable once the lander had fully opened."
         }
       ],
       "answer_options": [
@@ -3241,9 +3241,9 @@
           "en": "The launch vehicle failed before reaching orbit"
         },
         {
-          "ru": "Путаница единиц измерения в командах с Земли",
-          "kk": "Жерден берілген командалардағы өлшем бірліктерінің шатасуы",
-          "en": "A units mix-up in commands from Earth"
+          "ru": "Аппарат перегрелся на солнце, и электроника отключилась",
+          "kk": "Аппарат күнде қызып кетіп, электроника сөнді",
+          "en": "The spacecraft overheated in the sunlight, and its electronics shut down"
         }
       ],
       "correct_option": 0,
@@ -3392,9 +3392,9 @@
         "en": "Schiaparelli"
       },
       "hook": {
-        "ru": "Компьютер решил, что аппарат уже под поверхностью, — на высоте около 3,7 км",
-        "kk": "Компьютер аппарат бет астында деп шешті — ал ол шамамен 3,7 км биіктікте еді",
-        "en": "The computer decided the lander was below ground — while it was about 3.7 km up"
+        "ru": "Посадочные двигатели проработали всего 3 секунды вместо 30. Почему?",
+        "kk": "Қону қозғалтқыштары 30 секундтың орнына небәрі 3 секунд жұмыс істеді. Неге?",
+        "en": "The landing engines fired for just 3 seconds instead of 30. Why?"
       },
       "body": "mars",
       "country": {
@@ -3484,9 +3484,9 @@
           "en": "The parachute did not open"
         },
         {
-          "ru": "Путаница единиц измерения в навигации",
-          "kk": "Навигациядағы өлшем бірліктерінің шатасуы",
-          "en": "A units mix-up in navigation"
+          "ru": "Радар-высотомер ошибся и показал слишком маленькую высоту",
+          "kk": "Радар-биіктік өлшегіш қателесіп, тым аз биіктікті көрсетті",
+          "en": "The radar altimeter made a mistake and showed too low an altitude"
         },
         {
           "ru": "Аппарат сгорел из-за повреждённого теплозащитного экрана",
@@ -3637,9 +3637,9 @@
         {
           "date": "2019-04-11",
           "text": {
-            "ru": "Спуск к Морю Ясности; на позднем этапе отказал главный двигатель, связь пропала незадолго до касания.",
-            "kk": "Айқындық теңізіне түсу; кеш кезеңде басты қозғалтқыш істен шығып, байланыс жанасуға аз қалғанда үзілді.",
-            "en": "Descent to Mare Serenitatis; late in the descent the main engine failed and contact was lost shortly before touchdown."
+            "ru": "Спуск к Морю Ясности; на позднем этапе что-то пошло не так, и связь пропала незадолго до касания.",
+            "kk": "Айқындық теңізіне түсу; соңғы кезеңде бірдеңе дұрыс болмай, байланыс жанасудан сәл бұрын жоғалды.",
+            "en": "Descent to the Sea of Serenity; late in the descent something went wrong, and contact was lost shortly before touchdown."
           }
         },
         {
@@ -3680,9 +3680,9 @@
           "en": "The parachute did not open"
         },
         {
-          "ru": "Аппарат промахнулся мимо Луны",
-          "kk": "Аппарат Айдан жаңылыс өтті",
-          "en": "The lander missed the Moon"
+          "ru": "Высотомер ошибся, и торможение началось слишком поздно",
+          "kk": "Биіктік өлшегіш қателесіп, тежеу тым кеш басталды",
+          "en": "The altimeter made a mistake, so braking started too late"
         },
         {
           "ru": "Аппарат сел мягко, но не раскрыл антенну",
@@ -3862,9 +3862,9 @@
         {
           "date": "2019-09-06",
           "text": {
-            "ru": "Первый этап спуска — штатно; на втором этапе скорость погашена сильнее расчётной; жёсткая посадка (7 сентября по индийскому времени).",
-            "kk": "Түсудің бірінші кезеңі — қалыпты; екінші кезеңде жылдамдық есептегіден көп сөндірілді; қатты қону (Үндістан уақытымен 7 қыркүйек).",
-            "en": "First descent phase nominal; in the second phase velocity was reduced more than designed; hard landing (7 September India time)."
+            "ru": "Первый этап спуска — штатно; на втором этапе начались отклонения; жёсткая посадка (7 сентября по индийскому времени).",
+            "kk": "Түсудің бірінші кезеңі — қалыпты; екінші кезеңде ауытқулар басталды; қатты қону (Үнді уақыты бойынша 7 қыркүйек).",
+            "en": "The first descent phase went as planned; deviations began in the second phase; hard landing (7 September, Indian time)."
           }
         }
       ],
@@ -3875,9 +3875,9 @@
           "en": "The first descent phase went exactly to plan: speed fell from 1,683 to 146 m/s."
         },
         {
-          "ru": "На втором этапе скорость упала сильнее, чем рассчитывали.",
-          "kk": "Екінші кезеңде жылдамдық есептегіден көбірек түсті.",
-          "en": "In the second phase the speed dropped more than designed."
+          "ru": "Неполадка началась на втором этапе торможения.",
+          "kk": "Ақаулық тежеудің екінші кезеңінде басталды.",
+          "en": "The trouble began during the second braking phase."
         },
         {
           "ru": "Аппарат упал совсем рядом с целью — в пределах 500 м.",
@@ -4002,9 +4002,9 @@
         "en": "Hakuto-R M1"
       },
       "hook": {
-        "ru": "Аппарат «считал», что уже на Луне, хотя был на высоте около 5 км",
-        "kk": "Аппарат өзін Айда тұрмын деп «санады», ал ол шамамен 5 км биіктікте еді",
-        "en": "The lander “thought” it was already on the Moon while it was about 5 km up"
+        "ru": "Затормозил почти до нуля — но на высоте около 5 км над Луной. Как так вышло?",
+        "kk": "Жылдамдығын нөлге дейін дерлік азайтты — бірақ Айдан шамамен 5 км биіктікте. Бұл қалай болды?",
+        "en": "It slowed almost to a stop — but about 5 km above the Moon. How did that happen?"
       },
       "body": "moon",
       "country": {
@@ -4035,9 +4035,9 @@
         {
           "date": "2023-04-25",
           "text": {
-            "ru": "Над обрывом около 3 км на краю кратера программа отбросила данные датчика высоты.",
-            "kk": "Кратер шетіндегі шамамен 3 км жартастың үстінде бағдарлама биіктік датчигінің деректерін алып тастады.",
-            "en": "Over a roughly 3 km cliff on a crater rim the software discarded the altitude sensor's data."
+            "ru": "Аппарат пролетел над обрывом высотой около 3 км на краю кратера.",
+            "kk": "Аппарат кратер шетіндегі биіктігі шамамен 3 км жартастың үстінен ұшып өтті.",
+            "en": "The lander flew over a cliff about 3 km high at the edge of a crater."
           }
         },
         {
@@ -4258,9 +4258,9 @@
           "en": "The engine shut off on a backup timer, not on the speed sensor."
         },
         {
-          "ru": "С блока акселерометров приходили нулевые сигналы.",
-          "kk": "Акселерометрлер блогынан нөлдік сигналдар келді.",
-          "en": "The accelerometer unit was sending zero signals."
+          "ru": "Во время манёвра не все измерительные приборы станции работали так, как должны.",
+          "kk": "Маневр кезінде станцияның өлшеу аспаптарының бәрі тиісінше жұмыс істеген жоқ.",
+          "en": "During the manoeuvre, not all of the station's measuring instruments worked as they should."
         }
       ],
       "answer_options": [
@@ -4400,17 +4400,17 @@
         {
           "date": "",
           "text": {
-            "ru": "Команда трижды пыталась заново закрыть клапан — безуспешно; утечка окислителя продолжалась до конца полёта.",
-            "kk": "Команда клапанды үш рет қайта жабуға тырысты — нәтижесіз; тотықтырғыштың ағуы ұшудың соңына дейін жалғасты.",
-            "en": "The team tried three times to reseat the valve, without success; the oxidiser kept leaking for the rest of the flight."
+            "ru": "Команда трижды пыталась остановить утечку — безуспешно; окислитель утекал до конца полёта.",
+            "kk": "Команда ағуды үш рет тоқтатуға тырысты — нәтижесіз; тотықтырғыш ұшудың соңына дейін ағып жатты.",
+            "en": "The team tried three times to stop the leak, without success; oxidizer kept leaking until the end of the flight."
           }
         },
         {
           "date": "2024-01-08",
           "text": {
-            "ru": "Старт; при запуске двигательной системы клапан PCV2 открылся и закрылся, но гелий продолжал поступать в бак окислителя; бак треснул.",
-            "kk": "Ұшыру; қозғалтқыш жүйесін іске қосқанда PCV2 клапаны ашылып-жабылды, бірақ гелий тотықтырғыш багіне ағуын жалғастырды; бак жарылды.",
-            "en": "Launch; during propulsion activation valve PCV2 opened and closed, but helium kept flowing into the oxidiser tank; the tank ruptured."
+            "ru": "Старт; вскоре после запуска двигательной системы давление в баке окислителя стало расти, и бак треснул.",
+            "kk": "Ұшыру; қозғалтқыш жүйесі іске қосылғаннан кейін көп ұзамай тотықтырғыш бактағы қысым өсе бастап, бак жарылды.",
+            "en": "Launch; soon after the propulsion system started, pressure in the oxidizer tank began to rise and the tank cracked."
           }
         },
         {
@@ -4437,14 +4437,14 @@
           "en": "Right after valve PCV2 cycled, pressure in the oxidiser tank rose sharply while helium tank pressure fell."
         },
         {
-          "ru": "Даже в закрытом положении клапан продолжал пропускать гелий.",
-          "kk": "Жабық күйде де клапан гелийді өткізуін жалғастырды.",
-          "en": "Even when closed, the valve kept passing helium."
+          "ru": "Гелий выдавливает топливо из баков, а сколько гелия попадёт в бак окислителя, регулирует клапан.",
+          "kk": "Гелий отынды бактардан ығыстырып шығарады, ал тотықтырғыш бакқа қанша гелий түсетінін клапан реттейді.",
+          "en": "Helium pushes the propellant out of the tanks, and a valve controls how much helium goes into the oxidizer tank."
         },
         {
-          "ru": "Запасной клапан на Земле после вибраций и циклов давления начал протекать так же.",
-          "kk": "Жердегі қосалқы клапан діріл мен қысым циклдарынан кейін дәл солай ағып кете бастады.",
-          "en": "On the ground a spare valve began leaking the same way after vibration and pressure cycles."
+          "ru": "После полёта такую же деталь на Земле проверили под той же вибрацией и теми же перепадами давления, что и при старте.",
+          "kk": "Ұшудан кейін Жерде дәл сондай бөлшекті ұшырудағыдай діріл мен қысым өзгерістерімен сынады.",
+          "en": "After the flight, an identical part was tested on the ground with the same vibration and pressure changes as during launch."
         }
       ],
       "answer_options": [
@@ -4464,9 +4464,9 @@
           "en": "A solar array failure"
         },
         {
-          "ru": "Ошибка программы посадки",
-          "kk": "Қону бағдарламасының қатесі",
-          "en": "A landing software error"
+          "ru": "Бак окислителя пробил микрометеороид",
+          "kk": "Тотықтырғыш бакты микрометеороид тесіп өтті",
+          "en": "A micrometeoroid punctured the oxidizer tank"
         }
       ],
       "correct_option": 0,
@@ -4605,9 +4605,9 @@
         {
           "date": "2024-02-22",
           "text": {
-            "ru": "При спуске выяснилось, что лазерные дальномеры не работают; команда искала обходной путь.",
-            "kk": "Түсу кезінде лазерлік қашықтық өлшегіштердің жұмыс істемейтіні анықталды; команда басқа жол іздеді.",
-            "en": "During descent the laser rangefinders turned out not to be working; the team looked for a workaround."
+            "ru": "При спуске выяснилось, что часть навигационного оборудования не работает; команда искала обходной путь.",
+            "kk": "Түсу кезінде навигациялық жабдықтың бір бөлігі жұмыс істемейтіні анықталды; команда айналып өту жолын іздеді.",
+            "en": "During the descent it turned out that some navigation equipment was not working; the team looked for a workaround."
           }
         },
         {
@@ -4629,9 +4629,9 @@
       ],
       "clues": [
         {
-          "ru": "Лазерные дальномеры не включились во время спуска.",
-          "kk": "Түсу кезінде лазерлік қашықтық өлшегіштер қосылмады.",
-          "en": "The laser rangefinders did not work during descent."
+          "ru": "Во время спуска команда обнаружила, что часть навигационного оборудования не работает, и искала обходной путь.",
+          "kk": "Түсу кезінде команда навигациялық жабдықтың бір бөлігі жұмыс істемейтінін байқап, айналып өту жолын іздеді.",
+          "en": "During the descent the team discovered that some navigation equipment was not working and looked for a workaround."
         },
         {
           "ru": "Вертикальная скорость касания была около 3 м/с вместо 1 м/с, боковая — около 2 м/с.",
@@ -4839,9 +4839,9 @@
           "en": "The main engine failed in orbit"
         },
         {
-          "ru": "Перепутали единицы измерения",
-          "kk": "Өлшем бірліктері шатастырылды",
-          "en": "Units were mixed up"
+          "ru": "Опора сломалась о камень при касании, и аппарат упал на бок",
+          "kk": "Жанасу кезінде тірек тасқа соғылып сынып, аппарат қырынан құлады",
+          "en": "A leg broke on a rock at touchdown, and the lander tipped onto its side"
         },
         {
           "ru": "Топливо кончилось до начала спуска",
@@ -5000,9 +5000,9 @@
         {
           "date": "2025-06-05",
           "text": {
-            "ru": "На последнем этапе посадки аппарат был почти вертикален, но дальномер поздно начал давать правильные данные; аппарат не успел затормозить (6 июня по японскому времени).",
-            "kk": "Қонудың соңғы кезеңінде аппарат дерлік тік болды, бірақ қашықтық өлшегіш дұрыс деректерді кеш бере бастады; аппарат тежеп үлгермеді (Жапония уақытымен 6 маусым).",
-            "en": "In the final phase the lander was nearly vertical, but the rangefinder was late to give valid data; the lander could not slow down in time (6 June Japan time)."
+            "ru": "На последнем этапе посадки аппарат был почти вертикален, но не успел затормозить (6 июня по японскому времени).",
+            "kk": "Қонудың соңғы кезеңінде аппарат тік дерлік тұрды, бірақ тежеліп үлгермеді (жапон уақыты бойынша 6 маусым).",
+            "en": "In the final landing phase the lander was nearly upright but could not brake in time (6 June, Japan time)."
           }
         },
         {
@@ -5029,9 +5029,9 @@
           "en": "In the final phase the lander was nearly vertical — its attitude was fine."
         },
         {
-          "ru": "Правильные данные о дальности до поверхности начали приходить с опозданием.",
-          "kk": "Бетке дейінгі қашықтық туралы дұрыс деректер кешігіп келе бастады.",
-          "en": "Valid range-to-surface data started arriving late."
+          "ru": "Чтобы вовремя затормозить, аппарату нужно было точно знать, сколько осталось до поверхности.",
+          "kk": "Уақытында тежелу үшін аппаратқа бетке дейін қанша қалғанын нақты білу керек еді.",
+          "en": "To brake in time, the lander needed to know exactly how far it was from the surface."
         },
         {
           "ru": "Программа посадки, двигатели и питание работали нормально.",
