@@ -363,10 +363,11 @@ window.ROS_I18N.en = {
     "onBody": {
       "earth": "fell to Earth — shown on Earth"
     },
-    "sceneHint": "See all failures at once in the overview, or pick Earth, the Moon or Mars. Rotate the model with the mouse, a finger or the arrow keys; zoom with the wheel, a pinch or the “+” and “−” keys. Click a failure marker to see details.",
+    "sceneHint": "Pick Earth, the Moon or Mars to see the failure sites. Rotate the model with the mouse, a finger or the arrow keys; zoom with the wheel, a pinch or the “+” and “−” keys. Click a failure marker to see details.",
     "solvedFailure": "Solved failure",
     "openCard": "Open the investigation",
-    "unsolvedTitle": "What happened here?"
+    "unsolvedTitle": "What happened here?",
+    "overviewNote": "Select Earth, the Moon or Mars — on the model or with the buttons above it — to see the failure sites."
   },
   "constructorPage": {
     "meta": {

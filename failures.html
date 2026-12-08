@@ -21,22 +21,22 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью раздела «Аварии» в приложении Rovers of Solar System">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261208-8">
-  <script src="i18n/ru.js?v=20261208-8" defer></script>
-  <script src="i18n/kk.js?v=20261208-8" defer></script>
-  <script src="i18n/en.js?v=20261208-8" defer></script>
-  <script src="js/main.js?v=20261208-8" defer></script>
-  <script src="data/glossary.js?v=20261208-8" defer></script>
-  <script src="js/glossary.js?v=20261208-8" defer></script>
-  <script src="js/photo.js?v=20261208-8" defer></script>
-  <script src="js/daily.js?v=20261208-8" defer></script>
-  <script src="js/failures.js?v=20261208-8" defer></script>
-  <script src="js/config.js?v=20261208-8" defer></script>
-  <script src="js/cloud.js?v=20261208-8" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261208-9">
+  <script src="i18n/ru.js?v=20261208-9" defer></script>
+  <script src="i18n/kk.js?v=20261208-9" defer></script>
+  <script src="i18n/en.js?v=20261208-9" defer></script>
+  <script src="js/main.js?v=20261208-9" defer></script>
+  <script src="data/glossary.js?v=20261208-9" defer></script>
+  <script src="js/glossary.js?v=20261208-9" defer></script>
+  <script src="js/photo.js?v=20261208-9" defer></script>
+  <script src="js/daily.js?v=20261208-9" defer></script>
+  <script src="js/failures.js?v=20261208-9" defer></script>
+  <script src="js/config.js?v=20261208-9" defer></script>
+  <script src="js/cloud.js?v=20261208-9" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261208-8" defer></script>
-  <script src="js/globe.js?v=20261208-8" defer></script>
-  <script src="js/time-machine.js?v=20261208-8" defer></script>
+  <script src="js/body-globe.js?v=20261208-9" defer></script>
+  <script src="js/globe.js?v=20261208-9" defer></script>
+  <script src="js/time-machine.js?v=20261208-9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -95,6 +95,44 @@
           <p data-i18n="failuresPage.lead">После аварии инженеры восстанавливают ход событий по телеметрии — данным, которые аппарат передавал на Землю, — находят причину и меняют конструкцию или правила работы. Так ошибки одной миссии помогают следующим долететь и сесть.</p>
           <p data-i18n="failuresPage.howTo">В расследовании изучи хронологию событий и улики, выбери версию и сравни её с выводом официальной комиссии.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="section section-alt time-machine" id="time-machine" aria-labelledby="tm-title">
+      <div class="container">
+        <h2 id="tm-title" data-i18n="timeMachine.title">Машина времени</h2>
+        <p class="section-lead" data-i18n="timeMachine.leadFailures">Двигай ползунок от 1959 года до сегодняшнего дня: на Земле, Луне и Марсе отмечаются места аварий в год, когда они случились. Раскрой аварию в расследовании — и она займёт своё место в коллекции.</p>
+
+        <div data-time-machine data-source="failures">
+          <p id="scene-hint" class="scene-hint" data-i18n="timeMachine.sceneHint">Выбери Землю, Луну или Марс, чтобы увидеть места аварий. Вращай модель мышью, пальцем или стрелками, приближай колёсиком, жестом или клавишами «+» и «−». Нажми на значок аварии, чтобы увидеть сведения о ней.</p>
+          <div class="globe-stage globe-stage-embedded" id="globe-stage" data-focus="overview" data-markers="external">
+            <div class="globe-bar" role="group" aria-labelledby="globe-bodies-label">
+              <span id="globe-bodies-label" class="visually-hidden"><span data-i18n="roversPage.scene.bodies">Небесное тело</span></span>
+              <button type="button" class="globe-body-btn" data-body="overview" aria-pressed="true"><span data-i18n="roversPage.scene.overview">Общий вид</span></button>
+              <button type="button" class="globe-body-btn" data-body="earth" aria-pressed="false"><span data-i18n="roversPage.body.earth">Земля</span></button>
+              <button type="button" class="globe-body-btn" data-body="moon" aria-pressed="false"><span data-i18n="roversPage.body.moon">Луна</span></button>
+              <button type="button" class="globe-body-btn" data-body="mars" aria-pressed="false"><span data-i18n="roversPage.body.mars">Марс</span></button>
+            </div>
+            <div class="globe-viewport" id="globe-viewport" tabindex="0" aria-describedby="scene-hint"
+                 aria-label="Интерактивная 3D-модель. Стрелки — вращение, клавиши «+» и «−» — масштаб." data-i18n-attr="aria-label:roversPage.scene.canvasLabel">
+              <div class="globe-sky" aria-hidden="true"></div>
+              <div class="globe-markers" id="globe-markers"></div>
+              <p class="globe-status" id="globe-status" role="status"><span data-i18n="roversPage.scene.loading">Загрузка 3D-модели…</span></p>
+            </div>
+            <aside class="globe-info" id="globe-info" aria-labelledby="globe-info-title" aria-live="polite" hidden></aside>
+            <div class="globe-controls" id="globe-controls" hidden>
+              <button type="button" class="globe-ctrl" data-action="zoom-in" aria-label="Приблизить" data-i18n-attr="aria-label:roversPage.scene.zoomIn"><span aria-hidden="true">+</span></button>
+              <button type="button" class="globe-ctrl" data-action="zoom-out" aria-label="Отдалить" data-i18n-attr="aria-label:roversPage.scene.zoomOut"><span aria-hidden="true">−</span></button>
+              <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="rotate" aria-pressed="true"><span data-i18n="roversPage.scene.pause">Остановить вращение</span></button>
+              <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="reset"><span data-i18n="roversPage.scene.reset">Сбросить вид</span></button>
+              <label class="globe-toggle"><input type="checkbox" id="globe-markers-toggle" checked> <span data-i18n="roversPage.scene.markersFailures">Показывать отметки аварий</span></label>
+            </div>
+            <p class="globe-legend-note" data-overview-note data-i18n="timeMachine.overviewNote">Нажми на Землю, Луну или Марс — на модели или кнопкой над ней, — чтобы увидеть места аварий.</p>
+          </div>
+        </div>
+        <noscript>
+          <p class="notice" data-i18n="timeMachine.noscript">Машина времени работает на JavaScript: включите его, чтобы двигать ползунок и видеть места аварий на 3D-модели.</p>
+        </noscript>
       </div>
     </section>
 
@@ -166,43 +204,6 @@
           <summary data-i18n="common.moreInfo">Как это устроено и откуда данные</summary>
           <p data-i18n="failuresPage.dataNote">Причины аварий берутся из материалов космических агентств и компаний — владельцев миссий, отчётов комиссий по расследованию, научных статей и истории NASA «Beyond Earth». Если источники расходятся, выбирается значение более официального и свежего источника, а второе записывается в данные. Если причина официально не установлена, так и сказано.</p>
         </details>
-      </div>
-    </section>
-
-    <section class="section section-alt time-machine" id="time-machine" aria-labelledby="tm-title">
-      <div class="container">
-        <h2 id="tm-title" data-i18n="timeMachine.title">Машина времени</h2>
-        <p class="section-lead" data-i18n="timeMachine.leadFailures">Двигай ползунок от 1959 года до сегодняшнего дня: на Луне и Марсе отмечаются места аварий в год, когда они случились. Раскрой аварию в расследовании — и она займёт своё место в коллекции.</p>
-
-        <div data-time-machine data-source="failures">
-          <p id="scene-hint" class="scene-hint" data-i18n="timeMachine.sceneHint">Смотри все аварии сразу в общем виде или выбери Землю, Луну или Марс. Вращай модель мышью, пальцем или стрелками, приближай колёсиком, жестом или клавишами «+» и «−». Нажми на значок аварии, чтобы увидеть сведения о ней.</p>
-          <div class="globe-stage globe-stage-embedded" id="globe-stage" data-focus="overview" data-markers="external">
-            <div class="globe-bar" role="group" aria-labelledby="globe-bodies-label">
-              <span id="globe-bodies-label" class="visually-hidden"><span data-i18n="roversPage.scene.bodies">Небесное тело</span></span>
-              <button type="button" class="globe-body-btn" data-body="overview" aria-pressed="true"><span data-i18n="roversPage.scene.overview">Общий вид</span></button>
-              <button type="button" class="globe-body-btn" data-body="earth" aria-pressed="false"><span data-i18n="roversPage.body.earth">Земля</span></button>
-              <button type="button" class="globe-body-btn" data-body="moon" aria-pressed="false"><span data-i18n="roversPage.body.moon">Луна</span></button>
-              <button type="button" class="globe-body-btn" data-body="mars" aria-pressed="false"><span data-i18n="roversPage.body.mars">Марс</span></button>
-            </div>
-            <div class="globe-viewport" id="globe-viewport" tabindex="0" aria-describedby="scene-hint"
-                 aria-label="Интерактивная 3D-модель. Стрелки — вращение, клавиши «+» и «−» — масштаб." data-i18n-attr="aria-label:roversPage.scene.canvasLabel">
-              <div class="globe-sky" aria-hidden="true"></div>
-              <div class="globe-markers" id="globe-markers"></div>
-              <p class="globe-status" id="globe-status" role="status"><span data-i18n="roversPage.scene.loading">Загрузка 3D-модели…</span></p>
-            </div>
-            <aside class="globe-info" id="globe-info" aria-labelledby="globe-info-title" aria-live="polite" hidden></aside>
-            <div class="globe-controls" id="globe-controls" hidden>
-              <button type="button" class="globe-ctrl" data-action="zoom-in" aria-label="Приблизить" data-i18n-attr="aria-label:roversPage.scene.zoomIn"><span aria-hidden="true">+</span></button>
-              <button type="button" class="globe-ctrl" data-action="zoom-out" aria-label="Отдалить" data-i18n-attr="aria-label:roversPage.scene.zoomOut"><span aria-hidden="true">−</span></button>
-              <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="rotate" aria-pressed="true"><span data-i18n="roversPage.scene.pause">Остановить вращение</span></button>
-              <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="reset"><span data-i18n="roversPage.scene.reset">Сбросить вид</span></button>
-              <label class="globe-toggle"><input type="checkbox" id="globe-markers-toggle" checked> <span data-i18n="roversPage.scene.markersFailures">Показывать отметки аварий</span></label>
-            </div>
-          </div>
-        </div>
-        <noscript>
-          <p class="notice" data-i18n="timeMachine.noscript">Машина времени работает на JavaScript: включите его, чтобы двигать ползунок и видеть аппараты на глобусах.</p>
-        </noscript>
       </div>
     </section>
   </main>

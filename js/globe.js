@@ -25,7 +25,8 @@
  * условная отметка на пунктирном «кольце космоса» вокруг тела (у аварии нет точки на поверхности);
  * kind ('failure-solved' / 'failure-unsolved') — значок, label — доступное название,
  * info — содержимое панели { kicker, title, meta, site, action: { text, onClick } }.
- * Кнопки тел над сценой в этом режиме обслуживает сам скрипт; отметки видны и в общем виде.
+ * Кнопки тел над сценой в этом режиме обслуживает сам скрипт. Отметки и кольца видны только
+ * у выбранного тела: в общем виде их нет, под сценой — подсказка [data-overview-note].
  *
  * Подключается обычным скриптом (не ES-модулем) после js/vendor/three.classic.min.js:
  * браузеры запрещают загружать модули при открытии страницы с диска (file://).
@@ -212,6 +213,7 @@ function init() {
   // Пунктирное «кольцо космоса» у каждого тела (только в режиме внешних отметок):
   // на нём стоят условные отметки аварий, у которых нет точки на поверхности.
   const RING_K = 1.35;
+  const rings = [];
   if (external) {
     Object.values(BODIES).forEach((body) => {
       const points = [];
@@ -225,6 +227,7 @@ function init() {
       );
       ring.computeLineDistances();
       body.group.add(ring);
+      rings.push(ring);
     });
   }
 
@@ -493,6 +496,7 @@ function init() {
       body.group.visible = focus === 'overview' || focus === name;
     });
     orbitLine.visible = focus === 'overview';
+    rings.forEach((ring) => { ring.visible = focus !== 'overview'; });
   }
 
   function setFocus(name, options = {}) {
@@ -507,6 +511,10 @@ function init() {
       stage.querySelectorAll('.globe-body-btn').forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.body === name));
       });
+      const note = stage.querySelector('[data-overview-note]');
+      if (note) {
+        note.hidden = name !== 'overview';
+      }
     }
     if (name !== 'overview') {
       const body = BODIES[name];
@@ -1096,9 +1104,8 @@ function init() {
   function updateOverlay() {
     const placed = [];
     markers.forEach((m) => {
-      // Внешние отметки (аварии) видны и в общем виде; отметки аппаратов — только у выбранного тела.
-      const onBody = m.body === focus || (external && focus === 'overview');
-      const show = markersOn && m.inYear && onBody && !anim.active;
+      // Отметки видны только у выбранного тела (в общем виде их нет).
+      const show = markersOn && m.inYear && m.body === focus && !anim.active;
       let facing = 1;
       if (show && !m.space) {
         const body = BODIES[m.body];
