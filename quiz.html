@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="quiz.metaTitle">Викторина — Rovers of Solar System</title>
-  <meta name="description" data-i18n-attr="content:quiz.metaDescription" content="Викторина по выбранной теме — аппараты, аварии или смешанная — об исследовании Луны и Марса, с объяснениями и ссылками на материалы сайта.">
+  <meta name="description" data-i18n-attr="content:quiz.metaDescription" content="Викторина по выбранной теме — аппараты, аварии или смешанная — об исследовании Луны и Марса, с объяснениями и ссылками на материалы приложения.">
   <meta name="theme-color" content="#0b1020">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -14,25 +14,25 @@
   <meta property="og:site_name" content="Rovers of Solar System">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Викторина — Rovers of Solar System">
-  <meta property="og:description" content="Викторина по выбранной теме — аппараты, аварии или смешанная — об исследовании Луны и Марса, с объяснениями и ссылками на материалы сайта.">
+  <meta property="og:description" content="Викторина по выбранной теме — аппараты, аварии или смешанная — об исследовании Луны и Марса, с объяснениями и ссылками на материалы приложения.">
   <meta property="og:url" content="https://tkvolt.github.io/Rovers-D-platinum/quiz.html">
   <meta property="og:image" content="https://tkvolt.github.io/Rovers-D-platinum/img/og/og-quiz.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Превью викторины на сайте Rovers of Solar System">
+  <meta property="og:image:alt" content="Превью викторины в приложении Rovers of Solar System">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261207-20">
-  <script src="i18n/ru.js?v=20261207-20" defer></script>
-  <script src="i18n/kk.js?v=20261207-20" defer></script>
-  <script src="i18n/en.js?v=20261207-20" defer></script>
-  <script src="js/main.js?v=20261207-20" defer></script>
-  <script src="data/glossary.js?v=20261207-20" defer></script>
-  <script src="js/glossary.js?v=20261207-20" defer></script>
-  <script src="js/config.js?v=20261207-20" defer></script>
-  <script src="js/cloud.js?v=20261207-20" defer></script>
-  <script src="js/share-card.js?v=20261207-20" defer></script>
-  <script src="js/daily.js?v=20261207-20" defer></script>
-  <script src="js/quiz.js?v=20261207-20" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261208-8">
+  <script src="i18n/ru.js?v=20261208-8" defer></script>
+  <script src="i18n/kk.js?v=20261208-8" defer></script>
+  <script src="i18n/en.js?v=20261208-8" defer></script>
+  <script src="js/main.js?v=20261208-8" defer></script>
+  <script src="data/glossary.js?v=20261208-8" defer></script>
+  <script src="js/glossary.js?v=20261208-8" defer></script>
+  <script src="js/config.js?v=20261208-8" defer></script>
+  <script src="js/cloud.js?v=20261208-8" defer></script>
+  <script src="js/share-card.js?v=20261208-8" defer></script>
+  <script src="js/daily.js?v=20261208-8" defer></script>
+  <script src="js/quiz.js?v=20261208-8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -66,7 +66,7 @@
         <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
         <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
         <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
         <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
@@ -86,7 +86,7 @@
     <section class="section" aria-labelledby="page-title">
       <div class="container quiz-layout">
         <p id="quiz-note" class="notice quiz-note" data-i18n="quiz.transitional" hidden>Банк вопросов пополняется: пока команда проверяет вопросы про аварии и аппараты, часть вопросов взята из общего набора.</p>
-        <p id="quiz-error" class="notice notice-empty" role="alert" data-i18n="quiz.loadError" hidden>Не удалось загрузить вопросы. Обновите страницу или запустите сайт через веб-сервер (см. docs/PUBLISH.md).</p>
+        <p id="quiz-error" class="notice notice-empty" role="alert" data-i18n="quiz.loadError" hidden>Не удалось загрузить вопросы. Обновите страницу или запустите приложение через веб-сервер (см. docs/PUBLISH.md).</p>
         <noscript>
           <p class="notice" data-i18n="quiz.noscript">Викторина работает на JavaScript: вопросы загружаются из файла data/quiz.json. Включите JavaScript, чтобы пройти её.</p>
         </noscript>
@@ -118,7 +118,7 @@
           <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
-      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
     </div>
   </footer>
 </body>

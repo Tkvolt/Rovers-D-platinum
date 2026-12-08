@@ -336,25 +336,31 @@ main:focus { outline: none; }
   .nav-soon { width: 100%; }
 }
 
-/* До 1200 px (меню свёрнуто): в строке логотип, «Войти», «Регистрация» и «Меню»;
- * языки — внизу открытого меню (js/main.js). */
+/* До 1200 px (меню свёрнуто): в строке только логотип и «Меню». «Войти» и «Регистрация»
+ * и языки появляются внизу открытого меню (js/main.js). Вошедшему пользователю отдельная
+ * кнопка «Профиль» не нужна: пункт «Профиль» уже есть в самом меню. */
 @media (max-width: 74.99em) {
-  .js .lang-switch { display: none; }
+  .js .lang-switch,
+  .js .header-auth { display: none; }
+  .js .header-inner.is-menu-open .header-auth {
+    display: flex;
+    order: 5;
+    flex-basis: 100%;
+    margin-bottom: var(--space-3);
+  }
+  .js .header-inner.is-menu-open .header-auth a { flex: 1; }
+  .js .header-inner.is-menu-open .header-auth [data-auth="user"] { display: none; }
+  .js .header-inner.is-menu-open .header-auth:not(:has([data-auth="guest"]:not([hidden]))) { display: none; }
   .js .header-inner.is-menu-open .lang-switch:not([hidden]) {
     display: inline-flex;
-    order: 5;
+    order: 6;
     margin-bottom: var(--space-3);
   }
   .js .header-inner { column-gap: var(--space-3); }
 }
 
-/* До 600 px: первая строка — логотип и «Меню», вторая — кнопки входа во всю ширину. */
 @media (max-width: 37.49em) {
   .logo-text { font-size: 0.9375rem; }
-  .header-auth { order: 4; flex-basis: 100%; }
-  .header-auth a { flex: 1; }
-  .site-nav { order: 5; }
-  .js .header-inner.is-menu-open .lang-switch:not([hidden]) { order: 6; }
 }
 
 @media (min-width: 75em) {
@@ -594,11 +600,6 @@ main:focus { outline: none; }
   color: #ffe3e3;
   font-size: var(--fs-small);
   text-align: center;
-}
-
-.disclaimer {
-  color: var(--color-text-muted);
-  font-size: var(--fs-small);
 }
 
 /* Ссылка в карточке раздела на главной */
@@ -1107,7 +1108,6 @@ main:focus { outline: none; }
 /* Машина времени (failures.html, rovers.html) */
 
 .tm-controls[hidden] { display: none; }
-.tm-globes[hidden] { display: none; }
 .tm-no3d[hidden],
 .tm-pending[hidden] { display: none; }
 .tm-no3d { margin: var(--space-3) 0; }
@@ -1256,25 +1256,6 @@ main:focus { outline: none; }
 
 .tm-counter { margin: var(--space-3) 0 0; font-weight: 700; }
 
-.tm-globes {
-  display: grid;
-  gap: var(--space-4);
-}
-
-@media (min-width: 48em) {
-  .tm-globes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.tm-globe { margin: 0; text-align: center; }
-.tm-globe figcaption { margin-top: var(--space-2); font-weight: 700; }
-
-.tm-globe-view {
-  position: relative;
-  aspect-ratio: 1;
-  max-width: 26rem;
-  margin: 0 auto;
-}
-
 .body-globe-viewport {
   position: absolute;
   inset: 0;
@@ -1313,7 +1294,7 @@ main:focus { outline: none; }
 
 .body-globe-marker[hidden] { display: none; }
 
-/* Легенда значков аварий под глобусами машины времени (js/time-machine.js) */
+/* Легенда значков аварий под 3D-сценой машины времени (js/time-machine.js) */
 .tm-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--color-text-muted); }
 .tm-legend-item { display: flex; align-items: center; gap: var(--space-2); }
 .tm-legend-item .body-globe-icon { flex: none; }
@@ -3116,11 +3097,50 @@ main:focus { outline: none; }
 .intro-more > summary { min-height: 2.75rem; display: inline-flex; align-items: center; cursor: pointer; color: var(--color-link); }
 .intro-more p { color: var(--color-text-muted); }
 .filters-more > summary { min-height: 2.75rem; display: flex; align-items: center; margin-bottom: var(--space-3); cursor: pointer; color: var(--color-link); }
-@media (min-width: 48em) { .filters-more > summary { display: none; } }
+@media (min-width: 48.0625em) { .filters-more > summary { display: none; } }
 .quick-filters { display: none; gap: var(--space-2); margin-bottom: var(--space-3); }
 .quick-filters .btn { flex: 1; }
 .quick-filters .btn[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-@media (max-width: 47.99em) {
+@media (max-width: 48em) {
   .quick-filters:not([hidden]) { display: flex; }
   .filters-failures .filter-body { display: none; }
+}
+
+/* 3D-сцена «Роверов» внутри машины времени аварий (failures.html, js/globe.js data-markers="external") */
+.globe-stage-embedded { margin-top: var(--space-4); padding-inline: 0; }
+.globe-stage-embedded[hidden] { display: none; }
+[data-time-machine] > .scene-hint { margin: var(--space-4) 0 0; }
+@media (min-width: 64em) {
+  .globe-stage-embedded .globe-info { right: var(--space-3); }
+}
+
+/* Значок аварии вместо круглой точки аппарата */
+.globe-marker-icon { justify-content: center; padding: 0; }
+.globe-marker-icon .body-globe-icon { flex: none; transition: transform var(--transition); }
+.globe-marker-icon:hover .body-globe-icon,
+.globe-marker-icon:focus-visible .body-globe-icon { transform: scale(1.25); }
+.globe-marker-icon.is-active .body-globe-icon { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px rgb(255 224 138 / 0.9)); transform: scale(1.3); }
+.globe-marker-icon.is-new .body-globe-icon { animation: tm-appear 1.2s ease-out; }
+.globe-info-kicker-icon { display: flex; align-items: center; gap: var(--space-2); }
+
+/* Подпись новой отметки во время воспроизведения */
+.globe-popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -2.75rem 0 0;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgb(5 7 15 / 0.88);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+}
+.globe-popup[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-marker-icon.is-new .body-globe-icon { animation: none; }
 }

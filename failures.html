@@ -19,23 +19,24 @@
   <meta property="og:image" content="https://tkvolt.github.io/Rovers-D-platinum/img/og/og-failures.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Превью раздела «Аварии» на сайте Rovers of Solar System">
+  <meta property="og:image:alt" content="Превью раздела «Аварии» в приложении Rovers of Solar System">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261207-20">
-  <script src="i18n/ru.js?v=20261207-20" defer></script>
-  <script src="i18n/kk.js?v=20261207-20" defer></script>
-  <script src="i18n/en.js?v=20261207-20" defer></script>
-  <script src="js/main.js?v=20261207-20" defer></script>
-  <script src="data/glossary.js?v=20261207-20" defer></script>
-  <script src="js/glossary.js?v=20261207-20" defer></script>
-  <script src="js/photo.js?v=20261207-20" defer></script>
-  <script src="js/daily.js?v=20261207-20" defer></script>
-  <script src="js/failures.js?v=20261207-20" defer></script>
-  <script src="js/config.js?v=20261207-20" defer></script>
-  <script src="js/cloud.js?v=20261207-20" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261208-8">
+  <script src="i18n/ru.js?v=20261208-8" defer></script>
+  <script src="i18n/kk.js?v=20261208-8" defer></script>
+  <script src="i18n/en.js?v=20261208-8" defer></script>
+  <script src="js/main.js?v=20261208-8" defer></script>
+  <script src="data/glossary.js?v=20261208-8" defer></script>
+  <script src="js/glossary.js?v=20261208-8" defer></script>
+  <script src="js/photo.js?v=20261208-8" defer></script>
+  <script src="js/daily.js?v=20261208-8" defer></script>
+  <script src="js/failures.js?v=20261208-8" defer></script>
+  <script src="js/config.js?v=20261208-8" defer></script>
+  <script src="js/cloud.js?v=20261208-8" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261207-20" defer></script>
-  <script src="js/time-machine.js?v=20261207-20" defer></script>
+  <script src="js/body-globe.js?v=20261208-8" defer></script>
+  <script src="js/globe.js?v=20261208-8" defer></script>
+  <script src="js/time-machine.js?v=20261208-8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -73,7 +74,7 @@
         <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
         <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
         <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
         <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
@@ -154,7 +155,7 @@
 
         <p id="results-count" class="results-count" role="status"></p>
         <p id="no-results" class="notice notice-empty" data-i18n="failuresPage.results.empty" hidden>Нет аварий, которые подходят под выбранные фильтры. Измените условия или сбросьте фильтры.</p>
-        <p id="failures-error" class="notice notice-empty" role="alert" data-i18n="failuresPage.loadError" hidden>Не удалось загрузить данные об авариях. Обновите страницу. Если сайт открыт файлом с диска, запустите его через веб-сервер (см. docs/PUBLISH.md).</p>
+        <p id="failures-error" class="notice notice-empty" role="alert" data-i18n="failuresPage.loadError" hidden>Не удалось загрузить данные об авариях. Обновите страницу. Если приложение открыто файлом с диска, запустите его через веб-сервер (см. docs/PUBLISH.md).</p>
         <noscript>
           <p class="notice" data-i18n="failuresPage.noscript">Каталог аварий строится скриптом из файла data/failures.json. Включите JavaScript, чтобы увидеть карточки и расследования. Источники проекта перечислены на странице «Источники».</p>
         </noscript>
@@ -173,7 +174,32 @@
         <h2 id="tm-title" data-i18n="timeMachine.title">Машина времени</h2>
         <p class="section-lead" data-i18n="timeMachine.leadFailures">Двигай ползунок от 1959 года до сегодняшнего дня: на Луне и Марсе отмечаются места аварий в год, когда они случились. Раскрой аварию в расследовании — и она займёт своё место в коллекции.</p>
 
-        <div data-time-machine data-source="failures"></div>
+        <div data-time-machine data-source="failures">
+          <p id="scene-hint" class="scene-hint" data-i18n="timeMachine.sceneHint">Смотри все аварии сразу в общем виде или выбери Землю, Луну или Марс. Вращай модель мышью, пальцем или стрелками, приближай колёсиком, жестом или клавишами «+» и «−». Нажми на значок аварии, чтобы увидеть сведения о ней.</p>
+          <div class="globe-stage globe-stage-embedded" id="globe-stage" data-focus="overview" data-markers="external">
+            <div class="globe-bar" role="group" aria-labelledby="globe-bodies-label">
+              <span id="globe-bodies-label" class="visually-hidden"><span data-i18n="roversPage.scene.bodies">Небесное тело</span></span>
+              <button type="button" class="globe-body-btn" data-body="overview" aria-pressed="true"><span data-i18n="roversPage.scene.overview">Общий вид</span></button>
+              <button type="button" class="globe-body-btn" data-body="earth" aria-pressed="false"><span data-i18n="roversPage.body.earth">Земля</span></button>
+              <button type="button" class="globe-body-btn" data-body="moon" aria-pressed="false"><span data-i18n="roversPage.body.moon">Луна</span></button>
+              <button type="button" class="globe-body-btn" data-body="mars" aria-pressed="false"><span data-i18n="roversPage.body.mars">Марс</span></button>
+            </div>
+            <div class="globe-viewport" id="globe-viewport" tabindex="0" aria-describedby="scene-hint"
+                 aria-label="Интерактивная 3D-модель. Стрелки — вращение, клавиши «+» и «−» — масштаб." data-i18n-attr="aria-label:roversPage.scene.canvasLabel">
+              <div class="globe-sky" aria-hidden="true"></div>
+              <div class="globe-markers" id="globe-markers"></div>
+              <p class="globe-status" id="globe-status" role="status"><span data-i18n="roversPage.scene.loading">Загрузка 3D-модели…</span></p>
+            </div>
+            <aside class="globe-info" id="globe-info" aria-labelledby="globe-info-title" aria-live="polite" hidden></aside>
+            <div class="globe-controls" id="globe-controls" hidden>
+              <button type="button" class="globe-ctrl" data-action="zoom-in" aria-label="Приблизить" data-i18n-attr="aria-label:roversPage.scene.zoomIn"><span aria-hidden="true">+</span></button>
+              <button type="button" class="globe-ctrl" data-action="zoom-out" aria-label="Отдалить" data-i18n-attr="aria-label:roversPage.scene.zoomOut"><span aria-hidden="true">−</span></button>
+              <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="rotate" aria-pressed="true"><span data-i18n="roversPage.scene.pause">Остановить вращение</span></button>
+              <button type="button" class="globe-ctrl globe-ctrl-wide" data-action="reset"><span data-i18n="roversPage.scene.reset">Сбросить вид</span></button>
+              <label class="globe-toggle"><input type="checkbox" id="globe-markers-toggle" checked> <span data-i18n="roversPage.scene.markersFailures">Показывать отметки аварий</span></label>
+            </div>
+          </div>
+        </div>
         <noscript>
           <p class="notice" data-i18n="timeMachine.noscript">Машина времени работает на JavaScript: включите его, чтобы двигать ползунок и видеть аппараты на глобусах.</p>
         </noscript>
@@ -206,7 +232,7 @@
           <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
-      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
     </div>
   </footer>
 </body>

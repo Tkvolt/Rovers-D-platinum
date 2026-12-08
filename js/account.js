@@ -68,7 +68,7 @@
     rankBox.innerHTML = '';
     rankBox.appendChild(element('p', 'acc-rank-name', t('accountPage.rank.' + r.current, r.current)));
     if (!r.next) {
-      rankBox.appendChild(element('p', 'hint', t('accountPage.rankMax', 'Это высшее звание на сайте.')));
+      rankBox.appendChild(element('p', 'hint', t('accountPage.rankMax', 'Это высшее звание в приложении.')));
       return;
     }
     var label = element('p', 'acc-next', fill(t('accountPage.nextRank', 'До звания «{rank}»: {pct} %'), {
@@ -411,6 +411,13 @@
     authTitle.setAttribute('data-i18n', titleKey);
     authTitle.textContent = t(titleKey, member ? 'Аккаунт' : 'Вход и регистрация');
     document.getElementById('acc-app').classList.toggle('is-member', member);
+    // Подзаголовок: гостю — что откроется после входа, вошедшему — что здесь есть.
+    var lead = document.getElementById('acc-lead');
+    if (lead) {
+      var leadKey = member ? 'accountPage.leadUser' : 'accountPage.lead';
+      lead.setAttribute('data-i18n', leadKey);
+      lead.textContent = t(leadKey, lead.textContent);
+    }
     authOff.hidden = state !== 'off';
     authLoading.hidden = state !== 'loading';
     authGuest.hidden = state !== 'guest';
@@ -853,7 +860,7 @@
     }
     // Функции ещё не созданы в базе: команда не запустила новую версию supabase/schema.sql.
     if (/PGRST202|could not find the function|schema cache/i.test(text)) {
-      return t('accountPage.groups.err.notInstalled', 'Рейтинг ещё не включён в базе сайта.');
+      return t('accountPage.groups.err.notInstalled', 'Рейтинг ещё не включён в базе приложения.');
     }
     return t('accountPage.auth.err.' + errorKey(error), t('accountPage.auth.err.unknown', ''));
   }

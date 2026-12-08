@@ -1,5 +1,5 @@
 /*
- * Rovers of Solar System — 3D-глобус одного небесного тела (Луна или Марс).
+ * Rovers of Solar System — 3D-глобус одного небесного тела (Луна, Марс или Земля).
  *
  * Небольшой переиспользуемый модуль для машины времени (failures.html), а позже —
  * для конструктора миссий и профиля. Сцена из трёх тел на rovers.html (js/globe.js)
@@ -15,6 +15,10 @@
  *   Вращение останавливается, пока пользователь двигает глобус, при prefers-reduced-motion
  *   и через globe.setSpin(false) (кнопка «Остановить вращение», WCAG 2.2.2).
  *   Виды отметок: vehicle, failure, mine (миссия пользователя), pick (выбранная точка).
+ *   options.orbit — глобус чуть меньше, вокруг него пунктирное «кольцо космоса». Отметка
+ *   { id, space: true, angle, kind, label } стоит на кольце, а не на поверхности: это условное
+ *   место для аварий без точки на поверхности (потеря связи в полёте, на орбите). Угол — в градусах
+ *   против часовой стрелки от направления «вправо»; кольцо не вращается вместе с планетой.
  *
  * Поверхность — те же глобальные мозаики NASA, что на rovers.html (подписи на странице).
  * Координаты: северная широта и восточная долгота положительные.
@@ -26,8 +30,10 @@
   var DEG = Math.PI / 180;
   var TEXTURES = {
     moon: { map: 'img/textures/moon-lroc-color-2k.jpg', bump: 'img/textures/moon-lola-elevation-1k.jpg', fallback: 0x9a9a9a },
-    mars: { map: 'img/textures/mars-viking-1440.jpg', bump: null, fallback: 0xb5532c }
+    mars: { map: 'img/textures/mars-viking-1440.jpg', bump: null, fallback: 0xb5532c },
+    earth: { map: 'img/textures/earth-bluemarble-2048.jpg', bump: null, fallback: 0x2a5d9f }
   };
+  var ORBIT_R = 1.3; // радиус «кольца космоса» в радиусах планеты
   var MIN_GAP = 26; // минимальное расстояние между отметками на экране, px
 
   function noop() {}
@@ -76,7 +82,7 @@
   function create(container, options) {
     options = options || {};
     var THREE = window.THREE;
-    var bodyName = options.body === 'mars' ? 'mars' : 'moon';
+    var bodyName = TEXTURES[options.body] ? options.body : 'moon';
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     var renderer = null;
@@ -112,7 +118,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-    camera.position.set(0, 0, 4.2);
+    // С кольцом космоса камера дальше: кольцо помещается в круглое окно глобуса.
+    camera.position.set(0, 0, options.orbit ? 5.8 : 4.2);
     scene.add(new THREE.AmbientLight(0xffffff, 0.85));
     var sun = new THREE.DirectionalLight(0xffffff, 2.2);
     sun.position.set(-4, 2, 5);
@@ -122,6 +129,16 @@
     var material = new THREE.MeshStandardMaterial({ color: spec.fallback, roughness: 1, metalness: 0 });
     var mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 48), material);
     scene.add(mesh);
+    if (options.orbit) {
+      var ringPoints = [];
+      for (var i = 0; i < 128; i++) {
+        ringPoints.push(new THREE.Vector3(Math.cos(i / 128 * 2 * Math.PI) * ORBIT_R, Math.sin(i / 128 * 2 * Math.PI) * ORBIT_R, 0));
+      }
+      var ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPoints),
+        new THREE.LineDashedMaterial({ color: 0x9aa3b5, dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.7 }));
+      ring.computeLineDistances();
+      scene.add(ring);
+    }
 
     var loader = new THREE.TextureLoader();
     loader.load(spec.map, function (texture) {
@@ -144,7 +161,7 @@
     }
 
     // Ориентация: точка (lat, lon) обращена к камере (+Z). Та же формула, что в js/globe.js.
-    var view = { lat: 10, lon: bodyName === 'moon' ? 0 : -20 };
+    var view = { lat: 10, lon: { moon: 0, mars: -20, earth: -60 }[bodyName] };
     var spin = Number(options.spin) || 0;
     var spinOn = spin > 0;
     var lastFrame = 0;
@@ -185,25 +202,31 @@
     function setMarkers(list) {
       var keep = {};
       (list || []).forEach(function (data) {
-        if (typeof data.lat !== 'number' || typeof data.lon !== 'number') {
+        var onRing = data.space === true && options.orbit && typeof data.angle === 'number';
+        if (!onRing && (typeof data.lat !== 'number' || typeof data.lon !== 'number')) {
           return;
         }
         keep[data.id] = true;
         var entry = markers[data.id];
-        if (entry && (entry.data.lat !== data.lat || entry.data.lon !== data.lon || entry.data.kind !== data.kind)) {
+        if (entry && (entry.data.lat !== data.lat || entry.data.lon !== data.lon || entry.data.angle !== data.angle || entry.data.kind !== data.kind)) {
           // Точка переместилась (например, выбранное место посадки): создаём отметку заново.
-          mesh.remove(entry.anchor);
+          entry.anchor.parent.remove(entry.anchor);
           entry.button.remove();
           delete markers[data.id];
           entry = null;
         }
         if (!entry) {
           var anchor = new THREE.Object3D();
-          anchor.position.copy(latLonToLocal(data.lat, data.lon, 1.002));
-          mesh.add(anchor);
+          if (onRing) {
+            anchor.position.set(Math.cos(data.angle * DEG) * ORBIT_R, Math.sin(data.angle * DEG) * ORBIT_R, 0);
+            scene.add(anchor);
+          } else {
+            anchor.position.copy(latLonToLocal(data.lat, data.lon, 1.002));
+            mesh.add(anchor);
+          }
           var button = document.createElement('button');
           button.type = 'button';
-          button.className = 'body-globe-marker body-globe-marker-' + (data.kind || 'vehicle');
+          button.className = 'body-globe-marker body-globe-marker-' + (data.kind || 'vehicle') + (onRing ? ' is-space' : '');
           button.innerHTML = markerHtml(data.kind);
           button.addEventListener('click', function () {
             if (typeof markers[data.id].data.onClick === 'function') {
@@ -220,7 +243,7 @@
       Object.keys(markers).forEach(function (id) {
         if (!keep[id]) {
           var entry = markers[id];
-          mesh.remove(entry.anchor);
+          entry.anchor.parent.remove(entry.anchor);
           entry.button.remove();
           if (entry.popup) {
             entry.popup.remove();
@@ -399,7 +422,8 @@
         normal.copy(world).normalize();
         toCamera.copy(camera.position).sub(world).normalize();
         var facing = normal.dot(toCamera);
-        var visible = facing > 0.15;
+        // Отметки на кольце космоса видны всегда; на поверхности — только на видимой стороне.
+        var visible = entry.anchor.parent === scene || facing > 0.15;
         entry.button.hidden = !visible;
         if (entry.popup) {
           entry.popup.hidden = !visible;

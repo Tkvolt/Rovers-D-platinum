@@ -11,9 +11,9 @@ window.ROS_I18N.en = {
     "eyebrow": "Feedback",
     "title": "Leave feedback",
     "lead": "What did you like, what was unclear, where is something broken? The project team reads every message. If you noticed an inaccuracy in the science data, tell us the page and the spacecraft or failure — we will check the fact against the source.",
-    "privacy": "Only the project team sees your feedback; it is not published on the site. Do not write your name, surname, email, phone number or school: we do not need them.",
+    "privacy": "Only the project team sees your feedback; it is not published in the app. Do not write your name, surname, email, phone number or school: we do not need them.",
     "formTitle": "Feedback form",
-    "ratingLegend": "Rate the site (optional)",
+    "ratingLegend": "Rate the app (optional)",
     "rating": {
       "1": "1 — did not like it at all",
       "2": "2 — mostly did not like it",
@@ -40,7 +40,7 @@ window.ROS_I18N.en = {
     "errCooldown": "Your feedback has been sent. You can send another one in a minute.",
     "errNotInstalled": "Feedback is not switched on yet. Please try later.",
     "errNetwork": "Could not send your feedback. Check your connection and try again.",
-    "off": "Sending feedback is not set up on this site yet.",
+    "off": "Sending feedback is not set up in this app yet.",
     "noscript": "The feedback form needs JavaScript: turn it on to send feedback.",
     "spam": "Do not fill in this field"
   },
@@ -119,8 +119,8 @@ window.ROS_I18N.en = {
     "badgeGame": "Game"
   },
   "lang": {
-    "label": "Site language",
-    "changed": "Site language: English"
+    "label": "App language",
+    "changed": "App language: English"
   },
   "hero": {
     "eyebrow": "The Moon and Mars: landings and failures",
@@ -146,7 +146,7 @@ window.ROS_I18N.en = {
     },
     "quiz": {
       "title": "Quiz",
-      "text": "Test your knowledge of the site's materials and read an explanation for every answer."
+      "text": "Test your knowledge of the app's materials and read an explanation for every answer."
     },
     "game": {
       "title": "“Seven minutes of terror” game",
@@ -166,7 +166,7 @@ window.ROS_I18N.en = {
     },
     "about": {
       "title": "About the project",
-      "text": "Why the site exists, who it is for, and how information is chosen."
+      "text": "Why the app exists, who it is for, and how information is chosen."
     },
     "openFailures": "Open the failure analysis",
     "openRovers": "Open the rovers section",
@@ -180,7 +180,7 @@ window.ROS_I18N.en = {
   },
   "science": {
     "title": "Scientific reliability",
-    "lead": "Every scientific statement on this site rests on a reliable source: first official materials from space agencies and the companies that own the missions, then accident investigation reports, scientific papers, university materials and authoritative encyclopaedias.",
+    "lead": "Every scientific statement in this app rests on a reliable source: first official materials from space agencies and the companies that own the missions, then accident investigation reports, scientific papers, university materials and authoritative encyclopaedias.",
     "nssdca": {
       "title": "The NASA NSSDCA archive",
       "text": "The project's primary source is the NASA Space Science Data Coordinated Archive (NSSDCA). It holds information about celestial bodies, space missions and spacecraft, as well as the results of scientific observations.",
@@ -188,22 +188,21 @@ window.ROS_I18N.en = {
     },
     "articles": {
       "title": "Other verifiable sources",
-      "text": "Besides the NASA archive, we use official materials from ESA, Roscosmos, CNSA, ISRO, JAXA and the companies that own the missions, accident investigation reports, scientific papers, materials from universities and research institutes, and authoritative encyclopaedias and popular-science publications. Blogs, forums, social media and sites without an author do not count as sources. From Wikipedia we take only facts with a reference, and the site cites that original source."
+      "text": "Besides the NASA archive, we use official materials from ESA, Roscosmos, CNSA, ISRO, JAXA and the companies that own the missions, accident investigation reports, scientific papers, materials from universities and research institutes, and authoritative encyclopaedias and popular-science publications. Blogs, forums, social media and sites without an author do not count as sources. From Wikipedia we take only facts with a reference, and the app cites that original source."
     },
     "labels": "We clearly mark where real measurements are shown and where you are looking at models, diagrams or artistic illustrations.",
     "exception": "InSight coordinates come from Golombek et al. (2020) because the NSSDCA record does not give those numbers. Ingenuity's flight 72 endpoint comes from the NASA flight-path file and is labeled as a route reconstruction, not as an orbital survey."
   },
   "about": {
     "title": "About the project",
-    "text": "Rovers of Solar System was created as part of the international NASA Space Apps Challenge and is now presented at the World Space Olympiad: Inventors. Our goal is to make space exploration accessible, engaging and scientifically accurate for school students and teenagers.",
-    "disclaimer": "This website is not an official NASA resource."
+    "text": "Rovers of Solar System was created as part of the international NASA Space Apps Challenge and is now presented at the World Space Olympiad: Inventors. Our goal is to make space exploration accessible, engaging and scientifically accurate for school students and teenagers."
   },
   "footer": {
     "navLabel": "Footer navigation",
     "science": "Scientific reliability",
     "about": "About the project",
     "sources": "Sources",
-    "note": "Rovers of Solar System is an educational project created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors. This website is not an official NASA resource."
+    "note": "Rovers of Solar System is an educational project created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors."
   },
   "missionsPage": {
     "type": {
@@ -242,7 +241,7 @@ window.ROS_I18N.en = {
     "catalogTitle": "Failure catalogue",
     "dataNote": "Failure causes come from materials of space agencies and the companies that own the missions, review board reports, scientific papers and NASA's history \"Beyond Earth\". When sources disagree, the value from the more official and more recent source is used and the other is recorded in the data. If a cause has not been officially established, the card says so.",
     "noscript": "The failure catalogue is built by a script from data/failures.json. Turn on JavaScript to see the cards and investigations. The project's sources are listed on the Sources page.",
-    "loadError": "The failure data could not be loaded. Please reload the page. If the site is opened as a file from disk, run it through a web server (see docs/PUBLISH.md).",
+    "loadError": "The failure data could not be loaded. Please reload the page. If the app is opened as a file from disk, run it through a web server (see docs/PUBLISH.md).",
     "filters": {
       "title": "Filters",
       "body": "Celestial body",
@@ -332,33 +331,42 @@ window.ROS_I18N.en = {
     "toStart": "Back to start",
     "moon": "Moon",
     "mars": "Mars",
-    "loadError": "The time machine data could not be loaded. Please reload the page or run the site through a web server (see docs/PUBLISH.md).",
-    "noscript": "The time machine needs JavaScript: turn it on to move the slider and see spacecraft on the globes.",
+    "loadError": "The time machine data could not be loaded. Please reload the page or run the app through a web server (see docs/PUBLISH.md).",
+    "noscript": "The time machine needs JavaScript: turn it on to move the slider and see failure sites on the 3D model.",
     "approx": "approximate location",
     "approxKm": "approximate location, the error may be {km} km or more",
     "failureMarker": "Failure",
     "erasNote": "The eras on the scale are a convention chosen by the team, not a scientific classification.",
-    "disclaimer": "The globe surfaces are global mosaics of NASA images; the Moon's relief is exaggerated for visibility.",
-    "no3d": "3D globes are turned off: this device does not support WebGL or is in a power-saving mode. The slider, counter and collection work as usual.",
-    "leadFailures": "Move the slider from 1959 to today: failure sites appear on the Moon and Mars in the year each failure happened. Solve a failure in the investigation and it takes its place in the collection.",
+    "disclaimer": "The model surfaces are global mosaics of NASA images. The Moon's relief is exaggerated for clarity, Earth's clouds are not shown, and the sizes of and distances between the bodies are not to scale. The starry background is decorative.",
+    "no3d": "The 3D model is turned off: this device does not support WebGL. The slider, counter and collection work as usual.",
+    "leadFailures": "Move the slider from 1959 to today: failure sites appear on Earth, the Moon and Mars in the year each failure happened. Solve a failure in the investigation and it takes its place in the collection.",
     "collectionTitleFailures": "Failure collection",
     "collectionHintFailures": "Solved failures show their names; unsolved ones are grey silhouettes. Select a failure to open its investigation card.",
-    "globeLabelFailures": {
-      "moon": "3D globe of the Moon with failure sites up to the selected year. Arrow keys rotate it. The list of failures is in the collection below.",
-      "mars": "3D globe of Mars with failure sites up to the selected year. Arrow keys rotate it. The list of failures is in the collection below."
-    },
-    "noWebglFailures": "The 3D globe is not available on this device. Failures are listed in the collection below.",
-    "dataNoteFailures": "Failure years and coordinates come from data/failures.json; every record links to its sources. If a failure happened at launch, in cruise or in orbit, there is no marker on the globe.",
-    "markerNoteFailures": "A marker shows the impact or landing site given by the record’s source. If the impact or landing point is unknown (for example, a failure at launch, in cruise or in orbit), there is no marker on the globe and the collection says “location unknown”. The exception is Apollo 13: the spacecraft never landed, so the marker shows where the rocket’s third stage, the S-IVB, hit the Moon, and the label says so.",
-    "legendLabel": "Globe markers",
+    "dataNoteFailures": "Failure years and coordinates come from data/failures.json; every record links to its sources. If a spacecraft never left Earth and fell back, the site is shown on Earth. If there is no point on any surface (contact lost in flight or in orbit), a symbolic marker sits on the dashed ring.",
+    "markerNoteFailures": "A marker shows the impact or landing site given by the record’s source. Exceptions are labelled: Apollo 13 never landed, so the marker shows where the rocket’s third stage, the S-IVB, hit the Moon; Mars 96 is the approximate centre of the NSSDCA crash oval (no debris was found); Phobos-Grunt is the point of atmospheric entry at 80 km altitude. Peregrine re-entered over the South Pacific, but Astrobotic did not publish coordinates, so it sits on the ring rather than on the surface.",
+    "legendLabel": "3D model markers",
     "legendSolved": "Solved failure: you found its cause in the investigation",
     "legendUnsolved": "Unsolved failure: the cause has not been found yet",
     "failureUnsolved": "Unsolved failure",
     "openInvestigation": "open the investigation card",
     "placeUnknown": "location unknown",
     "awaitingReview": "awaiting review",
-    "pendingFailures": "For the team: {n} of {total} failures await review (verified in data/failures.json) — until then they are not on the scale or globes.",
-    "counterSolved": "Solved {n} of {total}"
+    "pendingFailures": "For the team: {n} of {total} failures await review (verified in data/failures.json) — until then they are not on the scale or the 3D model.",
+    "counterSolved": "Solved {n} of {total}",
+    "earth": "Earth",
+    "ringNote": "The dashed ring around Earth, the Moon or Mars stands for space near it. Markers on it are symbolic: these failures have no point on the surface (contact was lost in flight or in orbit), and the position on the ring means nothing.",
+    "ringMarker": {
+      "mars": "symbolic marker near Mars, no exact location",
+      "earth": "symbolic marker near Earth, no exact location",
+      "moon": "symbolic marker near the Moon, no exact location"
+    },
+    "onBody": {
+      "earth": "fell to Earth — shown on Earth"
+    },
+    "sceneHint": "See all failures at once in the overview, or pick Earth, the Moon or Mars. Rotate the model with the mouse, a finger or the arrow keys; zoom with the wheel, a pinch or the “+” and “−” keys. Click a failure marker to see details.",
+    "solvedFailure": "Solved failure",
+    "openCard": "Open the investigation",
+    "unsolvedTitle": "What happened here?"
   },
   "constructorPage": {
     "meta": {
@@ -369,7 +377,7 @@ window.ROS_I18N.en = {
     "title": "Mission builder",
     "lead": "Design your own mission to the Moon or Mars: pick a goal, build a spacecraft, name the mission and choose a landing site. Every decision changes the result, and the “Why?” button explains how.",
     "modelNotice": "This is a simplified model, not an exact NASA calculation. The Moon and Mars constants come from the NASA NSSDCA archive; part masses and model coefficients are conventional values chosen by the team.",
-    "loadError": "The builder data could not be loaded. Please reload the page or run the site through a web server (see docs/PUBLISH.md).",
+    "loadError": "The builder data could not be loaded. Please reload the page or run the app through a web server (see docs/PUBLISH.md).",
     "noscript": "The mission builder needs JavaScript: turn it on to build a mission and get the calculation.",
     "stepsLabel": "Builder steps",
     "stepOf": "Step {n} of {total}",
@@ -515,7 +523,7 @@ window.ROS_I18N.en = {
       "delay": "Signal delay",
       "why": "Why?",
       "compareTitle": "Comparison with real spacecraft",
-      "compareNote": "The table lists spacecraft on the same body that have checked data on this site. Real lifetime runs from landing to the last contact or last event in the NSSDCA record. Your mission's lifetime is a model result.",
+      "compareNote": "The table lists spacecraft on the same body that have checked data in this app. Real lifetime runs from landing to the last contact or last event in the NSSDCA record. Your mission's lifetime is a model result.",
       "yourMission": "“{name}” (model)",
       "col": {
         "name": "Spacecraft",
@@ -619,7 +627,7 @@ window.ROS_I18N.en = {
         "tooMany": "You can be in at most 10 groups.",
         "full": "The group already has 50 people — that is the maximum.",
         "badCode": "A code is 6 Latin letters and digits, for example K7M2QX.",
-        "notInstalled": "The leaderboard is not enabled in the site database yet: the team needs to run the new supabase/schema.sql."
+        "notInstalled": "The leaderboard is not enabled in the app database yet: the team needs to run the new supabase/schema.sql."
       }
     },
     "meta": {
@@ -638,9 +646,9 @@ window.ROS_I18N.en = {
     "toConstructor": "Build a mission in the mission builder",
     "accountTitle": "Sign in or sign up",
     "auth": {
-      "off": "Signing in is not available right now, so the profile cannot be opened. The rest of the site works as usual.",
+      "off": "Signing in is not available right now, so the profile cannot be opened. The rest of the app works as usual.",
       "loading": "Checking sign-in…",
-      "guestLead": "Sign in or sign up to open your profile. Everything you have already done on the site from this device will move to your account.",
+      "guestLead": "Sign in or sign up to open your profile. Everything you have already done in the app on this device will move to your account.",
       "switchLabel": "Sign in or sign up",
       "tabLogin": "Sign in",
       "tabSignup": "Sign up",
@@ -695,7 +703,7 @@ window.ROS_I18N.en = {
         "noMail": "Email cannot be delivered to this address: the domain after “@” does not accept mail. Check the address.",
         "emailRate": "Too many emails have been sent. Wait an hour and try again.",
         "rate": "Too many attempts in a row. Wait a little and try again.",
-        "signupDisabled": "Sign-up is currently turned off by the site team.",
+        "signupDisabled": "Sign-up is currently turned off by the app team.",
         "linkExpired": "The link in the email has expired or was already used. Request a new email.",
         "nicknameRejected": "This nickname cannot be used. Use 3–40 characters: letters, digits, space and hyphen.",
         "nick_length": "The nickname must be 3 to 40 characters long.",
@@ -716,7 +724,7 @@ window.ROS_I18N.en = {
       "engineer": "Engineer",
       "flight_director": "Flight director"
     },
-    "rankMax": "This is the highest rank on the site.",
+    "rankMax": "This is the highest rank in the app.",
     "nextRank": "To the rank of “{rank}”: {pct} %",
     "req": {
       "quizBest": "Quiz: at least {need} of 10 in a full attempt on any topic (now {have})",
@@ -801,7 +809,8 @@ window.ROS_I18N.en = {
       "moon": "Moon",
       "mars": "Mars"
     },
-    "accountTitleUser": "Account"
+    "accountTitleUser": "Account",
+    "leadUser": "Here are your rank, badges, stats, leaderboard with friends and saved missions. Progress is stored in your account, so you can see it on any device."
   },
   "date": {
     "pattern": "{d} {month} {y}",
@@ -929,7 +938,9 @@ window.ROS_I18N.en = {
       "disclaimer": "The model surfaces are global mosaics of NASA images. The Moon's relief is exaggerated for clarity, Earth's clouds are not shown, and the sizes of and distances between the bodies are not to scale. The starry background is decorative.",
       "markerNote": "Markers use landing-site coordinates from NSSDCA. For the LRVs and ALSEP the marker shows where their mission's lunar module landed; Surveyor 3 and ALSEP are 180 m apart and share one marker. InSight coordinates come from Golombek et al. (2020), Nature Communications, not from NSSDCA. The Ingenuity marker is the flight 72 endpoint from the NASA flight-path file, rounded to 0.0001°.",
       "credits": "Textures:",
-      "loadError": "A texture could not be loaded. The model is shown without it."
+      "loadError": "A texture could not be loaded. The model is shown without it.",
+      "fallbackFailures": "The 3D model is not available on this device or browser. All failures are listed in the collection below.",
+      "markersFailures": "Show failure markers"
     },
     "body": {
       "moon": "Moon",
@@ -1349,12 +1360,12 @@ window.ROS_I18N.en = {
   },
   "quiz": {
     "metaTitle": "Quiz — Rovers of Solar System",
-    "metaDescription": "A quiz on the topic you choose — spacecraft, failures or mixed — about exploring the Moon and Mars, with explanations and links to the site's materials.",
+    "metaDescription": "A quiz on the topic you choose — spacecraft, failures or mixed — about exploring the Moon and Mars, with explanations and links to the app's materials.",
     "eyebrow": "Check yourself",
     "title": "Quiz",
     "lead": "Choose a topic: spacecraft, failures or mixed (five plus five). An attempt has up to ten random questions; every answer comes with an explanation and a link to the details.",
     "transitional": "The question bank is growing: while the team checks the questions about failures and spacecraft, some questions come from the general set.",
-    "loadError": "The questions could not be loaded. Please reload the page or run the site through a web server (see docs/PUBLISH.md).",
+    "loadError": "The questions could not be loaded. Please reload the page or run the app through a web server (see docs/PUBLISH.md).",
     "noscript": "The quiz needs JavaScript: the questions are loaded from data/quiz.json. Turn on JavaScript to take it.",
     "empty": "The quiz questions are still being prepared. Come back later.",
     "progressMode": "{mode} · question {current} of {total}",
@@ -1415,7 +1426,7 @@ window.ROS_I18N.en = {
     "metaDescription": "The NASA NSSDCA archive, the InSight landing-site paper, NASA materials on Ingenuity, and image credits.",
     "eyebrow": "Checkability",
     "title": "Scientific sources",
-    "lead": "Only materials the site actually uses are listed. A journal quartile is stated only when it has been checked.",
+    "lead": "Only materials the app actually uses are listed. A journal quartile is stated only when it has been checked.",
     "methodTitle": "How information is chosen",
     "method": "Sources are ranked by how official they are: 1) space agencies (NASA, ESA, Roscosmos, CNSA, ISRO, JAXA); 2) the companies that own the missions; 3) accident investigation reports; 4) scientific papers; 5) universities and research institutes; 6) authoritative encyclopaedias and popular-science publications. When sources disagree, the value from the more official and more recent source is used and the other one is recorded with the entry. A number without a source is not added.",
     "archiveTitle": "NASA NSSDCA archive",
@@ -1423,7 +1434,7 @@ window.ROS_I18N.en = {
     "papersTitle": "Scientific papers",
     "papersLead": "The paper is used for InSight's coordinates and elevation. The quartile of Nature Communications for a specific ranking year was not re-checked in Scimago for this update, so no quartile is stated here.",
     "paper1": "Golombek, M. et al. (2020). Geology of the InSight landing site on Mars. Nature Communications, 11, 1014.",
-    "insightNumbers": "Indexing: Scopus and Web of Science. The site gives 4.502384° N, 135.623447° E and an elevation of −2,613.426 m relative to the MOLA geoid, planetocentric IAU 2000. These numbers are not attributed to NSSDCA.",
+    "insightNumbers": "Indexing: Scopus and Web of Science. The app gives 4.502384° N, 135.623447° E and an elevation of −2,613.426 m relative to the MOLA geoid, planetocentric IAU 2000. These numbers are not attributed to NSSDCA.",
     "ctorTitle": "Mission builder: constants and elevation maps",
     "ctorLead": "The Moon and Mars constants for the simplified model come from the NASA NSSDCA fact sheets. The elevation maps are original NASA PDS products (section 2.6 of the project rules) and are not labelled as NSSDCA data. Part masses and model coefficients are conventional values chosen by the team and have no source.",
     "ctorMars": "NASA NSSDCA, Mars Fact Sheet (updated 19 May 2025): surface gravity, surface pressure, length of day, solar irradiance, orbital semimajor axis.",
@@ -1432,12 +1443,12 @@ window.ROS_I18N.en = {
     "ctorLola": "Moon: LRO LOLA LDEM_4, 4 pixels per degree (LRO-L-LOLA-4-GDR-V1.0, product LDEM_4), NASA PDS Geosciences Node. Elevations relative to a sphere of radius 1,737.4 km.",
     "nasaTitle": "NASA materials on Ingenuity's position",
     "nasaLead": "The latitude and longitude of the flight 72 endpoint come from the NASA flight-path file. The flight log and the NASA Science page confirm Airfield Chi, the date and the rotor damage, but they do not themselves print the latitude and longitude.",
-    "waypoint": "NASA Mars 2020, MMGIS layer m20_heli_waypoints.json. Flight 72 point, 18 January 2024, Airfield Chi: 18.49726866° N, 77.32253449° E, elevation −2,398.77 m (Elev_Geoid). The site rounds this to 0.0001°. It is the end of the published route, not a separate HiRISE survey and not Wright Brothers Field.",
+    "waypoint": "NASA Mars 2020, MMGIS layer m20_heli_waypoints.json. Flight 72 point, 18 January 2024, Airfield Chi: 18.49726866° N, 77.32253449° E, elevation −2,398.77 m (Elev_Geoid). The app rounds this to 0.0001°. It is the end of the published route, not a separate HiRISE survey and not Wright Brothers Field.",
     "nasa1": "Mars Helicopter flight log: flight 72, 18 January 2024, Airfield Chi, horizontal distance 0 m.",
     "nasa2": "NASA Science: Perseverance photographs Ingenuity at its final airfield. The team's unofficial name is Valinor Hills. Rotor blades were damaged on 18 January 2024.",
     "nasa3": "NSSDCA record Mars 2020 (2020-052A): Jezero crater, 72 flights, rotor damage on 18 January 2024. No coordinates.",
     "topTitle": "Main sources",
-    "topLead": "The materials that the most failure and vehicle records rely on. The list is built automatically from the site data.",
+    "topLead": "The materials that the most failure and vehicle records rely on. The list is built automatically from the app data.",
     "usedIn": "records: {n}",
     "failuresTitle": "Failures: sources for each record",
     "failuresLead": "The timelines, clues, causes and lessons of the 24 failures rest on materials from agencies and the companies that own the missions, review board reports and NASA's history \"Beyond Earth\". Where a cause has not been officially established, the failure card says so. Open a record to see its sources.",
@@ -1455,7 +1466,7 @@ window.ROS_I18N.en = {
   },
   "aboutPage": {
     "metaTitle": "About — Rovers of Solar System",
-    "metaDescription": "An educational project about Moon and Mars missions, created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors. This site is not an official NASA resource.",
+    "metaDescription": "An educational project about Moon and Mars missions, created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors.",
     "eyebrow": "NASA Space Apps Challenge · World Space Olympiad: Inventors",
     "title": "About the project",
     "goalTitle": "Goal",
@@ -1465,7 +1476,7 @@ window.ROS_I18N.en = {
     "valueTitle": "Why it is useful",
     "value": "You can compare vehicles, see landing sites on a model and on a chart, follow events in time and test yourself in the quiz. A fact sits next to a link that opens its source.",
     "sectionsTitle": "Sections",
-    "sections": "Home introduces the project. Failures analyses missions to the Moon and Mars that went wrong. Rovers holds vehicle cards and 3D models of Earth, the Moon and Mars. The quiz checks facts already published on the site. Sources gathers the archive, the paper and image credits.",
+    "sections": "Home introduces the project. Failures analyses missions to the Moon and Mars that went wrong. Rovers holds vehicle cards and 3D models of Earth, the Moon and Mars. The quiz checks facts already published in the app. Sources gathers the archive, the paper and image credits.",
     "modelsTitle": "3D models",
     "models": "The scene uses Three.js. The surfaces are global NASA mosaics. Body sizes and the distances between them are schematic, and the star field is decorative. Markers appear only where published coordinates exist.",
     "techTitle": "Technology",
@@ -1474,7 +1485,6 @@ window.ROS_I18N.en = {
     "method": "Scientific statements rest on reliable sources: space agencies, the companies that own the missions, accident investigation reports, scientific papers, university materials and authoritative encyclopaedias. Disagreements between sources are recorded. A number that is not in a source is not filled in.",
     "limitsTitle": "Limits",
     "limits": "The catalogue has 24 lunar and martian vehicles; details for 12 of them are still being prepared from NSSDCA records. A general catalogue of Solar System bodies and a map of the whole system are outside this project. Authorship is still being checked for some photographs. The Ingenuity marker is the flight 72 endpoint from the NASA flight-path file, rounded, not an orbital survey of the accident site.",
-    "disclaimer": "This is an independent educational project created for the NASA Space Apps Challenge and presented at the World Space Olympiad: Inventors. It is not an official NASA resource and does not claim agency endorsement.",
     "teamTitle": "Team",
     "teamName": "D-Platinum Team",
     "schoolLabel": "School",
@@ -1502,7 +1512,7 @@ window.ROS_I18N.en = {
       "label": "Globe of Mars with spacecraft and failure markers. Arrow keys rotate the globe.",
       "staticAlt": "Mars: a still picture from the Viking image mosaic",
       "moreTitle": "What the globe shows",
-      "more": "The surface is a global mosaic of Viking images (NASA/JPL-Caltech, processed by USGS). Markers use the coordinates from the site records: a circle is a landing site, a diamond is a failure site. For Mars 2, Mars 6 and Mars Polar Lander it is the approximate landing area; for Beagle 2 and Schiaparelli it is where the spacecraft lies. Failures with no place on the surface (launch, cruise, orbit) are not marked."
+      "more": "The surface is a global mosaic of Viking images (NASA/JPL-Caltech, processed by USGS). Markers use the coordinates from the app records: a circle is a landing site, a diamond is a failure site. For Mars 2, Mars 6 and Mars Polar Lander it is the approximate landing area; for Beagle 2 and Schiaparelli it is where the spacecraft lies. Failures with no place on the surface (launch, cruise, orbit) are not marked."
     },
     "try": {
       "title": "Try this",
@@ -1552,7 +1562,7 @@ window.ROS_I18N.en = {
     "noviceNote": "This was a Beginner game: only results without the backup system go to the leaderboard."
   },
   "daily": {
-    "title": "Today on the site",
+    "title": "Today in the app",
     "questionSection": "Question of the day",
     "failureTitle": "Failure of the day",
     "failureOpen": "Open the investigation",
@@ -1566,39 +1576,39 @@ window.ROS_I18N.en = {
   },
   "appPage": {
     "metaTitle": "App — Rovers of Solar System",
-    "metaDescription": "How to install Rovers of Solar System on a phone or computer so the site opens like an app.",
+    "metaDescription": "How to install the Rovers of Solar System app on a phone or computer.",
     "eyebrow": "For phone and computer",
-    "title": "The site as an app",
-    "lead": "You can install Rovers of Solar System on a phone or computer. An icon appears, and the site opens in its own window without an address bar — like a regular app. After the first visit it also works without the internet.",
+    "title": "Install the app",
+    "lead": "You can install Rovers of Solar System on a phone or computer. An icon appears, and the app opens in its own window without an address bar. After the first launch it also works without the internet.",
     "installTitle": "Install",
     "installButton": "Install",
-    "statusManual": "If there is no “Install” button, install the site from the browser menu — see the instructions below.",
-    "statusReady": "Your browser can install the site: press “Install”.",
-    "statusInstalled": "The site is installed. Its icon will appear on the home screen or in the app list.",
-    "statusStandalone": "The site is already open as an app.",
+    "statusManual": "If there is no “Install” button, install the app from the browser menu — see the instructions below.",
+    "statusReady": "Your browser can install the app: press “Install”.",
+    "statusInstalled": "The app is installed. Its icon will appear on the home screen or in the app list.",
+    "statusStandalone": "The app is already installed and open.",
     "statusDismissed": "Installation was cancelled. You can start it again from the browser menu — see the instructions below.",
     "howTitle": "How to install manually",
     "androidTitle": "Android (Chrome)",
-    "android1": "Open the site in Chrome.",
+    "android1": "Open the app in Chrome.",
     "android2": "Tap the ⋮ menu in the top right corner.",
     "android3": "Choose “Install app” or “Add to Home screen” — the name depends on the Chrome version.",
     "iosTitle": "iPhone and iPad (Safari)",
-    "ios1": "Open the site in Safari.",
+    "ios1": "Open the app in Safari.",
     "ios2": "Tap the Share button (a square with an arrow pointing up).",
     "ios3": "Choose “Add to Home Screen” and tap “Add”.",
     "desktopTitle": "Computer (Chrome or Edge)",
-    "desktop1": "Open the site in Chrome or Microsoft Edge.",
+    "desktop1": "Open the app in Chrome or Microsoft Edge.",
     "desktop2": "Click the install icon on the right of the address bar, or open the browser menu.",
     "desktop3": "Choose the item for installing the app — its name depends on the browser and version.",
     "knowTitle": "Good to know",
-    "know1": "It is the same site, not an app-store program: updates arrive on their own.",
-    "know3": "On some devices, such as the iPhone, the installed site has its own storage, and progress from the browser is not carried over. To keep the same progress everywhere, sign in to your profile.",
+    "know1": "It is the same app you open in the browser, not an app-store program: updates arrive on their own.",
+    "know3": "On some devices, such as the iPhone, the installed app has its own storage, and progress from the browser is not carried over. To keep the same progress everywhere, sign in to your profile.",
     "know4": "You remove it the same way as any other app on that device.",
     "accountLink": "Go to profile",
-    "statusOfflineReady": "Offline mode is ready: the site is saved on this device and will open without the internet.",
-    "statusOfflineNo": "This browser does not support offline mode: here the site works only online.",
+    "statusOfflineReady": "Offline mode is ready: the app is saved on this device and will open without the internet.",
+    "statusOfflineNo": "This browser does not support offline mode: here the app works only online.",
     "offlineTitle": "Without the internet",
-    "offlineLead": "On the first visit the site saves everything except the videos on your device — about 13 MB. After that you can open it offline, both in the browser and as an installed app.",
+    "offlineLead": "On the first launch the app saves everything except the videos on your device — about 13 MB. After that you can open it offline, both in the browser and as an installed app.",
     "offlineWorksTitle": "Works offline",
     "offlineWorks1": "All pages: failures and investigations, rovers, the constructor, the quiz and the game.",
     "offlineWorks2": "The 3D models of Earth, the Moon and Mars, and the time machine.",
@@ -1607,7 +1617,7 @@ window.ROS_I18N.en = {
     "offlineNeedsTitle": "Needs the internet",
     "offlineNeeds1": "Videos — they are too large to save in advance.",
     "offlineNeeds2": "Signing in and syncing progress to the cloud, feedback, the game leaderboard and public missions in the constructor.",
-    "offlineNeeds3": "Site updates: they will download when you are back online."
+    "offlineNeeds3": "App updates: they will download when you are back online."
   },
   "header": {
     "login": "Sign in",

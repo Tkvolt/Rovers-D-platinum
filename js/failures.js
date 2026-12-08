@@ -325,13 +325,13 @@
       .replace('{total}', String(failures.length));
   }
 
-  // Быстрые фильтры «Все / Луна / Марс» над каталогом (на телефоне, до 768 px) —
+  // Быстрые фильтры «Все / Луна / Марс» над каталогом (на телефоне, до 768 px включительно) —
   // те же радиокнопки формы, только кнопками.
   var quick = document.getElementById('quick-filters');
 
-  // На телефоне форма фильтров свёрнута в «Ещё фильтры», на экранах от 768 px всегда открыта.
+  // На телефоне форма фильтров свёрнута в «Ещё фильтры», на экранах шире 768 px всегда открыта.
   var filtersMore = document.getElementById('filters-more');
-  var wide = window.matchMedia('(min-width: 48em)');
+  var wide = window.matchMedia('(min-width: 48.0625em)');
   function syncFiltersMore() {
     if (wide.matches) {
       filtersMore.open = true;

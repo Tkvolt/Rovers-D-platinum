@@ -1,24 +1,27 @@
 /*
  * Rovers of Solar System — машина времени аварий (failures.html).
  *
- * Ползунок от 1959 года до текущего, глобусы Луны и Марса, коллекция «Раскрыто N из 24»,
+ * Ползунок от 1959 года до текущего, общая 3D-сцена Земли, Луны и Марса, коллекция «Раскрыто N из 24»,
  * «Воспроизвести / Пауза / В начало», эпохи из data/eras.json. Правила — docs/SPEC.md, раздел 4.6;
  * docs/failures.md. На «Роверах» машина времени встроена в верхнюю 3D-сцену (js/globe.js).
  *
- * Подключение: на странице есть пустой блок <div data-time-machine data-source="failures"></div>.
- * Засечки шкалы — годы аварий; место аварии появляется на глобусе в её год. Раскрытые
+ * Подключение: на странице есть блок <div data-time-machine data-source="failures">, внутри
+ * которого лежит разметка 3D-сцены #globe-stage с data-markers="external" — та же сцена,
+ * что на «Роверах» (js/globe.js): общий вид, кнопки Земля / Луна / Марс, вращение, масштаб
+ * и панель сведений. Ползунок встаёт над сценой, коллекция и пояснения — под ней.
+ * Засечки шкалы — годы аварий; место аварии появляется на сцене в её год. Раскрытые
  * в расследовании аварии (ros-solved-failures) показаны с названием, остальные — серые
- * силуэты; клик открывает карточку расследования. Аварии без места на поверхности —
- * в коллекции и на шкале с подписью «место неизвестно». Если отметка стоит не на самом
+ * силуэты; клик по отметке открывает панель, из неё — карточку расследования. Место
+ * отмечается на теле coords_body (если задано, например Земля для Марса-96 и Фобос-Грунта),
+ * иначе — на теле body. Аварии без точки на поверхности, но с space_marker, стоят условной
+ * отметкой на пунктирном «кольце космоса» у своего тела. Если отметка стоит не на самом
  * аппарате (Apollo 13 — место удара ступени S-IVB), подпись берётся из coords_object.
  *
  * Непроверенные записи (verified не true) на шкалу и глобусы не попадают и показаны
  * силуэтом «ждёт проверки»; в режиме предпросмотра (?preview=1) видны везде.
  *
- * Производительность: 3D-глобусы создаются, только когда блок появляется на экране
- * (IntersectionObserver), а вне экрана не перерисовываются (js/body-globe.js).
- * Без WebGL или на слабом устройстве глобусы не создаются: ползунок, счётчик и коллекция
- * работают, на месте глобусов — пояснение.
+ * Производительность: вне экрана сцена не перерисовывается (js/globe.js).
+ * Без WebGL сцена скрыта: ползунок, счётчик и коллекция работают, вместо сцены — пояснение.
  *
  * Значок «Историк»: ros-badge-historian = '1', когда пользователь сам довёл ползунок
  * до текущего года (здесь или на 3D-сцене «Роверов»).
@@ -77,8 +80,23 @@
     return match ? parseInt(match[1], 10) : null;
   }
 
+  var BODIES = ['moon', 'mars', 'earth'];
+
   function hasCoords(item) {
     return typeof item.lat === 'number' && typeof item.lon === 'number';
+  }
+
+  // Глобус, на котором стоит отметка: место на поверхности (coords_body или body)
+  // или условная отметка на кольце космоса (space_marker.body).
+  function placeBody(item) {
+    if (hasCoords(item)) {
+      return item.coords_body || item.body;
+    }
+    return item.space_marker && item.space_marker.body ? item.space_marker.body : null;
+  }
+
+  function onRing(item) {
+    return !hasCoords(item) && !!placeBody(item);
   }
 
   // Если отметка стоит не на самом аппарате (например, ступень ракеты Apollo 13), — coords_object.
@@ -108,23 +126,6 @@
       }
       return response.json();
     });
-  }
-
-  // WebGL есть и устройство не слабое (мало ядер или памяти) — тогда создаём 3D-глобусы.
-  function canUse3D() {
-    if (!window.ROS_BodyGlobe || !window.THREE) {
-      return false;
-    }
-    if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-        (navigator.deviceMemory && navigator.deviceMemory <= 2)) {
-      return false;
-    }
-    try {
-      var canvas = document.createElement('canvas');
-      return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-    } catch (error) {
-      return false;
-    }
   }
 
   /* ---------- Источники данных ---------- */
@@ -158,8 +159,6 @@
       markerKind: 'failure',
       collectionTitle: ['timeMachine.collectionTitleFailures', 'Коллекция аварий'],
       collectionHint: 'timeMachine.collectionHintFailures',
-      globeLabelKey: 'timeMachine.globeLabelFailures.',
-      noWebglKey: ['timeMachine.noWebglFailures', '3D-глобус недоступен на этом устройстве. Аварии видны в коллекции ниже.'],
       notes: ['dataNoteFailures', 'markerNoteFailures', 'erasNote', 'disclaimer'],
       isSolved: isSolved,
       solvedCount: function (items) {
@@ -193,12 +192,16 @@
 
     var items = [];
     var eras = [];
-    var globes = {};
+    // Общая 3D-сцена (js/globe.js в режиме внешних отметок); без WebGL её нет.
+    var stage = root.querySelector('.globe-stage');
+    var scene = window.ROS_GLOBE && window.ROS_GLOBE.ready && typeof window.ROS_GLOBE.setMarkers === 'function'
+      ? window.ROS_GLOBE : null;
     var year = MIN_YEAR;
     var shown = {};
     var labelTimers = [];
     var playTimer = null;
-    var use3D = canUse3D();
+    var movedBack = false; // год уже был меньше текущего: значит, до конца шкалы дошли сами
+    var use3D = !!(stage && scene);
 
     /* Разметка */
     root.classList.add('tm');
@@ -240,19 +243,12 @@
     controls.appendChild(actions);
     var counter = element('p', 'tm-counter');
     controls.appendChild(counter);
-    root.appendChild(controls);
-
-    var globesBox = element('div', 'tm-globes');
-    var holders = {};
-    ['moon', 'mars'].forEach(function (body) {
-      var figure = element('figure', 'tm-globe');
-      holders[body] = element('div', 'tm-globe-view');
-      figure.appendChild(holders[body]);
-      figure.appendChild(i18n('figcaption', '', 'timeMachine.' + body, body));
-      globesBox.appendChild(figure);
-    });
-    root.appendChild(globesBox);
-    // Легенда значков: раскрытые аварии видны на глобусе отдельно от нераскрытых.
+    // Ползунок — первым, над подсказкой и сценой; всё остальное — под сценой.
+    root.insertBefore(controls, root.firstChild);
+    if (stage && !use3D) {
+      stage.hidden = true;
+    }
+    // Легенда значков: раскрытые аварии видны на сцене отдельно от нераскрытых.
     if (src.markerKind === 'failure' && window.ROS_BodyGlobe && window.ROS_BodyGlobe.failureIcon) {
       var legend = element('ul', 'tm-legend');
       legend.setAttribute('aria-label', t('timeMachine.legendLabel', 'Значки на глобусах'));
@@ -267,7 +263,10 @@
       root.appendChild(legend);
       legend.hidden = !use3D;
     }
-    var no3D = i18n('p', 'notice tm-no3d', 'timeMachine.no3d', '3D-глобусы отключены: устройство не поддерживает WebGL или работает в экономном режиме. Ползунок, счётчик и коллекция работают как обычно.');
+    var ringNote = i18n('p', 'hint tm-ring-note', 'timeMachine.ringNote', '');
+    ringNote.hidden = !use3D;
+    root.appendChild(ringNote);
+    var no3D = i18n('p', 'notice tm-no3d', 'timeMachine.no3d', '');
     no3D.hidden = use3D;
     root.appendChild(no3D);
 
@@ -298,7 +297,8 @@
     var credits = element('ul', 'globe-credits');
     [
       ['moon', 'https://svs.gsfc.nasa.gov/4720', 'NASA\'s Scientific Visualization Studio, CGI Moon Kit (LRO LROC WAC, LOLA)'],
-      ['mars', 'https://science.nasa.gov/3d-resources/mars/', 'NASA/Jet Propulsion Laboratory & Caltech (Viking images processed by USGS)']
+      ['mars', 'https://science.nasa.gov/3d-resources/mars/', 'NASA/Jet Propulsion Laboratory & Caltech (Viking images processed by USGS)'],
+      ['earth', 'https://svs.gsfc.nasa.gov/2915', 'NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble Next Generation: Reto Stöckli (NASA/GSFC), NASA Earth Observatory']
     ].forEach(function (c) {
       var li = element('li');
       li.appendChild(i18n('span', '', 'timeMachine.' + c[0], c[0]));
@@ -341,7 +341,9 @@
 
     // Подпись на глобусе: название, год и пометки о месте (что именно отмечено, приблизительно ли).
     function labelText(item) {
-      var notes = [objectText(item), item.coords_approximate ? approxText(item) : ''].filter(Boolean);
+      var notes = onRing(item)
+        ? [ringText(item)]
+        : [objectText(item), item.coords_approximate ? approxText(item) : ''].filter(Boolean);
       return src.name(item) + ', ' + src.itemYear(item) + (notes.length ? ' (' + notes.join('; ') + ')' : '');
     }
 
@@ -387,11 +389,21 @@
 
     /* Коллекция */
 
+    // Условная отметка на кольце: «условная отметка у Марса: связь потеряна…».
+    function ringText(item) {
+      return t('timeMachine.ringMarker.' + item.space_marker.body, 'условная отметка, точного места нет') + ': ' + local(item.space_marker.text);
+    }
+
     function placeNote(item) {
+      if (onRing(item)) {
+        return ringText(item);
+      }
       if (!hasCoords(item)) {
         return t('timeMachine.placeUnknown', 'место неизвестно');
       }
-      return [objectText(item), approxText(item)].filter(Boolean).join('; ');
+      var where = item.coords_body && item.coords_body !== item.body
+        ? t('timeMachine.onBody.' + item.coords_body, '') : '';
+      return [where, objectText(item), approxText(item)].filter(Boolean).join('; ');
     }
 
     // Аварии: раскрытые — карточка с названием; нераскрытые — серый силуэт;
@@ -433,7 +445,7 @@
         button.appendChild(element('span', 'tm-card-note', note));
       }
       button.appendChild(element('span', 'visually-hidden', ' — ' + src.markerAction()));
-      button.addEventListener('click', function () { src.onCard(item, rotateTo); });
+      button.addEventListener('click', function () { src.onCard(item); });
       li.appendChild(button);
       return li;
     }
@@ -450,17 +462,7 @@
         .replace('{n}', String(waiting)).replace('{total}', String(items.length));
     }
 
-    /* Глобусы: создаются, когда блок появляется на экране */
-
-    function rotateTo(item) {
-      var globe = globes[item.body];
-      if (!globe || !hasCoords(item)) {
-        return false;
-      }
-      globe.rotateTo(item.lat, item.lon);
-      globe.showLabel(src.markerId(item), labelText(item), LABEL_MS);
-      return true;
-    }
+    /* Отметки на 3D-сцене */
 
     // Раскрытые в расследовании аварии отмечены на глобусе отдельным значком (js/body-globe.js).
     function markerKindOf(item) {
@@ -470,56 +472,58 @@
       return src.isSolved(item) ? 'failure-solved' : 'failure-unsolved';
     }
 
-    function markerList(body) {
+    // Углы отметок на кольце: по порядку дат, сверху справа против часовой стрелки.
+    function ringAngles(body) {
+      var angles = {};
+      sortByYear(items.filter(function (item) { return onRing(item) && placeBody(item) === body; }))
+        .forEach(function (item, index) { angles[item.id] = 40 + index * 30; });
+      return angles;
+    }
+
+    // Панель сведений об отметке (как у аппаратов на «Роверах»): название, год, место и кнопка.
+    function markerInfo(item) {
+      var y = src.itemYear(item);
+      return {
+        kicker: src.isSolved(item) ? t('timeMachine.solvedFailure', 'Раскрытая авария') : t('timeMachine.failureUnsolved', 'Нераскрытая авария'),
+        title: src.isSolved(item) ? local(item.name) : t('timeMachine.unsolvedTitle', 'Что здесь случилось?'),
+        meta: t('timeMachine.' + item.body, item.body) + ' · ' + y + (item.phase ? ' · ' + t('failuresPage.phase.' + item.phase, item.phase) : ''),
+        site: placeNote(item),
+        action: { text: t('timeMachine.openCard', 'Открыть расследование'), onClick: function () { src.onMarker(item); } }
+      };
+    }
+
+    function markerList() {
       var list = [];
+      var angles = {};
+      BODIES.forEach(function (body) {
+        var byBody = ringAngles(body);
+        Object.keys(byBody).forEach(function (id) { angles[id] = byBody[id]; });
+      });
       items.forEach(function (item) {
-        if (item.body === body && isOpen(item) && hasCoords(item)) {
-          list.push({
-            id: src.markerId(item), lat: item.lat, lon: item.lon, kind: markerKindOf(item),
-            label: t('timeMachine.failureMarker', 'Авария') + ': ' + labelText(item) + ' — ' + src.markerAction(),
-            onClick: function () { src.onMarker(item); }
-          });
+        var body = placeBody(item);
+        if (body && isOpen(item)) {
+          var marker = {
+            id: src.markerId(item), body: body, kind: markerKindOf(item),
+            label: t('timeMachine.failureMarker', 'Авария') + ': ' + labelText(item),
+            info: markerInfo(item)
+          };
+          if (hasCoords(item)) {
+            marker.lat = item.lat;
+            marker.lon = item.lon;
+          } else {
+            marker.space = true;
+            marker.angle = angles[item.id];
+          }
+          list.push(marker);
         }
       });
       return list;
     }
 
     function refreshMarkers() {
-      ['moon', 'mars'].forEach(function (body) {
-        if (globes[body]) {
-          globes[body].setMarkers(markerList(body));
-        }
-      });
-    }
-
-    function createGlobes() {
-      if (globes.moon || !use3D) {
-        return;
+      if (scene) {
+        scene.setMarkers(markerList());
       }
-      ['moon', 'mars'].forEach(function (body) {
-        globes[body] = window.ROS_BodyGlobe.create(holders[body], {
-          body: body,
-          label: t(src.globeLabelKey + body, ''),
-          fallbackText: t(src.noWebglKey[0], src.noWebglKey[1])
-        });
-      });
-      refreshMarkers();
-    }
-
-    if (use3D) {
-      if (typeof IntersectionObserver === 'function') {
-        var observer = new IntersectionObserver(function (entries) {
-          if (entries.some(function (e) { return e.isIntersecting; })) {
-            observer.disconnect();
-            createGlobes();
-          }
-        }, { rootMargin: '200px' });
-        observer.observe(globesBox);
-      } else {
-        createGlobes();
-      }
-    } else {
-      globesBox.hidden = true;
     }
 
     function clearLabelQueue() {
@@ -530,20 +534,19 @@
     // Новые отметки: значок мигает, подписи появляются по очереди на своём глобусе.
     function announceNew(newOnes) {
       clearLabelQueue();
-      var queues = { moon: [], mars: [] };
+      var queues = { moon: [], mars: [], earth: [] };
       sortByYear(newOnes).forEach(function (item) {
-        if (queues[item.body]) {
-          queues[item.body].push(item);
+        if (queues[placeBody(item)]) {
+          queues[placeBody(item)].push(item);
         }
       });
       Object.keys(queues).forEach(function (body) {
         queues[body].forEach(function (item, index) {
           labelTimers.push(window.setTimeout(function () {
-            var globe = globes[body];
             var id = src.markerId(item);
-            if (globe && shown[id]) {
-              globe.flash(id);
-              globe.showLabel(id, labelText(item), LABEL_MS);
+            if (scene && shown[id]) {
+              scene.flash(id);
+              scene.showLabel(id, labelText(item), LABEL_MS);
             }
           }, index * LABEL_MS));
         });
@@ -593,7 +596,7 @@
         if (!isOpen(item)) {
           return;
         }
-        if (hasCoords(item)) {
+        if (placeBody(item)) {
           var id = src.markerId(item);
           nextShown[id] = true;
           if (!shown[id]) {
@@ -611,8 +614,12 @@
       if (!options.keepUrl) {
         updateUrl();
       }
-      // «Историк» — только когда пользователь сам довёл ползунок или воспроизведение до конца.
-      if (year === MAX_YEAR && !options.noBadge) {
+      // «Историк» — только когда пользователь сам довёл ползунок или воспроизведение до конца
+      // (страница открывается на текущем году, поэтому сначала нужно уйти назад).
+      if (year < MAX_YEAR) {
+        movedBack = true;
+      }
+      if (year === MAX_YEAR && movedBack && !options.noBadge) {
         markHistorian();
       }
     }
@@ -626,7 +633,7 @@
     /* Воспроизведение */
 
     function eventsIn(y) {
-      return items.filter(function (item) { return src.itemYear(item) === y && hasCoords(item); }).length;
+      return items.filter(function (item) { return src.itemYear(item) === y && placeBody(item); }).length;
     }
 
     function stop() {
@@ -681,11 +688,6 @@
       renderTicks();
       renderEras();
       erasEl.setAttribute('aria-label', t('timeMachine.erasLabel', 'Эпохи'));
-      ['moon', 'mars'].forEach(function (body) {
-        if (globes[body]) {
-          globes[body].setLabel(t(src.globeLabelKey + body, ''));
-        }
-      });
       update({ silent: true, keepUrl: true, noBadge: true });
     }
 
@@ -698,7 +700,8 @@
 
     function initialYear() {
       var value = parseInt(new URLSearchParams(window.location.search).get('year'), 10);
-      return isNaN(value) ? MIN_YEAR : value;
+      // Без ?year= — текущий год: сразу видны все аварии; «Воспроизвести» начнёт с 1959 года.
+      return isNaN(value) ? MAX_YEAR : value;
     }
 
     Promise.all([fetchJson(src.url), fetchJson('data/eras.json')])

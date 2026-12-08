@@ -17,6 +17,16 @@
  * Скрипт работает поверх js/rovers.js: выбор тела, подробные карточки и список
  * остаются доступными и без WebGL.
  *
+ * Режим «внешних отметок» (failures.html): у #globe-stage атрибут data-markers="external".
+ * Тогда отметки не берутся из карточек аппаратов, а передаются через
+ * window.ROS_GLOBE.setMarkers(list) — так машина времени аварий (js/time-machine.js)
+ * ставит места всех аварий на ту же сцену. Элемент списка:
+ * { id, body, lat, lon } — точка на поверхности, или { id, body, space: true, angle } —
+ * условная отметка на пунктирном «кольце космоса» вокруг тела (у аварии нет точки на поверхности);
+ * kind ('failure-solved' / 'failure-unsolved') — значок, label — доступное название,
+ * info — содержимое панели { kicker, title, meta, site, action: { text, onClick } }.
+ * Кнопки тел над сценой в этом режиме обслуживает сам скрипт; отметки видны и в общем виде.
+ *
  * Подключается обычным скриптом (не ES-модулем) после js/vendor/three.classic.min.js:
  * браузеры запрещают загружать модули при открытии страницы с диска (file://).
  */
@@ -32,6 +42,7 @@ const statusEl = document.getElementById('globe-status');
 const controlsEl = document.getElementById('globe-controls');
 const infoEl = document.getElementById('globe-info');
 const markersToggle = document.getElementById('globe-markers-toggle');
+const external = Boolean(stage && stage.dataset.markers === 'external');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function t(key, fallback) {
@@ -49,7 +60,7 @@ function setStatus(key, hideAfter) {
 
 function fallback() {
   stage.classList.add('is-fallback');
-  setStatus('roversPage.scene.fallback');
+  setStatus(external ? 'roversPage.scene.fallbackFailures' : 'roversPage.scene.fallback');
   window.ROS_GLOBE = { ready: false };
 }
 
@@ -94,6 +105,11 @@ function init() {
     moon: { radius: 0.32, orbit: 2.05, texture: 'img/textures/moon-lroc-color-2k.jpg', bump: 'img/textures/moon-lola-elevation-1k.jpg', view: { lat: 5, lon: 0 } },
     mars: { radius: 0.62, position: new THREE.Vector3(2.4, 0, 0), texture: 'img/textures/mars-viking-1440.jpg', view: { lat: 10, lon: -20 } },
   };
+
+  // На «Авариях» Земля повёрнута к Южной Америке и Тихому океану: там места падения Марса-96 и Фобос-Грунта.
+  if (external) {
+    BODIES.earth.view = { lat: -25, lon: -80 };
+  }
 
   const loader = new THREE.TextureLoader();
   const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -193,6 +209,25 @@ function init() {
   orbitLine.position.copy(BODIES.earth.position);
   scene.add(orbitLine);
 
+  // Пунктирное «кольцо космоса» у каждого тела (только в режиме внешних отметок):
+  // на нём стоят условные отметки аварий, у которых нет точки на поверхности.
+  const RING_K = 1.35;
+  if (external) {
+    Object.values(BODIES).forEach((body) => {
+      const points = [];
+      for (let i = 0; i <= 96; i += 1) {
+        const a = (i / 96) * Math.PI * 2;
+        points.push(new THREE.Vector3(Math.cos(a) * body.radius * RING_K, Math.sin(a) * body.radius * RING_K, 0));
+      }
+      const ring = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints(points),
+        new THREE.LineDashedMaterial({ color: 0x9aa3b5, dashSize: 0.03, gapSize: 0.03, transparent: true, opacity: 0.7 })
+      );
+      ring.computeLineDistances();
+      body.group.add(ring);
+    });
+  }
+
   let moonAngle = -0.6;
   function placeMoon() {
     BODIES.moon.group.position.set(
@@ -225,12 +260,105 @@ function init() {
   const MAX_YEAR = new Date().getFullYear();
   let year = MAX_YEAR;
 
-  function buildMarkers() {
+  function clearMarkers() {
     markers.forEach((m) => {
       m.anchor.parent.remove(m.anchor);
       m.button.remove();
+      if (m.popup) {
+        m.popup.remove();
+      }
     });
     markers.length = 0;
+  }
+
+  // Идентификаторы объектов отметки: у аппаратов — все аппараты в точке, у внешних — одна запись.
+  function markerIds(m) {
+    return m.cluster ? m.cluster.items.map((i) => i.id) : [m.data.id];
+  }
+
+  function externalIcon(kind) {
+    const icon = window.ROS_BodyGlobe && window.ROS_BodyGlobe.failureIcon ? window.ROS_BodyGlobe.failureIcon(kind) : '';
+    return icon || '<span class="globe-marker-dot" aria-hidden="true"></span>';
+  }
+
+  function setExternalMarkers(list) {
+    clearMarkers();
+    (list || []).forEach((data) => {
+      const body = BODIES[data.body];
+      const onRing = data.space === true && typeof data.angle === 'number';
+      if (!body || (!onRing && (typeof data.lat !== 'number' || typeof data.lon !== 'number'))) {
+        return;
+      }
+      const anchor = new THREE.Object3D();
+      if (onRing) {
+        // Кольцо не вращается вместе с телом: отметка прикреплена к группе, а не к сфере.
+        const r = body.radius * RING_K;
+        anchor.position.set(Math.cos(data.angle * DEG) * r, Math.sin(data.angle * DEG) * r, 0);
+        body.group.add(anchor);
+      } else {
+        anchor.position.copy(latLonToLocal(data.lat, data.lon, body.radius * 1.002));
+        body.mesh.add(anchor);
+      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'globe-marker globe-marker-icon' + (onRing ? ' is-space' : '');
+      button.hidden = true;
+      button.innerHTML = externalIcon(data.kind);
+      button.setAttribute('aria-label', data.label || data.id);
+      button.title = data.label || '';
+      const marker = { body: data.body, anchor, button, data, space: onRing, inYear: true };
+      button.addEventListener('click', () => openExternal(marker));
+      markersLayer.appendChild(button);
+      markers.push(marker);
+    });
+    if (selectedIds.length && !markers.some((m) => m.data.id === selectedIds[0])) {
+      closeInfo(false);
+    } else if (selectedIds.length) {
+      // Панель уже открыта: обновляем её (например, авария только что раскрыта).
+      openExternal(markers.find((m) => m.data.id === selectedIds[0]), { keepScroll: true });
+    }
+    updateMarkerStates();
+  }
+
+  function flash(id) {
+    const m = markers.find((x) => !x.cluster && x.data.id === id);
+    if (!m || reduceMotion.matches) {
+      return;
+    }
+    m.button.classList.remove('is-new');
+    void m.button.offsetWidth; // перезапуск CSS-анимации
+    m.button.classList.add('is-new');
+  }
+
+  function showLabel(id, text, ms) {
+    const m = markers.find((x) => !x.cluster && x.data.id === id);
+    if (!m) {
+      return;
+    }
+    if (m.popup) {
+      m.popup.remove();
+    }
+    const popup = document.createElement('span');
+    popup.className = 'globe-popup';
+    popup.setAttribute('aria-hidden', 'true');
+    popup.textContent = text;
+    popup.hidden = true;
+    markersLayer.appendChild(popup);
+    m.popup = popup;
+    requestRender();
+    window.setTimeout(() => {
+      if (m.popup === popup) {
+        popup.remove();
+        m.popup = null;
+      }
+    }, ms || 2000);
+  }
+
+  function buildMarkers() {
+    if (external) {
+      return;
+    }
+    clearMarkers();
     const vehicleItems = Array.from(document.querySelectorAll('.vehicle-item'));
     ['moon', 'mars'].forEach((bodyName) => {
       const body = BODIES[bodyName];
@@ -374,6 +502,12 @@ function init() {
     focus = name;
     zoom = 3.4;
     closeInfo(false);
+    if (external) {
+      stage.dataset.focus = name;
+      stage.querySelectorAll('.globe-body-btn').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.body === name));
+      });
+    }
     if (name !== 'overview') {
       const body = BODIES[name];
       if (!options.keepOrientation) {
@@ -394,6 +528,12 @@ function init() {
   document.addEventListener('ros:body-select', (event) => {
     setFocus(event.detail.body);
   });
+
+  if (external) {
+    stage.querySelectorAll('.globe-body-btn').forEach((button) => {
+      button.addEventListener('click', () => setFocus(button.dataset.body));
+    });
+  }
 
   /* ---------- Поворот тела к аппарату ---------- */
 
@@ -441,7 +581,83 @@ function init() {
     }
   }
 
+  // Внешняя отметка: выбрать её тело, повернуть к точке и открыть панель.
+  function focusMarker(id) {
+    const m = markers.find((x) => !x.cluster && x.data.id === id);
+    if (!m) {
+      return false;
+    }
+    if (focus !== m.body) {
+      setFocus(m.body, { keepOrientation: true });
+    }
+    if (!m.space) {
+      autoRotate = false;
+      syncRotateButton();
+      rotateTo(BODIES[m.body], m.data.lat, m.data.lon);
+    }
+    openExternal(m);
+    return true;
+  }
+
   /* ---------- Информационная панель ---------- */
+
+  // Панель внешней отметки: содержимое готовит страница (data.info).
+  function openExternal(m, options = {}) {
+    if (!m) {
+      return;
+    }
+    const info = m.data.info || {};
+    selectedIds = [m.data.id];
+    infoEl.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'globe-info-head';
+    const kicker = document.createElement('p');
+    kicker.className = 'globe-info-kicker globe-info-kicker-icon';
+    kicker.innerHTML = externalIcon(m.data.kind);
+    kicker.appendChild(document.createTextNode(' ' + (info.kicker || '')));
+    head.appendChild(kicker);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'btn btn-ghost btn-small globe-info-close';
+    close.appendChild(span('roversPage.info.close'));
+    close.addEventListener('click', () => closeInfo(true));
+    head.appendChild(close);
+    infoEl.appendChild(head);
+
+    const entry = document.createElement('div');
+    entry.className = 'globe-info-entry';
+    const title = document.createElement('h3');
+    title.className = 'globe-info-title';
+    title.id = 'globe-info-title';
+    title.textContent = info.title || m.data.label || '';
+    entry.appendChild(title);
+    [['meta', 'globe-info-meta'], ['site', 'globe-info-site']].forEach(([key, cls]) => {
+      if (info[key]) {
+        const p = document.createElement('p');
+        p.className = cls;
+        p.textContent = info[key];
+        entry.appendChild(p);
+      }
+    });
+    if (info.action) {
+      const actions = document.createElement('div');
+      actions.className = 'globe-info-actions';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-primary btn-small';
+      button.textContent = info.action.text;
+      button.addEventListener('click', () => info.action.onClick());
+      actions.appendChild(button);
+      entry.appendChild(actions);
+    }
+    infoEl.appendChild(entry);
+    infoEl.hidden = false;
+    if (!options.keepScroll && window.matchMedia('(max-width: 63.99em)').matches) {
+      infoEl.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    updateMarkerStates();
+    requestRender();
+  }
 
   function span(key) {
     const el = document.createElement('span');
@@ -561,7 +777,7 @@ function init() {
     selectedIds = [];
     updateMarkerStates();
     if (returnFocus && wasOpen && previous.length) {
-      const marker = markers.find((m) => m.cluster.items.some((i) => i.id === previous[0]));
+      const marker = markers.find((m) => markerIds(m).indexOf(previous[0]) !== -1);
       if (marker && !marker.button.hidden) {
         marker.button.focus();
       } else {
@@ -583,7 +799,7 @@ function init() {
 
   function updateMarkerStates() {
     markers.forEach((m) => {
-      const ids = m.cluster.items.map((i) => i.id);
+      const ids = markerIds(m);
       const active = ids.some((id) => selectedIds.indexOf(id) !== -1);
       m.button.classList.toggle('is-active', active);
       m.button.setAttribute('aria-pressed', String(active));
@@ -795,7 +1011,7 @@ function init() {
       markHistorian();
     }
     updateMarkerLabels();
-    if (selectedIds.length && !selectedIds.some((id) => markers.some((m) => visibleItems(m.cluster).some((i) => i.id === id)))) {
+    if (selectedIds.length && !selectedIds.some((id) => markers.some((m) => m.cluster && visibleItems(m.cluster).some((i) => i.id === id)))) {
       closeInfo(false);
     }
     requestRender();
@@ -875,27 +1091,58 @@ function init() {
     };
   }
 
+  const MIN_GAP = 22; // px: внешние отметки, оказавшиеся на экране слишком близко, раздвигаются
+
   function updateOverlay() {
+    const placed = [];
     markers.forEach((m) => {
-      const show = markersOn && m.inYear && m.body === focus && !anim.active;
-      if (!show) {
-        m.button.hidden = true;
-        return;
+      // Внешние отметки (аварии) видны и в общем виде; отметки аппаратов — только у выбранного тела.
+      const onBody = m.body === focus || (external && focus === 'overview');
+      const show = markersOn && m.inYear && onBody && !anim.active;
+      let facing = 1;
+      if (show && !m.space) {
+        const body = BODIES[m.body];
+        m.anchor.getWorldPosition(worldPos);
+        normal.copy(worldPos).sub(body.group.position).normalize();
+        toCamera.copy(camera.position).sub(worldPos).normalize();
+        facing = normal.dot(toCamera);
+      } else if (show) {
+        m.anchor.getWorldPosition(worldPos);
       }
-      const body = BODIES[m.body];
-      m.anchor.getWorldPosition(worldPos);
-      normal.copy(worldPos).sub(body.group.position).normalize();
-      toCamera.copy(camera.position).sub(worldPos).normalize();
-      const facing = normal.dot(toCamera);
       // Отметки на обратной стороне тела скрыты (и недоступны с клавиатуры).
-      if (facing < 0.15) {
+      if (!show || facing < 0.15) {
         m.button.hidden = true;
+        if (m.popup) {
+          m.popup.hidden = true;
+        }
         return;
       }
       const p = project(worldPos);
+      if (external) {
+        placed.forEach((other) => {
+          let dx = p.x - other.x;
+          let dy = p.y - other.y;
+          let dist = Math.hypot(dx, dy);
+          if (dist < MIN_GAP) {
+            if (dist < 0.5) {
+              dx = 1;
+              dy = 0;
+              dist = 1;
+            }
+            p.x = other.x + (dx / dist) * MIN_GAP;
+            p.y = other.y + (dy / dist) * MIN_GAP;
+          }
+        });
+        placed.push(p);
+      }
+      const move = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)';
       m.button.hidden = false;
-      m.button.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)';
+      m.button.style.transform = move;
       m.button.style.opacity = String(Math.min(1, 0.35 + facing));
+      if (m.popup) {
+        m.popup.hidden = false;
+        m.popup.style.transform = move;
+      }
     });
 
     Object.entries(bodyLabels).forEach(([name, label]) => {
@@ -1021,6 +1268,10 @@ function init() {
     ready: true,
     focusVehicle,
     setFocus: (name) => setFocus(name),
+    setMarkers: setExternalMarkers,
+    focusMarker,
+    flash,
+    showLabel,
   };
 }
 })();

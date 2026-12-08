@@ -202,7 +202,7 @@
       });
     });
     data.failures.forEach(function (f) {
-      if (f.body !== 'mars' || !f.verified || typeof f.lat !== 'number') {
+      if (f.body !== 'mars' || (f.coords_body && f.coords_body !== 'mars') || !f.verified || typeof f.lat !== 'number') {
         return;
       }
       list.push({

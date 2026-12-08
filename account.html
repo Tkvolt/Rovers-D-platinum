@@ -19,23 +19,23 @@
   <meta property="og:image" content="https://tkvolt.github.io/Rovers-D-platinum/img/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Превью сайта Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
+  <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261207-20">
-  <script src="i18n/ru.js?v=20261207-20" defer></script>
-  <script src="i18n/kk.js?v=20261207-20" defer></script>
-  <script src="i18n/en.js?v=20261207-20" defer></script>
-  <script src="js/main.js?v=20261207-20" defer></script>
-  <script src="data/glossary.js?v=20261207-20" defer></script>
-  <script src="js/glossary.js?v=20261207-20" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261208-8">
+  <script src="i18n/ru.js?v=20261208-8" defer></script>
+  <script src="i18n/kk.js?v=20261208-8" defer></script>
+  <script src="i18n/en.js?v=20261208-8" defer></script>
+  <script src="js/main.js?v=20261208-8" defer></script>
+  <script src="data/glossary.js?v=20261208-8" defer></script>
+  <script src="js/glossary.js?v=20261208-8" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261207-20" defer></script>
-  <script src="js/share-card.js?v=20261207-20" defer></script>
-  <script src="js/progress.js?v=20261207-20" defer></script>
-  <script src="js/name-filter.js?v=20261207-20" defer></script>
-  <script src="js/config.js?v=20261207-20" defer></script>
-  <script src="js/cloud.js?v=20261207-20" defer></script>
-  <script src="js/account.js?v=20261207-20" defer></script>
+  <script src="js/body-globe.js?v=20261208-8" defer></script>
+  <script src="js/share-card.js?v=20261208-8" defer></script>
+  <script src="js/progress.js?v=20261208-8" defer></script>
+  <script src="js/name-filter.js?v=20261208-8" defer></script>
+  <script src="js/config.js?v=20261208-8" defer></script>
+  <script src="js/cloud.js?v=20261208-8" defer></script>
+  <script src="js/account.js?v=20261208-8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -69,7 +69,7 @@
         <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
         <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label" hidden>
+      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
         <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
         <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
@@ -83,7 +83,7 @@
       <div class="container">
         <p class="eyebrow" data-i18n="accountPage.eyebrow">Твой прогресс</p>
         <h1 id="page-title" class="page-title" data-i18n="accountPage.title">Профиль</h1>
-        <p class="section-lead" data-i18n="accountPage.lead">Профиль открывается после входа: звание, значки, статистика, рейтинг с друзьями и твои миссии. Прогресс хранится в аккаунте, поэтому его видно на любом устройстве.</p>
+        <p class="section-lead" id="acc-lead" data-i18n="accountPage.lead">Профиль открывается после входа: звание, значки, статистика, рейтинг с друзьями и твои миссии. Прогресс хранится в аккаунте, поэтому его видно на любом устройстве.</p>
       </div>
     </section>
 
@@ -96,11 +96,11 @@
           <section class="acc-card acc-auth-card" aria-labelledby="account-title">
             <h2 id="account-title" data-i18n="accountPage.accountTitle">Вход и регистрация</h2>
             <div id="acc-auth" class="acc-auth">
-              <p id="auth-off" class="hint" data-i18n="accountPage.auth.off">Вход сейчас недоступен, поэтому профиль открыть нельзя. Остальные разделы сайта работают как обычно.</p>
+              <p id="auth-off" class="hint" data-i18n="accountPage.auth.off">Вход сейчас недоступен, поэтому профиль открыть нельзя. Остальные разделы приложения работают как обычно.</p>
               <p id="auth-loading" class="hint" data-i18n="accountPage.auth.loading" hidden>Проверяем вход…</p>
 
               <div id="auth-guest" hidden>
-                <p data-i18n="accountPage.auth.guestLead">Войди или зарегистрируйся, чтобы открыть профиль. Всё, что ты уже сделал на сайте с этого устройства, перенесётся в аккаунт.</p>
+                <p data-i18n="accountPage.auth.guestLead">Войди или зарегистрируйся, чтобы открыть профиль. Всё, что ты уже сделал в приложении на этом устройстве, перенесётся в аккаунт.</p>
                 <div class="auth-switch" role="group" aria-label="Вход или регистрация" data-i18n-attr="aria-label:accountPage.auth.switchLabel">
                   <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" aria-pressed="true" data-i18n="accountPage.auth.tabLogin">Вход</button>
                   <button type="button" class="btn btn-ghost btn-small" data-auth-view="signup" aria-pressed="false" data-i18n="accountPage.auth.tabSignup">Регистрация</button>
@@ -265,7 +265,7 @@
           <li data-auth="user"><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
         </ul>
       </nav>
-      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors. Сайт не является официальным ресурсом NASA.</p>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
     </div>
   </footer>
 </body>
