@@ -337,8 +337,8 @@ main:focus { outline: none; }
 }
 
 /* До 1200 px (меню свёрнуто): в строке только логотип и «Меню». «Войти» и «Регистрация»
- * и языки появляются внизу открытого меню (js/main.js). Вошедшему пользователю отдельная
- * кнопка «Профиль» не нужна: пункт «Профиль» уже есть в самом меню. */
+ * (или «Профиль» после входа) и языки появляются внизу открытого меню (js/main.js).
+ * Отдельного пункта «Профиль» в меню нет: его заменяет эта кнопка. */
 @media (max-width: 74.99em) {
   .js .lang-switch,
   .js .header-auth { display: none; }
@@ -349,8 +349,6 @@ main:focus { outline: none; }
     margin-bottom: var(--space-3);
   }
   .js .header-inner.is-menu-open .header-auth a { flex: 1; }
-  .js .header-inner.is-menu-open .header-auth [data-auth="user"] { display: none; }
-  .js .header-inner.is-menu-open .header-auth:not(:has([data-auth="guest"]:not([hidden]))) { display: none; }
   .js .header-inner.is-menu-open .lang-switch:not([hidden]) {
     display: inline-flex;
     order: 6;
@@ -3112,6 +3110,62 @@ main:focus { outline: none; }
 [data-time-machine] > .scene-hint { margin: var(--space-4) 0 0; }
 @media (min-width: 64em) {
   .globe-stage-embedded .globe-info { right: var(--space-3); }
+}
+
+/* Ссылка-кнопка из вступления к каталогу («Аварии», «Роверы») */
+.intro-jump { margin: var(--space-3) 0 0; }
+
+/* До 768 px: машина времени компактнее — ползунок и 3D-сцена примерно в один экран 375×812,
+ * подсказка к сцене уходит под сцену, коллекция — одной строкой с горизонтальной прокруткой. */
+@media (max-width: 48em) {
+  .tm-controls { margin-bottom: var(--space-3); padding: var(--space-3); }
+  .tm-year { font-size: 2rem; margin-bottom: var(--space-1); }
+  .tm-actions { margin-top: var(--space-2); gap: var(--space-2); }
+  .tm-actions .btn { padding-inline: var(--space-3); }
+  .globe-stage-embedded .globe-body-btn { padding-inline: var(--space-3); font-size: var(--fs-small); }
+  .tm-eras {
+    position: relative;
+    flex-direction: row;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tm-era { flex: 0 0 auto !important; max-width: 11rem; border-left: 0; border-top: 4px solid; }
+  [data-time-machine] { display: flex; flex-direction: column; }
+  [data-time-machine] > * { order: 2; }
+  [data-time-machine] > .tm-controls,
+  [data-time-machine] > .globe-stage { order: 0; }
+  [data-time-machine] > .scene-hint { order: 1; margin: var(--space-3) 0 0; font-size: var(--fs-small); }
+  .globe-stage-embedded { margin-top: 0; gap: var(--space-2); }
+  .globe-stage-embedded .globe-viewport { height: clamp(15rem, 40vh, 21rem); }
+  .tm-collection {
+    position: relative; /* скрытые подписи карточек (position: absolute) не выходят за строку */
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .tm-collection { align-items: flex-start; }
+  .tm-collection > li { flex: 0 0 12rem; scroll-snap-align: start; }
+  /* Пояснение о месте — до 3 строк; полностью оно есть в подписи отметки на 3D-сцене. */
+  .tm-collection .tm-card-note {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+/* До 768 px: 3D-сцена «Роверов» с кнопками выбора тела — примерно в один экран 375×812. */
+@media (max-width: 48em) {
+  .globe-scene .globe-head { padding-top: var(--space-4); }
+  .globe-scene .scene-hint { margin-bottom: var(--space-2); font-size: var(--fs-small); }
+  .globe-scene .globe-stage { gap: var(--space-2); }
+  .globe-scene .globe-viewport { height: clamp(16rem, 46vh, 24rem); }
+  .globe-scene .globe-bar .globe-body-btn { padding-inline: var(--space-3); font-size: var(--fs-small); }
 }
 
 /* Значок аварии вместо круглой точки аппарата */

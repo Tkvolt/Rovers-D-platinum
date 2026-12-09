@@ -14,6 +14,10 @@
  *    после входа — кнопка и пункт «Профиль». Вход определяется по сессии Supabase
  *    в localStorage (ключ ros-auth, js/cloud.js); account.js сообщает о входе и выходе
  *    событием ros:authchange.
+ * 9. Запасное сообщение для блоков, которые строит скрипт страницы (data-app-fallback="id"):
+ *    если к событию load у блока нет отметки data-app-ready (скрипт не загрузился
+ *    или упал), блок скрывается и показывается элемент с этим id. Кнопка [data-reload]
+ *    перезагружает страницу.
  *
  * Тексты на русском языке уже есть в HTML, поэтому без JavaScript
  * сайт остаётся полностью доступным на языке по умолчанию.
@@ -440,8 +444,39 @@
     });
   }
 
+  function initAppFallbacks() {
+    document.addEventListener('click', function (event) {
+      if (event.target.closest && event.target.closest('[data-reload]')) {
+        window.location.reload();
+      }
+    });
+    var apps = document.querySelectorAll('[data-app-fallback]');
+    if (!apps.length) {
+      return;
+    }
+    function check() {
+      Array.prototype.forEach.call(apps, function (app) {
+        if (app.hasAttribute('data-app-ready')) {
+          return;
+        }
+        var box = document.getElementById(app.getAttribute('data-app-fallback'));
+        if (box) {
+          app.hidden = true;
+          box.hidden = false;
+        }
+      });
+    }
+    // К событию load все скрипты с defer уже выполнены.
+    if (document.readyState === 'complete') {
+      check();
+    } else {
+      window.addEventListener('load', check);
+    }
+  }
+
   hideAppLinkInApp();
   initAuthLinks();
+  initAppFallbacks();
   initPreview();
   initNavigation();
   initLanguageSwitch();

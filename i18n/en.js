@@ -67,7 +67,8 @@ window.ROS_I18N.en = {
     },
     "sources": "Sources",
     "noscript": "The game needs JavaScript: turn it on to try the landing.",
-    "shortNote": "A simplified game based on the JPL press kit, not an exact model"
+    "shortNote": "A simplified game based on the JPL press kit, not an exact model",
+    "loadError": "The game could not be loaded."
   },
   "share": {
     "button": "Share",
@@ -116,7 +117,8 @@ window.ROS_I18N.en = {
     "moreInfo": "How it works and where the data comes from",
     "moreLink": "details",
     "badgeModel": "Model",
-    "badgeGame": "Game"
+    "badgeGame": "Game",
+    "reload": "Reload"
   },
   "lang": {
     "label": "App language",
@@ -313,7 +315,8 @@ window.ROS_I18N.en = {
     "sources": "Sources",
     "noPhoto": "No photo",
     "leadShort": "Not every flight to the Moon or Mars ends well. Pick a failure and try to find its cause yourself.",
-    "leadMore": "How failures are investigated"
+    "leadMore": "How failures are investigated",
+    "toCatalog": "To the failure catalog"
   },
   "preview": {
     "banner": "Preview mode: unverified data are shown",
@@ -1357,7 +1360,8 @@ window.ROS_I18N.en = {
     "switch": {
       "title": "Vehicle catalog",
       "both": "Moon and Mars"
-    }
+    },
+    "toCatalog": "To the vehicle catalog"
   },
   "quiz": {
     "metaTitle": "Quiz — Rovers of Solar System",
