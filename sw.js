@@ -1,19 +1,23 @@
 /*
- * Rovers of Solar System — офлайн-режим (service worker).
+ * Rovers of Solar System — офлайн-режим и быстрый запуск (service worker).
  *
  * Регистрируется из js/main.js как sw.js?v=<штамп версии>; новый штамп — новая версия.
- * При установке сохраняет на устройстве весь сайт, кроме видео (около 13 МБ):
- * - «ядро» (кэш ros-core-<штамп>, около 5 МБ): все страницы, стили, скрипты и переводы,
- *   на которые они ссылаются, данные (data/*.json), текстуры глобусов и иконки;
- * - картинки (кэш ros-media, около 8 МБ): все img/… из HTML страниц и из data/*.json
- *   (фото аварий и аппаратов). Этот кэш не стирается при смене штампа: уже сохранённые
- *   картинки повторно не скачиваются. Если какая-то картинка не скачалась, остальное работает.
- * Видео (video/*.mp4, более 200 МБ) не сохраняются: без сети их не посмотреть.
- * Запросы к другим сайтам (Supabase и т. п.) не перехватываются.
+ * Сохраняет на устройстве весь сайт, кроме видео (около 17 МБ):
+ * - «ядро» (кэш ros-core-<штамп>): все страницы, стили, скрипты и переводы, на которые они
+ *   ссылаются, и данные (data/*.json). Скачивается при установке новой версии;
+ * - картинки (кэш ros-media): текстуры глобусов, иконки, карты высот data/elevation/ и все img/…
+ *   из HTML страниц и из data/*.json. Не стирается при смене штампа. Скачивается не при установке, а когда страница
+ *   уже загрузилась (сообщение «cache-media» из js/main.js), — чтобы не отнимать сеть у страницы.
+ * Видео (video/*.mp4) и запросы к другим сайтам (Supabase и т. п.) не перехватываются.
  *
- * Стратегия:
- * - файлы со штампом ?v= не меняются — сначала из сохранённого, потом из сети;
- * - всё остальное (страницы, данные, картинки) — сначала из сети, без сети — сохранённая копия.
+ * Стратегия (почему так — docs/SPEC.md, 4.16):
+ * - файлы со штампом ?v= и библиотеки js/vendor/ не меняются — из сохранённого, если нет — из сети;
+ * - картинки (img/…, иконки) — из сохранённого, если нет — из сети (файл с тем же именем
+ *   не обновится: новую картинку кладите под новым именем);
+ * - данные (data/*.json, в том числе со штампом) — сразу сохранённая копия, а свежая скачивается
+ *   в фоне к следующему открытию;
+ * - страницы — из сети (с navigation preload), но если сеть не ответила за 3 с,
+ *   показывается сохранённая копия; без сети — сохранённая копия.
  */
 'use strict';
 
@@ -28,17 +32,26 @@ var PAGES = [
   'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html'
 ];
 var EXTRA = [
-  'site.webmanifest', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
+  'site.webmanifest', 'js/vendor/three.classic.min.js', 'js/vendor/supabase-2.119.2.min.js',
   'data/failures.json', 'data/vehicles.json', 'data/quiz.json', 'data/components.json',
-  'data/eras.json', 'data/blocked-words.json',
-  'img/textures/earth-bluemarble-2048.jpg', 'img/textures/mars-viking-1440.jpg',
-  'img/textures/moon-lola-elevation-1k.jpg', 'img/textures/moon-lroc-color-2k.jpg'
+  'data/eras.json', 'data/blocked-words.json'
 ];
+// Картинки, которые не упомянуты в HTML и данных: иконки и текстуры глобусов.
+var MEDIA_EXTRA = [
+  'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
+  'img/textures/earth-bluemarble-2048.jpg', 'img/textures/mars-viking-1440.jpg',
+  'img/textures/moon-lola-elevation-1k.jpg', 'img/textures/moon-lroc-color-2k.jpg',
+  // Карты высот для конструктора (по 2 МБ): без них нельзя выбрать место посадки без сети.
+  'data/elevation/mars-mola-megdr-4ppd.img', 'data/elevation/moon-lola-ldem-4ppd.img'
+];
+var PAGE_TIMEOUT = 3000;
 // Ссылки на стили, скрипты и переводы в HTML страниц (вместе со штампом ?v=).
 var ASSET_LINK = /(?:src|href)="((?:css|js|i18n|data)\/[^"#]+)"/g;
 
 // Картинки в HTML страниц: <img src="img/…">.
 var IMAGE_LINK = /(?:src|href)="(img\/[^"?#]+)"/g;
+// Запросы, которые идут «сначала из сохранённого»: картинки, иконки и карты высот.
+var MEDIA_PATH = /\/(?:img\/.+|data\/elevation\/.+|favicon\.(?:svg|ico)|apple-touch-icon\.png|icon-\d+\.png)$/i;
 // Картинки в данных: любые строки вида "img/….webp" (поля photos[].file, image.src и т. п.).
 var IMAGE_PATH = /^img\/[^?#]+\.(?:webp|jpe?g|png|avif|svg)$/i;
 
@@ -97,7 +110,6 @@ function assetsOf(html) {
 }
 
 self.addEventListener('install', function (event) {
-  var pageImages = [];
   event.waitUntil(caches.open(CORE).then(function (cache) {
     return Promise.all(PAGES.map(function (page) {
       return fetch(page, { cache: 'reload' }).then(function (response) {
@@ -105,7 +117,6 @@ self.addEventListener('install', function (event) {
           throw new Error(page + ': ' + response.status);
         }
         return response.clone().text().then(function (html) {
-          pageImages = pageImages.concat(imagesOf(html));
           return cache.put(page, response).then(function () { return assetsOf(html); });
         });
       });
@@ -118,25 +129,7 @@ self.addEventListener('install', function (event) {
           }
         });
       });
-      return cache.addAll(all).then(function () {
-        return Promise.all(DATA_WITH_IMAGES.map(function (file) {
-          return cache.match(file).then(function (response) {
-            return response ? response.json() : null;
-          }).then(function (data) {
-            return imagesInData(data, []);
-          }).catch(function () {
-            return [];
-          });
-        }));
-      }).then(function (lists) {
-        var images = [];
-        pageImages.concat.apply(pageImages, lists).forEach(function (url) {
-          if (images.indexOf(url) === -1) {
-            images.push(url);
-          }
-        });
-        return saveImages(images);
-      });
+      return cache.addAll(all);
     });
   }).then(function () {
     return self.skipWaiting();
@@ -145,33 +138,115 @@ self.addEventListener('install', function (event) {
 
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
+    // Старые версии ядра и фоновые копии прошлой версии больше не нужны.
     return Promise.all(keys.filter(function (key) {
-      return key.indexOf('ros-core-') === 0 && key !== CORE;
+      return (key.indexOf('ros-core-') === 0 && key !== CORE) || key === RUNTIME;
     }).map(function (key) {
       return caches.delete(key);
     }));
+  }).then(function () {
+    // Navigation preload: запрос страницы уходит в сеть, пока service worker ещё запускается.
+    if (self.registration.navigationPreload) {
+      return self.registration.navigationPreload.enable().catch(function () { return null; });
+    }
+    return null;
   }).then(function () {
     return self.clients.claim();
   }));
 });
 
-function fromCache(request) {
-  return caches.match(request).then(function (hit) {
-    // Данные иногда запрашиваются с параметрами (data/failures.json?…) — тогда подойдёт копия без них.
-    return hit || caches.match(request, { ignoreSearch: true });
+// Список всех картинок сайта: из сохранённых страниц и данных ядра.
+function allImages() {
+  return caches.open(CORE).then(function (cache) {
+    var pages = Promise.all(PAGES.map(function (page) {
+      return cache.match(page).then(function (response) {
+        return response ? response.text().then(imagesOf) : [];
+      }).catch(function () { return []; });
+    }));
+    var data = Promise.all(DATA_WITH_IMAGES.map(function (file) {
+      return cache.match(file).then(function (response) {
+        return response ? response.json() : null;
+      }).then(function (value) {
+        return imagesInData(value, []);
+      }).catch(function () { return []; });
+    }));
+    return Promise.all([pages, data]);
+  }).then(function (groups) {
+    var images = [];
+    MEDIA_EXTRA.concat.apply(MEDIA_EXTRA, groups[0].concat(groups[1])).forEach(function (url) {
+      if (images.indexOf(url) === -1) {
+        images.push(url);
+      }
+    });
+    return images;
   });
 }
 
-function saveCopy(request, response) {
+// Страница загрузилась — можно докачать картинки (по 4, уже сохранённые пропускаются).
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'cache-media') {
+    event.waitUntil(allImages().then(saveImages).catch(function () { return null; }));
+  }
+});
+
+function saveCopy(cacheName, request, response) {
   if (response && response.ok && response.type === 'basic') {
     var copy = response.clone();
-    caches.open(RUNTIME).then(function (cache) {
+    caches.open(cacheName).then(function (cache) {
       return cache.put(request, copy);
     }).catch(function () {
       /* места на устройстве нет — сайт просто работает через сеть */
     });
   }
   return response;
+}
+
+// Сохранённая копия: сначала свежая фоновая (ros-runtime), потом ядро и картинки.
+// Данные иногда запрашиваются с параметрами (data/failures.json?…) — тогда подойдёт копия без них.
+function fromCache(request) {
+  return caches.open(RUNTIME).then(function (cache) {
+    return cache.match(request);
+  }).then(function (hit) {
+    return hit || caches.match(request);
+  }).then(function (hit) {
+    return hit || caches.match(request, { ignoreSearch: true });
+  });
+}
+
+function offlineFallback(request) {
+  return fromCache(request).then(function (hit) {
+    if (hit) {
+      return hit;
+    }
+    if (request.mode === 'navigate') {
+      return caches.match('index.html');
+    }
+    return Response.error();
+  });
+}
+
+// Страница: сеть (или navigation preload); если сеть молчит дольше PAGE_TIMEOUT —
+// сохранённая копия, а ответ сети всё равно сохраняется к следующему разу.
+function pageResponse(event) {
+  var request = event.request;
+  var network = Promise.resolve(event.preloadResponse).then(function (preloaded) {
+    return preloaded || fetch(request);
+  }).then(function (response) {
+    return saveCopy(RUNTIME, request, response);
+  });
+  event.waitUntil(network.catch(function () { return null; }));
+  var timeout = new Promise(function (resolve) {
+    setTimeout(function () {
+      fromCache(request).then(function (hit) {
+        if (hit) {
+          resolve(hit);
+        }
+      });
+    }, PAGE_TIMEOUT);
+  });
+  return Promise.race([network, timeout]).catch(function () {
+    return offlineFallback(request);
+  });
 }
 
 self.addEventListener('fetch', function (event) {
@@ -183,23 +258,38 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin || /\.mp4$/i.test(url.pathname) || url.pathname.endsWith('/sw.js')) {
     return;
   }
-  if (url.searchParams.has('v')) {
+  if (request.mode === 'navigate') {
+    event.respondWith(pageResponse(event));
+    return;
+  }
+  if (/\/data\/[^/]+\.json$/i.test(url.pathname)) {
+    // Данные: сразу сохранённая копия, свежая — в фоне, к следующему открытию.
+    var refresh = fetch(request).then(function (response) {
+      return saveCopy(RUNTIME, request, response);
+    });
+    event.waitUntil(refresh.catch(function () { return null; }));
+    event.respondWith(fromCache(request).then(function (hit) {
+      return hit || refresh;
+    }).catch(function () {
+      return refresh;
+    }));
+    return;
+  }
+  if (url.searchParams.has('v') || MEDIA_PATH.test(url.pathname) || /\/js\/vendor\//.test(url.pathname)) {
+    // Файл со штампом, библиотека или картинка: сохранённая копия, иначе — сеть.
+    var target = MEDIA_PATH.test(url.pathname) ? MEDIA : RUNTIME;
     event.respondWith(caches.match(request).then(function (hit) {
-      return hit || fetch(request).then(function (response) { return saveCopy(request, response); });
+      return hit || fetch(request).then(function (response) {
+        return saveCopy(target, request, response);
+      }).catch(function () {
+        return offlineFallback(request);
+      });
     }));
     return;
   }
   event.respondWith(fetch(request).then(function (response) {
-    return saveCopy(request, response);
+    return saveCopy(RUNTIME, request, response);
   }).catch(function () {
-    return fromCache(request).then(function (hit) {
-      if (hit) {
-        return hit;
-      }
-      if (request.mode === 'navigate') {
-        return caches.match('index.html');
-      }
-      return Response.error();
-    });
+    return offlineFallback(request);
   }));
 });

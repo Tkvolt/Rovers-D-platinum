@@ -939,7 +939,8 @@ window.ROS_I18N.en = {
       "credits": "Textures:",
       "loadError": "A texture could not be loaded. The model is shown without it.",
       "fallbackFailures": "The 3D model is not available on this device or browser. All failures are listed in the collection below.",
-      "markersFailures": "Show failure markers"
+      "markersFailures": "Show failure markers",
+      "hintTouch": "Rotate with one finger, zoom with two."
     },
     "body": {
       "moon": "Moon",
@@ -1608,7 +1609,7 @@ window.ROS_I18N.en = {
     "statusOfflineReady": "Offline mode is ready: the app is saved on this device and will open without the internet.",
     "statusOfflineNo": "This browser does not support offline mode: here the app works only online.",
     "offlineTitle": "Without the internet",
-    "offlineLead": "On the first launch the app saves everything except the videos on your device — about 13 MB. After that you can open it offline, both in the browser and as an installed app.",
+    "offlineLead": "On the first launch the app saves everything except the videos on your device — about 17 MB. After that you can open it offline, both in the browser and as an installed app.",
     "offlineWorksTitle": "Works offline",
     "offlineWorks1": "All pages: failures and investigations, rovers, the constructor, the quiz and the game.",
     "offlineWorks2": "The 3D models of Earth, the Moon and Mars, and the time machine.",

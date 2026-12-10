@@ -64,14 +64,19 @@
     currentBody = body;
     var hasList = body === 'moon' || body === 'mars';
 
+    // catalogOnly: меняется только каталог, 3D-сцена остаётся в общем виде (старт на телефоне).
     bodyButtons.forEach(function (button) {
+      if (options.catalogOnly && !button.classList.contains('catalog-switch-btn')) {
+        return;
+      }
       button.setAttribute('aria-pressed', String(button.getAttribute('data-body') === body));
     });
-    stage.setAttribute('data-focus', body);
-
-    document.querySelectorAll('.globe-legend-body, .globe-legend-note').forEach(function (block) {
-      block.hidden = block.getAttribute('data-body') !== body;
-    });
+    if (!options.catalogOnly) {
+      stage.setAttribute('data-focus', body);
+      document.querySelectorAll('.globe-legend-body, .globe-legend-note').forEach(function (block) {
+        block.hidden = block.getAttribute('data-body') !== body;
+      });
+    }
 
     // Без выбранного тела показываем оба списка, как при отключённом JavaScript.
     panels.forEach(function (panel) {
@@ -85,7 +90,7 @@
     }
     applyFilters();
 
-    if (!options.fromGlobe) {
+    if (!options.fromGlobe && !options.catalogOnly) {
       document.dispatchEvent(new CustomEvent('ros:body-select', { detail: { body: body } }));
     }
   }
@@ -648,8 +653,15 @@
     }
     return false;
   }
+  // На телефоне (до 768 px) каталог открывается на Луне, Марс — по переключателю: так список
+  // вдвое короче; 3D-сцена при этом остаётся в общем виде. Ссылка rovers.html#vehicle-<id>
+  // сама выбирает тело своего аппарата (showInList).
+  var NARROW = window.matchMedia && window.matchMedia('(max-width: 48em)').matches;
   if (!applyHash()) {
     selectBody('overview');
+    if (NARROW) {
+      selectBody('moon', { catalogOnly: true });
+    }
   }
   window.addEventListener('hashchange', applyHash);
 

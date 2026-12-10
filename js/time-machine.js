@@ -247,7 +247,8 @@
     var counter = element('p', 'tm-counter');
     collectionHead.appendChild(counter);
     below.appendChild(collectionHead);
-    below.appendChild(i18n('p', 'hint', src.collectionHint, ''));
+    var collectionHint = i18n('p', 'hint tm-collection-hint', src.collectionHint, '');
+    below.appendChild(collectionHint);
     var collection = element('ol', 'tm-collection');
     collection.setAttribute('aria-labelledby', 'tm-collection-title');
     below.appendChild(collection);
@@ -285,6 +286,23 @@
     });
     notes.appendChild(credits);
     below.appendChild(notes);
+
+    // До 768 px пояснения о «кольце космоса» и о коллекции уходят в «Как это устроено…»,
+    // чтобы каталог начинался выше; шире — стоят на своих местах под сценой.
+    var narrow = window.matchMedia ? window.matchMedia('(max-width: 48em)') : null;
+    function placeNotes() {
+      if (narrow && narrow.matches) {
+        notes.insertBefore(ringNote, notes.children[1] || null);
+        notes.insertBefore(collectionHint, ringNote);
+      } else {
+        below.insertBefore(ringNote, errorEl);
+        below.insertBefore(collectionHint, collection);
+      }
+    }
+    placeNotes();
+    if (narrow && narrow.addEventListener) {
+      narrow.addEventListener('change', placeNotes);
+    }
 
     /* Данные и правила */
 

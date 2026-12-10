@@ -226,7 +226,7 @@
   function start() {
     var base = 'v=' + VERSION;
     Promise.all([
-      window.THREE ? Promise.resolve() : loadScript('js/vendor/three.classic.min.js?' + base),
+      window.THREE ? Promise.resolve() : loadScript('js/vendor/three.classic.min.js'),
       getJson('data/vehicles.json?' + base),
       getJson('data/failures.json?' + base)
     ]).then(function (results) {
