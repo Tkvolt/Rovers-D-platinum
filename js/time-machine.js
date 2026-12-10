@@ -1,15 +1,17 @@
 /*
  * Rovers of Solar System — машина времени аварий (failures.html).
  *
- * Ползунок от 1959 года до текущего, общая 3D-сцена Земли, Луны и Марса, коллекция «Раскрыто N из 24»,
- * «Воспроизвести / Пауза / В начало», эпохи из data/eras.json. Правила — docs/SPEC.md, раздел 4.6;
- * docs/failures.md. На «Роверах» машина времени встроена в верхнюю 3D-сцену (js/globe.js).
+ * Устроена как на «Роверах» (декабрь 2026): строка «Машина времени: год», ползунок от 1959 года
+ * до текущего и кнопка «Воспроизвести / Пауза» внутри общей 3D-сцены Земли, Луны и Марса.
+ * Под сценой — легенда значков, счётчик «Раскрыто N из 24» и коллекция аварий.
+ * Правила — docs/SPEC.md, раздел 4.6; docs/failures.md. На «Роверах» ползунок обслуживает js/globe.js.
  *
  * Подключение: на странице есть блок <div data-time-machine data-source="failures">, внутри
  * которого лежит разметка 3D-сцены #globe-stage с data-markers="external" — та же сцена,
  * что на «Роверах» (js/globe.js): общий вид, кнопки Земля / Луна / Марс, вращение, масштаб
- * и панель сведений. Ползунок встаёт над сценой, коллекция и пояснения — под ней.
- * Засечки шкалы — годы аварий; место аварии появляется на сцене в её год. Раскрытые
+ * и панель сведений. Ползунок (#tm-time) — в разметке сцены, под кнопками управления;
+ * легенда, коллекция и пояснения добавляются в [data-tm-below] под сценой.
+ * Место аварии появляется на сцене в её год. Раскрытые
  * в расследовании аварии (ros-solved-failures) показаны с названием, остальные — серые
  * силуэты; клик по отметке открывает панель, из неё — карточку расследования. Место
  * отмечается на теле coords_body (если задано, например Земля для Марса-96 и Фобос-Грунта),
@@ -17,11 +19,11 @@
  * отметкой на пунктирном «кольце космоса» у своего тела. Если отметка стоит не на самом
  * аппарате (Apollo 13 — место удара ступени S-IVB), подпись берётся из coords_object.
  *
- * Непроверенные записи (verified не true) на шкалу и глобусы не попадают и показаны
+ * Непроверенные записи (verified не true) на сцену не попадают и показаны
  * силуэтом «ждёт проверки»; в режиме предпросмотра (?preview=1) видны везде.
  *
  * Производительность: вне экрана сцена не перерисовывается (js/globe.js).
- * Без WebGL сцена скрыта: ползунок, счётчик и коллекция работают, вместо сцены — пояснение.
+ * Без WebGL вместо модели — пояснение js/globe.js; ползунок, счётчик и коллекция работают.
  *
  * Значок «Историк»: ros-badge-historian = '1', когда пользователь сам довёл ползунок
  * до текущего года (здесь или на 3D-сцене «Роверов»).
@@ -159,7 +161,7 @@
       markerKind: 'failure',
       collectionTitle: ['timeMachine.collectionTitleFailures', 'Коллекция аварий'],
       collectionHint: 'timeMachine.collectionHintFailures',
-      notes: ['dataNoteFailures', 'markerNoteFailures', 'erasNote', 'disclaimer'],
+      notes: ['dataNoteFailures', 'markerNoteFailures', 'disclaimer'],
       isSolved: isSolved,
       solvedCount: function (items) {
         var solved = solvedList();
@@ -191,9 +193,7 @@
     var src = failureSource();
 
     var items = [];
-    var eras = [];
     // Общая 3D-сцена (js/globe.js в режиме внешних отметок); без WebGL её нет.
-    var stage = root.querySelector('.globe-stage');
     var scene = window.ROS_GLOBE && window.ROS_GLOBE.ready && typeof window.ROS_GLOBE.setMarkers === 'function'
       ? window.ROS_GLOBE : null;
     var year = MIN_YEAR;
@@ -201,57 +201,25 @@
     var labelTimers = [];
     var playTimer = null;
     var movedBack = false; // год уже был меньше текущего: значит, до конца шкалы дошли сами
-    var use3D = !!(stage && scene);
+    var use3D = !!scene;
 
-    /* Разметка */
+    /* Разметка: ползунок — в самой сцене (#tm-time, как на «Роверах»), остальное — под ней. */
     root.classList.add('tm');
-    var controls = element('div', 'tm-controls');
-    controls.hidden = true;
-    var bigYear = element('span', '', String(MIN_YEAR));
-    var bigWrap = element('p', 'tm-year');
-    bigWrap.setAttribute('aria-hidden', 'true');
-    bigWrap.appendChild(bigYear);
-    controls.appendChild(bigWrap);
-
-    var scale = element('div', 'tm-scale');
-    var sliderLabel = i18n('label', 'tm-year-label', 'timeMachine.yearLabel', 'Год');
-    sliderLabel.setAttribute('for', 'tm-year');
-    var slider = element('input');
-    slider.type = 'range';
-    slider.id = 'tm-year';
+    var timeBox = root.querySelector('#tm-time');
+    var slider = root.querySelector('#tm-year');
+    var yearOut = root.querySelector('#tm-year-out');
+    var playBtn = root.querySelector('#tm-play');
+    if (!timeBox || !slider || !yearOut || !playBtn) {
+      return;
+    }
     slider.min = String(MIN_YEAR);
     slider.max = String(MAX_YEAR);
-    slider.step = '1';
-    slider.value = String(MIN_YEAR);
-    var ticksEl = element('div', 'tm-ticks');
-    ticksEl.setAttribute('aria-hidden', 'true');
-    var erasEl = element('ol', 'tm-eras');
-    erasEl.setAttribute('aria-label', t('timeMachine.erasLabel', 'Эпохи'));
-    erasEl.setAttribute('data-i18n-attr', 'aria-label:timeMachine.erasLabel');
-    scale.appendChild(sliderLabel);
-    scale.appendChild(slider);
-    scale.appendChild(ticksEl);
-    scale.appendChild(erasEl);
-    controls.appendChild(scale);
+    var below = root.querySelector('[data-tm-below]') || root;
 
-    var actions = element('div', 'tm-actions');
-    var playBtn = i18n('button', 'btn btn-primary btn-small', 'timeMachine.play', 'Воспроизвести');
-    var pauseBtn = i18n('button', 'btn btn-ghost btn-small', 'timeMachine.pause', 'Пауза');
-    var startBtn = i18n('button', 'btn btn-ghost btn-small', 'timeMachine.toStart', 'В начало');
-    [playBtn, pauseBtn, startBtn].forEach(function (b) { b.type = 'button'; actions.appendChild(b); });
-    pauseBtn.disabled = true;
-    controls.appendChild(actions);
-    var counter = element('p', 'tm-counter');
-    controls.appendChild(counter);
-    // Ползунок — первым, над подсказкой и сценой; всё остальное — под сценой.
-    root.insertBefore(controls, root.firstChild);
-    if (stage && !use3D) {
-      stage.hidden = true;
-    }
     // Легенда значков: раскрытые аварии видны на сцене отдельно от нераскрытых.
-    if (src.markerKind === 'failure' && window.ROS_BodyGlobe && window.ROS_BodyGlobe.failureIcon) {
+    if (window.ROS_BodyGlobe && window.ROS_BodyGlobe.failureIcon) {
       var legend = element('ul', 'tm-legend');
-      legend.setAttribute('aria-label', t('timeMachine.legendLabel', 'Значки на глобусах'));
+      legend.setAttribute('aria-label', t('timeMachine.legendLabel', 'Значки на 3D-модели'));
       legend.setAttribute('data-i18n-attr', 'aria-label:timeMachine.legendLabel');
       [['failure-solved', 'timeMachine.legendSolved', 'Раскрытая авария: ты выяснил причину в расследовании'],
         ['failure-unsolved', 'timeMachine.legendUnsolved', 'Нераскрытая авария: причина ещё не найдена']].forEach(function (row) {
@@ -260,32 +228,33 @@
         li.appendChild(i18n('span', '', row[1], row[2]));
         legend.appendChild(li);
       });
-      root.appendChild(legend);
+      below.appendChild(legend);
       legend.hidden = !use3D;
     }
     var ringNote = i18n('p', 'hint tm-ring-note', 'timeMachine.ringNote', '');
     ringNote.hidden = !use3D;
-    root.appendChild(ringNote);
-    var no3D = i18n('p', 'notice tm-no3d', 'timeMachine.no3d', '');
-    no3D.hidden = use3D;
-    root.appendChild(no3D);
+    below.appendChild(ringNote);
 
     var errorEl = i18n('p', 'notice notice-empty', 'timeMachine.loadError', 'Не удалось загрузить данные машины времени.');
     errorEl.setAttribute('role', 'alert');
     errorEl.hidden = true;
-    root.appendChild(errorEl);
+    below.appendChild(errorEl);
 
+    var collectionHead = element('div', 'tm-collection-head');
     var collectionTitle = i18n('h3', 'tm-collection-title', src.collectionTitle[0], src.collectionTitle[1]);
     collectionTitle.id = 'tm-collection-title';
-    root.appendChild(collectionTitle);
-    root.appendChild(i18n('p', 'hint', src.collectionHint, ''));
+    collectionHead.appendChild(collectionTitle);
+    var counter = element('p', 'tm-counter');
+    collectionHead.appendChild(counter);
+    below.appendChild(collectionHead);
+    below.appendChild(i18n('p', 'hint', src.collectionHint, ''));
     var collection = element('ol', 'tm-collection');
     collection.setAttribute('aria-labelledby', 'tm-collection-title');
-    root.appendChild(collection);
+    below.appendChild(collection);
     var pendingNote = element('p', 'hint tm-pending');
-    root.appendChild(pendingNote);
+    below.appendChild(pendingNote);
 
-    // Пояснения к шкале и глобусам свёрнуты под компонентом: «Как это устроено и откуда данные».
+    // Пояснения к сцене и данным свёрнуты под компонентом: «Как это устроено и откуда данные».
     var notes = element('details', 'more-info globe-notes tm-notes');
     notes.appendChild(i18n('summary', '', 'common.moreInfo', 'Как это устроено и откуда данные'));
     src.notes.forEach(function (k) {
@@ -315,7 +284,7 @@
       credits.appendChild(li);
     });
     notes.appendChild(credits);
-    root.appendChild(notes);
+    below.appendChild(notes);
 
     /* Данные и правила */
 
@@ -345,46 +314,6 @@
         ? [ringText(item)]
         : [objectText(item), item.coords_approximate ? approxText(item) : ''].filter(Boolean);
       return src.name(item) + ', ' + src.itemYear(item) + (notes.length ? ' (' + notes.join('; ') + ')' : '');
-    }
-
-    function position(y) {
-      return (y - MIN_YEAR) / (MAX_YEAR - MIN_YEAR);
-    }
-
-    function renderTicks() {
-      ticksEl.innerHTML = '';
-      var byYear = {};
-      dated().forEach(function (item) {
-        var y = src.itemYear(item);
-        if (y >= MIN_YEAR && y <= MAX_YEAR) {
-          (byYear[y] = byYear[y] || []).push(src.name(item));
-        }
-      });
-      Object.keys(byYear).forEach(function (key) {
-        var tick = element('span', 'tm-tick');
-        // Засечка совпадает с центром бегунка: поправка на половину его ширины (1.25rem).
-        tick.style.left = 'calc(0.625rem + (100% - 1.25rem) * ' + position(parseInt(key, 10)).toFixed(4) + ')';
-        tick.setAttribute('data-tip', key + ': ' + byYear[key].join(', '));
-        ticksEl.appendChild(tick);
-      });
-    }
-
-    function renderEras() {
-      erasEl.innerHTML = '';
-      var total = MAX_YEAR - MIN_YEAR + 1;
-      eras.forEach(function (era, index) {
-        var from = Math.max(MIN_YEAR, era.from);
-        var to = era.to === null ? MAX_YEAR : Math.min(MAX_YEAR, era.to);
-        if (to < from) {
-          return;
-        }
-        var li = element('li', 'tm-era tm-era-' + (index % 4));
-        li.style.flexGrow = String(to - from + 1);
-        li.style.flexBasis = ((to - from + 1) / total * 100).toFixed(2) + '%';
-        li.appendChild(element('span', 'tm-era-label', local(era.label)));
-        li.appendChild(element('span', 'tm-era-years', from + '–' + (era.to === null ? t('timeMachine.now', 'сейчас') : to)));
-        erasEl.appendChild(li);
-      });
     }
 
     /* Коллекция */
@@ -589,7 +518,7 @@
 
     function update(options) {
       options = options || {};
-      bigYear.textContent = String(year);
+      yearOut.textContent = String(year);
       var nextShown = {};
       var newOnes = [];
       items.forEach(function (item) {
@@ -636,13 +565,20 @@
       return items.filter(function (item) { return src.itemYear(item) === y && placeBody(item); }).length;
     }
 
+    function setPlayLabel(playing) {
+      var span = playBtn.querySelector('span');
+      var key = playing ? 'timeMachine.pause' : 'timeMachine.play';
+      span.setAttribute('data-i18n', key);
+      span.textContent = t(key, playing ? 'Пауза' : 'Воспроизвести');
+      playBtn.setAttribute('aria-pressed', String(playing));
+    }
+
     function stop() {
       if (playTimer) {
         window.clearTimeout(playTimer);
         playTimer = null;
       }
-      playBtn.disabled = false;
-      pauseBtn.disabled = true;
+      setPlayLabel(false);
     }
 
     function tick() {
@@ -656,25 +592,17 @@
       playTimer = window.setTimeout(tick, count ? Math.max(STEP_MS, count * LABEL_MS + 400) : STEP_MS);
     }
 
+    // Одна кнопка, как на «Роверах»: «Воспроизвести» / «Пауза».
     playBtn.addEventListener('click', function () {
       if (playTimer) {
+        stop();
         return;
       }
       if (year >= MAX_YEAR) {
         setYear(MIN_YEAR);
       }
-      playBtn.disabled = true;
-      pauseBtn.disabled = false;
+      setPlayLabel(true);
       playTimer = window.setTimeout(tick, STEP_MS);
-      pauseBtn.focus();
-    });
-    pauseBtn.addEventListener('click', function () {
-      stop();
-      playBtn.focus();
-    });
-    startBtn.addEventListener('click', function () {
-      stop();
-      setYear(MIN_YEAR);
     });
     slider.addEventListener('input', function () {
       stop();
@@ -685,9 +613,6 @@
       if (!items.length) {
         return;
       }
-      renderTicks();
-      renderEras();
-      erasEl.setAttribute('aria-label', t('timeMachine.erasLabel', 'Эпохи'));
       update({ silent: true, keepUrl: true, noBadge: true });
     }
 
@@ -704,13 +629,10 @@
       return isNaN(value) ? MAX_YEAR : value;
     }
 
-    Promise.all([fetchJson(src.url), fetchJson('data/eras.json')])
-      .then(function (results) {
-        items = Array.isArray(results[0][src.listKey]) ? results[0][src.listKey] : [];
-        eras = Array.isArray(results[1].eras) ? results[1].eras : [];
-        controls.hidden = false;
-        renderTicks();
-        renderEras();
+    fetchJson(src.url)
+      .then(function (data) {
+        items = Array.isArray(data[src.listKey]) ? data[src.listKey] : [];
+        timeBox.hidden = false;
         year = Math.max(MIN_YEAR, Math.min(MAX_YEAR, initialYear()));
         slider.value = String(year);
         // Открытие по ссылке с годом: отметки уже на месте, без мигания и без значка.

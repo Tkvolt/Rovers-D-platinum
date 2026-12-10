@@ -326,12 +326,8 @@ window.ROS_I18N.en = {
   },
   "timeMachine": {
     "title": "Time machine",
-    "yearLabel": "Year",
-    "erasLabel": "Eras",
-    "now": "now",
     "play": "Play",
     "pause": "Pause",
-    "toStart": "Back to start",
     "moon": "Moon",
     "mars": "Mars",
     "loadError": "The time machine data could not be loaded. Please reload the page or run the app through a web server (see docs/PUBLISH.md).",
@@ -339,10 +335,7 @@ window.ROS_I18N.en = {
     "approx": "approximate location",
     "approxKm": "approximate location, the error may be {km} km or more",
     "failureMarker": "Failure",
-    "erasNote": "The eras on the scale are a convention chosen by the team, not a scientific classification.",
     "disclaimer": "The model surfaces are global mosaics of NASA images. The Moon's relief is exaggerated for clarity, Earth's clouds are not shown, and the sizes of and distances between the bodies are not to scale. The starry background is decorative.",
-    "no3d": "The 3D model is turned off: this device does not support WebGL. The slider, counter and collection work as usual.",
-    "leadFailures": "Move the slider from 1959 to today: failure sites appear on Earth, the Moon and Mars in the year each failure happened. Solve a failure in the investigation and it takes its place in the collection.",
     "collectionTitleFailures": "Failure collection",
     "collectionHintFailures": "Solved failures show their names; unsolved ones are grey silhouettes. Select a failure to open its investigation card.",
     "dataNoteFailures": "Failure years and coordinates come from data/failures.json; every record links to its sources. If a spacecraft never left Earth and fell back, the site is shown on Earth. If there is no point on any surface (contact lost in flight or in orbit), a symbolic marker sits on the dashed ring.",
@@ -370,7 +363,9 @@ window.ROS_I18N.en = {
     "solvedFailure": "Solved failure",
     "openCard": "Open the investigation",
     "unsolvedTitle": "What happened here?",
-    "overviewNote": "Select Earth, the Moon or Mars — on the model or with the buttons above it — to see the failure sites."
+    "overviewNote": "Select Earth, the Moon or Mars — on the model or with the buttons above it — to see the failure sites.",
+    "sliderLabel": "Time machine: year",
+    "sliderHint": "Move the slider: only failures that happened by the selected year stay on the Earth, the Moon and Mars."
   },
   "constructorPage": {
     "meta": {

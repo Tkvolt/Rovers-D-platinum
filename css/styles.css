@@ -1103,155 +1103,15 @@ main:focus { outline: none; }
 .ctor-compare-table tr.is-mine { background: var(--color-surface-hover); }
 .ctor-compare-table tr.is-mine th { color: var(--color-accent-strong); }
 
-/* Машина времени (failures.html, rovers.html) */
+/* Машина времени «Аварий» (failures.html): ползунок внутри 3D-сцены, как на «Роверах»;
+ * легенда, счётчик и коллекция — под сценой (js/time-machine.js). */
 
-.tm-controls[hidden] { display: none; }
-.tm-no3d[hidden],
 .tm-pending[hidden] { display: none; }
-.tm-no3d { margin: var(--space-3) 0; }
 .tm-pending { margin-top: var(--space-3); font-style: italic; }
-
-/* Машина времени внутри каталога «Роверов» */
-.tm-embedded {
-  margin-top: var(--space-6);
-  padding: var(--space-5);
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
-.tm-embedded > h2 { margin-bottom: var(--space-2); }
-
-.tm-controls {
-  margin-bottom: var(--space-5);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
-.tm-year {
-  margin: 0 0 var(--space-2);
-  color: var(--color-accent-strong);
-  font-size: clamp(2.5rem, 8vw, 4rem);
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.tm-scale { position: relative; }
-
-.tm-year-label {
-  display: block;
-  margin-bottom: var(--space-1);
-  color: var(--color-text-muted);
-  font-size: var(--fs-small);
-  font-weight: 700;
-}
-
-.tm-scale input[type="range"] {
-  display: block;
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  accent-color: var(--color-accent);
-  cursor: pointer;
-}
-
-.tm-scale input[type="range"]::-webkit-slider-thumb { width: 1.25rem; height: 1.25rem; }
-.tm-scale input[type="range"]::-moz-range-thumb { width: 1.25rem; height: 1.25rem; }
-.tm-scale input[type="range"]:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius); }
-
-.tm-ticks {
-  position: relative;
-  height: 0.75rem;
-}
-
-.tm-tick {
-  position: absolute;
-  top: 0;
-  width: 2px;
-  height: 0.75rem;
-  margin-left: -1px;
-  background: var(--color-accent);
-}
-
-/* Подсказка с названиями аппаратов при наведении на засечку */
-.tm-tick::before {
-  content: "";
-  position: absolute;
-  inset: -0.5rem -0.375rem;
-}
-
-.tm-tick::after {
-  content: attr(data-tip);
-  position: absolute;
-  bottom: calc(100% + 0.5rem);
-  left: 50%;
-  z-index: 2;
-  display: none;
-  width: max-content;
-  max-width: 16rem;
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-size: var(--fs-small);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.tm-tick:hover::after { display: block; }
-
-.tm-eras {
-  display: flex;
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.75rem;
-}
-
-.tm-era {
-  min-width: 0;
-  padding: var(--space-1) var(--space-2);
-  border-top: 4px solid;
-  color: var(--color-text-muted);
-}
-
-.tm-era-label { display: block; color: var(--color-text); font-weight: 700; overflow-wrap: anywhere; }
-.tm-era-years { display: block; }
-.tm-era-0 { border-color: #e07a4f; }
-.tm-era-1 { border-color: #6b7aa8; }
-.tm-era-2 { border-color: var(--color-accent); }
-.tm-era-3 { border-color: var(--color-link); }
-
-@media (max-width: 39.99em) {
-  /* На узком экране эпохи идут списком: в полосу подписи не помещаются. */
-  .tm-eras { flex-direction: column; gap: var(--space-1); }
-  .tm-era { flex-basis: auto !important; border-top: 0; border-left: 4px solid; }
-}
-
-.tm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-.tm-actions .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
-
-.tm-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  cursor: pointer;
-}
-
-.tm-toggle input { width: 1.25rem; height: 1.25rem; accent-color: var(--color-accent); }
-
+.tm-below { padding-top: var(--space-3); }
+.tm-collection-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); margin-top: var(--space-6); }
+.tm-collection-head .tm-collection-title { margin: 0; }
+.tm-collection-head .tm-counter { margin: 0; color: var(--color-accent); }
 .tm-counter { margin: var(--space-3) 0 0; font-weight: 700; }
 
 .body-globe-viewport {
@@ -3104,40 +2964,11 @@ main:focus { outline: none; }
   .filters-failures .filter-body { display: none; }
 }
 
-/* 3D-сцена «Роверов» внутри машины времени аварий (failures.html, js/globe.js data-markers="external") */
-.globe-stage-embedded { margin-top: var(--space-4); padding-inline: 0; }
-.globe-stage-embedded[hidden] { display: none; }
-[data-time-machine] > .scene-hint { margin: var(--space-4) 0 0; }
-@media (min-width: 64em) {
-  .globe-stage-embedded .globe-info { right: var(--space-3); }
-}
-
 /* Ссылка-кнопка из вступления к каталогу («Аварии», «Роверы») */
 .intro-jump { margin: var(--space-3) 0 0; }
 
-/* До 768 px: машина времени компактнее — ползунок и 3D-сцена примерно в один экран 375×812,
- * подсказка к сцене уходит под сцену, коллекция — одной строкой с горизонтальной прокруткой. */
+/* До 768 px: коллекция «Раскрыто N из 24» — одной строкой с горизонтальной прокруткой. */
 @media (max-width: 48em) {
-  .tm-controls { margin-bottom: var(--space-3); padding: var(--space-3); }
-  .tm-year { font-size: 2rem; margin-bottom: var(--space-1); }
-  .tm-actions { margin-top: var(--space-2); gap: var(--space-2); }
-  .tm-actions .btn { padding-inline: var(--space-3); }
-  .globe-stage-embedded .globe-body-btn { padding-inline: var(--space-3); font-size: var(--fs-small); }
-  .tm-eras {
-    position: relative;
-    flex-direction: row;
-    gap: 0;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .tm-era { flex: 0 0 auto !important; max-width: 11rem; border-left: 0; border-top: 4px solid; }
-  [data-time-machine] { display: flex; flex-direction: column; }
-  [data-time-machine] > * { order: 2; }
-  [data-time-machine] > .tm-controls,
-  [data-time-machine] > .globe-stage { order: 0; }
-  [data-time-machine] > .scene-hint { order: 1; margin: var(--space-3) 0 0; font-size: var(--fs-small); }
-  .globe-stage-embedded { margin-top: 0; gap: var(--space-2); }
-  .globe-stage-embedded .globe-viewport { height: clamp(15rem, 40vh, 21rem); }
   .tm-collection {
     position: relative; /* скрытые подписи карточек (position: absolute) не выходят за строку */
     display: flex;
