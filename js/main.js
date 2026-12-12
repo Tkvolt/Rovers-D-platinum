@@ -401,16 +401,17 @@
       navigator.serviceWorker.register('sw.js?v=' + encodeURIComponent(SCRIPT_VERSION)).catch(function () {
         /* без офлайн-режима сайт работает как обычно */
       });
-      // Картинки для офлайн-режима (около 8 МБ) докачиваются через несколько секунд после
-      // загрузки страницы, чтобы не отнимать у неё сеть; в режиме экономии трафика — нет.
+      // Картинки, карты высот и 3D-модели заранее докачивает только установленное приложение:
+      // через несколько секунд после загрузки страницы, чтобы не отнимать у неё сеть; в режиме
+      // экономии трафика — нет. На сайте в браузере сохраняется лишь то, что человек открыл.
       var connection = navigator.connection;
-      if (connection && connection.saveData) {
+      if (!document.documentElement.classList.contains('is-app') || (connection && connection.saveData)) {
         return;
       }
       navigator.serviceWorker.ready.then(function (registration) {
         window.setTimeout(function () {
           if (registration.active) {
-            registration.active.postMessage({ type: 'cache-media' });
+            registration.active.postMessage({ type: 'cache-media', app: true });
           }
         }, 4000);
       });

@@ -17,7 +17,7 @@
  *                 для 'mp4': относительный путь (например, 'video/sojourner.mp4') или полный адрес.
  *                 Большие ролики не храните в репозитории GitHub: разместите их на внешнем хостинге
  *                 и укажите полный адрес, а папку video/ добавьте в .gitignore.
- *   poster      — путь к превью (например, 'img/sojourner-img.jpg'); необязательно.
+ *   poster      — путь к превью (например, 'img/sojourner-img.webp'); необязательно.
  *   captions    — для 'mp4': путь к файлу субтитров WebVTT (.vtt); необязательно.
  *   title, description, caption — тексты на трёх языках: { ru: '…', kk: '…', en: '…' }.
  *   source      — кто автор видео (текст, например 'NASA/JPL-Caltech'), указывается как есть.
@@ -32,7 +32,7 @@
  *   vehicle: 'sojourner',
  *   type: 'youtube',
  *   src: 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
- *   poster: 'img/sojourner-img.jpg',
+ *   poster: 'img/sojourner-img.webp',
  *   title: { ru: 'Название', kk: 'Атауы', en: 'Title' },
  *   description: { ru: 'Краткое описание.', kk: 'Қысқаша сипаттама.', en: 'Short description.' },
  *   caption: { ru: 'Подпись.', kk: 'Жазу.', en: 'Caption.' },

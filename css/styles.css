@@ -3135,3 +3135,273 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .globe-marker-icon.is-new .body-globe-icon { animation: none; }
 }
+
+/* Приложение ---------------------------------------------------------------
+ * Всё ниже действует только в установленном приложении: класс is-app ставит скрипт в <head>
+ * каждой страницы по (display-mode: standalone) или navigator.standalone (iPhone).
+ * На сайте в браузере нижняя панель и заголовок экрана скрыты, шапка и подвал прежние.
+ * Устройство оболочки — docs/PUBLISH.md, раздел «Приложение». */
+.app-title,
+.app-tabbar,
+.app-more { display: none; }
+
+html.is-app {
+  --app-tabbar-h: 3.75rem;
+  scroll-padding-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px));
+}
+
+/* Шапка — только значок и название экрана (и языки); меню, вход и подвал не нужны. */
+html.is-app .site-header { padding-top: env(safe-area-inset-top, 0px); }
+html.is-app .header-inner {
+  flex-wrap: nowrap;
+  min-height: 3.25rem;
+  padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
+}
+html.is-app .logo { margin-right: 0; }
+html.is-app .logo-text,
+html.is-app.js .nav-toggle,
+html.is-app.js .site-nav,
+html.is-app .header-auth,
+html.is-app .site-footer { display: none; }
+html.is-app .app-title {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.is-app .lang-switch:not([hidden]) { display: inline-flex; flex: none; }
+html.is-app .lang-btn { min-width: 2.5rem; padding-inline: var(--space-2); }
+
+/* Нижняя панель вкладок: значок и подпись, текущая вкладка — цветом и полосой сверху
+ * (не только цветом). Отступ снизу — под системную полосу жестов (safe-area). */
+html.is-app body { padding-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+html.is-app .app-tabbar {
+  display: block;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: rgb(11 16 32 / 0.96);
+  border-top: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+.app-tabbar ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app-tabbar a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--app-tabbar-h);
+  padding: var(--space-1) 2px;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.app-tabbar a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-tabbar svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-tabbar a:hover { color: var(--color-text); }
+.app-tabbar a[aria-current] { color: var(--color-accent-strong); }
+.app-tabbar a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--color-accent);
+}
+.app-tabbar a:focus-visible { outline-offset: -3px; }
+
+/* Раздел «Ещё» в «Профиле»: остальные разделы сайта плиткой. */
+html.is-app .app-more { display: block; padding-block: var(--space-5) 0; }
+.app-more-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app-more-list a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  min-height: 4.5rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.app-more-list a:hover { border-color: var(--color-accent); }
+.app-more-list small { color: var(--color-text-muted); font-size: 0.8125rem; font-weight: 400; }
+
+/* Игра: пока идёт спуск, шапка и панель скрыты — игра на весь экран; после игры возвращаются. */
+html.is-app.is-game-running .site-header,
+html.is-app.is-game-running .app-tabbar { display: none; }
+html.is-app.is-game-running body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+html.is-app.is-game-running .site-header + main { padding-top: env(safe-area-inset-top, 0px); }
+.lg-exit { display: none; }
+html.is-app .lg-exit { display: inline-flex; margin-bottom: var(--space-3); }
+
+/* Калькулятор «Ты на Луне и Марсе» (you.html) ------------------------------- */
+.you-form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+@media (min-width: 48em) {
+  .you-form { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .you-form > .you-error,
+  .you-form > .you-actions,
+  .you-form > .you-privacy { grid-column: 1 / -1; }
+}
+.you-form .hint { margin: 0; }
+.you-error { margin: 0; color: #ff9a76; font-weight: 700; }
+.you-error:empty { display: none; }
+.you-actions { margin: 0; }
+.you-privacy { margin: 0; }
+
+.you-cards {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48em) {
+  .you-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .you-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.you-card {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.you-card > :not(.you-icon) { grid-column: 2; }
+.you-card h3 { margin: 0 0 var(--space-1); font-size: 1.125rem; }
+.you-icon {
+  grid-row: 1 / span 3;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  box-shadow: inset -6px -6px 12px rgb(0 0 0 / 0.35);
+}
+/* Значки — условные рисунки тел, а не снимки */
+.you-icon-earth { background: radial-gradient(circle at 35% 35%, #8fd3ff, #2f7fc2 55%, #1d4f86); }
+.you-icon-moon { background: radial-gradient(circle at 35% 35%, #e9e9ee, #a9a9b3 55%, #6d6d78); }
+.you-icon-mars { background: radial-gradient(circle at 35% 35%, var(--color-accent-strong), var(--color-accent) 45%, #a8521f); }
+.you-big {
+  margin: 0;
+  color: var(--color-accent-strong);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.you-big-label { margin: 0 0 var(--space-2); color: var(--color-text-muted); font-size: var(--fs-small); }
+.you-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+  font-size: 0.9375rem;
+}
+.you-facts dt { color: var(--color-text-muted); }
+.you-facts dd { margin: 0; font-weight: 700; text-align: right; }
+.you-card .hint { margin: var(--space-2) 0 0; }
+.you-check { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-3); }
+.you-check input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; flex: none; }
+.you-sources { display: grid; gap: var(--space-3); padding-left: var(--space-5); }
+
+/* «Ровер в твоей комнате» (ar.html) ------------------------------------------ */
+.ar-layout { display: grid; gap: var(--space-4); }
+.ar-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.ar-pick-label { margin-right: var(--space-1); color: var(--color-text-muted); font-size: var(--fs-small); font-weight: 700; }
+.ar-pick-btn {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ar-pick-btn[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
+.ar-figure { margin: 0; }
+.ar-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 55vh, 32rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 40%, #1c2742, var(--color-bg) 75%);
+  --poster-color: transparent;
+}
+.ar-caption { padding-top: var(--space-3); }
+.ar-caption p { margin: 0 0 var(--space-2); }
+.ar-name { font-size: 1.25rem; font-weight: 700; }
+.ar-size { font-weight: 700; }
+.ar-place {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.ar-place h2 { margin-top: 0; font-size: 1.25rem; }
+/* На сайте AR не включается: раздел «Поставить в комнате» только в приложении. */
+.ar-place { display: none; }
+html.is-app .ar-place { display: block; }
+html.is-app .ar-site-note { display: none; }
+@media (min-width: 64em) {
+  html.is-app .ar-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  html.is-app .ar-pick { grid-column: 1 / -1; }
+}
+
+/* app.html: блок «Ровер в твоей комнате» и отличия приложения от сайта */
+.app-ar { display: grid; gap: var(--space-4); align-items: center; }
+.app-ar h2 { margin-top: 0; }
+.app-ar-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.app-ar-figure { margin: 0; }
+.app-ar-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 45%, #1c2742, var(--color-bg) 75%);
+}
+.app-ar-figure figcaption { margin-top: var(--space-2); }
+.app-diff { display: grid; gap: var(--space-2); padding-left: 1.25rem; }
+@media (min-width: 48em) {
+  .app-ar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

@@ -78,6 +78,13 @@
   }
 
   function load() {
+    // Без сети таблица рекордов недоступна: так и пишем, а при появлении сети загружаем снова.
+    if (navigator.onLine === false) {
+      rows = [];
+      list.innerHTML = '';
+      status.textContent = t('gameBoard.offline', 'Нет интернета. Таблица рекордов появится, когда устройство подключится к сети.');
+      return;
+    }
     status.textContent = t('gameBoard.loading', 'Загружаем таблицу…');
     CLOUD.gameScores.leaderboard(period).then(function (data) {
       rows = Array.isArray(data) ? data : [];
@@ -93,6 +100,9 @@
       console.warn('[game-board]', error && error.message ? error.message : error);
     });
   }
+
+  window.addEventListener('online', function () { load(); });
+  window.addEventListener('offline', function () { load(); });
 
   function setPeriod(value) {
     period = value;
@@ -138,9 +148,11 @@
       }, function (error) {
         btn.disabled = false;
         var msg = error && error.message ? error.message : '';
-        note.textContent = /game_rate/.test(msg)
-          ? t('gameBoard.rate', 'Слишком много результатов за час. Попробуй позже.')
-          : t('gameBoard.sendError', 'Не получилось отправить результат.');
+        note.textContent = navigator.onLine === false
+          ? t('gameBoard.sendOffline', 'Нет интернета. Отправь результат, когда устройство подключится к сети.')
+          : /game_rate/.test(msg)
+            ? t('gameBoard.rate', 'Слишком много результатов за час. Попробуй позже.')
+            : t('gameBoard.sendError', 'Не получилось отправить результат.');
         console.warn('[game-board]', msg);
       });
     });

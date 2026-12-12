@@ -898,7 +898,7 @@
       "coords_approximate": true,
       "coords_accuracy_km": 10,
       "image": {
-        "src": "img/luna9-img.jpg",
+        "src": "img/luna9-img.webp",
         "width": 960,
         "height": 1524,
         "kind": "exhibit",
@@ -1172,7 +1172,7 @@
         "en": "9.93 km, the value revised in 2013 (NASA, Beyond Earth); 10.47 km was reported in 1971, and LROC gives about 10.5 km."
       },
       "image": {
-        "src": "img/lunohod1-img.jpg",
+        "src": "img/lunohod1-img.webp",
         "width": 960,
         "height": 720,
         "kind": "exhibit",
@@ -1535,7 +1535,7 @@
         "en": "42.1–42.2 km, recalculated from LRO images (MIIGAiK, 2013; NASA, Beyond Earth). 37.5 km was reported in 1973, and LROC gives about 39 km."
       },
       "image": {
-        "src": "img/lunohod2-img.jpg",
+        "src": "img/lunohod2-img.webp",
         "width": 960,
         "height": 723,
         "kind": "exhibit",
@@ -1776,7 +1776,7 @@
         "en": "Two solar panels; radioisotope heater units with plutonium-238 for warmth."
       },
       "image": {
-        "src": "img/yutu-img.jpg",
+        "src": "img/yutu-img.webp",
         "width": 960,
         "height": 612,
         "kind": "photo",
@@ -1990,7 +1990,7 @@
         "en": "1,003.9 m as of 6 January 2022 (CNSA Lunar Exploration and Space Program Center, Chinese government website). No more recent official figure was found."
       },
       "image": {
-        "src": "img/yutu2-img.jpg",
+        "src": "img/yutu2-img.webp",
         "width": 350,
         "height": 350,
         "kind": "photo",
@@ -2205,7 +2205,7 @@
       "verified": true,
       "coords_approximate": false,
       "image": {
-        "src": "img/pragian-img.jpg",
+        "src": "img/pragian-img.webp",
         "width": 960,
         "height": 640,
         "kind": "photo",
@@ -2915,6 +2915,16 @@
       },
       "mass_kg": 1.8,
       "mass_kind": "approximate",
+      "dimensions": {
+        "rotor_span_m": 1.2,
+        "kind": null,
+        "note": {
+          "ru": "Размах лопастей — чуть меньше 1,2 м. Высоты вертолёта в источнике нет.",
+          "kk": "Қалақтардың құлашы — 1,2 м-ден сәл аз. Тікұшақтың биіктігі дереккөзде жоқ.",
+          "en": "Blade span is just under 1.2 m. The source does not give the helicopter's height."
+        },
+        "comparison": null
+      },
       "power": "solar",
       "distance_km": null,
       "planned_lifetime": {
@@ -2967,6 +2977,14 @@
           "title": "NASA Science: Perseverance Spots Ingenuity at Its Final Airfield",
           "url": "https://science.nasa.gov/resource/perseverance-spots-ingenuity-at-its-final-airfield/",
           "kind": "nasa_coords"
+        },
+        {
+          "title": "NASA Science: Ingenuity Mars Helicopter (таблица «Tech Specs»)",
+          "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/",
+          "kind": "nasa",
+          "fields": [
+            "dimensions"
+          ]
         }
       ],
       "todo": [
@@ -3172,7 +3190,7 @@
       "coord_system": "planetocentric_east",
       "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
       "image": {
-        "src": "img/mars3-img.jpg",
+        "src": "img/mars3-img.webp",
         "width": 500,
         "height": 333,
         "kind": "exhibit",
@@ -3415,7 +3433,7 @@
       "coord_system": "planetocentric_east",
       "coord_system_note": "NSSDCA, Viking Mission to Mars: «47.64° N, 134.29° E, planetocentric».",
       "image": {
-        "src": "img/viking2-img.jpg",
+        "src": "img/viking2-img.webp",
         "width": 960,
         "height": 754,
         "kind": "photo",
@@ -3647,7 +3665,7 @@
       "coord_system": "planetocentric_east",
       "coord_system_note": "Система на странице посадочных аппаратов NASA GISS не названа; руководство Mars24 указывает, что программа работает с планетоцентрическими координатами с восточной долготой. Это косвенное указание.",
       "image": {
-        "src": "img/phoenix-img.jpg",
+        "src": "img/phoenix-img.webp",
         "width": 960,
         "height": 768,
         "kind": "illustration",
@@ -3747,6 +3765,22 @@
       },
       "mass_kg": 899,
       "mass_kind": null,
+      "dimensions": {
+        "length_m": 3.0,
+        "width_m": 2.7,
+        "height_m": 2.1,
+        "kind": "converted_from_feet",
+        "note": {
+          "ru": "В источнике — в футах: 10 футов в длину, 9 в ширину и 7 в высоту, без манипулятора. Метры — наш перевод с округлением.",
+          "kk": "Дереккөзде — футпен: ұзындығы 10, ені 9 және биіктігі 7 фут, манипуляторсыз. Метрге біз аударып, дөңгелектедік.",
+          "en": "The source gives feet: 10 feet long, 9 wide and 7 tall, not including the arm. Metres are our rounded conversion."
+        },
+        "comparison": {
+          "ru": "размером с небольшой внедорожник (по словам NASA)",
+          "kk": "шағын жол талғамайтын көліктей (NASA сөзімен)",
+          "en": "about the size of a small SUV (as NASA puts it)"
+        }
+      },
       "power": "rtg",
       "distance_km": 38.07,
       "planned_lifetime": {
@@ -3847,6 +3881,14 @@
             "actual_lifetime",
             "end_reason"
           ]
+        },
+        {
+          "title": "NASA Science: Mars Science Laboratory: Curiosity Rover (раздел «Meet Curiosity»)",
+          "url": "https://science.nasa.gov/mission/msl-curiosity/",
+          "kind": "nasa",
+          "fields": [
+            "dimensions"
+          ]
         }
       ],
       "todo": [],
@@ -3894,7 +3936,7 @@
       "coord_system": "planetocentric_east",
       "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
       "image": {
-        "src": "img/curiosity-img.jpg",
+        "src": "img/curiosity-img.webp",
         "width": 960,
         "height": 960,
         "kind": "photo",
@@ -4019,6 +4061,14 @@
       },
       "mass_kg": 1050,
       "mass_kind": "approximate",
+      "dimensions": {
+        "length_m": 3.0,
+        "width_m": 2.7,
+        "height_m": 2.2,
+        "kind": null,
+        "note": null,
+        "comparison": null
+      },
       "power": "rtg",
       "distance_km": 45.22,
       "planned_lifetime": {
@@ -4109,6 +4159,14 @@
             "end_reason",
             "mission_summary"
           ]
+        },
+        {
+          "title": "NASA Science: Mars 2020 Perseverance — Rover Components (таблица «Tech Specs»)",
+          "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
+          "kind": "nasa",
+          "fields": [
+            "dimensions"
+          ]
         }
       ],
       "todo": [],
@@ -4137,7 +4195,7 @@
       "coord_system": "planetocentric_east",
       "coord_system_note": "Как у Phoenix: косвенно, по руководству Mars24 (NASA GISS).",
       "image": {
-        "src": "img/perseverence-img.jpg",
+        "src": "img/perseverence-img.webp",
         "width": 500,
         "height": 333,
         "kind": "photo",
@@ -4405,7 +4463,7 @@
         "en": "Date in UTC: late on 14 May. In Beijing time it was the morning of 15 May, which is the date CNSA gives."
       },
       "image": {
-        "src": "img/zhurong-img.jpg",
+        "src": "img/zhurong-img.webp",
         "width": 500,
         "height": 206,
         "kind": "photo",

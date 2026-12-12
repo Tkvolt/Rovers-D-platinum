@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="arPage.meta.title">Ровер в твоей комнате — Rovers of Solar System</title>
+  <meta name="description" data-i18n-attr="content:arPage.meta.description" content="3D-модели NASA: Curiosity, Perseverance и Ingenuity. В приложении их можно поставить в натуральную величину у себя в комнате через камеру телефона.">
+  <meta name="theme-color" content="#0b1020">
+  <script>/* Открыто как установленное приложение: своя оболочка (класс is-app, docs/PUBLISH.md). */
+    (function (d) { if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) { d.documentElement.classList.add('is-app'); var v = d.querySelector('meta[name="viewport"]'); if (v) { v.content += ', viewport-fit=cover'; } } })(document);</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rovers of Solar System">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ровер в твоей комнате — Rovers of Solar System">
+  <meta property="og:description" content="3D-модели NASA: Curiosity, Perseverance и Ingenuity — в приложении в натуральную величину у тебя в комнате.">
+  <meta property="og:url" content="https://tkvolt.github.io/Rovers-D-platinum/ar.html">
+  <meta property="og:image" content="https://tkvolt.github.io/Rovers-D-platinum/img/og/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/styles.css?v=20261212-15">
+  <script src="i18n/ru.js?v=20261212-15" defer></script>
+  <script src="i18n/kk.js?v=20261212-15" defer></script>
+  <script src="i18n/en.js?v=20261212-15" defer></script>
+  <script src="js/main.js?v=20261212-15" defer></script>
+  <script src="data/glossary.js?v=20261212-15" defer></script>
+  <script src="js/glossary.js?v=20261212-15" defer></script>
+  <script src="js/vendor/model-viewer-4.4.0.min.js" defer></script>
+  <script src="js/ar.js?v=20261212-15" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">Rovers of Solar System</span></a>
+      <p class="app-title" data-i18n="nav.ar">Ровер в комнате</p>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span><span data-i18n="nav.menu">Меню</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
+          <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
+          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
+        </ul>
+      </nav>
+      <div class="header-auth">
+        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      </div>
+    </div>
+    <p id="lang-error" class="status-message" role="alert"></p>
+    <p id="lang-status" class="visually-hidden" role="status"></p>
+  </header>
+    <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="arPage.eyebrow">Только в приложении</p>
+        <h1 id="page-title" class="page-title" data-i18n="arPage.title">Ровер в твоей комнате</h1>
+        <p class="section-lead" data-i18n="arPage.lead">Выбери аппарат и рассмотри его со всех сторон. В приложении его можно поставить у себя в комнате в натуральную величину — через камеру телефона.</p>
+        <p class="notice ar-site-note"><span data-i18n="arPage.siteNote">На сайте работает только 3D-просмотр. Поставить аппарат в комнате можно в приложении —</span> <a href="app.html" data-i18n="arPage.siteNoteLink">как установить приложение</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="ar-view-title">
+      <div class="container ar-layout">
+        <h2 id="ar-view-title" class="visually-hidden" data-i18n="arPage.viewTitle">3D-просмотр</h2>
+        <div class="ar-pick" role="group" aria-labelledby="ar-pick-label">
+          <span id="ar-pick-label" class="ar-pick-label" data-i18n="arPage.pick">Аппарат</span>
+          <button type="button" class="ar-pick-btn" data-model="curiosity" aria-pressed="true">Curiosity</button>
+          <button type="button" class="ar-pick-btn" data-model="perseverance" aria-pressed="false">Perseverance</button>
+          <button type="button" class="ar-pick-btn" data-model="ingenuity" aria-pressed="false">Ingenuity</button>
+        </div>
+        <figure class="ar-figure">
+          <model-viewer id="ar-viewer" class="ar-viewer" poster="img/models/curiosity-render.webp"
+            alt="3D-модель марсохода Curiosity" camera-controls camera-orbit="35deg 75deg auto" touch-action="pan-y" shadow-intensity="1" interaction-prompt="none"
+            ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
+            <button slot="ar-button" hidden></button>
+          </model-viewer>
+          <figcaption class="ar-caption">
+            <p class="ar-name" id="ar-name">Curiosity</p>
+            <p id="ar-size" class="ar-size"></p>
+            <p id="ar-size-note" class="hint"></p>
+            <p class="hint"><span data-i18n="arPage.hint">Вращай модель пальцем или мышью, приближай двумя пальцами или колёсиком.</span> <span data-i18n="arPage.modelNote">Модель упрощённая: не все детали настоящего аппарата.</span></p>
+            <p class="hint ar-credit"><span data-i18n="arPage.credit">3D-модель:</span> <a id="ar-credit-link" class="ext-link" href="https://science.nasa.gov/3d-resources/curiosity-rover-msl/" rel="noopener" target="_blank">NASA 3D Resources<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></p>
+          </figcaption>
+        </figure>
+
+        <div class="ar-place">
+          <h2 data-i18n="arPage.placeTitle">Поставить в комнате</h2>
+          <p data-i18n="arPage.placeText">Нажми кнопку — телефон спросит разрешение на камеру. Оно нужно, чтобы нарисовать аппарат поверх того, что видит камера. Наше приложение не снимает и не сохраняет фото и видео. Наведи камеру на пол и медленно поводи телефоном, пока аппарат не встанет на пол.</p>
+          <p><button id="ar-start" class="btn btn-primary" type="button" disabled data-i18n="arPage.start">Поставить в комнате</button></p>
+          <p id="ar-status" class="hint" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="app-tabbar" aria-label="Разделы приложения" data-i18n-attr="aria-label:app.tabsLabel">
+    <ul>
+      <li><a href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-i18n="nav.home">Главная</span></a></li>
+      <li><a href="game.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span data-i18n="nav.game">Игра</span></a></li>
+      <li><a href="failures.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span data-i18n="nav.failures">Аварии</span></a></li>
+      <li><a href="rovers.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span data-i18n="nav.rovers">Роверы</span></a></li>
+      <li><a href="account.html" aria-current="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="nav.account">Профиль</span></a></li>
+    </ul>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
+          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
+          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
+          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
+          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
+          <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
+          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
+          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
+          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
+          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
+          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
+    </div>
+  </footer>
+</body>
+</html>

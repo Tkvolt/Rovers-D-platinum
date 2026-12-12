@@ -2,12 +2,15 @@
  * Rovers of Solar System — офлайн-режим и быстрый запуск (service worker).
  *
  * Регистрируется из js/main.js как sw.js?v=<штамп версии>; новый штамп — новая версия.
- * Сохраняет на устройстве весь сайт, кроме видео (около 17 МБ):
- * - «ядро» (кэш ros-core-<штамп>): все страницы, стили, скрипты и переводы, на которые они
+ * Что сохраняется на устройстве:
+ * - везде — «ядро» (кэш ros-core-<штамп>): все страницы, стили, скрипты и переводы, на которые они
  *   ссылаются, и данные (data/*.json). Скачивается при установке новой версии;
- * - картинки (кэш ros-media): текстуры глобусов, иконки, карты высот data/elevation/ и все img/…
- *   из HTML страниц и из data/*.json. Не стирается при смене штампа. Скачивается не при установке, а когда страница
- *   уже загрузилась (сообщение «cache-media» из js/main.js), — чтобы не отнимать сеть у страницы.
+ * - на сайте в браузере — ещё только те картинки, карты высот и 3D-модели, которые человек
+ *   действительно открыл (кэш ros-media). Заранее сайт их не качает;
+ * - в установленном приложении (is-app) — всё, кроме видео: когда страница загрузилась, js/main.js
+ *   присылает сообщение «cache-media», и в ros-media докачиваются все картинки из HTML и data/*.json,
+ *   текстуры глобусов, карты высот data/elevation/ и 3D-модели models/.
+ * Кэш ros-media при смене штампа не стирается.
  * Видео (video/*.mp4) и запросы к другим сайтам (Supabase и т. п.) не перехватываются.
  *
  * Стратегия (почему так — docs/SPEC.md, 4.16):
@@ -29,10 +32,11 @@ var DATA_WITH_IMAGES = ['data/vehicles.json', 'data/failures.json', 'data/quiz.j
 
 var PAGES = [
   './', 'index.html', 'failures.html', 'rovers.html', 'constructor.html', 'quiz.html',
-  'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html'
+  'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html', 'you.html', 'ar.html'
 ];
 var EXTRA = [
   'site.webmanifest', 'js/vendor/three.classic.min.js', 'js/vendor/supabase-2.119.2.min.js',
+  'js/vendor/draco-1.5.6/draco_wasm_wrapper.js', 'js/vendor/draco-1.5.6/draco_decoder.wasm',
   'data/failures.json', 'data/vehicles.json', 'data/quiz.json', 'data/components.json',
   'data/eras.json', 'data/blocked-words.json'
 ];
@@ -44,6 +48,9 @@ var MEDIA_EXTRA = [
   // Карты высот для конструктора (по 2 МБ): без них нельзя выбрать место посадки без сети.
   'data/elevation/mars-mola-megdr-4ppd.img', 'data/elevation/moon-lola-ldem-4ppd.img'
 ];
+// 3D-модели для «Ровера в комнате» (около 9 МБ) и их превью, указанные только в js/ar.js.
+var APP_MODELS = ['models/curiosity.glb', 'models/perseverance.glb', 'models/ingenuity.glb',
+  'img/models/perseverance-render.webp', 'img/models/ingenuity-render.webp'];
 var PAGE_TIMEOUT = 3000;
 // Ссылки на стили, скрипты и переводы в HTML страниц (вместе со штампом ?v=).
 var ASSET_LINK = /(?:src|href)="((?:css|js|i18n|data)\/[^"#]+)"/g;
@@ -51,7 +58,7 @@ var ASSET_LINK = /(?:src|href)="((?:css|js|i18n|data)\/[^"#]+)"/g;
 // Картинки в HTML страниц: <img src="img/…">.
 var IMAGE_LINK = /(?:src|href)="(img\/[^"?#]+)"/g;
 // Запросы, которые идут «сначала из сохранённого»: картинки, иконки и карты высот.
-var MEDIA_PATH = /\/(?:img\/.+|data\/elevation\/.+|favicon\.(?:svg|ico)|apple-touch-icon\.png|icon-\d+\.png)$/i;
+var MEDIA_PATH = /\/(?:img\/.+|models\/.+\.glb|data\/elevation\/.+|favicon\.(?:svg|ico)|apple-touch-icon\.png|icon-\d+\.png)$/i;
 // Картинки в данных: любые строки вида "img/….webp" (поля photos[].file, image.src и т. п.).
 var IMAGE_PATH = /^img\/[^?#]+\.(?:webp|jpe?g|png|avif|svg)$/i;
 
@@ -129,7 +136,8 @@ self.addEventListener('install', function (event) {
           }
         });
       });
-      return cache.addAll(all);
+      // Мимо HTTP-кэша браузера: иначе в новую версию может попасть старая копия данных.
+      return cache.addAll(all.map(function (url) { return new Request(url, { cache: 'reload' }); }));
     });
   }).then(function () {
     return self.skipWaiting();
@@ -182,10 +190,13 @@ function allImages() {
   });
 }
 
-// Страница загрузилась — можно докачать картинки (по 4, уже сохранённые пропускаются).
+// Страница установленного приложения загрузилась — можно докачать всё для работы без сети
+// (по 4 файла, уже сохранённые пропускаются). Сообщение без app: true (сайт в браузере) не действует.
 self.addEventListener('message', function (event) {
-  if (event.data && event.data.type === 'cache-media') {
-    event.waitUntil(allImages().then(saveImages).catch(function () { return null; }));
+  if (event.data && event.data.type === 'cache-media' && event.data.app === true) {
+    event.waitUntil(allImages().then(function (images) {
+      return saveImages(images.concat(APP_MODELS));
+    }).catch(function () { return null; }));
   }
 });
 

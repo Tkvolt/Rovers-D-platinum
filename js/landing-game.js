@@ -112,6 +112,7 @@
       best: T('Рекорд в этом браузере —', 'Осы браузердегі рекорд —', 'Best in this browser —'),
       newRecord: T('новый рекорд!', 'жаңа рекорд!', 'new record!'),
       changeTimer: T('Сменить таймер', 'Таймерді ауыстыру', 'Change the timer'),
+      exitDescent: T('Прервать спуск', 'Түсуді тоқтату', 'Stop the descent'),
       timerHint: T('Не успел выбрать — бортовой компьютер не принял решение, и это авария. Таймер можно отключить.',
         'Таңдап үлгермесең — борттық компьютер шешім қабылдамады, бұл апат. Таймерді өшіруге болады.',
         'If you do not choose in time, the on-board computer made no decision, and that is a crash. You can turn the timer off.'),
@@ -965,6 +966,8 @@
     }
 
     function render(moveFocus) {
+      // В приложении во время спуска шапка и нижняя панель скрыты (css: .is-game-running).
+      document.documentElement.classList.toggle('is-game-running', ['play', 'right', 'saved'].indexOf(state.phase) !== -1);
       root.innerHTML = '';
       refs = {};
       var focusTarget = null;
@@ -1030,6 +1033,8 @@
 
       var progressText = fill(L(UI.stage), { n: state.stage + 1, total: state.stages.length }) + ' · ' + fill(L(UI.score), { n: state.points }) +
         (state.novice ? ' · ' + L(state.backup > 0 ? UI.backupReady : UI.backupUsedTag) : '');
+      // В приложении шапка и панель на время спуска скрыты — отсюда можно вернуться в начало.
+      mainCol.appendChild(button(L(UI.exitDescent), 'btn btn-ghost btn-small lg-exit', toIntro));
       mainCol.appendChild(el('p', 'lg-progress', progressText));
       var bar = el('progress', 'lg-bar');
       bar.max = state.stages.length;

@@ -1012,6 +1012,17 @@
     renderGroups();
   }
 
+  // Без сети вход и облако не работают: под заголовком — понятное сообщение.
+  var offlineNote = document.getElementById('acc-offline');
+  function showOffline() {
+    if (offlineNote) {
+      offlineNote.hidden = navigator.onLine !== false;
+    }
+  }
+  showOffline();
+  window.addEventListener('online', showOffline);
+  window.addEventListener('offline', showOffline);
+
   fetch('data/blocked-words.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     blocked = data && Array.isArray(data.words) ? data.words : [];
   }).catch(function () { blocked = []; });

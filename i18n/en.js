@@ -106,7 +106,9 @@ window.ROS_I18N.en = {
     "about": "About",
     "feedback": "Feedback",
     "account": "Profile",
-    "app": "App"
+    "app": "App",
+    "you": "You on the Moon and Mars",
+    "ar": "Rover in your room"
   },
   "common": {
     "confirmYes": "Yes",
@@ -178,7 +180,12 @@ window.ROS_I18N.en = {
     "openAccount": "Open your profile",
     "openSources": "Open the sources",
     "openFeedback": "Write feedback",
-    "openAbout": "Open the about page"
+    "openAbout": "Open the about page",
+    "you": {
+      "title": "You on the Moon and Mars",
+      "text": "Find out what scales would show on the Moon and Mars, how high you would jump there and how old you are in Mars years."
+    },
+    "openYou": "Open the calculator"
   },
   "science": {
     "title": "Scientific reliability",
@@ -809,7 +816,8 @@ window.ROS_I18N.en = {
       "mars": "Mars"
     },
     "accountTitleUser": "Account",
-    "leadUser": "Here are your rank, badges, stats, leaderboard with friends and saved missions. Progress is stored in your account, so you can see it on any device."
+    "leadUser": "Here are your rank, badges, stats, leaderboard with friends and saved missions. Progress is stored in your account, so you can see it on any device.",
+    "offline": "No internet. Signing in, signing up and cloud progress will work when your device is back online. Everything you do offline is saved on this device."
   },
   "date": {
     "pattern": "{d} {month} {y}",
@@ -1560,7 +1568,9 @@ window.ROS_I18N.en = {
     "sent": "Done! Your result is on the board.",
     "rate": "Too many results in an hour. Try again later.",
     "sendError": "Could not send the result.",
-    "noviceNote": "This was a Beginner game: only results without the backup system go to the leaderboard."
+    "noviceNote": "This was a Beginner game: only results without the backup system go to the leaderboard.",
+    "offline": "No internet. The leaderboard will appear when your device is back online.",
+    "sendOffline": "No internet. Send your result when your device is back online."
   },
   "daily": {
     "title": "Today in the app",
@@ -1580,7 +1590,7 @@ window.ROS_I18N.en = {
     "metaDescription": "How to install the Rovers of Solar System app on a phone or computer.",
     "eyebrow": "For phone and computer",
     "title": "Install the app",
-    "lead": "You can install Rovers of Solar System on a phone or computer. An icon appears, and the app opens in its own window without an address bar. After the first launch it also works without the internet.",
+    "lead": "You can install Rovers of Solar System on a phone or computer. An icon appears, and the app opens in its own window without an address bar. After the first launch with internet it also works offline.",
     "installTitle": "Install",
     "installButton": "Install",
     "statusManual": "If there is no “Install” button, install the app from the browser menu — see the instructions below.",
@@ -1609,8 +1619,8 @@ window.ROS_I18N.en = {
     "statusOfflineReady": "Offline mode is ready: the app is saved on this device and will open without the internet.",
     "statusOfflineNo": "This browser does not support offline mode: here the app works only online.",
     "offlineTitle": "Without the internet",
-    "offlineLead": "On the first launch the app saves everything except the videos on your device — about 17 MB. After that you can open it offline, both in the browser and as an installed app.",
-    "offlineWorksTitle": "Works offline",
+    "offlineLead": "On its first launch the installed app saves everything except the videos on your device — about 27 MB. Give it a minute or two online, and after that you can open it offline. The website in a browser saves your data: it keeps only the pages and the pictures you have already opened.",
+    "offlineWorksTitle": "Works offline in the app",
     "offlineWorks1": "All pages: failures and investigations, rovers, the constructor, the quiz and the game.",
     "offlineWorks2": "The 3D models of Earth, the Moon and Mars, and the time machine.",
     "offlineWorks3": "All photos and pictures.",
@@ -1618,11 +1628,155 @@ window.ROS_I18N.en = {
     "offlineNeedsTitle": "Needs the internet",
     "offlineNeeds1": "Videos — they are too large to save in advance.",
     "offlineNeeds2": "Signing in and syncing progress to the cloud, feedback, the game leaderboard and public missions in the constructor.",
-    "offlineNeeds3": "App updates: they will download when you are back online."
+    "offlineNeeds3": "App updates: they will download when you are back online.",
+    "arTitle": "A rover in your room",
+    "arText": "Place Curiosity full size in your room through your phone camera — only in the app.",
+    "arHow": "Install the app, open Profile → More → Rover in your room, pick a spacecraft and tap “Place in my room”. Works on Android phones that support ARCore and on iPhone and iPad.",
+    "arInstall": "Install the app",
+    "arView": "See the models in 3D",
+    "arCaption": "Curiosity 3D model from NASA 3D Resources — the same one you place in your room. This is a picture of the model, not a photo or an AR screenshot.",
+    "diffTitle": "How the app differs from the website",
+    "diffOffline": "Works offline: pages, data, photos and 3D models are saved on your device.",
+    "diffTabs": "Its own bottom bar: Home, Game, Failures, Rovers and Profile — right under your thumb, without the website menu.",
+    "diffAr": "A rover in your room: NASA spacecraft at full size through the camera — the website has only the 3D view.",
+    "diffGame": "In the “Seven minutes of terror” game the descent fills the whole screen.",
+    "statusOfflineSite": "The website pages are saved on this device. Full offline mode is available in the installed app."
   },
   "header": {
     "login": "Sign in",
     "signup": "Sign up",
     "profile": "Profile"
+  },
+  "app": {
+    "tabsLabel": "App sections",
+    "more": {
+      "title": "More",
+      "constructor": "Build your own mission",
+      "quiz": "Test yourself",
+      "sources": "Where the facts come from",
+      "about": "Who we are and why",
+      "feedback": "Write to the team",
+      "you": "Weight, jump and age",
+      "ar": "AR: a NASA spacecraft at home"
+    }
+  },
+  "youPage": {
+    "meta": {
+      "title": "You on the Moon and Mars — Rovers of Solar System",
+      "description": "How much you would weigh on the Moon and Mars, how high you would jump, how old you are in Mars years and how long a car trip to Mars would take. Calculated from NASA NSSDCA data, only on your device."
+    },
+    "eyebrow": "Calculator",
+    "title": "You on the Moon and Mars",
+    "lead": "Enter your mass and age to find out what scales would show on the Moon and Mars, how high you would jump, how old you are in Mars years and how long a car trip to Mars would take.",
+    "form": {
+      "title": "Your numbers",
+      "mass": "Body mass, kg",
+      "massHint": "From 10 to 300 kg — what ordinary scales show.",
+      "age": "Age, years",
+      "ageHint": "Whole years, from 1 to 120.",
+      "jump": "Jump height on Earth, cm (optional)",
+      "jumpHint": "How high you rise when you jump straight up. If you do not know, leave 40 cm.",
+      "submit": "Calculate",
+      "privacy": "Your numbers are not sent anywhere and are not saved: everything is calculated only on your device. Close the page and they are gone.",
+      "error": "Check the numbers: mass from 10 to 300 kg, age from 1 to 120 years, jump from 1 to 150 cm."
+    },
+    "noscript": "The calculator needs JavaScript: turn it on to see the results.",
+    "body": {
+      "earth": "Earth",
+      "moon": "Moon",
+      "mars": "Mars"
+    },
+    "weight": {
+      "title": "How much you weigh",
+      "lead": "Mass is how much matter you are made of, and it is the same everywhere. What changes is weight: the force with which a planet or the Moon pulls on you. Ordinary scales on Earth measure this force and turn it into kilograms, assuming Earth's gravity. The Moon pulls more weakly, so the same scales would show less, even though you have not lost any mass.",
+      "scales": "shown by scales set up on Earth",
+      "mass": "Mass",
+      "force": "Weight (force of gravity)",
+      "g": "Gravitational acceleration",
+      "why": "Why the scales get it wrong: they divide the measured force by Earth's gravitational acceleration (9.82 m/s²). Weight in newtons (N) is your mass multiplied by the gravitational acceleration where you stand."
+    },
+    "model": "Simplified model",
+    "jump": {
+      "title": "How high you would jump",
+      "lead": "We assume you push off as hard as on Earth. Then your jump gets as many times higher as gravity is weaker. Air, a spacesuit and uneven ground are ignored, so a real jump in a spacesuit would be lower."
+    },
+    "age": {
+      "title": "How old you are on Mars",
+      "lead": "Mars goes around the Sun in 686.98 Earth days, almost two of our years. A Martian day, called a sol, lasts 24 hours 39.6 minutes. We count from whole years, so the result is approximate.",
+      "years": "Mars years",
+      "sols": "Sols lived"
+    },
+    "trip": {
+      "title": "How long the drive and the signal take",
+      "lead": "Imagine a road to the Moon and Mars, and you drive non-stop at 100 km/h. A radio signal travels at the speed of light, almost 300,000 km per second. The distance to Mars keeps changing because both planets move around the Sun at different speeds.",
+      "moon": "Moon — on average",
+      "marsMin": "Mars — closest",
+      "marsMax": "Mars — farthest",
+      "distance": "Distance",
+      "car": "By car at 100 km/h",
+      "signal": "Signal",
+      "moonNote": "The Moon's orbit is stretched, so the distance changes from about 363,300 to 405,500 km.",
+      "marsNote": "The NASA NSSDCA fact sheet gives no average Earth–Mars distance, so we show the closest and the farthest. Real spacecraft do not fly in a straight line and are much faster than a car: Perseverance took about seven months to reach Mars."
+    },
+    "share": {
+      "mine": "Show my numbers on the picture (scale reading and age on Mars)",
+      "mineTitle": "on scales on the Moon",
+      "mineMars": "On Mars:",
+      "title": "of your Earth weight is what scales on the Moon would show",
+      "mars": "On Mars: ×0.38 of your Earth weight",
+      "call": "How much do you weigh? Find out!"
+    },
+    "sources": {
+      "title": "Where the numbers come from",
+      "earth": "Gravitational acceleration on Earth: 9.820 m/s² (mean); length of the year: 365.242 days:",
+      "moon": "Gravitational acceleration on the Moon: 1.62 m/s²; mean distance (semi-major axis of the orbit): 384,400 km; closest and farthest points of the orbit: 363,300 and 405,500 km:",
+      "mars": "Gravitational acceleration on Mars: 3.73 m/s² (mean); year: 686.980 Earth days; solar day (sol): 24.6597 h; distance from Earth: 54.6 to 401.4 million km:",
+      "c": "Speed of light in vacuum: 299,792,458 m/s (exact):",
+      "note": "Perseverance's travel time of about seven months (launch 30 July 2020, landing 18 February 2021) is from its card in the Rovers section."
+    },
+    "unit": {
+      "h": "h",
+      "days": "days",
+      "years": "years",
+      "s": "s",
+      "min": "min",
+      "km": "km",
+      "mkm": "million km",
+      "m": "m",
+      "cm": "cm",
+      "kg": "kg",
+      "n": "N",
+      "ms2": "m/s²"
+    }
+  },
+  "arPage": {
+    "meta": {
+      "title": "A rover in your room — Rovers of Solar System",
+      "description": "NASA 3D models of Curiosity, Perseverance and Ingenuity. In the app you can place them full size in your room through your phone camera."
+    },
+    "eyebrow": "App only",
+    "title": "A rover in your room",
+    "lead": "Pick a spacecraft and look at it from every side. In the app you can place it full size in your room through your phone camera.",
+    "siteNote": "On the website only the 3D view works. To place the spacecraft in your room, use the app —",
+    "siteNoteLink": "how to install the app",
+    "viewTitle": "3D view",
+    "pick": "Spacecraft",
+    "hint": "Rotate the model with a finger or the mouse; zoom with two fingers or the wheel.",
+    "modelNote": "The model is simplified: not every detail of the real spacecraft is there.",
+    "credit": "3D model:",
+    "placeTitle": "Place in your room",
+    "placeText": "Tap the button and your phone will ask for camera permission. It is needed to draw the spacecraft over what the camera sees. Our app does not take or save photos or videos. Point the camera at the floor and move the phone slowly until the spacecraft stands on the floor.",
+    "start": "Place in my room",
+    "alt": "3D model of",
+    "size": "Size:",
+    "length": "length",
+    "width": "width",
+    "height": "height",
+    "rotorSpan": "blade span",
+    "loadError": "The model could not be loaded. Check your internet connection or pick another spacecraft.",
+    "unsupported": "AR is not available on this device. Explore the model in the 3D view — rotate it with your finger.",
+    "starting": "Starting the camera…",
+    "started": "Point the camera at the floor and move the phone slowly.",
+    "failed": "AR could not start: camera permission may be missing or the phone may not support AR. The 3D view still works."
   }
 };

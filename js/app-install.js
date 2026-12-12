@@ -17,6 +17,11 @@
   }
   var offlineStatus = document.getElementById('app-offline-status');
   var offlineState = '';
+  var OFFLINE_TEXTS = {
+    Ready: 'Офлайн-режим готов: приложение сохранено на этом устройстве и откроется без интернета.',
+    Site: 'Страницы сайта сохранены на этом устройстве. Полный офлайн-режим — в установленном приложении.',
+    No: 'Этот браузер не поддерживает офлайн-режим: здесь приложение работает только с интернетом.'
+  };
   var deferred = null;
   var state = 'manual';
   var TEXTS = {
@@ -38,21 +43,20 @@
     status.setAttribute('data-i18n', 'appPage.' + key);
     button.hidden = !deferred;
     if (offlineStatus && offlineState) {
-      offlineStatus.textContent = t('statusOffline' + offlineState, offlineState === 'Ready'
-        ? 'Офлайн-режим готов: приложение сохранено на этом устройстве и откроется без интернета.'
-        : 'Этот браузер не поддерживает офлайн-режим: здесь приложение работает только с интернетом.');
+      offlineStatus.textContent = t('statusOffline' + offlineState, OFFLINE_TEXTS[offlineState]);
       offlineStatus.hidden = false;
     }
   }
 
-  // ready срабатывает, когда sw.js установлен и основа сайта сохранена.
+  // ready срабатывает, когда sw.js установлен и основа сайта сохранена. Картинки, карты высот
+  // и 3D-модели заранее сохраняет только установленное приложение, поэтому на сайте текст другой.
   function watchOffline() {
     if (!('serviceWorker' in navigator)) {
       offlineState = 'No';
       return;
     }
     navigator.serviceWorker.ready.then(function () {
-      offlineState = 'Ready';
+      offlineState = isStandalone() ? 'Ready' : 'Site';
       render();
     });
   }
