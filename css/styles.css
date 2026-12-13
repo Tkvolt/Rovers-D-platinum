@@ -3141,44 +3141,56 @@ main:focus { outline: none; }
  * каждой страницы по (display-mode: standalone) или navigator.standalone (iPhone).
  * На сайте в браузере нижняя панель и заголовок экрана скрыты, шапка и подвал прежние.
  * Устройство оболочки — docs/PUBLISH.md, раздел «Приложение». */
-.app-title,
-.app-tabbar,
-.app-more { display: none; }
+.app-profile,
+.app-lang,
+.app-tabbar { display: none; }
 
 html.is-app {
-  --app-tabbar-h: 3.75rem;
+  --app-tabbar-h: 3.5rem;
   scroll-padding-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px));
 }
 
-/* Шапка — только значок и название экрана (и языки); меню, вход и подвал не нужны. */
+/* Шапка: слева название — ссылка на главную, справа профиль. Меню, вход и подвал не нужны,
+ * языки переезжают в «Профиль» (js/main.js). */
 html.is-app .site-header { padding-top: env(safe-area-inset-top, 0px); }
 html.is-app .header-inner {
   flex-wrap: nowrap;
   min-height: 3.25rem;
+  padding-block: 0;
   padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
   padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
 }
-html.is-app .logo { margin-right: 0; }
-html.is-app .logo-text,
+html.is-app .logo { min-height: 2.75rem; }
 html.is-app.js .nav-toggle,
 html.is-app.js .site-nav,
-html.is-app .header-auth,
+html.is-app.js .site-header .header-auth,
+html.is-app.js .site-header .lang-switch,
 html.is-app .site-footer { display: none; }
-html.is-app .app-title {
-  display: block;
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+html.is-app .app-profile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text);
 }
-html.is-app .lang-switch:not([hidden]) { display: inline-flex; flex: none; }
-html.is-app .lang-btn { min-width: 2.5rem; padding-inline: var(--space-2); }
+.app-profile svg,
+.app-tabbar svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-profile:hover { border-color: var(--color-accent); }
+.app-profile[aria-current] { border: 2px solid var(--color-accent); color: var(--color-accent-strong); }
 
-/* Нижняя панель вкладок: значок и подпись, текущая вкладка — цветом и полосой сверху
+/* Языки внутри «Профиля». */
+html.is-app .app-lang { display: block; padding-top: var(--space-4); }
+.app-lang .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.app-lang h2 { margin: 0; font-size: 1.0625rem; }
+html.is-app .app-lang .lang-switch:not([hidden]) { display: inline-flex; }
+.app-lang .lang-btn { min-height: 2.75rem; }
+
+/* Нижняя панель: 7 разделов и «…». На телефоне — только значки (названия читает программа
+ * экранного доступа), от 640 px — с подписями. Текущая вкладка — цветом и полосой сверху
  * (не только цветом). Отступ снизу — под системную полосу жестов (safe-area). */
 html.is-app body { padding-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px)); }
 html.is-app .app-tabbar {
@@ -3189,18 +3201,19 @@ html.is-app .app-tabbar {
   left: 0;
   z-index: 60;
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-  background: rgb(11 16 32 / 0.96);
+  background: var(--color-bg);
   border-top: 1px solid var(--color-border);
-  backdrop-filter: blur(8px);
 }
-.app-tabbar ul {
+.app-tabs,
+.app-more-list { margin: 0; padding: 0; list-style: none; }
+.app-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  max-width: 60rem;
+  margin-inline: auto;
 }
-.app-tabbar a {
+.app-tabs > li > a,
+.app-more > summary {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -3208,56 +3221,131 @@ html.is-app .app-tabbar {
   justify-content: center;
   gap: 2px;
   min-height: var(--app-tabbar-h);
-  padding: var(--space-1) 2px;
   color: var(--color-text-muted);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
-.app-tabbar a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.app-tabbar svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.app-tabbar a:hover { color: var(--color-text); }
-.app-tabbar a[aria-current] { color: var(--color-accent-strong); }
-.app-tabbar a[aria-current]::before {
+.app-more > summary { list-style: none; }
+.app-more > summary::-webkit-details-marker { display: none; }
+.app-tabs > li > a:hover,
+.app-more > summary:hover,
+.app-more[open] > summary { color: var(--color-text); }
+.app-tabs > li > a[aria-current],
+.app-more.is-current > summary { color: var(--color-accent-strong); }
+.app-tabs > li > a[aria-current]::before,
+.app-more.is-current > summary::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 25%;
-  right: 25%;
+  left: 20%;
+  right: 20%;
   height: 3px;
   border-radius: 0 0 3px 3px;
   background: var(--color-accent);
 }
-.app-tabbar a:focus-visible { outline-offset: -3px; }
-
-/* Раздел «Ещё» в «Профиле»: остальные разделы сайта плиткой. */
-html.is-app .app-more { display: block; padding-block: var(--space-5) 0; }
-.app-more-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.app-tabs a:focus-visible,
+.app-more > summary:focus-visible { outline-offset: -3px; }
+/* AR — главное в приложении: значок на цветной плашке. */
+.app-tab-ar svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
-.app-more-list a {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  height: 100%;
-  min-height: 4.5rem;
-  padding: var(--space-3);
+@media (max-width: 39.99em) {
+  .app-tab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 40em) {
+  html.is-app { --app-tabbar-h: 4.25rem; }
+  .app-tab-ar svg { padding: 2px; }
+}
+
+/* Меню «…»: выезжает над панелью. */
+.app-more-list {
+  position: absolute;
+  right: max(var(--space-3), env(safe-area-inset-right, 0px));
+  bottom: calc(100% + var(--space-2));
+  width: min(18rem, calc(100vw - 2 * var(--space-3)));
+  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+.app-more-list li + li { border-top: 1px solid var(--color-border); }
+.app-more-list a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: var(--space-2) var(--space-4);
   color: var(--color-text);
   font-weight: 700;
   text-decoration: none;
 }
-.app-more-list a:hover { border-color: var(--color-accent); }
+.app-more-list a:hover { background: rgb(255 255 255 / 0.06); }
+.app-more-list a[aria-current] { border-left: 3px solid var(--color-accent); color: var(--color-accent-strong); }
 .app-more-list small { color: var(--color-text-muted); font-size: 0.8125rem; font-weight: 400; }
+
+/* Главная в приложении: только стрик, вопрос и факты дня. От первого экрана сайта
+ * остаётся невидимый h1 — для программ экранного доступа. */
+html.is-app .home-hero {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html.is-app :is(.hero-sky, .home-globe, .home-hero-text > :not(h1)),
+html.is-app :is(#sections, #try, #about) { display: none; }
+html.is-app #daily { padding-top: var(--space-5); }
+.daily-streak { margin-bottom: var(--space-4); }
+.daily-streak > * { margin: 0; }
+.daily-streak[hidden] { display: none; }
+.daily-streak .streak-count { color: var(--color-text); font-size: 1.25rem; font-weight: 700; }
+.streak-count strong { color: var(--color-accent-strong); font-size: 2.5rem; line-height: 1.1; }
+.streak-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 24rem;
+  margin-block: var(--space-3);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+.streak-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: var(--space-1) auto 0;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.streak-week .is-today { color: var(--color-text); font-weight: 700; }
+.streak-week .is-today .streak-mark { border-color: var(--color-accent); }
+.streak-week .is-done .streak-mark { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
+@media (min-width: 60em) {
+  html.is-app .daily-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* Игра: пока идёт спуск, шапка и панель скрыты — игра на весь экран; после игры возвращаются. */
 html.is-app.is-game-running .site-header,

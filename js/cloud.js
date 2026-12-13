@@ -24,7 +24,8 @@
   var STORAGE_KEY = 'ros-auth';
   var KEYS = {
     quiz: 'ros-quiz', solved: 'ros-solved-failures', historian: 'ros-badge-historian', missions: 'ros-missions',
-    videos: 'ros-videos-watched', landingGame: 'ros-landing-game'
+    videos: 'ros-videos-watched', landingGame: 'ros-landing-game',
+    daily: 'ros-daily-days'
   };
   var OWNER_KEY = 'ros-cloud-owner';
   var MODES = ['mixed', 'vehicle', 'failure'];
@@ -33,10 +34,18 @@
   var cfg = window.ROS_CONFIG || {};
   var clientPromise = null;
   var pushTimer = null;
+  // Перед отправкой нужно объединиться с облаком (дни стрика могли добавиться на другом устройстве).
+  var mergeFirst = false;
   var syncing = null;
-  // Поля videos_watched и landing_game появились в декабре 2026. Если в базе ещё старая
-  // supabase/schema.sql, остальной прогресс отправляется без них (а значки остаются в браузере).
-  var extraColumns = true;
+  // Эти поля появились в декабре 2026. Если в базе какого-то из них ещё нет (не запущен
+  // supabase/update-2026-12.sql), прогресс отправляется без него, а данные остаются в браузере.
+  var extraColumns = {
+    videos_watched: function (state) { return state.videos.slice(0, 100); },
+    landing_game: function (state) { return !!state.landingGame; },
+    daily_days: function (state) { return state.daily; }
+  };
+  // Столько последних дней стрика хранится (как MAX_DAYS в js/daily.js).
+  var MAX_DAYS = 366;
 
   function configured() {
     return typeof cfg.supabaseUrl === 'string' && /^https:\/\/[^\s/]+/.test(cfg.supabaseUrl) &&
@@ -151,8 +160,17 @@
       historian: historian,
       missions: Array.isArray(missions) ? missions.filter(function (m) { return m && typeof m.id === 'string'; }) : [],
       videos: strings(videos),
-      landingGame: landingGame
+      landingGame: landingGame,
+      daily: dates(readJson(KEYS.daily, []))
     };
+  }
+
+  // Только существующие даты ГГГГ-ММ-ДД, по порядку, последние MAX_DAYS.
+  function dates(list) {
+    return strings(list).filter(function (d) {
+      var time = /^\d{4}-\d{2}-\d{2}$/.test(d) ? Date.parse(d + 'T00:00:00Z') : NaN;
+      return !isNaN(time) && new Date(time).toISOString().slice(0, 10) === d;
+    }).sort().slice(-MAX_DAYS);
   }
 
   function strings(list) {
@@ -227,7 +245,8 @@
     return {
       quiz: mergedQuiz, solved: solved, historian: local.historian || cloud.historian === true, missions: missions,
       videos: union(local.videos, cloud.videos_watched),
-      landingGame: local.landingGame || cloud.landing_game === true
+      landingGame: local.landingGame || cloud.landing_game === true,
+      daily: dates(union(local.daily, cloud.daily_days))
     };
   }
 
@@ -236,6 +255,7 @@
     writeJson(KEYS.solved, state.solved);
     writeJson(KEYS.missions, state.missions);
     writeJson(KEYS.videos, state.videos);
+    writeJson(KEYS.daily, state.daily);
     try {
       [[KEYS.historian, state.historian], [KEYS.landingGame, state.landingGame]].forEach(function (pair) {
         if (pair[1]) {
@@ -269,7 +289,7 @@
     }
   }
 
-  var EMPTY_LOCAL = { quiz: {}, solved: [], historian: false, missions: [], videos: [], landingGame: false };
+  var EMPTY_LOCAL = { quiz: {}, solved: [], historian: false, missions: [], videos: [], landingGame: false, daily: [] };
 
   function progressRow(uid, state) {
     var row = {
@@ -282,19 +302,24 @@
       historian: !!state.historian,
       updated_at: new Date().toISOString()
     };
-    if (extraColumns) {
-      row.videos_watched = state.videos.slice(0, 100);
-      row.landing_game = !!state.landingGame;
-    }
+    Object.keys(extraColumns).forEach(function (name) {
+      row[name] = extraColumns[name](state);
+    });
     return row;
   }
 
   // PGRST204 — PostgREST не знает такого столбца (схема в Supabase ещё старая).
   function upsertProgress(sb, uid, state) {
     return sb.from('progress').upsert(progressRow(uid, state), { onConflict: 'user_id' }).then(function (res) {
-      if (res && res.error && res.error.code === 'PGRST204' && extraColumns) {
-        extraColumns = false;
-        return upsertProgress(sb, uid, state);
+      if (res && res.error && res.error.code === 'PGRST204') {
+        // В тексте ошибки названо имя столбца, которого нет: убираем только его.
+        var missing = Object.keys(extraColumns).filter(function (name) {
+          return String(res.error.message).indexOf("'" + name + "'") !== -1;
+        })[0];
+        if (missing) {
+          delete extraColumns[missing];
+          return upsertProgress(sb, uid, state);
+        }
       }
       return check(res);
     });
@@ -398,8 +423,33 @@
       return;
     }
     window.clearTimeout(pushTimer);
-    pushTimer = window.setTimeout(push, PUSH_DELAY);
+    pushTimer = window.setTimeout(flush, PUSH_DELAY);
   }
+
+  function flush() {
+    if (syncing) {
+      // Идущая сверка могла прочитать браузер до нового изменения — отправим после неё.
+      syncing.then(schedulePush, function () { /* нет сети: сверка будет при следующем открытии */ });
+      return;
+    }
+    if (!mergeFirst) {
+      push();
+      return;
+    }
+    mergeFirst = false;
+    sync().catch(function () { mergeFirst = true; });
+  }
+
+  // Новый день стрика отправляется только вместе со сверкой: приложение может быть открыто
+  // несколько дней, и простая отправка стёрла бы дни, отмеченные на другом устройстве.
+  function scheduleSync() {
+    mergeFirst = true;
+    schedulePush();
+  }
+
+  document.addEventListener('ros:daily-day', scheduleSync);
+  // День, отмеченный без интернета, уходит в аккаунт, когда сеть вернулась.
+  window.addEventListener('online', scheduleSync);
 
   ['ros:quiz-finished', 'ros:failure-solved', 'ros:badge', 'ros:missions-change'].forEach(function (name) {
     document.addEventListener(name, schedulePush);

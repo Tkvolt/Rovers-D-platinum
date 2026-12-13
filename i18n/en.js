@@ -1583,7 +1583,16 @@ window.ROS_I18N.en = {
     "wrong": "Not quite.",
     "more": "Learn more",
     "source": "Source:",
-    "tomorrow": "A new question comes tomorrow."
+    "tomorrow": "A new question comes tomorrow.",
+    "factTitle": "Fact of the day",
+    "streakTitle": "Your streak",
+    "streakDays": "Days in a row:",
+    "streakDone": "Today counts. Come back tomorrow!",
+    "streakTodo": "Answer the question of the day or open the failure of the day, and today will count.",
+    "weekdays": "Su,Mo,Tu,We,Th,Fr,Sa",
+    "dayDone": "done",
+    "dayMissed": "not done",
+    "streakLogin": "Sign in to keep your streak in your account"
   },
   "appPage": {
     "metaTitle": "App — Rovers of Solar System",
@@ -1631,13 +1640,13 @@ window.ROS_I18N.en = {
     "offlineNeeds3": "App updates: they will download when you are back online.",
     "arTitle": "A rover in your room",
     "arText": "Place Curiosity full size in your room through your phone camera — only in the app.",
-    "arHow": "Install the app, open Profile → More → Rover in your room, pick a spacecraft and tap “Place in my room”. Works on Android phones that support ARCore and on iPhone and iPad.",
+    "arHow": "Install the app, tap the AR icon on the bottom bar, pick a spacecraft and tap “Place in my room”. Works on Android phones that support ARCore and on iPhone and iPad.",
     "arInstall": "Install the app",
     "arView": "See the models in 3D",
     "arCaption": "Curiosity 3D model from NASA 3D Resources — the same one you place in your room. This is a picture of the model, not a photo or an AR screenshot.",
     "diffTitle": "How the app differs from the website",
     "diffOffline": "Works offline: pages, data, photos and 3D models are saved on your device.",
-    "diffTabs": "Its own bottom bar: Home, Game, Failures, Rovers and Profile — right under your thumb, without the website menu.",
+    "diffTabs": "Its own bottom bar: every section and AR — right under your thumb, without the website menu.",
     "diffAr": "A rover in your room: NASA spacecraft at full size through the camera — the website has only the 3D view.",
     "diffGame": "In the “Seven minutes of terror” game the descent fills the whole screen.",
     "statusOfflineSite": "The website pages are saved on this device. Full offline mode is available in the installed app."
@@ -1651,13 +1660,9 @@ window.ROS_I18N.en = {
     "tabsLabel": "App sections",
     "more": {
       "title": "More",
-      "constructor": "Build your own mission",
-      "quiz": "Test yourself",
       "sources": "Where the facts come from",
       "about": "Who we are and why",
-      "feedback": "Write to the team",
-      "you": "Weight, jump and age",
-      "ar": "AR: a NASA spacecraft at home"
+      "feedback": "Write to the team"
     }
   },
   "youPage": {

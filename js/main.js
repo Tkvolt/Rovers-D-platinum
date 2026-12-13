@@ -19,6 +19,9 @@
  *    или упал), блок скрывается и показывается элемент с этим id. Кнопка [data-reload]
  *    перезагружает страницу.
  *
+ * 10. В приложении: переключатель языков переносится из шапки в «Профиль» (#app-lang);
+ *    меню «…» нижней панели закрывается щелчком мимо и клавишей Esc.
+ *
  * Тексты на русском языке уже есть в HTML, поэтому без JavaScript
  * сайт остаётся полностью доступным на языке по умолчанию.
  */
@@ -234,6 +237,10 @@
     }
 
     switcher.hidden = false;
+    var profileSlot = document.getElementById('app-lang');
+    if (profileSlot && document.documentElement.classList.contains('is-app')) {
+      profileSlot.appendChild(switcher);
+    }
     switcher.addEventListener('click', function (event) {
       var button = event.target.closest('.lang-btn');
       if (!button) {
@@ -293,6 +300,28 @@
         setOpen(false);
       }
     });
+  }
+
+  /* ---------- Меню «…» нижней панели приложения ---------- */
+
+  function initAppMore() {
+    var more = document.querySelector('.app-more');
+    if (!more) {
+      return;
+    }
+    document.addEventListener('click', function (event) {
+      if (more.open && !more.contains(event.target)) {
+        more.open = false;
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && more.open) {
+        more.open = false;
+        more.querySelector('summary').focus();
+      }
+    });
+    // Возврат кнопкой «Назад»: меню не должно остаться открытым.
+    window.addEventListener('pagehide', function () { more.open = false; });
   }
 
   /* ---------- Подтверждение действия ---------- */
@@ -494,6 +523,7 @@
   initPreview();
   initNavigation();
   initLanguageSwitch();
+  initAppMore();
   registerOffline();
   openDetailsFromHash();
   window.addEventListener('hashchange', openDetailsFromHash);

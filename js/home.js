@@ -7,6 +7,9 @@
  * data/vehicles.json (круг — аппарат) и data/failures.json (ромб — авария).
  * Аварии без места на поверхности не отмечаются. Щелчок по отметке ведёт к карточке.
  * При открытии с диска (file://) и при ошибке загрузки остаётся статичная картинка.
+ *
+ * В установленном приложении (класс is-app) глобус и «Попробуй» не показываются и не загружаются:
+ * там на главной только стрик, вопрос и факты дня (js/daily.js).
  */
 /* Блок «Попробуй»: три случайных крючка (поле hook) из проверенных аварий и аппаратов
  * со ссылками на их карточки. Только данные из data/failures.json и data/vehicles.json. */
@@ -15,7 +18,7 @@
 
   var list = document.getElementById('home-try');
   var more = document.getElementById('home-try-more');
-  if (!list) {
+  if (!list || document.documentElement.classList.contains('is-app')) {
     return;
   }
   var pool = { failure: [], vehicle: [] };
@@ -119,7 +122,7 @@
   'use strict';
 
   var view = document.getElementById('home-globe');
-  if (!view) {
+  if (!view || document.documentElement.classList.contains('is-app')) {
     return;
   }
   var spinBtn = document.getElementById('home-globe-spin');
