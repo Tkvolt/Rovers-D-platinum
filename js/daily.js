@@ -206,6 +206,9 @@
           b.addEventListener('click', function () {
             answer = i;
             writeJson(ANSWER_KEY, { date: today(), id: q.id, answer: i });
+            if (i === q.correct) {
+              document.dispatchEvent(new CustomEvent('ros:quiz-right', { detail: { id: q.id } }));
+            }
             markDay();
             draw(true);
           });

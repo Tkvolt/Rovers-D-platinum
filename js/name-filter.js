@@ -2,7 +2,8 @@
  * Rovers of Solar System — проверка названий миссий и никнеймов.
  * window.ROS_NAME_FILTER.check(text, blockedWords) → { ok, reason, value }
  * reason: 'length' | 'chars' | 'blocked' | null.
- * Список слов — data/blocked-words.json (заполняет команда).
+ * Список слов — data/blocked-words.json (заполняет команда). Слово с «=» в начале запрещено, только если стоит
+ * отдельно: «=сука» не мешает «Барсуки». То же правило в базе — game_name_ok (supabase/update-gamification.sql).
  */
 (function (root) {
   'use strict';
@@ -29,10 +30,17 @@
       return { ok: false, reason: 'chars', value: value };
     }
     var flat = normalize(value);
+    // Отдельные слова и всё название целиком, ещё и без цифр по краям: «слово123» — то же слово.
+    var parts = {};
+    value.split(/[\s-]+/).concat(value).forEach(function (part) {
+      parts[normalize(part)] = true;
+      parts[normalize(part.replace(/^\d+|\d+$/g, ''))] = true;
+    });
     var words = Array.isArray(blockedWords) ? blockedWords : [];
     for (var i = 0; i < words.length; i += 1) {
-      var word = normalize(words[i]);
-      if (word && flat.indexOf(word) !== -1) {
+      var whole = String(words[i]).charAt(0) === '=';
+      var word = normalize(whole ? words[i].slice(1) : words[i]);
+      if (word && (whole ? parts[word] === true : flat.indexOf(word) !== -1)) {
         return { ok: false, reason: 'blocked', value: value };
       }
     }

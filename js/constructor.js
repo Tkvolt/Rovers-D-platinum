@@ -1036,7 +1036,7 @@
     } catch (error) {
       /* Хранилище недоступно — миссия не запомнится. */
     }
-    document.dispatchEvent(new CustomEvent('ros:missions-change', { detail: { count: list.length } }));
+    document.dispatchEvent(new CustomEvent('ros:missions-change', { detail: { count: list.length, saved: list.map(function (m) { return m.id; }) } }));
   }
 
   function findSavedByKey(key) {

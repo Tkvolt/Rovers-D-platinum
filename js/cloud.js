@@ -7,7 +7,7 @@
  *   client()            — Promise с клиентом supabase-js (библиотека грузится по требованию);
  *   sync()              — объединить локальный прогресс с облаком и записать в оба места;
  *   setMissionPublic(id, on), resetCloud(), publicMissions(limit), report(missionId),
- *   groups.*, sendFeedback({ rating, topic, message, lang }).
+ *   rpc(name, args), groups.*, sendFeedback({ rating, topic, message, lang }).
  *
  * Без входа ничего не происходит: библиотека не загружается, всё работает в localStorage.
  * После входа изменения прогресса (события ros:*) отправляются в облако.
@@ -489,6 +489,8 @@
       }
       return client().then(function (sb) {
         return Promise.all([
+          // XP, достижения и задания; PGRST202 — в базе ещё нет supabase/update-gamification.sql.
+          sb.rpc('reset_game').then(function (res) { return res && res.error && res.error.code === 'PGRST202' ? null : check(res); }),
           sb.from('missions').delete().eq('user_id', user.id).then(check),
           sb.from('progress').delete().eq('user_id', user.id).then(check)
         ]);
@@ -627,7 +629,13 @@
     groups: groups,
     sendFeedback: sendFeedback,
     gameScores: gameScores,
-    forgetOwner: function () { setOwner(null); }
+    rpc: rpc,
+    forgetOwner: function () {
+      setOwner(null);
+      if (window.ROS_GAME) {
+        window.ROS_GAME.forgetOwner();
+      }
+    }
   };
 
   // На любой странице с этим скриптом: если пользователь вошёл, сверить данные с облаком.

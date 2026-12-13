@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "description": "Вымышленные планеты для Alien Planet Challenge (alien.html). Таких планет нет: все числа придуманы командой, чтобы показать, как условия меняют посадку и работу аппарата. Формулы настоящие — js/physics.js.",
+    "fields": "gravity — м/с²; pressureMbar — давление у поверхности, мбар; molarMass — кг/моль; temperatureC — средняя, dayC и nightC — днём и ночью, °C; dayHours — длина суток, ч; irradiance — солнечный поток, Вт/м²; dusty — пыль оседает на панелях; massLimitKg — сколько может весить аппарат.",
+    "goal": "touchdownMs — посадка мягкая, если скорость касания не больше; days — сколько земных суток аппарат должен проработать."
+  },
+  "goal": {
+    "touchdownMs": 6,
+    "days": 180
+  },
+  "parts": {
+    "baseKg": 250,
+    "baseWatts": 60,
+    "chute": [
+      {
+        "id": "none",
+        "kg": 0,
+        "areaM2": 0
+      },
+      {
+        "id": "small",
+        "kg": 20,
+        "areaM2": 50
+      },
+      {
+        "id": "big",
+        "kg": 60,
+        "areaM2": 200
+      }
+    ],
+    "engine": [
+      {
+        "id": "none",
+        "kg": 0,
+        "thrustN": 0,
+        "deltaV": 0
+      },
+      {
+        "id": "light",
+        "kg": 60,
+        "thrustN": 2500,
+        "deltaV": 60
+      },
+      {
+        "id": "heavy",
+        "kg": 160,
+        "thrustN": 12000,
+        "deltaV": 250
+      }
+    ],
+    "power": [
+      {
+        "id": "solar",
+        "kg": 50,
+        "watts": 900
+      },
+      {
+        "id": "rtg",
+        "kg": 120,
+        "watts": 110
+      }
+    ],
+    "battery": [
+      {
+        "id": "none",
+        "kg": 0
+      },
+      {
+        "id": "yes",
+        "kg": 30
+      }
+    ],
+    "thermal": [
+      {
+        "id": "none",
+        "kg": 0,
+        "watts": 0
+      },
+      {
+        "id": "heater",
+        "kg": 15,
+        "watts": 40
+      },
+      {
+        "id": "shield",
+        "kg": 40,
+        "watts": 0
+      }
+    ]
+  },
+  "planets": [
+    {
+      "id": "lumera",
+      "fictional": true,
+      "name": { "ru": "Люмера", "kk": "Люмера", "en": "Lumera" },
+      "hint": { "ru": "Маленькая планета без воздуха. Ночью здесь очень холодно.", "kk": "Ауасы жоқ шағын планета. Түнде мұнда өте суық.", "en": "A small planet with no air. Nights here are very cold." },
+      "colors": ["#d8dcea", "#7f88a6"],
+      "massLimitKg": 520,
+      "gravity": 2.1,
+      "pressureMbar": 0,
+      "molarMass": 0.029,
+      "temperatureC": -50,
+      "dayC": 40,
+      "nightC": -150,
+      "dayHours": 18,
+      "irradiance": 900,
+      "dusty": false
+    },
+    {
+      "id": "tumanor",
+      "fictional": true,
+      "name": { "ru": "Туманор", "kk": "Туманор", "en": "Tumanor" },
+      "hint": { "ru": "Густой воздух и вечные облака: солнца почти не видно.", "kk": "Ауасы қою, бұлты ешқашан тарамайды: күн көрінбейді десе де болады.", "en": "Thick air and endless clouds: the sun is hardly ever seen." },
+      "colors": ["#9fd8cf", "#3e7f86"],
+      "massLimitKg": 440,
+      "gravity": 8.5,
+      "pressureMbar": 3000,
+      "molarMass": 0.029,
+      "temperatureC": 20,
+      "dayC": 30,
+      "nightC": 10,
+      "dayHours": 30,
+      "irradiance": 150,
+      "dusty": false
+    },
+    {
+      "id": "dunara",
+      "fictional": true,
+      "name": { "ru": "Дюнара", "kk": "Дюнара", "en": "Dunara" },
+      "hint": { "ru": "Пустыня с тонким воздухом и пыльными бурями.", "kk": "Ауасы сұйық, шаңды дауылдары бар шөл.", "en": "A desert with thin air and dust storms." },
+      "colors": ["#e8a35f", "#9a4f2a"],
+      "massLimitKg": 570,
+      "gravity": 4.2,
+      "pressureMbar": 9,
+      "molarMass": 0.044,
+      "temperatureC": -40,
+      "dayC": 0,
+      "nightC": -80,
+      "dayHours": 26,
+      "irradiance": 620,
+      "dusty": true
+    },
+    {
+      "id": "nochella",
+      "fictional": true,
+      "name": { "ru": "Ночелла", "kk": "Ночелла", "en": "Nochella" },
+      "hint": { "ru": "Сутки длятся больше месяца, и половина из них — ночь.", "kk": "Бір тәулігі бір айдан ұзақ, соның жартысы — түн.", "en": "One day lasts more than a month, and half of it is night." },
+      "colors": ["#8d8fe0", "#2d2a66"],
+      "massLimitKg": 470,
+      "gravity": 3,
+      "pressureMbar": 60,
+      "molarMass": 0.04,
+      "temperatureC": -30,
+      "dayC": 50,
+      "nightC": -120,
+      "dayHours": 900,
+      "irradiance": 1100,
+      "dusty": false
+    },
+    {
+      "id": "zharion",
+      "fictional": true,
+      "name": { "ru": "Жарион", "kk": "Жарион", "en": "Zharion" },
+      "hint": { "ru": "Близко к своей звезде: даже ночью жарче, чем в кипятке.", "kk": "Өз жұлдызына жақын: тіпті түнде де қайнаған судан ыстық.", "en": "Close to its star: even at night it is hotter than boiling water." },
+      "colors": ["#ff9a5c", "#a8321f"],
+      "massLimitKg": 440,
+      "gravity": 7,
+      "pressureMbar": 1500,
+      "molarMass": 0.044,
+      "temperatureC": 140,
+      "dayC": 160,
+      "nightC": 120,
+      "dayHours": 40,
+      "irradiance": 2600,
+      "dusty": false
+    },
+    {
+      "id": "gravion",
+      "fictional": true,
+      "name": { "ru": "Гравион", "kk": "Гравион", "en": "Gravion" },
+      "hint": { "ru": "Воздух почти как на Земле, но всё весит вдвое больше.", "kk": "Ауасы Жердегідей дерлік, бірақ бәрі екі есе ауыр.", "en": "Air almost like on Earth, but everything weighs twice as much." },
+      "colors": ["#7fb6f0", "#274f8f"],
+      "massLimitKg": 540,
+      "gravity": 21,
+      "pressureMbar": 900,
+      "molarMass": 0.032,
+      "temperatureC": 12,
+      "dayC": 20,
+      "nightC": 5,
+      "dayHours": 14,
+      "irradiance": 1200,
+      "dusty": false
+    }
+  ]
+}

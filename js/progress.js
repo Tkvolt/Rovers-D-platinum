@@ -1,5 +1,5 @@
 /*
- * Rovers of Solar System — прогресс пользователя: звания и значки.
+ * Rovers of Solar System — прогресс пользователя: звания и показатели для достижений.
  *
  * Прогресс собирается из того, что уже сохраняют вкладки сайта в localStorage:
  *   ros-quiz              — викторина (js/quiz.js): attempts; bestByMode {mixed, vehicle, failure} —
@@ -12,10 +12,12 @@
  *   ros-videos-watched    — id роликов, досмотренных хотя бы до 90 %                 (js/rovers.js)
  *   ros-landing-game      — '1', если в игре «Семь минут ужаса» была мягкая посадка   (js/landing-game.js)
  *   ros-daily-days        — даты (ГГГГ-ММ-ДД), когда открыта авария дня или дан ответ на вопрос дня (js/daily.js)
+ *   ros-game              — XP, уровни, достижения и задания (js/gamification.js)
  * Работает без аккаунта. При входе в аккаунт (этап 9.2) эти данные переносятся в облако.
  *
- * Условия званий и значков — в RANKS и BADGES ниже; команда может их менять (docs/account.md).
- * window.ROS_PROGRESS: read(), summary(), rank(), badges(), reset(), encodeMission(), decodeMission().
+ * Условия званий — в RANKS ниже. Достижения (бывшие значки) описаны в data/gamification.json:
+ * их условия — это показатели из summary() (docs/account.md, раздел 5).
+ * window.ROS_PROGRESS: read(), summary(), rank(), reset(), encodeMission(), decodeMission().
  */
 (function () {
   'use strict';
@@ -27,15 +29,12 @@
     missions: 'ros-missions',
     videos: 'ros-videos-watched',
     landingGame: 'ros-landing-game',
-    daily: 'ros-daily-days'
+    daily: 'ros-daily-days',
+    game: 'ros-game'
   };
-  // Значок «Неделя без пропусков»: столько дней подряд с аварией или вопросом дня.
-  var DAILY_STREAK = 7;
   var TOTAL_FAILURES = 24;
   // Роликов в data/videos.js — по одному на каждый из 24 аппаратов (ноябрь 2026).
   var TOTAL_VIDEOS = 24;
-  // Срок работы миссии конструктора для значка «Долгожитель», земных суток.
-  var LONG_MISSION_DAYS = 365;
 
   var QUIZ_MODES = ['mixed', 'vehicle', 'failure'];
 
@@ -45,20 +44,6 @@
     { id: 'trainee', requires: {} },
     { id: 'engineer', requires: { quizBest: 7, solved: 5, landings: 1 } },
     { id: 'flight_director', requires: { quizBest: 10, solved: 15, bothBodies: true } }
-  ];
-
-  var BADGES = [
-    { id: 'first_landing', test: function (s) { return s.landings >= 1; } },
-    { id: 'detective', test: function (s) { return s.solved >= 5; } },
-    { id: 'chief_investigator', test: function (s) { return s.solved >= TOTAL_FAILURES; } },
-    { id: 'rover_expert', test: function (s) { return s.roverExpert; } },
-    { id: 'two_worlds', test: function (s) { return s.landedMoon && s.landedMars; } },
-    { id: 'historian', test: function (s) { return s.historian; } },
-    { id: 'perfect_quiz', test: function (s) { return s.quizBest === 10; } },
-    { id: 'long_mission', test: function (s) { return s.longMission; } },
-    { id: 'cinephile', test: function (s) { return s.videosWatched >= TOTAL_VIDEOS; } },
-    { id: 'soft_landing', test: function (s) { return s.landingGame; } },
-    { id: 'daily_streak', test: function (s) { return s.dailyBest >= DAILY_STREAK; } }
   ];
 
   // Самая длинная серия дней подряд в списке дат ГГГГ-ММ-ДД.
@@ -148,13 +133,12 @@
       landings: landed.length,
       landedMoon: landed.some(function (m) { return m.body === 'moon'; }),
       landedMars: landed.some(function (m) { return m.body === 'mars'; }),
-      longMission: landed.some(function (m) { return typeof m.result.days === 'number' && m.result.days >= LONG_MISSION_DAYS; }),
+      longestMission: landed.reduce(function (max, m) { return typeof m.result.days === 'number' ? Math.max(max, m.result.days) : max; }, 0),
       historian: d.historian,
       videosWatched: d.videos.length,
       totalVideos: TOTAL_VIDEOS,
       landingGame: d.landingGame,
-      dailyBest: longestRun(d.daily),
-      dailyStreak: DAILY_STREAK
+      dailyBest: longestRun(d.daily)
     };
   }
 
@@ -189,11 +173,6 @@
     var reqs = next ? requirementList(next, s) : [];
     var progress = next ? reqs.reduce(function (sumPart, req) { return sumPart + Math.min(1, req.have / req.need); }, 0) / reqs.length : 1;
     return { current: current.id, index: index, next: next ? next.id : null, requirements: reqs, progress: progress };
-  }
-
-  function badges(sum) {
-    var s = sum || summary();
-    return BADGES.map(function (b) { return { id: b.id, earned: !!b.test(s) }; });
   }
 
   function reset() {
@@ -235,11 +214,9 @@
     TOTAL_VIDEOS: TOTAL_VIDEOS,
     QUIZ_MODES: QUIZ_MODES,
     RANKS: RANKS,
-    BADGES: BADGES,
     read: read,
     summary: summary,
     rank: rank,
-    badges: badges,
     reset: reset,
     encodeMission: encodeMission,
     decodeMission: decodeMission

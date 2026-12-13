@@ -97,7 +97,7 @@
       winText: T('Колёса на грунте, тросы перерезаны, платформа улетела в сторону. Примерно так 18 февраля 2021 года сел Perseverance — и всё это время на Земле ещё ничего не знали: сигнал шёл около 11 минут.',
         'Дөңгелектер топырақта, арқандар кесілді, платформа шетке ұшып кетті. Perseverance 2021 жылғы 18 ақпанда шамамен осылай қонды — ал Жерде бұл кезде әлі ештеңе білмеді: сигнал шамамен 11 минут жүрді.',
         'Wheels on the ground, cables cut, the platform flew off. That is roughly how Perseverance landed on 18 February 2021 — and Earth did not know yet: the signal took about 11 minutes.'),
-      badge: T('Значок «Мягкая посадка» засчитан — он виден в «Профиле».', '«Жұмсақ қону» белгісі есептелді — ол «Профильде» көрінеді.', 'The “Soft landing” badge is yours — see it in your Profile.'),
+      badge: T('Достижение «Мягкая посадка» получено — оно видно в «Профиле».', '«Жұмсақ қону» жетістігі алынды — ол «Профильде» көрінеді.', 'The “Soft landing” achievement is yours — see it in your Profile.'),
       live: T('ЭФИР', 'ЭФИР', 'LIVE'),
       liveNote: T('Условная трансляция: схему рисует игра, это не видео с аппарата.', 'Шартты трансляция: сызбаны ойын салады, бұл аппараттан түсірілген видео емес.', 'Simulated feed: the game draws this diagram; it is not video from the spacecraft.'),
       sceneLabel: T('Схема спуска: {time}', 'Түсу сызбасы: {time}', 'Descent diagram: {time}'),
@@ -145,7 +145,7 @@
       penaltyWord: T('штраф резервной системы', 'резервтік жүйе айыппұлы', 'backup system penalty'),
       reviewSaved: T('выручила резервная система', 'резервтік жүйе құтқарды', 'the backup system saved you'),
       noviceNote: T('Режим «Новичок»: результат не идёт в таблицу рекордов и в рекорд браузера.', '«Жаңадан бастаушы» режимі: нәтиже рекордтар кестесіне және браузер рекордына түспейді.', 'Beginner mode: the result does not go to the leaderboard or the browser best.'),
-      noviceBadge: T('Значок «Мягкая посадка» даётся за посадку без резервной системы.', '«Жұмсақ қону» белгісі резервтік жүйесіз қонғаны үшін беріледі.', 'The “Soft landing” badge is for a landing without the backup system.')
+      noviceBadge: T('Достижение «Мягкая посадка» даётся за посадку без резервной системы.', '«Жұмсақ қону» жетістігі резервтік жүйесіз қонғаны үшін беріледі.', 'The “Soft landing” achievement is for a landing without the backup system.')
     };
     var BACKUP_PENALTY = 100;
 
@@ -579,6 +579,10 @@
       var H = 180;
       var GROUND = 158;
       var root2 = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'lg-scene-svg', focusable: 'false' });
+      var skin = window.ROS_ITEMS && window.ROS_ITEMS.look().skin;   // раскраска из коллекции: только цвета
+      if (skin) {
+        ['--sc-body', '--sc-trim', '--sc-chute'].forEach(function (name, i) { root2.style.setProperty(name, skin.colors[i]); });
+      }
       var defs = svg('defs', {}, root2);
       var grad = svg('linearGradient', { id: 'lg-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
       svg('stop', { offset: '0', 'stop-color': '#05070f' }, grad);
@@ -809,8 +813,8 @@
           }
           document.dispatchEvent(new CustomEvent('ros:badge', { detail: { id: 'soft_landing' } }));
         }
+        gameEnd(true);   // до отрисовки: в итоге видно, сколько XP начислено
         render(true);
-        gameEnd(true);
         return;
       }
       state.stage += 1;
@@ -1011,6 +1015,10 @@
         win.appendChild(el('p', 'lg-badge', L(state.clean ? UI.badge : UI.noviceBadge)));
         if (state.novice) {
           win.appendChild(el('p', 'hint', L(UI.noviceNote)));
+        }
+        var gain = window.ROS_GAME && window.ROS_GAME.gainNode();
+        if (gain) {
+          win.appendChild(gain);
         }
         win.appendChild(button(L(UI.again), 'btn btn-ghost', startGame));
         win.appendChild(button(L(UI.changeTimer), 'btn btn-ghost', toIntro));

@@ -141,6 +141,9 @@
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     calculate(true);
+    if (!errorEl.textContent) {
+      document.dispatchEvent(new CustomEvent('ros:calculator'));
+    }
   });
   form.addEventListener('input', function () {
     calculate(false);

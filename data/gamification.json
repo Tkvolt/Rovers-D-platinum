@@ -1,0 +1,915 @@
+{
+  "meta": {
+    "description": "Правила игровой системы: XP, уровни, достижения, задания, коллекция и Space Packs. Числа может менять команда.",
+    "rules": [
+      "После любой правки чисел запустите: python tools/build-gamification-sql.py — он обновит блок настроек в supabase/update-gamification.sql. Потом выполните этот файл в Supabase → SQL Editor: XP вошедшим начисляет сервер по этой же таблице.",
+      "events: за что начисляется XP. repeat once — за каждый предмет один раз навсегда, daily — за каждый предмет раз в день; per_day — сколько таких событий засчитывается за день.",
+      "import_day и import_before: то, что сделано до появления XP, записывается одним днём import_day; миссии — только сохранённые раньше import_before.",
+      "levels: xp — сколько XP нужно для уровня; rank: true — веха (звание).",
+      "achievements: metric и need — условие (список показателей — docs/account.md, раздел 5), xp и coins — награда.",
+      "tasks: kinds — какие события считать, ref — только такой предмет, need — сколько нужно; distinct day — считать разные дни. В день и в неделю показываются 3 задания по порядку списка, одинаковые для всех. Число заданий в списке не должно делиться на 3, иначе тройки будут повторяться.",
+      "cards: карточки аппаратов, аварий и миссий создаются сами из data/vehicles.json и data/failures.json; здесь только их редкость. mission_skip — аппараты, у миссии которых карточка уже есть (Ingenuity и Perseverance — одна миссия Mars 2020).",
+      "rarities: price — цена украшения в Space Coins, refund — сколько Space Coins возвращается за повтор.",
+      "items: украшения. Только внешний вид: на XP, игру и рейтинги они не влияют. inspired — миссия, по мотивам которой команда нарисовала эмблему (это не официальный знак).",
+      "packs: pool — виды предметов, odds — шансы редкости в процентах (сумма 100, показываются на сайте до открытия), guarantee — не позже какого открытия подряд обязательно будет новый предмет, window event — пак доступен только рядом с годовщиной посадки.",
+      "team_tasks: три общих задания команды на неделю; засчитывается сумма всех участников. Награду получает каждый, кто внёс хотя бы одно событие."
+    ],
+    "updated": "2026-12"
+  },
+  "import_day": "2026-12-01",
+  "import_before": "2026-12-14",
+  "events": {
+    "quiz_correct": {
+      "xp": 5,
+      "repeat": "daily",
+      "per_day": 20,
+      "name": { "ru": "Верный ответ в викторине", "kk": "Викторинадағы дұрыс жауап", "en": "Correct quiz answer" }
+    },
+    "failure_solved": {
+      "xp": 60,
+      "repeat": "once",
+      "per_day": 24,
+      "name": { "ru": "Раскрытая авария", "kk": "Ашылған апат", "en": "Failure solved" }
+    },
+    "daily_failure": {
+      "xp": 20,
+      "repeat": "daily",
+      "per_day": 1,
+      "name": { "ru": "Авария дня", "kk": "Күн апаты", "en": "Failure of the day" }
+    },
+    "game_landing": {
+      "xp": 40,
+      "repeat": "daily",
+      "per_day": 3,
+      "name": { "ru": "Посадка в игре", "kk": "Ойындағы қону", "en": "Landing in the game" }
+    },
+    "mission_saved": {
+      "xp": 20,
+      "repeat": "once",
+      "per_day": 3,
+      "name": { "ru": "Миссия в конструкторе", "kk": "Конструктордағы миссия", "en": "Mission in the builder" }
+    },
+    "time_machine": {
+      "xp": 40,
+      "repeat": "once",
+      "per_day": 1,
+      "name": { "ru": "Машина времени", "kk": "Уақыт машинасы", "en": "Time machine" }
+    },
+    "calculator": {
+      "xp": 5,
+      "repeat": "daily",
+      "per_day": 1,
+      "name": { "ru": "Калькулятор «Ты на Луне и Марсе»", "kk": "«Сен Айда және Марста» калькуляторы", "en": "“You on the Moon and Mars” calculator" }
+    },
+    "vehicle_studied": {
+      "xp": 0,
+      "repeat": "daily",
+      "per_day": 24,
+      "name": { "ru": "Изученный аппарат", "kk": "Зерттелген аппарат", "en": "Spacecraft studied" }
+    },
+    "alien_planet": {
+      "name": { "ru": "Посадка на вымышленную планету", "kk": "Ойдан шығарылған планетаға қону", "en": "Landing on a fictional planet" },
+      "xp": 15,
+      "repeat": "daily",
+      "per_day": 3
+    }
+  },
+  "levels": [
+    {
+      "xp": 0,
+      "name": { "ru": "Стажёр", "kk": "Стажёр", "en": "Trainee" },
+      "rank": true
+    },
+    {
+      "xp": 60,
+      "name": { "ru": "Наблюдатель", "kk": "Бақылаушы", "en": "Observer" }
+    },
+    {
+      "xp": 140,
+      "name": { "ru": "Техник", "kk": "Техник", "en": "Technician" }
+    },
+    {
+      "xp": 240,
+      "name": { "ru": "Навигатор", "kk": "Навигатор", "en": "Navigator" }
+    },
+    {
+      "xp": 380,
+      "name": { "ru": "Инженер", "kk": "Инженер", "en": "Engineer" },
+      "rank": true
+    },
+    {
+      "xp": 560,
+      "name": { "ru": "Конструктор", "kk": "Конструктор", "en": "Designer" }
+    },
+    {
+      "xp": 760,
+      "name": { "ru": "Оператор ровера", "kk": "Ровер операторы", "en": "Rover operator" }
+    },
+    {
+      "xp": 1000,
+      "name": { "ru": "Аналитик миссий", "kk": "Миссия аналитигі", "en": "Mission analyst" }
+    },
+    {
+      "xp": 1240,
+      "name": { "ru": "Командир посадки", "kk": "Қону командирі", "en": "Landing commander" }
+    },
+    {
+      "xp": 1500,
+      "name": { "ru": "Руководитель полёта", "kk": "Ұшу жетекшісі", "en": "Flight director" },
+      "rank": true
+    },
+    {
+      "xp": 1900,
+      "name": { "ru": "Исследователь Луны", "kk": "Айды зерттеуші", "en": "Moon explorer" }
+    },
+    {
+      "xp": 2400,
+      "name": { "ru": "Исследователь Марса", "kk": "Марсты зерттеуші", "en": "Mars explorer" }
+    },
+    {
+      "xp": 3000,
+      "name": { "ru": "Эксперт по посадкам", "kk": "Қону сарапшысы", "en": "Landing expert" }
+    },
+    {
+      "xp": 3800,
+      "name": { "ru": "Наставник команды", "kk": "Команда тәлімгері", "en": "Team mentor" }
+    },
+    {
+      "xp": 5000,
+      "name": { "ru": "Легенда космоса", "kk": "Ғарыш легендасы", "en": "Space legend" }
+    }
+  ],
+  "level_coins": 20,
+  "achievements": [
+    {
+      "id": "first_landing",
+      "metric": "landings",
+      "need": 1,
+      "xp": 30,
+      "coins": 10,
+      "name": { "ru": "Первая посадка", "kk": "Алғашқы қону", "en": "First landing" },
+      "how": { "ru": "Сохрани в конструкторе миссию с удачной посадкой.", "kk": "Конструкторда сәтті қонған миссияны сақта.", "en": "Save a mission with a successful landing in the builder." }
+    },
+    {
+      "id": "detective",
+      "metric": "solved",
+      "need": 5,
+      "xp": 40,
+      "coins": 15,
+      "name": { "ru": "Детектив", "kk": "Детектив", "en": "Detective" },
+      "how": { "ru": "Правильно раскрой 5 аварий на вкладке «Аварии».", "kk": "«Апаттар» бетінде 5 апатты дұрыс аш.", "en": "Correctly solve 5 failures on the Failures page." }
+    },
+    {
+      "id": "chief_investigator",
+      "metric": "solved",
+      "need": 24,
+      "xp": 200,
+      "coins": 60,
+      "name": { "ru": "Главный следователь", "kk": "Бас тергеуші", "en": "Chief investigator" },
+      "how": { "ru": "Правильно раскрой все 24 аварии.", "kk": "Барлық 24 апатты дұрыс аш.", "en": "Correctly solve all 24 failures." }
+    },
+    {
+      "id": "rover_expert",
+      "metric": "roverExpert",
+      "need": 1,
+      "xp": 50,
+      "coins": 20,
+      "name": { "ru": "Знаток роверов", "kk": "Роверлер білгірі", "en": "Rover expert" },
+      "how": { "ru": "В одной попытке любой темы ответь хотя бы на 5 вопросов об аппаратах, и все они должны быть верными.", "kk": "Кез келген тақырыптың бір әрекетінде аппараттар туралы кемінде 5 сұраққа жауап бер, олардың бәрі дұрыс болуы керек.", "en": "In one attempt on any topic, answer at least 5 spacecraft questions, all of them correctly." }
+    },
+    {
+      "id": "two_worlds",
+      "metric": "worlds",
+      "need": 2,
+      "xp": 50,
+      "coins": 20,
+      "name": { "ru": "Два мира", "kk": "Екі әлем", "en": "Two worlds" },
+      "how": { "ru": "Сохрани удачные миссии и на Луну, и на Марс.", "kk": "Айға да, Марсқа да сәтті миссияларды сақта.", "en": "Save successful missions to both the Moon and Mars." }
+    },
+    {
+      "id": "historian",
+      "metric": "historian",
+      "need": 1,
+      "xp": 30,
+      "coins": 10,
+      "name": { "ru": "Историк", "kk": "Тарихшы", "en": "Historian" },
+      "how": { "ru": "Доведи машину времени на вкладке «Аварии» или «Роверы» до текущего года.", "kk": "«Апаттар» немесе «Роверлер» бетіндегі уақыт машинасын ағымдағы жылға дейін жеткіз.", "en": "Take the time machine on the Failures or Rovers page to the current year." }
+    },
+    {
+      "id": "perfect_quiz",
+      "metric": "quizBest",
+      "need": 10,
+      "xp": 60,
+      "coins": 25,
+      "name": { "ru": "Отличник", "kk": "Үздік оқушы", "en": "Top of the class" },
+      "how": { "ru": "Ответь верно на все 10 вопросов в полной попытке викторины.", "kk": "Викторинаның толық әрекетінде барлық 10 сұраққа дұрыс жауап бер.", "en": "Answer all 10 questions correctly in a full quiz attempt." }
+    },
+    {
+      "id": "long_mission",
+      "metric": "longMission",
+      "need": 365,
+      "xp": 50,
+      "coins": 20,
+      "name": { "ru": "Долгожитель", "kk": "Ұзақ жасаушы", "en": "Long-lived" },
+      "how": { "ru": "Сохрани в конструкторе миссию, которая по модели проработала не меньше года (365 земных суток).", "kk": "Конструкторда модель бойынша кемінде бір жыл (365 жер тәулігі) жұмыс істеген миссияны сақта.", "en": "Save a constructor mission that, according to the model, worked for at least a year (365 Earth days)." }
+    },
+    {
+      "id": "cinephile",
+      "metric": "videos",
+      "need": 24,
+      "xp": 120,
+      "coins": 40,
+      "name": { "ru": "Киноман", "kk": "Киноман", "en": "Film buff" },
+      "how": { "ru": "Досмотри все 24 ролика об аппаратах на вкладке «Роверы» (хотя бы до 90 % каждый).", "kk": "«Роверлер» бөліміндегі аппараттар туралы 24 роликтің бәрін соңына дейін (әрқайсысын кемінде 90 %) көр.", "en": "Watch all 24 vehicle videos on the Rovers page (at least 90 % of each)." }
+    },
+    {
+      "id": "soft_landing",
+      "metric": "landingGame",
+      "need": 1,
+      "xp": 40,
+      "coins": 15,
+      "name": { "ru": "Мягкая посадка", "kk": "Жұмсақ қону", "en": "Soft landing" },
+      "how": { "ru": "Посади аппарат в игре «Семь минут ужаса» на вкладке «Игра».", "kk": "«Ойын» бөліміндегі «Жеті минуттық үрей» ойынында аппаратты қондыр.", "en": "Land the spacecraft in the “Seven minutes of terror” game on the Game page." }
+    },
+    {
+      "id": "daily_streak",
+      "metric": "dailyBest",
+      "need": 7,
+      "xp": 70,
+      "coins": 25,
+      "name": { "ru": "Неделя без пропусков", "kk": "Үзіліссіз апта", "en": "A week without a break" },
+      "how": { "ru": "7 дней подряд открывай аварию дня или отвечай на вопрос дня (на главной и в викторине).", "kk": "7 күн қатарынан күн апатын аш немесе күн сұрағына жауап бер (басты бетте және викторинада).", "en": "For 7 days in a row, open the failure of the day or answer the question of the day (on the home page and in the quiz)." }
+    },
+    {
+      "id": "rank_engineer",
+      "metric": "rank",
+      "need": 1,
+      "xp": 100,
+      "coins": 30,
+      "name": { "ru": "Экзамен инженера", "kk": "Инженер емтиханы", "en": "Engineer exam" },
+      "how": { "ru": "Викторина — от 7 из 10, 5 раскрытых аварий и одна удачная посадка в конструкторе.", "kk": "Викторина — 10-нан кемінде 7, 5 ашылған апат және конструкторда бір сәтті қону.", "en": "Quiz score of 7 out of 10 or more, 5 failures solved and one successful landing in the builder." }
+    },
+    {
+      "id": "rank_director",
+      "metric": "rank",
+      "need": 2,
+      "xp": 300,
+      "coins": 60,
+      "name": { "ru": "Экзамен руководителя полёта", "kk": "Ұшу жетекшісінің емтиханы", "en": "Flight director exam" },
+      "how": { "ru": "Викторина — 10 из 10, 15 раскрытых аварий, удачные посадки в конструкторе и на Луне, и на Марсе.", "kk": "Викторина — 10-нан 10, 15 ашылған апат, конструкторда Айға да, Марсқа да сәтті қону.", "en": "Quiz score of 10 out of 10, 15 failures solved, successful landings on both the Moon and Mars in the builder." }
+    },
+    {
+      "id": "hard_landing",
+      "metric": "hardLandings",
+      "need": 1,
+      "xp": 60,
+      "coins": 25,
+      "name": { "ru": "Стальные нервы", "kk": "Темірдей жүйке", "en": "Nerves of steel" },
+      "how": { "ru": "Посади аппарат в игре с таймером «Сложный», без режима «Новичок».", "kk": "Ойында «Қиын» таймерімен, «Жаңадан бастаушы» режимінсіз аппаратты қондыр.", "en": "Land the spacecraft in the game on the “Hard” timer, without Beginner mode." }
+    },
+    {
+      "id": "quiz_100",
+      "metric": "quizCorrect",
+      "need": 100,
+      "xp": 100,
+      "coins": 40,
+      "name": { "ru": "Сто верных ответов", "kk": "Жүз дұрыс жауап", "en": "One hundred correct" },
+      "how": { "ru": "Набери 100 верных ответов в викторине за всё время.", "kk": "Викторинада барлық уақытта 100 дұрыс жауап жина.", "en": "Collect 100 correct quiz answers in total." }
+    },
+    {
+      "id": "tasks_10",
+      "metric": "tasksDone",
+      "need": 10,
+      "xp": 50,
+      "coins": 20,
+      "name": { "ru": "Надёжный помощник", "kk": "Сенімді көмекші", "en": "Reliable helper" },
+      "how": { "ru": "Выполни 10 заданий — ежедневных или еженедельных.", "kk": "10 тапсырманы орында — күнделікті немесе апталық.", "en": "Complete 10 daily or weekly tasks." }
+    },
+    {
+      "id": "tasks_50",
+      "metric": "tasksDone",
+      "need": 50,
+      "xp": 150,
+      "coins": 60,
+      "name": { "ru": "Центр управления", "kk": "Басқару орталығы", "en": "Mission control" },
+      "how": { "ru": "Выполни 50 заданий — ежедневных или еженедельных.", "kk": "50 тапсырманы орында — күнделікті немесе апталық.", "en": "Complete 50 daily or weekly tasks." }
+    },
+    {
+      "id": "scales",
+      "metric": "calculator",
+      "need": 1,
+      "xp": 10,
+      "coins": 5,
+      "name": { "ru": "Космические весы", "kk": "Ғарыш таразысы", "en": "Space scales" },
+      "how": { "ru": "Посчитай свой вес на Луне и Марсе в калькуляторе.", "kk": "Калькуляторда Айдағы және Марстағы салмағыңды есепте.", "en": "Work out your weight on the Moon and Mars in the calculator." }
+    },
+    {
+      "id": "alien_all",
+      "metric": "aliens",
+      "need": 6,
+      "xp": 80,
+      "coins": 40,
+      "name": { "ru": "Покоритель чужих миров", "kk": "Бөтен әлемдерді бағындырушы", "en": "Alien world explorer" },
+      "how": { "ru": "Посади аппарат на все 6 вымышленных планет", "kk": "Аппаратты ойдан шығарылған 6 планетаның бәріне қондыр", "en": "Land on all 6 fictional planets" }
+    }
+  ],
+  "tasks": {
+    "daily": [
+      {
+        "id": "d_case",
+        "kinds": ["failure_solved", "daily_failure"],
+        "need": 1,
+        "xp": 15,
+        "coins": 10,
+        "link": "failures.html",
+        "name": { "ru": "Раскрой аварию или открой аварию дня", "kk": "Апатты аш немесе күн апатын аш", "en": "Solve a failure or open the failure of the day" }
+      },
+      {
+        "id": "d_quiz5",
+        "kinds": ["quiz_correct"],
+        "need": 5,
+        "xp": 15,
+        "coins": 10,
+        "link": "quiz.html",
+        "name": { "ru": "Дай 5 верных ответов в викторине", "kk": "Викторинада 5 дұрыс жауап бер", "en": "Give 5 correct quiz answers" }
+      },
+      {
+        "id": "d_land_normal",
+        "kinds": ["game_landing"],
+        "need": 1,
+        "xp": 20,
+        "coins": 10,
+        "link": "game.html",
+        "name": { "ru": "Посади аппарат в игре с таймером «Обычный»", "kk": "Ойында «Қалыпты» таймерімен аппаратты қондыр", "en": "Land in the game on the “Normal” timer" },
+        "ref": "normal"
+      },
+      {
+        "id": "d_vehicle2",
+        "kinds": ["vehicle_studied"],
+        "need": 2,
+        "xp": 15,
+        "coins": 10,
+        "link": "rovers.html",
+        "name": { "ru": "Изучи 2 аппарата на вкладке «Роверы»", "kk": "«Роверлер» бөлімінде 2 аппаратты зертте", "en": "Study 2 spacecraft in the Rovers section" }
+      },
+      {
+        "id": "d_quiz8",
+        "kinds": ["quiz_correct"],
+        "need": 8,
+        "xp": 20,
+        "coins": 10,
+        "link": "quiz.html",
+        "name": { "ru": "Дай 8 верных ответов в викторине", "kk": "Викторинада 8 дұрыс жауап бер", "en": "Give 8 correct quiz answers" }
+      },
+      {
+        "id": "d_calc",
+        "kinds": ["calculator"],
+        "need": 1,
+        "xp": 10,
+        "coins": 10,
+        "link": "you.html",
+        "name": { "ru": "Посчитай свой вес на Луне и Марсе", "kk": "Айдағы және Марстағы салмағыңды есепте", "en": "Work out your weight on the Moon and Mars" }
+      },
+      {
+        "id": "d_land_any",
+        "kinds": ["game_landing"],
+        "need": 1,
+        "xp": 20,
+        "coins": 10,
+        "link": "game.html",
+        "name": { "ru": "Посади аппарат в игре с любым таймером", "kk": "Ойында кез келген таймермен аппаратты қондыр", "en": "Land in the game on any timer" }
+      },
+      {
+        "id": "d_daily_case",
+        "kinds": ["daily_failure"],
+        "need": 1,
+        "xp": 15,
+        "coins": 10,
+        "link": "index.html#daily",
+        "name": { "ru": "Открой аварию дня", "kk": "Күн апатын аш", "en": "Open the failure of the day" }
+      },
+      {
+        "id": "d_mission",
+        "kinds": ["mission_saved"],
+        "need": 1,
+        "xp": 15,
+        "coins": 10,
+        "link": "constructor.html",
+        "name": { "ru": "Сохрани миссию в конструкторе", "kk": "Конструкторда миссия сақта", "en": "Save a mission in the builder" }
+      },
+      {
+        "id": "d_land_hard",
+        "kinds": ["game_landing"],
+        "need": 1,
+        "xp": 25,
+        "coins": 15,
+        "link": "game.html",
+        "name": { "ru": "Посади аппарат в игре с таймером «Сложный»", "kk": "Ойында «Қиын» таймерімен аппаратты қондыр", "en": "Land in the game on the “Hard” timer" },
+        "ref": "hard"
+      },
+      {
+        "id": "d_alien",
+        "kinds": ["alien_planet"],
+        "need": 1,
+        "xp": 15,
+        "coins": 10,
+        "link": "alien.html",
+        "name": { "ru": "Посади аппарат на вымышленную планету", "kk": "Аппаратты ойдан шығарылған планетаға қондыр", "en": "Land a craft on a fictional planet" }
+      }
+    ],
+    "weekly": [
+      {
+        "id": "w_quiz30",
+        "kinds": ["quiz_correct"],
+        "need": 30,
+        "xp": 60,
+        "coins": 30,
+        "link": "quiz.html",
+        "name": { "ru": "Дай 30 верных ответов в викторине", "kk": "Викторинада 30 дұрыс жауап бер", "en": "Give 30 correct quiz answers" }
+      },
+      {
+        "id": "w_land3",
+        "kinds": ["game_landing"],
+        "need": 3,
+        "xp": 60,
+        "coins": 30,
+        "link": "game.html",
+        "name": { "ru": "Сделай 3 посадки в игре", "kk": "Ойында 3 рет қондыр", "en": "Make 3 landings in the game" }
+      },
+      {
+        "id": "w_days5",
+        "kinds": ["*"],
+        "need": 5,
+        "xp": 70,
+        "coins": 40,
+        "link": "index.html#daily",
+        "name": { "ru": "Занимайся 5 разных дней", "kk": "5 түрлі күні айналыс", "en": "Be active on 5 different days" },
+        "distinct": "day"
+      },
+      {
+        "id": "w_case3",
+        "kinds": ["failure_solved", "daily_failure"],
+        "need": 3,
+        "xp": 60,
+        "coins": 30,
+        "link": "failures.html",
+        "name": { "ru": "Раскрой 3 аварии (аварии дня тоже считаются)", "kk": "3 апатты аш (күн апаттары да есептеледі)", "en": "Solve 3 failures (failures of the day count too)" }
+      },
+      {
+        "id": "w_vehicle8",
+        "kinds": ["vehicle_studied"],
+        "need": 8,
+        "xp": 50,
+        "coins": 30,
+        "link": "rovers.html",
+        "name": { "ru": "Изучи 8 аппаратов на вкладке «Роверы»", "kk": "«Роверлер» бөлімінде 8 аппаратты зертте", "en": "Study 8 spacecraft in the Rovers section" }
+      },
+      {
+        "id": "w_mission2",
+        "kinds": ["mission_saved"],
+        "need": 2,
+        "xp": 50,
+        "coins": 30,
+        "link": "constructor.html",
+        "name": { "ru": "Сохрани 2 миссии в конструкторе", "kk": "Конструкторда 2 миссия сақта", "en": "Save 2 missions in the builder" }
+      },
+      {
+        "id": "w_daily4",
+        "kinds": ["daily_failure"],
+        "need": 4,
+        "xp": 60,
+        "coins": 30,
+        "link": "index.html#daily",
+        "name": { "ru": "Открой аварию дня 4 раза за неделю", "kk": "Бір аптада күн апатын 4 рет аш", "en": "Open the failure of the day 4 times this week" }
+      },
+      {
+        "id": "w_alien3",
+        "kinds": ["alien_planet"],
+        "need": 3,
+        "xp": 50,
+        "coins": 30,
+        "link": "alien.html",
+        "name": { "ru": "Сделай 3 посадки на вымышленные планеты", "kk": "Ойдан шығарылған планеталарға 3 рет қондыр", "en": "Make 3 landings on fictional planets" }
+      }
+    ]
+  },
+  "cards": {
+    "vehicle": {
+      "lander": "common",
+      "crewed": "common",
+      "rover": "rare",
+      "helicopter": "rare"
+    },
+    "failure": "common",
+    "mission": "common",
+    "mission_skip": ["ingenuity"],
+    "planet": "rare"
+  },
+  "rarities": [
+    {
+      "id": "common",
+      "name": { "ru": "Обычный", "kk": "Қарапайым", "en": "Common" },
+      "price": 60,
+      "refund": 5
+    },
+    {
+      "id": "rare",
+      "name": { "ru": "Редкий", "kk": "Сирек", "en": "Rare" },
+      "price": 120,
+      "refund": 10
+    },
+    {
+      "id": "epic",
+      "name": { "ru": "Эпический", "kk": "Эпикалық", "en": "Epic" },
+      "price": 240,
+      "refund": 20
+    },
+    {
+      "id": "legendary",
+      "name": { "ru": "Легендарный", "kk": "Аңызға айналған", "en": "Legendary" },
+      "price": 480,
+      "refund": 40
+    }
+  ],
+  "event_days": 3,
+  "items": [
+    {
+      "id": "f_orbit",
+      "type": "frame",
+      "rarity": "common",
+      "name": { "ru": "Орбита", "kk": "Орбита", "en": "Orbit" }
+    },
+    {
+      "id": "f_dots",
+      "type": "frame",
+      "rarity": "common",
+      "name": { "ru": "Созвездие", "kk": "Шоқжұлдыз", "en": "Constellation" }
+    },
+    {
+      "id": "f_dust",
+      "type": "frame",
+      "rarity": "common",
+      "name": { "ru": "Марсианская пыль", "kk": "Марс шаңы", "en": "Martian dust" }
+    },
+    {
+      "id": "f_crater",
+      "type": "frame",
+      "rarity": "rare",
+      "name": { "ru": "Кратеры", "kk": "Кратерлер", "en": "Craters" }
+    },
+    {
+      "id": "f_radar",
+      "type": "frame",
+      "rarity": "rare",
+      "name": { "ru": "Радар", "kk": "Радар", "en": "Radar" }
+    },
+    {
+      "id": "f_solar",
+      "type": "frame",
+      "rarity": "epic",
+      "name": { "ru": "Солнечные панели", "kk": "Күн панельдері", "en": "Solar panels" }
+    },
+    {
+      "id": "f_comet",
+      "type": "frame",
+      "rarity": "epic",
+      "name": { "ru": "Хвост кометы", "kk": "Комета құйрығы", "en": "Comet tail" }
+    },
+    {
+      "id": "f_eclipse",
+      "type": "frame",
+      "rarity": "legendary",
+      "name": { "ru": "Затмение", "kk": "Тұтылу", "en": "Eclipse" }
+    },
+    {
+      "id": "a_robot",
+      "type": "avatar",
+      "rarity": "common",
+      "name": { "ru": "Робот Болтик", "kk": "Болтик робот", "en": "Bolt the robot" }
+    },
+    {
+      "id": "a_rover",
+      "type": "avatar",
+      "rarity": "common",
+      "name": { "ru": "Глазастый ровер", "kk": "Көзді ровер", "en": "Googly-eyed rover" }
+    },
+    {
+      "id": "a_alien",
+      "type": "avatar",
+      "rarity": "common",
+      "name": { "ru": "Зелёный гость", "kk": "Жасыл қонақ", "en": "Green visitor" }
+    },
+    {
+      "id": "a_cat",
+      "type": "avatar",
+      "rarity": "rare",
+      "name": { "ru": "Кот-астронавт", "kk": "Астронавт мысық", "en": "Astronaut cat" }
+    },
+    {
+      "id": "a_owl",
+      "type": "avatar",
+      "rarity": "rare",
+      "name": { "ru": "Сова-астроном", "kk": "Астроном жапалақ", "en": "Astronomer owl" }
+    },
+    {
+      "id": "a_fox",
+      "type": "avatar",
+      "rarity": "epic",
+      "name": { "ru": "Лис-пилот", "kk": "Ұшқыш түлкі", "en": "Pilot fox" }
+    },
+    {
+      "id": "a_octo",
+      "type": "avatar",
+      "rarity": "epic",
+      "name": { "ru": "Осьминог-инженер", "kk": "Инженер сегізаяқ", "en": "Engineer octopus" }
+    },
+    {
+      "id": "a_star",
+      "type": "avatar",
+      "rarity": "legendary",
+      "name": { "ru": "Звёздный дракон", "kk": "Жұлдызды айдаһар", "en": "Star dragon" }
+    },
+    {
+      "id": "p_ball",
+      "type": "patch",
+      "rarity": "common",
+      "name": { "ru": "Лунный шар", "kk": "Ай шары", "en": "Moon ball" },
+      "inspired": "luna-9"
+    },
+    {
+      "id": "p_dish",
+      "type": "patch",
+      "rarity": "common",
+      "name": { "ru": "Тарелка на равнине", "kk": "Жазықтағы антенна", "en": "Dish on the plain" },
+      "inspired": "viking-1"
+    },
+    {
+      "id": "p_prints",
+      "type": "patch",
+      "rarity": "rare",
+      "name": { "ru": "Следы на Луне", "kk": "Айдағы іздер", "en": "Footprints on the Moon" },
+      "inspired": "apollo-11"
+    },
+    {
+      "id": "p_tub",
+      "type": "patch",
+      "rarity": "rare",
+      "name": { "ru": "Восемь колёс", "kk": "Сегіз доңғалақ", "en": "Eight wheels" },
+      "inspired": "lunokhod-1"
+    },
+    {
+      "id": "p_rabbit",
+      "type": "patch",
+      "rarity": "rare",
+      "name": { "ru": "Лунный кролик", "kk": "Ай қояны", "en": "Moon rabbit" },
+      "inspired": "yutu"
+    },
+    {
+      "id": "p_airbag",
+      "type": "patch",
+      "rarity": "rare",
+      "name": { "ru": "Прыжок на подушках", "kk": "Жастықпен секіру", "en": "Airbag bounce" },
+      "inspired": "sojourner"
+    },
+    {
+      "id": "p_twins",
+      "type": "patch",
+      "rarity": "epic",
+      "name": { "ru": "Два следа", "kk": "Екі із", "en": "Twin tracks" },
+      "inspired": "spirit"
+    },
+    {
+      "id": "p_crane",
+      "type": "patch",
+      "rarity": "epic",
+      "name": { "ru": "Небесный кран", "kk": "Аспан краны", "en": "Sky crane" },
+      "inspired": "curiosity"
+    },
+    {
+      "id": "p_heli",
+      "type": "patch",
+      "rarity": "epic",
+      "name": { "ru": "Крылья над Марсом", "kk": "Марс үстіндегі қанат", "en": "Wings over Mars" },
+      "inspired": "ingenuity"
+    },
+    {
+      "id": "p_south",
+      "type": "patch",
+      "rarity": "legendary",
+      "name": { "ru": "У южного полюса", "kk": "Оңтүстік полюс маңында", "en": "Near the south pole" },
+      "inspired": "pragyan"
+    },
+    {
+      "id": "b_rocket",
+      "type": "badge",
+      "rarity": "common",
+      "name": { "ru": "Старт", "kk": "Старт", "en": "Lift-off" }
+    },
+    {
+      "id": "b_compass",
+      "type": "badge",
+      "rarity": "common",
+      "name": { "ru": "Верный курс", "kk": "Дұрыс бағыт", "en": "On course" }
+    },
+    {
+      "id": "b_lens",
+      "type": "badge",
+      "rarity": "rare",
+      "name": { "ru": "Лупа следователя", "kk": "Тергеуші лупасы", "en": "Investigator’s lens" }
+    },
+    {
+      "id": "b_antenna",
+      "type": "badge",
+      "rarity": "rare",
+      "name": { "ru": "Сигнал принят", "kk": "Сигнал қабылданды", "en": "Signal received" }
+    },
+    {
+      "id": "b_wheel",
+      "type": "badge",
+      "rarity": "rare",
+      "name": { "ru": "Колесо ровера", "kk": "Ровер доңғалағы", "en": "Rover wheel" }
+    },
+    {
+      "id": "b_chute",
+      "type": "badge",
+      "rarity": "epic",
+      "name": { "ru": "Парашют раскрыт", "kk": "Парашют ашылды", "en": "Parachute open" }
+    },
+    {
+      "id": "b_box",
+      "type": "badge",
+      "rarity": "epic",
+      "name": { "ru": "Телеметрия спасена", "kk": "Телеметрия сақталды", "en": "Telemetry saved" }
+    },
+    {
+      "id": "b_scope",
+      "type": "badge",
+      "rarity": "legendary",
+      "name": { "ru": "Глаз во Вселенную", "kk": "Әлемге қараған көз", "en": "Eye on the Universe" }
+    },
+    {
+      "id": "s_copper",
+      "type": "skin",
+      "rarity": "common",
+      "name": { "ru": "Медный", "kk": "Мыс түсті", "en": "Copper" },
+      "colors": ["#e2a06a", "#8a4f2a", "#ffe0c2"]
+    },
+    {
+      "id": "s_ice",
+      "type": "skin",
+      "rarity": "rare",
+      "name": { "ru": "Ледяной", "kk": "Мұздай", "en": "Ice" },
+      "colors": ["#bfe6ff", "#2f7fb8", "#f2fbff"]
+    },
+    {
+      "id": "s_mint",
+      "type": "skin",
+      "rarity": "rare",
+      "name": { "ru": "Мятный", "kk": "Жалбыз түсті", "en": "Mint" },
+      "colors": ["#a9e8c8", "#2b8a62", "#f0fff7"]
+    },
+    {
+      "id": "s_night",
+      "type": "skin",
+      "rarity": "epic",
+      "name": { "ru": "Ночной рейс", "kk": "Түнгі рейс", "en": "Night flight" },
+      "colors": ["#6f7fb5", "#f2c14e", "#aebbe8"]
+    },
+    {
+      "id": "s_violet",
+      "type": "skin",
+      "rarity": "epic",
+      "name": { "ru": "Фиолетовая туманность", "kk": "Күлгін тұмандық", "en": "Violet nebula" },
+      "colors": ["#c7a2f2", "#f06ab5", "#efe0ff"]
+    },
+    {
+      "id": "s_gold",
+      "type": "skin",
+      "rarity": "legendary",
+      "name": { "ru": "Золотая фольга", "kk": "Алтын фольга", "en": "Gold foil" },
+      "colors": ["#f5c542", "#b5651d", "#fff0b8"]
+    }
+  ],
+  "packs": [
+    {
+      "id": "basic",
+      "price": 60,
+      "count": 3,
+      "pool": ["card_vehicle", "card_failure", "card_mission", "frame", "avatar", "patch", "badge", "skin"],
+      "odds": { "common": 74, "rare": 20, "epic": 5, "legendary": 1 },
+      "guarantee": 2,
+      "about": { "ru": "Карточки и украшения всех видов.", "kk": "Барлық түрдегі карточкалар мен безендірулер.", "en": "Cards and decorations of every kind." }
+    },
+    {
+      "id": "advanced",
+      "price": 140,
+      "count": 4,
+      "pool": ["card_vehicle", "card_failure", "card_mission", "frame", "avatar", "patch", "badge", "skin"],
+      "odds": { "common": 50, "rare": 34, "epic": 13, "legendary": 3 },
+      "guarantee": 2,
+      "about": { "ru": "Больше предметов, чаще редкие.", "kk": "Заттар көбірек, сиректері жиірек.", "en": "More items, rare ones more often." }
+    },
+    {
+      "id": "legendary",
+      "price": 320,
+      "count": 4,
+      "pool": ["frame", "avatar", "patch", "badge", "skin"],
+      "odds": { "common": 10, "rare": 45, "epic": 33, "legendary": 12 },
+      "guarantee": 2,
+      "about": { "ru": "Только украшения, самый высокий шанс на легендарные.", "kk": "Тек безендірулер, аңызға айналғандарының мүмкіндігі ең жоғары.", "en": "Decorations only, with the best chance of legendary ones." }
+    },
+    {
+      "id": "mission",
+      "price": 80,
+      "count": 3,
+      "pool": ["card_mission", "patch"],
+      "odds": { "common": 66, "rare": 24, "epic": 8, "legendary": 2 },
+      "guarantee": 2,
+      "about": { "ru": "Карточки миссий и эмблемы.", "kk": "Миссия карточкалары мен эмблемалар.", "en": "Mission cards and patches." }
+    },
+    {
+      "id": "rover",
+      "price": 80,
+      "count": 3,
+      "pool": ["card_vehicle", "skin"],
+      "odds": { "common": 54, "rare": 36, "epic": 8, "legendary": 2 },
+      "guarantee": 2,
+      "about": { "ru": "Карточки аппаратов и раскраски аппарата для игры.", "kk": "Аппарат карточкалары және ойындағы аппаратқа арналған бояулар.", "en": "Spacecraft cards and craft skins for the game." }
+    },
+    {
+      "id": "discovery",
+      "price": 80,
+      "count": 3,
+      "pool": ["card_failure", "badge"],
+      "odds": { "common": 66, "rare": 24, "epic": 8, "legendary": 2 },
+      "guarantee": 2,
+      "about": { "ru": "Карточки аварий и значки.", "kk": "Апат карточкалары мен белгілер.", "en": "Failure cards and badges." }
+    },
+    {
+      "id": "event",
+      "price": 70,
+      "count": 3,
+      "pool": ["frame", "avatar", "patch"],
+      "odds": { "common": 58, "rare": 30, "epic": 10, "legendary": 2 },
+      "guarantee": 2,
+      "about": { "ru": "Открыт за 3 дня до и 3 дня после годовщины посадки. Предметы те же, что в других паках: пропустить ничего нельзя.", "kk": "Қону мерейтойына 3 күн қалғанда және одан кейін 3 күн ашық. Заттары басқа пактардағыдай: ештеңе жіберіп алмайсың.", "en": "Open from 3 days before to 3 days after a landing anniversary. The items are the same as in other packs, so you cannot miss out." },
+      "window": "event"
+    },
+    {
+      "id": "mystery",
+      "price": 40,
+      "count": 1,
+      "pool": ["card_vehicle", "card_failure", "card_mission", "frame", "avatar", "patch", "badge", "skin"],
+      "odds": { "common": 45, "rare": 33, "epic": 17, "legendary": 5 },
+      "guarantee": 3,
+      "about": { "ru": "Один предмет — какой, узнаешь после открытия.", "kk": "Бір зат — қайсысы екенін ашқаннан кейін білесің.", "en": "One item — you find out which after opening." }
+    }
+  ],
+  "team_tasks": [
+    {
+      "id": "t_quiz60",
+      "kinds": ["quiz_correct"],
+      "need": 60,
+      "xp": 40,
+      "coins": 20,
+      "link": "quiz.html",
+      "name": { "ru": "Дайте вместе 60 верных ответов в викторине", "kk": "Бірге викторинада 60 дұрыс жауап беріңдер", "en": "Give 60 correct quiz answers together" }
+    },
+    {
+      "id": "t_case10",
+      "kinds": ["failure_solved", "daily_failure"],
+      "need": 10,
+      "xp": 40,
+      "coins": 20,
+      "link": "failures.html",
+      "name": { "ru": "Раскройте вместе 10 аварий (аварии дня тоже считаются)", "kk": "Бірге 10 апатты ашыңдар (күн апаттары да есептеледі)", "en": "Solve 10 failures together (failures of the day count too)" }
+    },
+    {
+      "id": "t_land8",
+      "kinds": ["game_landing"],
+      "need": 8,
+      "xp": 40,
+      "coins": 20,
+      "link": "game.html",
+      "name": { "ru": "Сделайте вместе 8 посадок в игре", "kk": "Бірге ойында 8 рет қондырыңдар", "en": "Make 8 landings in the game together" }
+    },
+    {
+      "id": "t_vehicle20",
+      "kinds": ["vehicle_studied"],
+      "need": 20,
+      "xp": 40,
+      "coins": 20,
+      "link": "rovers.html",
+      "name": { "ru": "Изучите вместе 20 аппаратов", "kk": "Бірге 20 аппаратты зерттеңдер", "en": "Study 20 spacecraft together" }
+    },
+    {
+      "id": "t_alien6",
+      "kinds": ["alien_planet"],
+      "need": 6,
+      "xp": 40,
+      "coins": 20,
+      "link": "alien.html",
+      "name": { "ru": "Посадите вместе 6 аппаратов на вымышленные планеты", "kk": "Бірге ойдан шығарылған планеталарға 6 аппарат қондырыңдар", "en": "Land 6 craft on fictional planets together" }
+    }
+  ]
+}

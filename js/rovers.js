@@ -264,6 +264,9 @@
     openId = id;
     highlight(id);
     document.dispatchEvent(new CustomEvent('ros:vehicle-select', { detail: { id: id, source: 'list' } }));
+    // У карточек из HTML свой id (site_card); для прогресса нужен id из data/vehicles.json.
+    var known = photoVehicles.filter(function (v) { return v.site_card === 'vehicle-' + id; })[0];
+    document.dispatchEvent(new CustomEvent('ros:vehicle-studied', { detail: { id: known ? known.id : id } }));
     dialog.showModal();
     body.scrollTop = 0;
   }

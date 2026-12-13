@@ -157,7 +157,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -397,7 +397,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -631,7 +631,7 @@
       },
       "sources": [
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -653,7 +653,7 @@
           ]
         },
         {
-          "title": "NASA Science: Moon Missions (таблица миссий)",
+          "title": "NASA Science: Moon Missions (mission table)",
           "url": "https://science.nasa.gov/moon/missions/",
           "kind": "nasa",
           "fields": [
@@ -674,7 +674,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 15»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Luna 15”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -917,7 +917,7 @@
           ]
         },
         {
-          "title": "NSSDCA: The Apollo 13 Accident (D. R. Williams, обновлено 16.06.2021)",
+          "title": "NSSDCA: The Apollo 13 Accident (D. R. Williams, updated 16.06.2021)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/ap13acc.html",
           "kind": "nssdca",
           "fields": [
@@ -928,7 +928,7 @@
           ]
         },
         {
-          "title": "Report of Apollo 13 Review Board (NASA, 1970) — копия в архиве NSSDCA",
+          "title": "Report of Apollo 13 Review Board (NASA, 1970) — copy in the NSSDCA archive",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_13_review_board.txt",
           "kind": "official_report",
           "fields": [
@@ -937,7 +937,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Lunar Impact Sites — Impact Sites of Apollo LM Ascent and SIVB Stages (D. R. Williams, обновлено 28.03.2023)",
+          "title": "NSSDCA: Lunar Impact Sites — Impact Sites of Apollo LM Ascent and SIVB Stages (D. R. Williams, updated 28.03.2023)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_impact.html",
           "kind": "nssdca",
           "fields": [
@@ -1123,7 +1123,7 @@
       },
       "sources": [
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -1147,7 +1147,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 2»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars 2”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1393,7 +1393,7 @@
       },
       "sources": [
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -1417,7 +1417,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 6»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars 6”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1605,7 +1605,7 @@
       },
       "sources": [
         {
-          "title": "NSSDCA: Phobos Project Information (обновлено 22.07.2019)",
+          "title": "NSSDCA: Phobos Project Information (updated 22.07.2019)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/phobos.html",
           "kind": "nssdca",
           "fields": [
@@ -1629,7 +1629,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Fobos 1»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Fobos 1”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1798,7 +1798,7 @@
       },
       "sources": [
         {
-          "title": "NSSDCA: Phobos Project Information (обновлено 22.07.2019)",
+          "title": "NSSDCA: Phobos Project Information (updated 22.07.2019)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/phobos.html",
           "kind": "nssdca",
           "fields": [
@@ -1822,7 +1822,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Fobos 2»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Fobos 2”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -2025,7 +2025,7 @@
           ]
         },
         {
-          "title": "NASA / JPL: Reports on the loss of Mars Observer (август 1993, архив NSSDCA)",
+          "title": "NASA / JPL: Reports on the loss of Mars Observer (August 1993, NSSDCA archive)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/text/marsob.txt",
           "kind": "nasa",
           "fields": [
@@ -2050,7 +2050,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars Observer»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars Observer”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -2239,7 +2239,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Mars 96 Time Line (архивный текст)",
+          "title": "NSSDCA: Mars 96 Time Line (archived text)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/text/mars96_timeline.txt",
           "kind": "nssdca",
           "fields": [
@@ -2262,7 +2262,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 8 / Mars 96»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars 8 / Mars 96”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -2931,7 +2931,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -2942,7 +2942,7 @@
           ]
         },
         {
-          "title": "NASA (Release 00-46, 28.03.2000): Mars Program Assessment Report Outlines Route to Success — архив NSSDCA",
+          "title": "NASA (Release 00-46, 28.03.2000): Mars Program Assessment Report Outlines Route to Success — NSSDCA archive",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/text/nasa_pr_20000328.txt",
           "kind": "official_report",
           "fields": [
@@ -3151,7 +3151,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -3607,7 +3607,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -3815,7 +3815,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -3825,7 +3825,7 @@
           ]
         },
         {
-          "title": "SpaceIL: אודות (официальная страница организации, на иврите)",
+          "title": "SpaceIL: אודות (official website, in Hebrew)",
           "url": "https://www.spaceil.com/%D7%90%D7%95%D7%93%D7%95%D7%AA",
           "kind": "company",
           "fields": [
@@ -3834,7 +3834,7 @@
           ]
         },
         {
-          "title": "Spaceflight Now (S. Clark): Errant command doomed Israeli moon lander, officials vow to try again (18.04.2019) — заявление SpaceIL",
+          "title": "Spaceflight Now (S. Clark): Errant command doomed Israeli moon lander, officials vow to try again (18.04.2019) — SpaceIL statement",
           "url": "https://spaceflightnow.com/2019/04/18/errant-command-doomed-israeli-moon-lander-officials-vow-to-try-again/",
           "kind": "encyclopedia",
           "fields": [
@@ -4017,7 +4017,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -4206,7 +4206,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -4396,7 +4396,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -4564,7 +4564,7 @@
       },
       "sources": [
         {
-          "title": "Astrobotic: Peregrine Mission 1 — Post-Mission Report (август 2024, PDF прочитан инструментами)",
+          "title": "Astrobotic: Peregrine Mission 1 — Post-Mission Report (August 2024, PDF)",
           "url": "https://www.astrobotic.com/wp-content/uploads/2024/08/PM1_Post-Mission-Report_Website.pdf",
           "kind": "company",
           "fields": [
@@ -4784,7 +4784,7 @@
           ]
         },
         {
-          "title": "NASA, подкаст Houston We Have a Podcast: Intuitive Machines Returns to the Moon (слова С. Алтемуса)",
+          "title": "NASA podcast Houston We Have a Podcast: Intuitive Machines Returns to the Moon (quote from S. Altemus)",
           "url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/intuitive-machines-returns-to-the-moon/",
           "kind": "nasa",
           "fields": [
@@ -4797,7 +4797,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -4969,7 +4969,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -5189,7 +5189,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [

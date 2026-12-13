@@ -405,6 +405,10 @@
   function renderConclusion(item, parent) {
     var box = element('section', 'investigation-result');
     box.setAttribute('aria-label', t('failuresPage.conclusion', 'Официальный вывод'));
+    var gain = current && current.earned && window.ROS_GAME && window.ROS_GAME.gainNode();
+    if (gain) {
+      box.appendChild(gain);
+    }
     if (local(item.official_conclusion)) {
       box.appendChild(sectionTitle('failuresPage.conclusion', 'Официальный вывод'));
       box.appendChild(element('p', '', local(item.official_conclusion)));
@@ -533,6 +537,7 @@
       current.answered = true;
       current.revealed = false;
       if (current.chosen === item.correct_option) {
+        current.earned = !PREVIEW && readSolved().indexOf(item.id) === -1;
         markSolved(item.id);
       }
       renderDialog({ focusResult: true });
@@ -656,6 +661,9 @@
       var wasSolved = readSolved().indexOf(daily.id) !== -1;
       markSolved(daily.id);
       window.ROS_DAILY.markDay();
+      if (!PREVIEW) {
+        document.dispatchEvent(new CustomEvent('ros:daily-failure', { detail: { id: daily.id } }));
+      }
       if (!wasSolved) {
         render();
       }

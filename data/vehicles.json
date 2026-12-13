@@ -445,7 +445,7 @@
       "site_card": "vehicle-lrv1",
       "sources": [
         {
-          "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)",
+          "title": "NSSDCA: Apollo Lunar Roving Vehicle (overview of the Apollo 15, 16 and 17 rovers)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html",
           "kind": "nssdca"
         },
@@ -563,7 +563,7 @@
       "site_card": "vehicle-lrv2",
       "sources": [
         {
-          "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)",
+          "title": "NSSDCA: Apollo Lunar Roving Vehicle (overview of the Apollo 15, 16 and 17 rovers)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html",
           "kind": "nssdca"
         },
@@ -681,7 +681,7 @@
       "site_card": "vehicle-lrv3",
       "sources": [
         {
-          "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)",
+          "title": "NSSDCA: Apollo Lunar Roving Vehicle (overview of the Apollo 15, 16 and 17 rovers)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html",
           "kind": "nssdca"
         },
@@ -805,7 +805,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, обновлено 27.09.2005)",
+          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, updated 27.09.2005)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html",
           "kind": "nssdca",
           "fields": [
@@ -817,7 +817,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -837,7 +837,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 9»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Luna 9”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1021,7 +1021,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, обновлено 27.09.2005)",
+          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, updated 27.09.2005)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html",
           "kind": "nssdca",
           "fields": [
@@ -1033,7 +1033,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -1044,7 +1044,7 @@
           ]
         },
         {
-          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; по Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
+          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; after Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
           "url": "https://lroc.im-ldi.com/images/938",
           "kind": "university",
           "fields": [
@@ -1077,7 +1077,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 17 and Lunokhod 1»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Luna 17 and Lunokhod 1”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1289,7 +1289,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, обновлено 27.09.2005)",
+          "title": "NSSDCA: Soviet Lunar Missions (D. R. Williams, updated 27.09.2005)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html",
           "kind": "nssdca",
           "fields": [
@@ -1301,7 +1301,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -1312,7 +1312,7 @@
           ]
         },
         {
-          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; по Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
+          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; after Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
           "url": "https://lroc.im-ldi.com/images/938",
           "kind": "university",
           "fields": [
@@ -1358,7 +1358,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Luna 21 and Lunokhod 2»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Luna 21 and Lunokhod 2”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1643,7 +1643,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -1654,7 +1654,7 @@
           ]
         },
         {
-          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; по Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
+          "title": "LROC, NASA/GSFC/Arizona State University: Spacecraft Related Coordinates — 2016 Update (M. Robinson, 25.11.2016; after Wagner et al., Icarus, DOI 10.1016/j.icarus.2016.05.011)",
           "url": "https://lroc.im-ldi.com/images/938",
           "kind": "university",
           "fields": [
@@ -1684,7 +1684,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Chang'e 3 and Yutu»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Chang'e 3 and Yutu”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -1889,7 +1889,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -2103,7 +2103,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, обновлено 13.08.2025)",
+          "title": "NSSDCA: Table of Anthropogenic Impacts and Spacecraft on the Moon (D. R. Williams, updated 13.08.2025)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "kind": "nssdca",
           "fields": [
@@ -2314,7 +2314,7 @@
           "kind": "nssdca"
         },
         {
-          "title": "NSSDCA: Viking Mission to Mars (страница программы)",
+          "title": "NSSDCA: Viking Mission to Mars (programme page)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/viking.html",
           "kind": "nssdca"
         }
@@ -2443,7 +2443,7 @@
           "kind": "nssdca"
         },
         {
-          "title": "NSSDCA: Mars Pathfinder Project Information (страница проекта)",
+          "title": "NSSDCA: Mars Pathfinder Project Information (project page)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/mesur.html",
           "kind": "nssdca"
         }
@@ -2822,7 +2822,7 @@
           "kind": "nssdca"
         },
         {
-          "title": "Golombek, M. et al. (2020). Geology of the InSight landing site on Mars. Nature Communications, 11, 1014. DOI 10.1038/s41467-020-14679-1 — координаты места посадки",
+          "title": "Golombek, M. et al. (2020). Geology of the InSight landing site on Mars. Nature Communications, 11, 1014. DOI 10.1038/s41467-020-14679-1 — landing site coordinates",
           "url": "https://doi.org/10.1038/s41467-020-14679-1",
           "kind": "article"
         }
@@ -2964,12 +2964,12 @@
           "kind": "nssdca"
         },
         {
-          "title": "NASA Mars 2020, файл маршрута Ingenuity (MMGIS m20_heli_waypoints.json) — координаты конца 72-го полёта",
+          "title": "NASA Mars 2020: Ingenuity waypoint file (MMGIS m20_heli_waypoints.json) — end of Flight 72",
           "url": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/m20_heli_waypoints.json",
           "kind": "nasa_coords"
         },
         {
-          "title": "NASA Science: журнал полётов Ingenuity (PDF) — площадка и дата 72-го полёта",
+          "title": "NASA Science: Ingenuity flight log (PDF) — airfield and date of Flight 72",
           "url": "https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf",
           "kind": "nasa_coords"
         },
@@ -2979,7 +2979,7 @@
           "kind": "nasa_coords"
         },
         {
-          "title": "NASA Science: Ingenuity Mars Helicopter (таблица «Tech Specs»)",
+          "title": "NASA Science: Ingenuity Mars Helicopter (“Tech Specs” table)",
           "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/",
           "kind": "nasa",
           "fields": [
@@ -3105,7 +3105,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -3118,7 +3118,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (Mars24 coordinate system)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
           "kind": "nasa",
           "fields": [
@@ -3126,7 +3126,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 3»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars 3”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -3138,7 +3138,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars 2» (о спускаемых аппаратах 1971 года)",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars 2” (1971 landers)",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -3329,7 +3329,7 @@
           ]
         },
         {
-          "title": "NSSDCA: Viking Mission to Mars (обновлено 12.04.2018)",
+          "title": "NSSDCA: Viking Mission to Mars (updated 12.04.2018)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/viking.html",
           "kind": "nssdca",
           "fields": [
@@ -3342,7 +3342,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -3352,7 +3352,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Viking 2»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Viking 2”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -3588,7 +3588,7 @@
           ]
         },
         {
-          "title": "NASA (архив NSSDCA): NASA Spacecraft Confirms Martian Water, Mission Extended (31.07.2008)",
+          "title": "NASA (NSSDCA archive): NASA Spacecraft Confirms Martian Water, Mission Extended (31.07.2008)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/text/phoenix_pr_20080731.txt",
           "kind": "nasa",
           "fields": [
@@ -3596,7 +3596,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -3609,7 +3609,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (Mars24 coordinate system)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
           "kind": "nasa",
           "fields": [
@@ -3617,7 +3617,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Phoenix»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Phoenix”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -3833,7 +3833,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -3853,7 +3853,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (Mars24 coordinate system)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
           "kind": "nasa",
           "fields": [
@@ -3861,7 +3861,7 @@
           ]
         },
         {
-          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), запись «Mars Science Laboratory»",
+          "title": "NASA: Beyond Earth: A Chronicle of Deep Space Exploration, 1958–2016 (A. A. Siddiqi, NASA SP-2018-4041, 2018), entry “Mars Science Laboratory”",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf",
           "kind": "nasa",
           "fields": [
@@ -3883,7 +3883,7 @@
           ]
         },
         {
-          "title": "NASA Science: Mars Science Laboratory: Curiosity Rover (раздел «Meet Curiosity»)",
+          "title": "NASA Science: Mars Science Laboratory: Curiosity Rover (“Meet Curiosity” section)",
           "url": "https://science.nasa.gov/mission/msl-curiosity/",
           "kind": "nasa",
           "fields": [
@@ -4129,7 +4129,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -4142,7 +4142,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (Mars24 coordinate system)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
           "kind": "nasa",
           "fields": [
@@ -4161,7 +4161,7 @@
           ]
         },
         {
-          "title": "NASA Science: Mars 2020 Perseverance — Rover Components (таблица «Tech Specs»)",
+          "title": "NASA Science: Mars 2020 Perseverance — Rover Components (“Tech Specs” table)",
           "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
           "kind": "nasa",
           "fields": [
@@ -4338,7 +4338,7 @@
       "site_card": null,
       "sources": [
         {
-          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (обновлено 09.12.2023)",
+          "title": "NASA GISS: Mars24 Sunclock — Mars Lander Missions (updated 09.12.2023)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/landers.html",
           "kind": "nasa",
           "fields": [
@@ -4375,7 +4375,7 @@
           ]
         },
         {
-          "title": "NASA GISS: Mars24 Sunclock — User's Guide (система координат Mars24)",
+          "title": "NASA GISS: Mars24 Sunclock — User's Guide (Mars24 coordinate system)",
           "url": "https://www.giss.nasa.gov/tools/mars24/help/guide.html",
           "kind": "nasa",
           "fields": [

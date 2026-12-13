@@ -75,8 +75,8 @@ window.ROS_I18N.en = {
     "shared": "Done!",
     "downloaded": "Picture saved — send it to your friends.",
     "error": "Could not make the picture in this browser.",
-    "profileEyebrow": "My progress",
-    "rankLine": "Rank: {rank}. Badges: {n} of {total}",
+    "profileEyebrow": "My level",
+    "rankLine": "Level: {level}. Achievements: {n} of {total}",
     "solved": "Failures solved: {n} of {total}",
     "quizBest": "Best quiz score: {n} of 10",
     "landings": "Successful constructor landings: {n}",
@@ -108,7 +108,10 @@ window.ROS_I18N.en = {
     "account": "Profile",
     "app": "App",
     "you": "You on the Moon and Mars",
-    "ar": "Rover in your room"
+    "ar": "Rover in your room",
+    "collection": "Collection",
+    "alien": "Alien Planet Challenge",
+    "ranking": "Ranking and teams"
   },
   "common": {
     "confirmYes": "Yes",
@@ -158,7 +161,7 @@ window.ROS_I18N.en = {
     },
     "account": {
       "title": "Profile",
-      "text": "After you sign in: your rank, badges and progress — the quiz, solved failures, the time machine and missions from the constructor."
+      "text": "Your level, daily tasks and achievements: the quiz, solved failures, the game, the time machine and missions from the builder."
     },
     "sources": {
       "title": "Scientific sources",
@@ -604,7 +607,7 @@ window.ROS_I18N.en = {
   "accountPage": {
     "groups": {
       "title": "Leaderboard with friends",
-      "intro": "Create a group and send the code to your friends or class. Group members see each other’s nicknames, best quiz score and number of solved failures — nothing else.",
+      "intro": "Create a group and send the code to your friends. Group members see each other’s nicknames, best quiz score and number of solved failures — nothing else.",
       "guest": "The leaderboard works only with an account: sign in or sign up.",
       "nameLabel": "Name of the new group",
       "create": "Create",
@@ -638,23 +641,21 @@ window.ROS_I18N.en = {
     },
     "meta": {
       "title": "Profile — Rovers of Solar System",
-      "description": "Your rank, badges and missions: progress in the quiz, failure investigations, the time machine and the mission builder."
+      "description": "Your level, achievements, tasks and missions: progress in the quiz, failure investigations, the game and the mission builder."
     },
     "eyebrow": "Your progress",
     "title": "Profile",
-    "lead": "Your profile opens after you sign in: rank, badges, statistics, the friends leaderboard and your missions. Progress is stored in your account, so you can see it on any device.",
-    "noscript": "The profile needs JavaScript: turn it on to see your rank, badges and missions.",
-    "rankTitle": "Rank",
-    "badgesTitle": "Badges",
+    "lead": "Your level, tasks and achievements are visible right away. Log in to keep your progress in an account and to open statistics, the ranking with friends and your missions.",
+    "noscript": "The profile needs JavaScript: turn it on to see your level, achievements and missions.",
     "statsTitle": "Statistics",
     "missionsTitle": "My missions",
     "missionsEmpty": "No saved missions yet.",
     "toConstructor": "Build a mission in the mission builder",
     "accountTitle": "Sign in or sign up",
     "auth": {
-      "off": "Signing in is not available right now, so the profile cannot be opened. The rest of the app works as usual.",
+      "off": "Logging in is not available right now. Your level, tasks and all other sections work as usual.",
       "loading": "Checking sign-in…",
-      "guestLead": "Sign in or sign up to open your profile. Everything you have already done in the app on this device will move to your account.",
+      "guestLead": "Log in or sign up to keep your progress in an account. Everything you have already done in the app on this device will move there.",
       "switchLabel": "Sign in or sign up",
       "tabLogin": "Sign in",
       "tabSignup": "Sign up",
@@ -663,7 +664,7 @@ window.ROS_I18N.en = {
       "newPassword": "New password",
       "passwordHint": "At least 8 characters.",
       "nickname": "Nickname",
-      "nicknameHint": "3–40 characters: letters, digits, space and hyphen. Do not use your real name. Only you and members of leaderboard groups you join can see your nickname.",
+      "nicknameHint": "3–40 characters: letters, digits, space and hyphen. Do not use your real name. Your nickname is seen by members of your groups and team, by players in the game’s high score table and, if you turn it on, by everyone in the public ranking.",
       "privacy": "We keep only your nickname, your sign-in email, your progress and your missions. Age, school, phone and surname are not needed. You can delete your account and all data at any time.",
       "loginSubmit": "Sign in",
       "signupSubmit": "Create account",
@@ -723,71 +724,8 @@ window.ROS_I18N.en = {
     "resetConfirmCloud": "Delete progress and missions from your account? This cannot be undone.",
     "resetDoneCloud": "Progress has been deleted from your account. You can start again.",
     "resetTitle": "Start over",
-    "resetHint": "Removes quiz results, solved failures, badges and saved missions from your account. The account itself stays. This cannot be undone.",
+    "resetHint": "Deletes XP, achievements, quiz results, solved failures and saved missions from your account. The account stays. This cannot be undone.",
     "reset": "Reset progress",
-    "rank": {
-      "trainee": "Trainee",
-      "engineer": "Engineer",
-      "flight_director": "Flight director"
-    },
-    "rankMax": "This is the highest rank in the app.",
-    "nextRank": "To the rank of “{rank}”: {pct} %",
-    "req": {
-      "quizBest": "Quiz: at least {need} of 10 in a full attempt on any topic (now {have})",
-      "solved": "Failures to solve: {need} (now {have})",
-      "landings": "Successful landings in the builder: {need} (now {have})",
-      "bothBodies": "Successful landings on both the Moon and Mars (now {have} of 2)"
-    },
-    "done": "done",
-    "notYet": "not yet",
-    "earned": "Earned",
-    "locked": "Not earned yet",
-    "badge": {
-      "first_landing": {
-        "title": "First landing",
-        "how": "Save a mission with a successful landing in the builder."
-      },
-      "detective": {
-        "title": "Detective",
-        "how": "Correctly solve 5 failures on the Failures page."
-      },
-      "chief_investigator": {
-        "title": "Chief investigator",
-        "how": "Correctly solve all 24 failures."
-      },
-      "rover_expert": {
-        "title": "Rover expert",
-        "how": "In one attempt on any topic, answer at least 5 spacecraft questions, all of them correctly."
-      },
-      "two_worlds": {
-        "title": "Two worlds",
-        "how": "Save successful missions to both the Moon and Mars."
-      },
-      "historian": {
-        "title": "Historian",
-        "how": "Take the time machine on the Failures or Rovers page to the current year."
-      },
-      "perfect_quiz": {
-        "title": "Top of the class",
-        "how": "Answer all 10 questions correctly in a full quiz attempt."
-      },
-      "long_mission": {
-        "title": "Long-lived",
-        "how": "Save a constructor mission that, according to the model, worked for at least a year (365 Earth days)."
-      },
-      "cinephile": {
-        "title": "Film buff",
-        "how": "Watch all 24 vehicle videos on the Rovers page (at least 90 % of each)."
-      },
-      "soft_landing": {
-        "title": "Soft landing",
-        "how": "Land the spacecraft in the “Seven minutes of terror” game on the Game page."
-      },
-      "daily_streak": {
-        "title": "A week without a break",
-        "how": "For 7 days in a row, open the failure of the day or answer the question of the day (on the home page and in the quiz)."
-      }
-    },
     "stat": {
       "quizAttempts": "Quiz attempts",
       "quizBest": "Best quiz score (any topic)",
@@ -816,8 +754,10 @@ window.ROS_I18N.en = {
       "mars": "Mars"
     },
     "accountTitleUser": "Account",
-    "leadUser": "Here are your rank, badges, stats, leaderboard with friends and saved missions. Progress is stored in your account, so you can see it on any device.",
-    "offline": "No internet. Signing in, signing up and cloud progress will work when your device is back online. Everything you do offline is saved on this device."
+    "leadUser": "Here are your level, tasks, achievements, statistics, ranking with friends and saved missions. Your progress is kept in the account, so you can see it on any device.",
+    "offline": "No internet. Signing in, signing up and cloud progress will work when your device is back online. Everything you do offline is saved on this device.",
+    "rankingText": "XP ranking and teams of up to 6 with shared tasks.",
+    "rankingLink": "Open ranking and teams"
   },
   "date": {
     "pattern": "{d} {month} {y}",
@@ -1471,7 +1411,8 @@ window.ROS_I18N.en = {
     "tex1": "Earth: NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble Next Generation, Reto Stöckli.",
     "tex2": "Moon: NASA Scientific Visualization Studio, CGI Moon Kit (LRO LROC WAC, LOLA).",
     "tex3": "Mars: NASA/JPL-Caltech, Viking images processed by the USGS.",
-    "photo": "Photographs in the catalogue are captioned as follows: if a file has not yet been matched to an NSSDCA publication, the credit says the file was provided by the project team and authorship is still being checked. Images without a known origin were not added."
+    "photo": "Photographs in the catalogue are captioned as follows: if a file has not yet been matched to an NSSDCA publication, the credit says the file was provided by the project team and authorship is still being checked. Images without a known origin were not added.",
+    "apod": "Photo of the day on the home page: NASA, Astronomy Picture of the Day (APOD). The author is named under each picture."
   },
   "aboutPage": {
     "metaTitle": "About — Rovers of Solar System",
@@ -1633,7 +1574,7 @@ window.ROS_I18N.en = {
     "offlineWorks1": "All pages: failures and investigations, rovers, the constructor, the quiz and the game.",
     "offlineWorks2": "The 3D models of Earth, the Moon and Mars, and the time machine.",
     "offlineWorks3": "All photos and pictures.",
-    "offlineWorks4": "Progress, badges and ranks — they are stored on the device anyway.",
+    "offlineWorks4": "Progress, level and achievements — they are stored on the device anyway.",
     "offlineNeedsTitle": "Needs the internet",
     "offlineNeeds1": "Videos — they are too large to save in advance.",
     "offlineNeeds2": "Signing in and syncing progress to the cloud, feedback, the game leaderboard and public missions in the constructor.",
@@ -1662,7 +1603,10 @@ window.ROS_I18N.en = {
       "title": "More",
       "sources": "Where the facts come from",
       "about": "Who we are and why",
-      "feedback": "Write to the team"
+      "feedback": "Write to the team",
+      "collection": "Cards and Space Packs",
+      "alien": "Land on fictional planets",
+      "ranking": "XP this week and all time"
     }
   },
   "youPage": {
@@ -1783,5 +1727,330 @@ window.ROS_I18N.en = {
     "starting": "Starting the camera…",
     "started": "Point the camera at the floor and move the phone slowly.",
     "failed": "AR could not start: camera permission may be missing or the phone may not support AR. The 3D view still works."
+  },
+  "gameTerms": {
+    "xp": "XP",
+    "coins": "Space Coins",
+    "pack": "Space Pack",
+    "packs": "Space Packs",
+    "basic": "Basic Space Pack",
+    "advanced": "Advanced Space Pack",
+    "legendary": "Legendary Space Pack",
+    "mission": "Mission Pack",
+    "rover": "Rover Pack",
+    "discovery": "Discovery Pack",
+    "event": "Event Pack",
+    "mystery": "Mystery Space Pack",
+    "alien": "Alien Planet Challenge"
+  },
+  "apod": {
+    "title": "Photo of the day",
+    "emptyTitle": "A space picture from NASA",
+    "loading": "Loading the photo…",
+    "noImage": "The picture does not open right now.",
+    "video": "This is a video — open it",
+    "limit": "The NASA request limit is used up for now. A new photo will appear later.",
+    "offline": "No internet: a new photo will appear when the device is back online.",
+    "error": "The NASA server is not responding right now. Check back later.",
+    "old": "This is the last saved photo.",
+    "site": "Open the APOD website",
+    "english": "Original in English",
+    "more": "Read in full",
+    "less": "Show less",
+    "original": "Original on the APOD website",
+    "date": "{d} {month} {y}",
+    "months": "January,February,March,April,May,June,July,August,September,October,November,December"
+  },
+  "xp": {
+    "title": "Level",
+    "levelLine": "Level {n} of {total}",
+    "toNext": "{n} XP to “{name}”",
+    "max": "This is the highest level.",
+    "total": "Total: {n} XP",
+    "ranksTitle": "Milestones",
+    "rankAt": "{name} — level {n}",
+    "done": "done",
+    "notYet": "not yet",
+    "historyTitle": "Latest rewards",
+    "historyEmpty": "Rewards for quizzes, failures, the game and tasks will appear here.",
+    "levelUp": "New level: {name}",
+    "tasksTitle": "Tasks",
+    "daily": "Today",
+    "weekly": "This week",
+    "tasksNote": "Tasks are the same for everyone. Daily tasks change at midnight, weekly tasks on Monday.",
+    "progress": "{have} of {need}",
+    "go": "Go",
+    "achTitle": "Achievements",
+    "achCount": "{n} of {total} earned",
+    "guest": "Your XP, achievements and tasks are stored only in this browser for now.",
+    "guestLogin": "Log in to keep them in your account",
+    "pending": "Some rewards are not confirmed yet: they will be checked with your account when there is a connection.",
+    "openProfile": "Open profile",
+    "homeTitle": "Level and daily tasks"
+  },
+  "collection": {
+    "meta": {
+      "title": "Collection — Rovers of Solar System",
+      "description": "Cards of 24 spacecraft, 24 failures and missions, profile decorations and Space Packs. Everything opens by learning and playing, with no real money."
+    },
+    "eyebrow": "Your progress",
+    "title": "Collection",
+    "lead": "Study spacecraft, solve failures and answer questions, and the cards open by themselves. Decorations can be found in Space Packs.",
+    "free": "You earn Space Coins for tasks, achievements and levels. They cannot be bought with real money. Decorations only change how things look: they do not affect XP, the game or rankings.",
+    "loading": "Loading the collection…",
+    "noscript": "The collection needs JavaScript: turn it on to see the cards.",
+    "summaryTitle": "Your collection",
+    "total": "{n} of {total} collected",
+    "ofTotal": "{n} of {total}",
+    "guest": "Without an account the collection is kept on this device only. After you log in, cards opened by learning and the Space Coins you earned move to your account. Items from packs do not, but the coins spent on them come back.",
+    "packsTitle": "Space Packs",
+    "packsLead": "The odds are shown before you open a pack. A duplicate turns into Space Coins.",
+    "packItems": "Items in a pack: {n}. Still to collect: {left} of {total}.",
+    "event": "Open now: landing anniversary of {name}, {date}.",
+    "odds": "Odds and guarantee",
+    "guarantee": "The odds are for each item. If nothing new comes up, a new item is guaranteed no later than opening no. {n} in a row. Openings until the guarantee: {sure}.",
+    "openFor": "Open for {price}",
+    "itemsTitle": "Items",
+    "tabsLabel": "Type of items",
+    "error": {
+      "no_coins": "Not enough Space Coins yet: complete the tasks in your Profile.",
+      "pack_closed": "Closed now: there is no landing anniversary nearby.",
+      "pack_complete": "You already have everything from this pack.",
+      "net": "That did not work. With an account, packs and purchases need the internet: check your connection and try again.",
+      "load": "The collection did not load. Refresh the page."
+    },
+    "how": {
+      "card_vehicle": "Opens when you study the spacecraft, or from a pack.",
+      "card_failure": "Opens when you solve the failure, or from a pack.",
+      "card_mission": "Opens for a correct quiz answer about its spacecraft, or from a pack.",
+      "card_planet": "Opens when you land a craft there."
+    },
+    "go": {
+      "card_vehicle": "Go to the spacecraft",
+      "card_failure": "Go to the investigation",
+      "card_mission": "Go to the quiz",
+      "card_planet": "Go to the planet"
+    },
+    "more": "Details",
+    "open": "Collected",
+    "locked": "Not yet",
+    "noPhoto": "No photo",
+    "inspired": "Drawn by our team, inspired by {name}. Not an official patch.",
+    "putOn": "Use",
+    "takeOff": "Take off",
+    "on": "In use: {name}",
+    "off": "Taken off: {name}",
+    "buy": "Get for {price}",
+    "confirmBuy": "Get “{name}” for {price}?",
+    "confirmYes": "Get it",
+    "bought": "Yours now: {name}",
+    "fresh": "New item!",
+    "duplicate": "Already yours. Returned: {refund}",
+    "skip": "Skip",
+    "close": "Done",
+    "profileText": "Cards, decorations and Space Packs.",
+    "profileLink": "Open the collection",
+    "types": {
+      "card_vehicle": "Spacecraft",
+      "card_failure": "Failures",
+      "card_mission": "Missions",
+      "avatar": "Avatars",
+      "frame": "Frames",
+      "patch": "Patches",
+      "badge": "Badges",
+      "skin": "Craft skins",
+      "card_planet": "Fictional planets"
+    },
+    "type": {
+      "card_vehicle": "Spacecraft card",
+      "card_failure": "Failure card",
+      "card_mission": "Mission card",
+      "avatar": "Avatar",
+      "frame": "Frame",
+      "patch": "Patch",
+      "badge": "Badge",
+      "skin": "Craft skin",
+      "card_planet": "Fictional planet card"
+    }
+  },
+  "alien": {
+    "meta": {
+      "title": "Alien Planet Challenge — Rovers of Solar System",
+      "description": "Build a craft for a fictional planet: think about gravity, air, day length and temperature. The planets are made up, the formulas are real."
+    },
+    "eyebrow": "Game",
+    "lead": "Every planet behaves in its own way. Build a craft that lands softly and works for at least {days} Earth days.",
+    "mark": "Fictional planet",
+    "note": "These planets do not exist: our team made them up. The formulas are the same as in the mission builder; the parts and numbers of the craft are made up too.",
+    "loading": "Loading the planets…",
+    "error": "The planets did not load. Refresh the page.",
+    "noscript": "The challenge needs JavaScript: turn it on to build a craft.",
+    "pickTitle": "1. Choose a planet",
+    "done": "Landed",
+    "dataTitle": "2. Study the conditions: {name}",
+    "tableCaption": "Conditions on the fictional planet, Earth, Mars and the Moon",
+    "col": {
+      "what": "Condition",
+      "earth": "Earth",
+      "mars": "Mars",
+      "moon": "Moon"
+    },
+    "row": {
+      "gravity": "Gravity, m/s²",
+      "pressure": "Air pressure, mbar",
+      "day": "Day length, h",
+      "sun": "Starlight, % of Earth’s",
+      "temp": "Temperature, °C",
+      "dust": "Dust storms"
+    },
+    "yes": "yes",
+    "no": "no",
+    "none0": "almost 0",
+    "source": "Earth, Mars and the Moon: NASA NSSDCA fact sheets:",
+    "sourceNote": "Temperature: Earth is a daily average, Mars is the Viking 1 landing site, the Moon is its equator (95–390 K there).",
+    "buildTitle": "3. Build the craft",
+    "part": {
+      "chute": "Parachute",
+      "engine": "Landing engines",
+      "power": "Power",
+      "battery": "Battery for the night",
+      "thermal": "Cold and heat protection"
+    },
+    "opt": {
+      "chute": {
+        "none": "No parachute",
+        "small": "Small, 50 m²",
+        "big": "Large, 200 m²"
+      },
+      "engine": {
+        "none": "No engines",
+        "light": "Light, thrust 2500 N",
+        "heavy": "Powerful, thrust 12,000 N"
+      },
+      "power": {
+        "solar": "Solar panels",
+        "rtg": "RTG — power from the heat of plutonium"
+      },
+      "battery": {
+        "none": "No battery",
+        "yes": "With a battery"
+      },
+      "thermal": {
+        "none": "None",
+        "heater": "Heater, uses 40 W",
+        "shield": "Heat shield against hot days"
+      }
+    },
+    "kg": "{n} kg",
+    "mass": "Craft mass: {n} kg of {max} kg",
+    "over": "Too heavy. Remove something: {n} kg over the limit.",
+    "go": "Send the craft",
+    "resultTitle": "4. What happened",
+    "win": "It worked! The craft has landed and is running.",
+    "fail": "Not this time. See what went wrong and try again.",
+    "landing": "Landing",
+    "work": "Operation",
+    "air": {
+      "chute": "Air and the parachute slowed the craft to {v} m/s.",
+      "none": "There is no air for the parachute to work in: the speed stayed at {v} m/s.",
+      "body": "Without a parachute the craft came in at {v} m/s.",
+      "thin": "The air is too thin: even with the parachute the speed is {v} m/s."
+    },
+    "eng": {
+      "none": "There are no engines to finish the braking.",
+      "notNeeded": "Engines were not needed.",
+      "weak": "The craft weighs more than the engines can push, so they could not brake.",
+      "ok": "The engines slowed it to {v} m/s: their thrust is {lift} times the weight."
+    },
+    "touch": {
+      "ok": "A soft touchdown: {v} m/s, with {max} m/s allowed.",
+      "bad": "A crash: {v} m/s, and the craft can take only {max} m/s."
+    },
+    "notRun": "The craft crashed, so it could not work. After a soft landing the model gives {days} days.",
+    "days": "It worked for {days} Earth days; {goal} are needed.",
+    "why": {
+      "energy": "Not enough energy: the source gives less than the instruments and heater use, or it weakens over time.",
+      "dust": "Dust slowly covers the panels until there is too little light.",
+      "night": "Panels do not work at night, and the stored energy ran out before morning.",
+      "cold": "The cold night stopped the craft: it needs a heater, or an RTG, which makes its own heat.",
+      "heat": "The daytime heat stopped the craft: it needs a heat shield.",
+      "cap": "There is enough energy for a long time; the model stops counting at ten years."
+    },
+    "sameTitle": "What if the same craft went to real worlds?",
+    "sameCaption": "Speed of this craft before the engines and at touchdown",
+    "sameWhere": "Where",
+    "sameBefore": "After the air, m/s",
+    "sameTouch": "Touchdown, m/s",
+    "sameLead": "The stronger the gravity and the thinner the air, the faster the craft falls. On Mars a parachute alone is not enough, and on the Moon it is useless.",
+    "formulaTitle": "How this is calculated",
+    "formula": "Air density comes from the ideal gas law. Parachute speed is reached when air resistance equals weight. Engines brake only if their thrust is greater than the weight. Operating time uses the same function as the mission builder: light, dust, night length and power use. This is a simplified model: wind, terrain and the shape of the craft are left out, and the team chose the coefficients.",
+    "fromGame": "Like landing? Try fictional planets in the Alien Planet Challenge →",
+    "limit": "Only {n} landings count per day. Repeat this one tomorrow to open the planet’s card."
+  },
+  "ranking": {
+    "meta": {
+      "title": "Ranking and teams — Rovers of Solar System",
+      "description": "XP ranking for the week and all time, and teams of up to 6 with shared tasks. Only nicknames are shown."
+    },
+    "eyebrow": "Together",
+    "title": "Ranking and teams",
+    "lead": "Compare XP and complete shared tasks with your team. Other people see only nicknames.",
+    "privacy": "Do not put your real name, school, class, city or phone number in a nickname or team name.",
+    "guest": "Ranking and teams need an account. Levels, tasks and the collection work without one.",
+    "login": "Log in or sign up",
+    "off": "Ranking and teams are not switched on yet. Everything else works as usual.",
+    "offline": "No internet: ranking and teams will appear when you are back online.",
+    "noscript": "Ranking and teams need JavaScript: please turn it on.",
+    "loading": "Loading…",
+    "teamTitle": "My team",
+    "teamLead": "Up to 6 people. Members see each other’s nicknames and XP for the week.",
+    "nameLabel": "Make up a team name",
+    "create": "Create a team",
+    "codeLabel": "Invite code from a friend",
+    "join": "Join",
+    "code": "Invite code: {code}. Share it only with people you know.",
+    "copy": "Copy the code",
+    "copied": "Code copied.",
+    "members": "Members: {n} of {max}",
+    "membersCaption": "Team members’ XP this week",
+    "tasksTitle": "Team tasks this week",
+    "tasksNote": "Everyone’s contribution adds up. Each member who helped gets the reward.",
+    "leave": "Leave the team",
+    "delete": "Delete the team",
+    "leaveConfirm": "Leave the team “{name}”?",
+    "deleteConfirm": "Delete the team “{name}” for all members? This cannot be undone.",
+    "deleteYes": "Delete",
+    "leaveYes": "Leave",
+    "left": "You are no longer in the team.",
+    "deleted": "The team has been deleted.",
+    "peopleTitle": "XP ranking",
+    "week": "This week",
+    "all": "All time",
+    "period": "Ranking period",
+    "show": "Show my nickname and XP in the public ranking",
+    "showHint": "Off by default. You can always see your own place.",
+    "showOn": "Your nickname is now shown in the ranking.",
+    "showOff": "Your nickname has been removed from the ranking.",
+    "teamsTitle": "Team ranking this week",
+    "teamsCaption": "Teams by members’ total XP since Monday",
+    "place": "Place",
+    "nick": "Nickname",
+    "level": "Level",
+    "team": "Team",
+    "people": "People",
+    "you": "(you)",
+    "yours": "(yours)",
+    "hidden": "Player",
+    "hiddenTeam": "Team",
+    "empty": "Nothing here yet. Earn XP and be the first!",
+    "err": {
+      "net": "That did not work. Check your connection and try again.",
+      "bad_name": "That name does not work: use 3–40 characters, only letters, digits, spaces and hyphens, with no rude words.",
+      "name_taken": "That team already exists. Think of another name.",
+      "in_team": "You are already in a team. Leave it first.",
+      "team_not_found": "There is no team with that code. Check it.",
+      "team_full": "The team already has 6 people.",
+      "too_many": "Too many attempts. Try again tomorrow."
+    }
   }
 };

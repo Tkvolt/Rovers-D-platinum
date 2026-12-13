@@ -1,11 +1,11 @@
 /*
  * Rovers of Solar System — вкладка «Профиль» (account.html).
- * Звание с полосой прогресса, значки, статистика и «Мои миссии» с глобусом.
+ * Статистика и «Мои миссии» с глобусом. Уровень, задания и достижения рисует js/game-ui.js.
  * Данные — window.ROS_PROGRESS (js/progress.js); правила — docs/account.md.
  * Аккаунт (Supabase): вход, регистрация, сброс пароля, удаление, «Показывать всем» — js/cloud.js,
  * настройки — js/config.js, правила — docs/account.md, раздел 7.
- * Профиль (звание, значки, статистика, группы, миссии, сброс) виден только после входа
- * (карточки с data-member). Без входа на странице только вход и регистрация;
+ * Уровень, задания и достижения видны всем. Статистика, группы, миссии и сброс — только после входа
+ * (карточки с data-member);
  * account.html#login и #signup открывают нужную форму. О входе и выходе account.js
  * сообщает шапке событием ros:authchange (js/main.js).
  */
@@ -13,8 +13,7 @@
   'use strict';
 
   var PR = window.ROS_PROGRESS;
-  var rankBox = document.getElementById('acc-rank');
-  var badgesList = document.getElementById('acc-badges');
+  var GAME = window.ROS_GAME;
   var statsList = document.getElementById('acc-stats');
   var missionsList = document.getElementById('acc-missions');
   var missionsEmpty = document.getElementById('acc-missions-empty');
@@ -23,7 +22,7 @@
   var globeCaption = document.getElementById('acc-globe-caption');
   var resetBtn = document.getElementById('acc-reset');
   var resetStatus = document.getElementById('acc-reset-status');
-  if (!PR || !rankBox) {
+  if (!PR || !statsList) {
     return;
   }
 
@@ -59,71 +58,6 @@
       node.textContent = text;
     }
     return node;
-  }
-
-  /* ---------- Звание ---------- */
-
-  function renderRank(sum) {
-    var r = PR.rank(sum);
-    rankBox.innerHTML = '';
-    rankBox.appendChild(element('p', 'acc-rank-name', t('accountPage.rank.' + r.current, r.current)));
-    if (!r.next) {
-      rankBox.appendChild(element('p', 'hint', t('accountPage.rankMax', 'Это высшее звание в приложении.')));
-      return;
-    }
-    var label = element('p', 'acc-next', fill(t('accountPage.nextRank', 'До звания «{rank}»: {pct} %'), {
-      rank: t('accountPage.rank.' + r.next, r.next), pct: num(r.progress * 100)
-    }));
-    label.id = 'acc-next-label';
-    rankBox.appendChild(label);
-    var bar = element('progress', 'acc-progress');
-    bar.max = 100;
-    bar.value = Math.round(r.progress * 100);
-    bar.setAttribute('aria-labelledby', 'acc-next-label');
-    rankBox.appendChild(bar);
-    var ul = element('ul', 'acc-reqs');
-    r.requirements.forEach(function (req) {
-      var li = element('li', req.done ? 'is-done' : '');
-      li.appendChild(element('span', 'acc-req-mark', req.done ? '✓' : '○'));
-      li.firstChild.setAttribute('aria-hidden', 'true');
-      li.appendChild(element('span', '', fill(t('accountPage.req.' + req.id, ''), { need: req.need, have: req.have }) +
-        ' — ' + (req.done ? t('accountPage.done', 'выполнено') : t('accountPage.notYet', 'ещё нет'))));
-      ul.appendChild(li);
-    });
-    rankBox.appendChild(ul);
-  }
-
-  /* ---------- Значки ---------- */
-
-  var BADGE_ICONS = {
-    first_landing: '<path d="M8 2v7M5 6l3 3 3-3M3 13h10"/>',
-    detective: '<circle cx="7" cy="7" r="4"/><path d="M10 10l4 4"/>',
-    chief_investigator: '<circle cx="7" cy="7" r="4"/><path d="M10 10l4 4M5 7l1.5 1.5L9 5.5"/>',
-    rover_expert: '<rect x="3" y="5" width="10" height="5" rx="1"/><circle cx="5" cy="12" r="1.5"/><circle cx="11" cy="12" r="1.5"/><path d="M8 5V2"/>',
-    two_worlds: '<circle cx="5.5" cy="8" r="3.5"/><circle cx="11.5" cy="8" r="2.5"/>',
-    historian: '<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/>',
-    perfect_quiz: '<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',
-    long_mission: '<rect x="2.5" y="3" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11M5.5 1.5v3M10.5 1.5v3M5.5 9.5h2"/>',
-    cinephile: '<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M6.5 6v4l3.5-2z"/>',
-    soft_landing: '<path d="M8 1.5v6M5 5l3 3 3-3"/><path d="M4 10.5l-2 4M12 10.5l2 4M4 10.5h8"/>',
-    daily_streak: '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3M5.5 10l1.8 1.8L11 8.5"/>'
-  };
-
-  function renderBadges(sum) {
-    badgesList.innerHTML = '';
-    PR.badges(sum).forEach(function (b) {
-      var li = element('li', 'acc-badge ' + (b.earned ? 'is-earned' : 'is-locked'));
-      var icon = element('span', 'acc-badge-icon');
-      icon.setAttribute('aria-hidden', 'true');
-      icon.innerHTML = '<svg viewBox="0 0 16 16" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + (BADGE_ICONS[b.id] || '') + '</svg>';
-      li.appendChild(icon);
-      var body = element('span', 'acc-badge-body');
-      body.appendChild(element('span', 'acc-badge-title', t('accountPage.badge.' + b.id + '.title', b.id)));
-      body.appendChild(element('span', 'acc-badge-status', b.earned ? t('accountPage.earned', 'Получен') : t('accountPage.locked', 'Ещё не получен')));
-      body.appendChild(element('span', 'acc-badge-how', t('accountPage.badge.' + b.id + '.how', '')));
-      li.appendChild(body);
-      badgesList.appendChild(li);
-    });
   }
 
   /* ---------- Статистика ---------- */
@@ -237,12 +171,14 @@
   if (shareBox && window.ROS_SHARE) {
     shareBox.appendChild(window.ROS_SHARE.button(function () {
       var sum = PR.summary();
-      var r = PR.rank(sum);
-      var earned = PR.badges(sum).filter(function (b) { return b.earned; }).length;
+      var ready = GAME && GAME.config();
+      var level = ready ? GAME.level() : { number: 1, name: '' };
+      var list = ready ? GAME.achievements() : [];
+      var earned = list.filter(function (a) { return a.earned; }).length;
       return {
-        eyebrow: t('share.profileEyebrow', 'Моё звание'),
-        big: earned + '/' + PR.BADGES.length,
-        title: fill(t('share.rankLine', 'Звание: {rank}. Значков: {n} из {total}'), { rank: t('accountPage.rank.' + r.current, r.current), n: earned, total: PR.BADGES.length }),
+        eyebrow: t('share.profileEyebrow', 'Мой уровень'),
+        big: String(level.number),
+        title: fill(t('share.rankLine', 'Уровень: {level}. Достижений: {n} из {total}'), { level: level.name, n: earned, total: list.length }),
         lines: [
           fill(t('share.solved', 'Раскрыто аварий: {n} из {total}'), { n: sum.solved, total: sum.totalFailures }),
           fill(t('share.quizBest', 'Лучший результат викторины: {n} из 10'), { n: sum.quizBest === null ? '—' : sum.quizBest }),
@@ -257,8 +193,6 @@
   function render() {
     var data = PR.read();
     var sum = PR.summary(data);
-    renderRank(sum);
-    renderBadges(sum);
     renderStats(sum);
     renderMissions(data);
   }

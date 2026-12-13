@@ -262,7 +262,10 @@
     } catch (error) {
       /* Хранилище недоступно — результат просто не запомнится. */
     }
-    document.dispatchEvent(new CustomEvent('ros:quiz-finished', { detail: { right: all.right, total: all.total, mode: mode } }));
+    document.dispatchEvent(new CustomEvent('ros:quiz-finished', { detail: {
+      right: all.right, total: all.total, mode: mode,
+      rightIds: attempt.filter(function (entry, i) { return answers[i] === entry.q.correct; }).map(function (entry) { return entry.q.id; })
+    } }));
   }
 
   /* ---------- Вопрос ---------- */
@@ -426,6 +429,10 @@
     app.appendChild(element('p', 'quiz-score', fill(t('quiz.resultText', 'Верных ответов: {score} из {total}.'), {
       score: String(all.right), total: String(all.total)
     })));
+    var gain = window.ROS_GAME && !PREVIEW && window.ROS_GAME.gainNode();
+    if (gain) {
+      app.appendChild(gain);
+    }
 
     var byCat = element('ul', 'quiz-by-category');
     ['failure', 'vehicle', 'general'].forEach(function (category) {

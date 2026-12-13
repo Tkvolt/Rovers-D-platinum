@@ -9,6 +9,10 @@
  *  2. Коэффициенты модели (MODEL) — подобраны командой для правдоподобного результата.
  *     Это не измерения; их можно менять. Описание — docs/constructor.md, раздел «Модель».
  *
+ * Вместо 'moon' или 'mars' функции принимают и объект планеты — так считает Alien Planet Challenge
+ * (js/alien.js, вымышленные планеты из data/alien-planets.json). Поля объекта: gravity (м/с²),
+ * pressureMbar, molarMass (кг/моль), temperatureC (средняя), dayC и nightC, dayHours, irradiance (Вт/м²), dusty.
+ *
  * Все функции чистые: результат зависит только от аргументов.
  * Подключается обычным скриптом: window.ROS_PHYSICS.
  */
@@ -61,7 +65,15 @@
     dustMax: 0.8,
     rtgDeclinePerYear: 0.093,                // РИТЭГ: доля мощности, теряемая за год (калибровка: ALSEP, 70 → 63,5 Вт за год)
     marsNightNeedsHeaterAndBattery: true,
-    lifetimeCapDays: { mars: 3650, moon: 3650 } // верхняя граница расчёта, земных суток
+    lifetimeCapDays: { mars: 3650, moon: 3650 }, // верхняя граница расчёта, земных суток
+    planetCapDays: 3650,                     // то же для планеты-объекта
+    batteryNightHours: 24,                   // ночь длиннее этого батареи не переживают
+    coldLimitC: -40,                         // ночью холоднее — нужен обогрев
+    hotLimitC: 60,                           // днём жарче — нужна теплозащита
+    chuteDrag: 0.7,                          // коэффициент сопротивления парашюта
+    craftDrag: 1.2,                          // и самого аппарата без парашюта
+    craftAreaM2: 4,
+    approachSpeed: 200                       // скорость в начале последнего участка спуска, м/с
   };
 
   /* ---------- Вспомогательное ---------- */
@@ -71,11 +83,25 @@
   }
 
   function body(name) {
+    if (name && typeof name === 'object') {
+      return name;
+    }
     var b = BODIES[name];
     if (!b) {
       throw new Error('Неизвестное тело: ' + name);
     }
     return b;
+  }
+
+  // Что на этом теле мешает работать. Для Луны и Марса — правила конструктора, для планеты-объекта —
+  // из её температуры, длины ночи и пыли.
+  function conditions(name) {
+    if (typeof name === 'string') {
+      return { longNight: name === 'moon', cold: true, hot: false, dusty: name === 'mars',
+        needsBattery: MODEL.marsNightNeedsHeaterAndBattery, cap: MODEL.lifetimeCapDays[name] };
+    }
+    return { longNight: name.dayHours / 2 > MODEL.batteryNightHours, cold: name.nightC < MODEL.coldLimitC,
+      hot: name.dayC > MODEL.hotLimitC, dusty: !!name.dusty, needsBattery: true, cap: MODEL.planetCapDays };
   }
 
   /* ---------- 3. Функции модели ---------- */
@@ -155,12 +181,14 @@
    * config: { body, power: 'solar'|'rtg', solarRatedWatts, rtgWatts, consumptionWatts,
    *           latitudeDeg, heater: 'none'|'electric'|'rhu', hasBattery }
    * Возвращает { days (земные сутки), localDays (солы или лунные сутки), reason }.
-   * reason: 'energy' | 'dust' | 'night' | 'cold' | 'cap'.
+   * heater: 'shield' — теплозащита, она нужна только на жаркой планете-объекте.
+   * reason: 'energy' | 'dust' | 'night' | 'cold' | 'heat' | 'cap'.
    */
   function missionLifetime(config) {
     var b = body(config.body);
     var dayFactor = b.dayHours / 24;          // сколько земных суток в одних сутках тела
-    var cap = MODEL.lifetimeCapDays[config.body];
+    var limits = conditions(config.body);
+    var cap = limits.cap;
     var consumption = Math.max(0, config.consumptionWatts || 0);
 
     function result(days, reason) {
@@ -168,10 +196,13 @@
       return { days: d, localDays: d / dayFactor, reason: d >= cap ? 'cap' : reason };
     }
 
+    if (limits.hot && config.heater !== 'shield') {
+      return result(dayFactor / 2, 'heat');
+    }
     // Без обогрева аппарат на солнечных панелях не переживает холодную ночь (модель).
     // РИТЭГ сам выделяет тепло, поэтому в модели ему отдельный обогрев не нужен.
-    if (config.heater === 'none' && config.power !== 'rtg') {
-      return result(config.body === 'moon' ? dayFactor / 2 : dayFactor, 'cold');
+    if (limits.cold && (config.heater === 'none' || config.heater === 'shield') && config.power !== 'rtg') {
+      return result(limits.longNight ? dayFactor / 2 : dayFactor, 'cold');
     }
 
     if (config.power === 'rtg') {
@@ -184,24 +215,27 @@
     }
 
     // Солнечные панели
-    if (config.body === 'moon') {
+    if (limits.longNight) {
       // Лунная ночь длится около половины синодического периода (~14,8 земных суток).
       // Модель: батареи конструктора её не переживают — работа ограничена одним лунным днём.
-      var average = solarAveragePower(config.solarRatedWatts || 0, 'moon', config.latitudeDeg || 0, 0) * 2; // днём
+      var average = solarAveragePower(config.solarRatedWatts || 0, config.body, config.latitudeDeg || 0, 0) * 2; // днём
       if (average <= consumption) {
         return result(0, 'energy');
       }
       return result(dayFactor / 2, 'night');
     }
 
-    // Марс: пыль постепенно покрывает панели.
-    if (MODEL.marsNightNeedsHeaterAndBattery && !config.hasBattery) {
+    if (limits.needsBattery && !config.hasBattery) {
       return result(dayFactor / 2, 'night');
     }
-    var p0 = solarAveragePower(config.solarRatedWatts || 0, 'mars', config.latitudeDeg || 0, 0);
+    var p0 = solarAveragePower(config.solarRatedWatts || 0, config.body, config.latitudeDeg || 0, 0);
     if (p0 <= consumption) {
       return result(0, 'energy');
     }
+    if (!limits.dusty) {
+      return result(cap, 'cap');
+    }
+    // Марс: пыль постепенно покрывает панели.
     // P(t) = p0 × (1 − k·t) ≥ consumption → t ≤ (1 − consumption / p0) / k
     var dustLimit = MODEL.dustMax;
     var needed = 1 - consumption / p0;
@@ -210,6 +244,39 @@
     }
     var sols = needed / MODEL.dustPerSol;
     return result(sols * dayFactor, 'dust');
+  }
+
+  /**
+   * Плотность воздуха у поверхности, кг/м³ — уравнение состояния идеального газа: ρ = p·M / (R·T).
+   * Проверка по NSSDCA: Земля 1,217, Марс около 0,016 (tests/physics.html).
+   */
+  function airDensity(planet) {
+    var R = 8.314462618;   // универсальная газовая постоянная, Дж/(моль·К), СИ
+    return planet.pressureMbar * 100 * planet.molarMass / (R * (planet.temperatureC + 273.15));
+  }
+
+  /**
+   * Установившаяся скорость снижения, м/с: сила тяжести равна сопротивлению воздуха,
+   * v = √(2·m·g / (ρ·C·S)). Без воздуха — бесконечность.
+   */
+  function descentSpeed(massKg, planet, areaM2, drag) {
+    var density = airDensity(planet);
+    return density > 0 ? Math.sqrt(2 * massKg * planet.gravity / (density * drag * areaM2)) : Infinity;
+  }
+
+  /**
+   * Последний участок спуска. craft: { massKg, chuteM2 (0 — нет парашюта), thrustN, deltaV (запас торможения
+   * двигателей, м/с) }. Сначала тормозит воздух, потом двигатели: если они тормозят с ускорением a = F/m,
+   * а тяжесть g тянет вниз, из запаса на торможение идёт доля (a − g) / a.
+   * Возвращает { before — скорость перед двигателями, touchdown — скорость касания, lift — тяга / вес }.
+   */
+  function finalDescent(planet, craft) {
+    var air = craft.chuteM2 ? descentSpeed(craft.massKg, planet, craft.chuteM2, MODEL.chuteDrag)
+      : descentSpeed(craft.massKg, planet, MODEL.craftAreaM2, MODEL.craftDrag);
+    var before = Math.min(MODEL.approachSpeed, air);
+    var a = (craft.thrustN || 0) / craft.massKg;
+    var useful = a > planet.gravity ? (craft.deltaV || 0) * (a - planet.gravity) / a : 0;
+    return { before: before, touchdown: Math.max(0, before - useful), lift: a / planet.gravity };
   }
 
   /**
@@ -263,6 +330,9 @@
     landingChance: landingChance,
     commDelaySeconds: commDelaySeconds,
     missionLifetime: missionLifetime,
+    airDensity: airDensity,
+    descentSpeed: descentSpeed,
+    finalDescent: finalDescent,
     sciencePoints: sciencePoints,
     surfaceDistanceKm: surfaceDistanceKm,
     seededRandom: seededRandom

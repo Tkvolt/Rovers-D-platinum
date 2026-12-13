@@ -133,8 +133,8 @@
         seen[s.url] = true;
         if (!byUrl[s.url]) {
           // Одна ссылка на книгу или таблицу в разных записях подписана разделом
-          // («запись «Luna 15»»); в общем списке раздел не указывается.
-          var title = String(s.title || s.url).replace(/,\s*запись\s*«[^»]*»(\s*\([^)]*\))?\s*$/, '');
+          // (entry “Luna 15”); в общем списке раздел не указывается.
+          var title = String(s.title || s.url).replace(/,\s*entry\s*“[^”]*”(\s*\([^)]*\))?\s*$/, '');
           byUrl[s.url] = { source: { url: s.url, title: title }, count: 0 };
         }
         byUrl[s.url].count += 1;

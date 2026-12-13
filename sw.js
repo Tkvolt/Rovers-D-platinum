@@ -32,13 +32,14 @@ var DATA_WITH_IMAGES = ['data/vehicles.json', 'data/failures.json', 'data/quiz.j
 
 var PAGES = [
   './', 'index.html', 'failures.html', 'rovers.html', 'constructor.html', 'quiz.html',
-  'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html', 'you.html', 'ar.html'
+  'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html', 'you.html', 'ar.html', 'collection.html',
+  'alien.html', 'ranking.html'
 ];
 var EXTRA = [
   'site.webmanifest', 'js/vendor/three.classic.min.js', 'js/vendor/supabase-2.119.2.min.js',
   'js/vendor/draco-1.5.6/draco_wasm_wrapper.js', 'js/vendor/draco-1.5.6/draco_decoder.wasm',
   'data/failures.json', 'data/vehicles.json', 'data/quiz.json', 'data/components.json',
-  'data/eras.json', 'data/blocked-words.json'
+  'data/eras.json', 'data/blocked-words.json', 'data/gamification.json', 'data/alien-planets.json'
 ];
 // Картинки, которые не упомянуты в HTML и данных: иконки и текстуры глобусов.
 var MEDIA_EXTRA = [
