@@ -371,7 +371,7 @@ main:focus { outline: none; }
 
   /* Размер подобран по казахскому меню — самому длинному: все разделы стоят в одну строку. */
   .nav-list a,
-  .nav-soon { padding-inline: var(--space-2); font-size: 0.9rem; white-space: nowrap; }
+  .nav-soon { padding-inline: 0.375rem; font-size: 0.9rem; white-space: nowrap; }
 }
 
 /* Первый экран ----------------------------------------------------------- */
@@ -3355,7 +3355,7 @@ html.is-app .app-tabbar {
 .app-more-list { margin: 0; padding: 0; list-style: none; }
 .app-tabs {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   max-width: 60rem;
   margin-inline: auto;
 }

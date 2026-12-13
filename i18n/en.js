@@ -175,6 +175,13 @@ window.ROS_I18N.en = {
       "title": "About the project",
       "text": "Why the app exists, who it is for, and how information is chosen."
     },
+    "alien": {
+      "text": "Land a craft on one of six fictional planets: each has its own gravity, air, day length and temperature."
+    },
+    "collection": {
+      "text": "Cards of spacecraft, failures and missions open as you learn and play. Profile decorations come in Space Packs."
+    },
+    "openAlien": "Choose a planet",
     "openFailures": "Open the failure analysis",
     "openRovers": "Open the rovers section",
     "openConstructor": "Open the builder",
@@ -1605,7 +1612,6 @@ window.ROS_I18N.en = {
       "about": "Who we are and why",
       "feedback": "Write to the team",
       "collection": "Cards and Space Packs",
-      "alien": "Land on fictional planets",
       "ranking": "XP this week and all time"
     }
   },
@@ -1741,7 +1747,8 @@ window.ROS_I18N.en = {
     "discovery": "Discovery Pack",
     "event": "Event Pack",
     "mystery": "Mystery Space Pack",
-    "alien": "Alien Planet Challenge"
+    "alien": "Alien Planet Challenge",
+    "alienShort": "Alien Planet"
   },
   "apod": {
     "title": "Photo of the day",

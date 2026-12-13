@@ -175,6 +175,13 @@ window.ROS_I18N.kk = {
       "title": "Жоба туралы",
       "text": "Қосымша не үшін жасалғаны, кімге арналғаны және мәліметтер қалай іріктелетіні."
     },
+    "alien": {
+      "text": "Аппаратты ойдан шығарылған алты планетаның біріне қондыр: әрқайсысының ауырлық күші, ауасы, тәулігі және температурасы бөлек."
+    },
+    "collection": {
+      "text": "Аппараттар, апаттар және миссиялар карточкалары оқу мен ойын арқылы ашылады. Профиль безендірулері — Space Packs ішінде."
+    },
+    "openAlien": "Планета таңдау",
     "openFailures": "Апаттарды талдауды ашу",
     "openRovers": "Роверлер бөлімін ашу",
     "openConstructor": "Конструкторды ашу",
@@ -1605,7 +1612,6 @@ window.ROS_I18N.kk = {
       "about": "Біз кімбіз және не үшін",
       "feedback": "Командаға жаз",
       "collection": "Карточкалар және Space Packs",
-      "alien": "Ойдан шығарылған планеталарға қону",
       "ranking": "Апта және барлық уақыт бойынша XP"
     }
   },
@@ -1741,7 +1747,8 @@ window.ROS_I18N.kk = {
     "discovery": "Discovery Pack",
     "event": "Event Pack",
     "mystery": "Mystery Space Pack",
-    "alien": "Alien Planet Challenge"
+    "alien": "Alien Planet Challenge",
+    "alienShort": "Alien Planet"
   },
   "apod": {
     "title": "Күн фотосы",

@@ -175,6 +175,13 @@ window.ROS_I18N.ru = {
       "title": "О проекте",
       "text": "Зачем сделано приложение, для кого оно и как отбираются сведения."
     },
+    "alien": {
+      "text": "Посади аппарат на одну из шести вымышленных планет: у каждой своя тяжесть, воздух, сутки и температура."
+    },
+    "collection": {
+      "text": "Карточки аппаратов, аварий и миссий открываются за учёбу и игру. Украшения для профиля — в Space Packs."
+    },
+    "openAlien": "Выбрать планету",
     "openFailures": "Открыть разбор аварий",
     "openRovers": "Открыть раздел роверов",
     "openConstructor": "Открыть конструктор",
@@ -1605,7 +1612,6 @@ window.ROS_I18N.ru = {
       "about": "Кто мы и зачем",
       "feedback": "Напиши команде",
       "collection": "Карточки и Space Packs",
-      "alien": "Посадка на вымышленные планеты",
       "ranking": "XP за неделю и за всё время"
     }
   },
@@ -1741,7 +1747,8 @@ window.ROS_I18N.ru = {
     "discovery": "Discovery Pack",
     "event": "Event Pack",
     "mystery": "Mystery Space Pack",
-    "alien": "Alien Planet Challenge"
+    "alien": "Alien Planet Challenge",
+    "alienShort": "Alien Planet"
   },
   "apod": {
     "title": "Фото дня",
