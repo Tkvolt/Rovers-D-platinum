@@ -504,6 +504,69 @@
     }
   }
 
+  /*
+   * Хостинг, который не отдаёт файл по частям (Cloudflare, проверено 13.12.2026): браузер не может
+   * перематывать ролик, а Safari может его не запустить. Тогда файл скачивается целиком (до ~6 МБ)
+   * и проигрывается из памяти. На GitHub Pages перемотка работает сама, лишнего скачивания нет.
+   */
+  var savedVideo = null;   // { src, url } — последний скачанный ролик
+
+  function wholeVideo(src) {
+    if (savedVideo && savedVideo.src === src) {
+      return Promise.resolve(savedVideo.url);
+    }
+    return fetch(src).then(function (response) {
+      if (!response.ok) {
+        throw new Error(src + ': ' + response.status);
+      }
+      return response.blob();
+    }).then(function (blob) {
+      if (savedVideo) {
+        URL.revokeObjectURL(savedVideo.url);
+      }
+      savedVideo = { src: src, url: URL.createObjectURL(blob) };
+      return savedVideo.url;
+    });
+  }
+
+  function canSeek(player) {
+    var ranges = player.seekable;
+    return ranges.length > 0 && ranges.end(ranges.length - 1) >= player.duration - 1;
+  }
+
+  // onFail — ролик не открылся ни по адресу, ни целиком.
+  function makeSeekable(player, src, onFail) {
+    var requested = false;
+
+    function replace() {
+      requested = true;
+      return wholeVideo(src).then(function (url) {
+        var time = player.currentTime;
+        var playing = !player.paused;
+        player.addEventListener('loadedmetadata', function () {
+          player.currentTime = time;
+          if (playing) {
+            player.play().catch(function () { /* браузер ждёт ещё одного нажатия */ });
+          }
+        }, { once: true });
+        player.src = url;
+      });
+    }
+
+    player.addEventListener('play', function () {
+      if (!requested && player.readyState > 0 && !canSeek(player)) {
+        replace().catch(function () { /* ролик играет и так, только без перемотки */ });
+      }
+    });
+    player.addEventListener('error', function () {
+      if (requested) {
+        onFail();
+      } else {
+        replace().catch(onFail);
+      }
+    });
+  }
+
   function videoCard(video) {
     var figure = element('figure', 'video-card');
     var frame = element('div', 'video-frame');
@@ -564,7 +627,7 @@
           markWatched(video.id);
         }
       });
-      player.addEventListener('error', function () {
+      makeSeekable(player, video.src, function () {
         frame.innerHTML = '';
         frame.appendChild(element('p', 'video-error', t('roversPage.videos.error')));
       });

@@ -117,6 +117,17 @@ function assetsOf(html) {
   return found;
 }
 
+// Cloudflare открывает you.html по адресу /you через перенаправление. Ответ с пометкой
+// «перенаправлен» браузер не принимает как страницу, поэтому сохраняем его копию без пометки.
+function withoutRedirect(response) {
+  if (!response.redirected) {
+    return Promise.resolve(response);
+  }
+  return response.blob().then(function (body) {
+    return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+  });
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CORE).then(function (cache) {
     return Promise.all(PAGES.map(function (page) {
@@ -124,8 +135,9 @@ self.addEventListener('install', function (event) {
         if (!response.ok) {
           throw new Error(page + ': ' + response.status);
         }
-        return response.clone().text().then(function (html) {
-          return cache.put(page, response).then(function () { return assetsOf(html); });
+        return Promise.all([response.clone().text(), withoutRedirect(response)]).then(function (copy) {
+          var html = copy[0];
+          return cache.put(page, copy[1]).then(function () { return assetsOf(html); });
         });
       });
     })).then(function (lists) {
@@ -222,6 +234,10 @@ function fromCache(request) {
     return hit || caches.match(request);
   }).then(function (hit) {
     return hit || caches.match(request, { ignoreSearch: true });
+  }).then(function (hit) {
+    // Адрес страницы без .html (Cloudflare: /you) — сохранённая you.html.
+    var path = new URL(request.url).pathname;
+    return hit || (request.mode === 'navigate' && /\/[\w-]+$/.test(path) ? caches.match(path + '.html') : hit);
   });
 }
 
