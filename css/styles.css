@@ -369,8 +369,9 @@ main:focus { outline: none; }
     margin-inline: calc(var(--space-2) * -1);
   }
 
+  /* Размер подобран по казахскому меню — самому длинному: все разделы стоят в одну строку. */
   .nav-list a,
-  .nav-soon { padding-inline: var(--space-2); }
+  .nav-soon { padding-inline: var(--space-2); font-size: 0.9rem; white-space: nowrap; }
 }
 
 /* Первый экран ----------------------------------------------------------- */
