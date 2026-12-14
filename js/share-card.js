@@ -10,6 +10,8 @@
  *  - «Поделиться» — системное меню (Web Share API), только если браузер его поддерживает;
  *  - «Скачать картинку» — PNG-файл;
  *  - «Скопировать ссылку» — адрес страницы.
+ * Галочка «Показать на картинке моего космонавта» (js/astronaut.js) по умолчанию снята, выбор запоминается
+ * в браузере (ros-share-astro).
  * На картинке и в ссылке нет почты и других личных данных — только ник, который человек
  * сам выбрал для публичных списков.
  */
@@ -18,6 +20,7 @@
 
   var SIZE = 1080;
   var FILE_NAME = 'rovers-of-solar-system.png';
+  var ASTRO_KEY = 'ros-share-astro';
 
   function t(key, fallback) {
     var text = window.ROS && window.ROS.t(key);
@@ -38,12 +41,17 @@
   }
 
   function today() {
-    var lang = document.documentElement.lang || 'ru';
-    try {
-      return new Date().toLocaleDateString(lang === 'kk' ? 'kk-KZ' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
-    } catch (error) {
-      return new Date().toISOString().slice(0, 10);
+    // Месяцы — из словаря: не все браузеры знают казахские названия.
+    var now = new Date();
+    var dict = window.ROS_I18N && window.ROS_I18N[document.documentElement.lang || 'ru'];
+    var format = dict && dict.date;
+    if (!format || !format.months) {
+      return now.toISOString().slice(0, 10);
     }
+    return format.pattern
+      .replace('{d}', String(now.getDate()))
+      .replace('{month}', format.months[now.getMonth()])
+      .replace('{y}', String(now.getFullYear()));
   }
 
   // Ник из профиля Supabase, если человек вошёл. Без входа или без облака — пустая строка.
@@ -54,6 +62,30 @@
     }
     var timeout = new Promise(function (resolve) { window.setTimeout(function () { resolve(''); }, 3000); });
     return Promise.race([cloud.nickname().catch(function () { return ''; }), timeout]);
+  }
+
+  function wantsAstro() {
+    try {
+      return window.localStorage.getItem(ASTRO_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // Космонавт как картинка для <canvas>. Не получилось — картинка будет без него.
+  function astronaut() {
+    var A = window.ROS_ASTRO;
+    if (!A || !wantsAstro()) {
+      return Promise.resolve(null);
+    }
+    return A.load().then(function () {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { resolve(null); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(A.svg(A.outfit()));
+      });
+    }).catch(function () { return null; });
   }
 
   // Перенос текста по словам в пределах ширины; не больше maxLines строк.
@@ -76,6 +108,17 @@
     return lines.slice(0, maxLines);
   }
 
+  // Условная «планета» в углу — декоративный круг, не снимок.
+  function drawPlanet(ctx) {
+    var planet = ctx.createRadialGradient(930, 170, 20, 960, 200, 260);
+    planet.addColorStop(0, '#ffb366');
+    planet.addColorStop(1, 'rgba(193, 68, 14, 0)');
+    ctx.fillStyle = planet;
+    ctx.beginPath();
+    ctx.arc(960, 200, 260, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   function draw(card) {
     var canvas = document.createElement('canvas');
     canvas.width = SIZE;
@@ -89,14 +132,18 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Условная «планета» в углу — декоративный круг, не снимок.
-    var planet = ctx.createRadialGradient(930, 170, 20, 960, 200, 260);
-    planet.addColorStop(0, '#ffb366');
-    planet.addColorStop(1, 'rgba(193, 68, 14, 0)');
-    ctx.fillStyle = planet;
-    ctx.beginPath();
-    ctx.arc(960, 200, 260, 0, Math.PI * 2);
-    ctx.fill();
+    if (card.astro) {
+      ctx.save();
+      if (ctx.roundRect) {   // в старых браузерах углы просто прямые
+        ctx.beginPath();
+        ctx.roundRect(720, 140, 280, 336, 32);
+        ctx.clip();
+      }
+      ctx.drawImage(card.astro, 720, 140, 280, 336);
+      ctx.restore();
+    } else {
+      drawPlanet(ctx);
+    }
 
     var x = 90;
     ctx.textBaseline = 'alphabetic';
@@ -106,10 +153,15 @@
 
     ctx.fillStyle = '#9aa7c7';
     ctx.font = '500 36px ' + font;
-    ctx.fillText(card.eyebrow || '', x, 250);
+    ctx.fillText(card.eyebrow || '', x, 250, card.astro ? 600 : SIZE - 2 * x);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 200px ' + font;
+    var bigSize = 200;
+    ctx.font = '800 ' + bigSize + 'px ' + font;
+    while (card.astro && bigSize > 90 && ctx.measureText(card.big || '').width > 600) {
+      bigSize -= 10;   // длинный текст не заходит на космонавта
+      ctx.font = '800 ' + bigSize + 'px ' + font;
+    }
     ctx.fillText(card.big || '', x - 8, 450);
 
     ctx.font = '700 54px ' + font;
@@ -192,8 +244,9 @@
 
     function picture() {
       var card = getCard();
-      return nickname().then(function (nick) {
-        card.nickname = nick;
+      return Promise.all([nickname(), astronaut()]).then(function (res) {
+        card.nickname = res[0];
+        card.astro = res[1];
         return toBlob(draw(card)).then(function (blob) { return { card: card, blob: blob }; });
       });
     }
@@ -248,6 +301,22 @@
     });
     actions.appendChild(copyBtn);
 
+    if (window.ROS_ASTRO) {
+      var choice = document.createElement('label');
+      choice.className = 'share-card-astro';
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = wantsAstro();
+      box.addEventListener('change', function () {
+        try {
+          window.localStorage.setItem(ASTRO_KEY, box.checked ? '1' : '0');
+        } catch (error) {
+          /* хранилище недоступно — выбор не запомнится */
+        }
+      });
+      choice.append(box, ' ' + t('share.astro', 'Показать на картинке моего космонавта'));
+      wrapEl.appendChild(choice);
+    }
     wrapEl.appendChild(actions);
     wrapEl.appendChild(status);
     return wrapEl;

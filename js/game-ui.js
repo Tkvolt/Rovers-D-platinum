@@ -1,7 +1,7 @@
 /*
  * Rovers of Solar System — отображение игровой системы (js/gamification.js).
  * На главной — блок #xp-home: уровень и 3 задания дня. В «Профиле» — #acc-level (уровень, вехи,
- * последние награды), #acc-tasks (задания дня и недели) и #acc-badges (достижения).
+ * последние награды), #acc-astro (космонавт), #acc-tasks (задания дня и недели) и #acc-badges (достижения).
  * Блок рисуется, только если он есть на странице. Окон поверх страницы нет.
  */
 (function () {
@@ -213,12 +213,27 @@
       [look.patch, look.badge].filter(Boolean).map(window.ROS_ART.svg).join('');
   }
 
+  // Космонавт целиком (js/astronaut.js); переодевают его на wardrobe.html.
+  function drawAstro() {
+    var A = window.ROS_ASTRO;
+    var box = document.getElementById('acc-astro');
+    if (!A || !box) {
+      return;
+    }
+    A.load().then(function () {
+      var outfit = A.outfit();
+      box.innerHTML = A.svg(outfit);
+      box.setAttribute('aria-label', A.describe(outfit));
+    }, function () { box.parentNode.hidden = true; });
+  }
+
   function draw() {
     if (home) { drawHome(); }
     if (levelBox) { drawLevel(); }
     if (tasksBox) { drawTasks(); }
     if (achBox) { drawAchievements(); }
     drawCollection();
+    drawAstro();
   }
 
   if (window.ROS_ITEMS) {

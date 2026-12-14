@@ -7,7 +7,7 @@
  *   client()            — Promise с клиентом supabase-js (библиотека грузится по требованию);
  *   sync()              — объединить локальный прогресс с облаком и записать в оба места;
  *   setMissionPublic(id, on), resetCloud(), publicMissions(limit), report(missionId),
- *   rpc(name, args), groups.*, sendFeedback({ rating, topic, message, lang }).
+ *   rpc(name, args), showUnranked(), groups.*, sendFeedback({ rating, topic, message, lang }).
  *
  * Без входа ничего не происходит: библиотека не загружается, всё работает в localStorage.
  * После входа изменения прогресса (события ros:*) отправляются в облако.
@@ -473,9 +473,12 @@
           throw new Error('mission_invalid');
         }
         rows[0].is_public = !!on;
-        return sb.from('missions').upsert(rows, { onConflict: 'user_id,local_id' }).then(check);
+        return sb.from('missions').upsert(rows, { onConflict: 'user_id,local_id' }).select('is_public').then(check);
       });
-    }).then(function () {
+    }).then(function (saved) {
+      if (on && saved && saved[0] && !saved[0].is_public) {
+        throw new Error('blocked');   // заблокированному база не даёт публиковать (supabase/update-admins.sql)
+      }
       mission.public = !!on;
       writeJson(KEYS.missions, missions);
     });
@@ -532,6 +535,24 @@
   function rpc(name, args) {
     return client().then(function (sb) {
       return sb.rpc(name, args || {}).then(check);
+    });
+  }
+
+  // Администратор и заблокированный не участвуют в рейтингах: пояснение в блоках [data-unranked].
+  // Возвращает { admin, blocked }; пока в базе нет supabase/update-admins.sql — пустой объект.
+  function showUnranked() {
+    var nodes = document.querySelectorAll('[data-unranked]');
+    return (configured() && hasSession() ? rpc('my_status').catch(function () { return null; }) : Promise.resolve(null)).then(function (res) {
+      var state = res || {};
+      var key = state.admin ? 'ranking.adminNote' : state.blocked ? 'ranking.blockedNote' : '';
+      Array.prototype.forEach.call(nodes, function (node) {
+        node.hidden = !key;
+        if (key) {
+          node.setAttribute('data-i18n', key);
+          node.textContent = window.ROS.t(key);
+        }
+      });
+      return state;
     });
   }
 
@@ -630,6 +651,7 @@
     sendFeedback: sendFeedback,
     gameScores: gameScores,
     rpc: rpc,
+    showUnranked: showUnranked,
     forgetOwner: function () {
       setOwner(null);
       if (window.ROS_GAME) {

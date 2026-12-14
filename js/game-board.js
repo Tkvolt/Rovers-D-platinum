@@ -70,7 +70,11 @@
     status.textContent = '';
     rows.forEach(function (row) {
       var li = el('li', row.is_me ? 'is-me' : '');
-      li.appendChild(el('span', 'lg-board-name', safeName(row.nickname) + (row.is_me ? ' ' + t('gameBoard.me', '(ты)') : '')));
+      var name = el('span', 'lg-board-name', safeName(row.nickname) + (row.is_me ? ' ' + t('gameBoard.me', '(ты)') : ''));
+      if (window.ROS_ASTRO) {
+        name.prepend(window.ROS_ASTRO.iconNode(row.astro));
+      }
+      li.appendChild(name);
       li.appendChild(el('span', 'lg-board-score', fill(t('gameBoard.points', '{n} очк.'), { n: row.score })));
       li.appendChild(el('span', 'lg-board-mode', modeName(row.timer_mode) + (row.landed ? ' · ' + t('gameBoard.landed', 'посадка') : '')));
       list.appendChild(li);
@@ -143,8 +147,11 @@
       note.textContent = t('gameBoard.sending', 'Отправляем…');
       CLOUD.gameScores.submit(lastResult).then(function () {
         sent = true;
-        note.textContent = t('gameBoard.sent', 'Готово! Результат в таблице.');
         load();
+        return CLOUD.showUnranked().then(function (state) {
+          note.textContent = state.admin ? t('ranking.adminNote') : state.blocked ? t('ranking.blockedNote')
+            : t('gameBoard.sent', 'Готово! Результат в таблице.');
+        });
       }, function (error) {
         btn.disabled = false;
         var msg = error && error.message ? error.message : '';

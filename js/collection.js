@@ -50,9 +50,10 @@
   }
 
   function date(iso) {
-    var lang = document.documentElement.lang;
-    return new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en-GB' : 'ru-RU',
-      { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    // Месяцы — из словаря: не все браузеры знают казахские названия.
+    var parts = iso.split('-').map(Number);
+    var format = window.ROS_I18N[document.documentElement.lang].date;
+    return format.pattern.replace('{d}', String(parts[2])).replace('{month}', format.months[parts[1] - 1]).replace('{y}', String(parts[0]));
   }
 
   function art(item) {
@@ -348,6 +349,7 @@
     count.textContent = t('collection.types.' + type) + ': ' + t('collection.ofTotal', {
       n: shown.filter(function (item) { return have[item.id]; }).length, total: shown.length
     });
+    document.getElementById('col-wardrobe').hidden = type !== 'patch';
     var worn = I.look();
     grid.innerHTML = '';
     shown.forEach(function (item) { grid.appendChild(card(item, have, worn)); });

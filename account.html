@@ -37,25 +37,26 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261214-1">
-  <script src="i18n/ru.js?v=20261214-1" defer></script>
-  <script src="i18n/kk.js?v=20261214-1" defer></script>
-  <script src="i18n/en.js?v=20261214-1" defer></script>
-  <script src="js/main.js?v=20261214-1" defer></script>
-  <script src="data/glossary.js?v=20261214-1" defer></script>
-  <script src="js/glossary.js?v=20261214-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261214-3">
+  <script src="i18n/ru.js?v=20261214-3" defer></script>
+  <script src="i18n/kk.js?v=20261214-3" defer></script>
+  <script src="i18n/en.js?v=20261214-3" defer></script>
+  <script src="js/main.js?v=20261214-3" defer></script>
+  <script src="js/astronaut.js?v=20261214-3" defer></script>
+  <script src="data/glossary.js?v=20261214-3" defer></script>
+  <script src="js/glossary.js?v=20261214-3" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261214-1" defer></script>
-  <script src="js/share-card.js?v=20261214-1" defer></script>
-  <script src="js/progress.js?v=20261214-1" defer></script>
-  <script src="js/name-filter.js?v=20261214-1" defer></script>
-  <script src="js/config.js?v=20261214-1" defer></script>
-  <script src="js/cloud.js?v=20261214-1" defer></script>
-  <script src="js/gamification.js?v=20261214-1" defer></script>
-  <script src="js/game-items.js?v=20261214-1" defer></script>
-  <script src="js/game-art.js?v=20261214-1" defer></script>
-  <script src="js/game-ui.js?v=20261214-1" defer></script>
-  <script src="js/account.js?v=20261214-1" defer></script>
+  <script src="js/body-globe.js?v=20261214-3" defer></script>
+  <script src="js/share-card.js?v=20261214-3" defer></script>
+  <script src="js/progress.js?v=20261214-3" defer></script>
+  <script src="js/name-filter.js?v=20261214-3" defer></script>
+  <script src="js/config.js?v=20261214-3" defer></script>
+  <script src="js/cloud.js?v=20261214-3" defer></script>
+  <script src="js/gamification.js?v=20261214-3" defer></script>
+  <script src="js/game-items.js?v=20261214-3" defer></script>
+  <script src="js/game-art.js?v=20261214-3" defer></script>
+  <script src="js/game-ui.js?v=20261214-3" defer></script>
+  <script src="js/account.js?v=20261214-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -166,7 +167,7 @@
                     <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-password-hint">
                     <p id="signup-password-hint" class="hint" data-i18n="accountPage.auth.passwordHint">Не короче 8 символов.</p>
                   </div>
-                  <p class="hint" data-i18n="accountPage.auth.privacy">Мы сохраняем только никнейм, почту для входа, прогресс и миссии. Возраст, школа, телефон и фамилия не нужны. Аккаунт и все данные можно удалить в любой момент.</p>
+                  <p class="hint" data-i18n="accountPage.auth.privacy">Мы сохраняем только никнейм, почту для входа, прогресс, наряд космонавта и миссии. Возраст, школа, телефон и фамилия не нужны. Аккаунт и все данные можно удалить в любой момент. Администраторы сайта видят никнеймы, публичные миссии и результаты в рейтингах, но не твою почту.</p>
                   <div class="auth-actions">
                     <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.signupSubmit">Создать аккаунт</button>
                   </div>
@@ -217,8 +218,13 @@
 
           <article class="acc-card acc-rank" aria-labelledby="level-title">
             <h2 id="level-title" data-i18n="xp.title">Уровень</h2>
-            <div id="acc-portrait" class="col-portrait"></div>
-            <div id="acc-level"></div>
+            <div class="acc-hero">
+              <div class="acc-astro">
+                <div id="acc-astro" class="wd-stage" role="img"></div>
+                <a class="btn btn-primary btn-small" href="wardrobe.html" data-i18n="wardrobe.open">Открыть гардероб</a>
+              </div>
+              <div id="acc-level"></div>
+            </div>
             <div id="acc-share"></div>
           </article>
 
@@ -230,6 +236,7 @@
           <section class="acc-card acc-wide" aria-labelledby="collection-title">
             <h2 id="collection-title" data-i18n="collection.title">Коллекция</h2>
             <p data-i18n="collection.profileText">Карточки, украшения и Space Packs.</p>
+            <div id="acc-portrait" class="col-portrait"></div>
             <div id="acc-collection"></div>
             <p><a class="btn btn-primary btn-small" href="collection.html" data-i18n="collection.profileLink">Открыть коллекцию</a></p>
           </section>
@@ -238,6 +245,8 @@
             <h2 id="ranking-title" data-i18n="ranking.title">Рейтинг и команды</h2>
             <p data-i18n="accountPage.rankingText">Рейтинг по XP и команды до 6 человек с общими заданиями.</p>
             <p><a class="btn btn-ghost btn-small" href="ranking.html" data-i18n="accountPage.rankingLink">Открыть рейтинг и команды</a></p>
+            <p class="notice" data-unranked hidden></p>
+            <p id="acc-admin" hidden><a class="btn btn-primary btn-small" href="admin.html" data-i18n="admin.link">Админка</a></p>
           </section>
 
           <section class="acc-card acc-wide" aria-labelledby="badges-title">
@@ -253,8 +262,9 @@
 
           <section class="acc-card" aria-labelledby="groups-title" data-member hidden>
             <h2 id="groups-title" data-i18n="accountPage.groups.title">Рейтинг с друзьями</h2>
-            <p class="hint" data-i18n="accountPage.groups.intro">Создай группу и отправь код друзьям. Участники группы видят никнеймы, лучший результат викторины и число раскрытых аварий друг друга — и больше ничего.</p>
+            <p class="hint" data-i18n="accountPage.groups.intro">Создай группу и отправь код друзьям. Участники группы видят никнеймы, космонавтов, лучший результат викторины и число раскрытых аварий друг друга — и больше ничего.</p>
             <p id="groups-guest" class="notice" data-i18n="accountPage.groups.guest">Рейтинг работает только с аккаунтом: войди или зарегистрируйся.</p>
+            <p class="notice" data-unranked hidden></p>
             <div id="groups-app" hidden>
               <form id="groups-create" class="groups-form" novalidate>
                 <label for="groups-name" data-i18n="accountPage.groups.nameLabel">Название новой группы</label>
@@ -307,10 +317,12 @@
       <li><a href="alien.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label" data-i18n="gameTerms.alienShort">Alien Planet</span></a></li>
       <li><a href="you.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label" data-i18n="nav.you">Ты на Луне и Марсе</span></a></li>
       <li><a href="ar.html" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label" data-i18n="nav.ar">Ровер в комнате</span></a></li>
+      <li><a class="app-tab-profile" href="account.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label" data-i18n="nav.account">Профиль</span></a></li>
       <li>
         <details class="app-more">
           <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label" data-i18n="app.more.title">Ещё</span></summary>
           <ul class="app-more-list">
+            <li><a href="wardrobe.html"><span data-i18n="nav.wardrobe">Гардероб космонавта</span><small data-i18n="app.more.wardrobe">Наряди своего космонавта</small></a></li>
             <li><a href="collection.html"><span data-i18n="nav.collection">Коллекция</span><small data-i18n="app.more.collection">Карточки и Space Packs</small></a></li>
             <li><a href="ranking.html"><span data-i18n="nav.ranking">Рейтинг и команды</span><small data-i18n="app.more.ranking">XP за неделю и за всё время</small></a></li>
             <li><a href="sources.html"><span data-i18n="nav.sources">Источники</span><small data-i18n="app.more.sources">Откуда факты</small></a></li>
@@ -334,6 +346,7 @@
           <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
           <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
           <li><a href="alien.html" data-i18n="nav.alien">Alien Planet Challenge</a></li>
+          <li><a href="wardrobe.html" data-i18n="nav.wardrobe">Гардероб космонавта</a></li>
           <li><a href="collection.html" data-i18n="nav.collection">Коллекция</a></li>
           <li><a href="ranking.html" data-i18n="nav.ranking">Рейтинг и команды</a></li>
           <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>

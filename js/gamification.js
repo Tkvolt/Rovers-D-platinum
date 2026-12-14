@@ -9,7 +9,10 @@
  *   events  — события последних KEEP_DAYS дней (задания, дневные ограничения, история наград);
  *   pending — события, которые сервер ещё не подтвердил;
  *   box     — коллекция (js/game-items.js): items — предметы из паков и покупок, spent и refund — потраченные
- *             и возвращённые Space Coins, dry — открытий подряд без нового предмета, look — что надето.
+ *             и возвращённые Space Coins, dry — открытий подряд без нового предмета, look — что надето
+ *             (look.astro — наряд космонавта, js/astronaut.js);
+ *   bought  — вещи гардероба, купленные без аккаунта: при первом входе сервер купит их там же;
+ *   dress   — true, если новый наряд ещё не сохранён в аккаунте.
  *
  * Без аккаунта всё считается в браузере. С аккаунтом XP начисляет сервер: сайт отправляет только
  * события (что и когда сделано), функция sync_game (supabase/update-gamification.sql) проверяет их
@@ -18,7 +21,8 @@
  *
  * window.ROS_GAME: ready (Promise), record(kind, ref), state(), tasks(), achievements(), level(),
  *   history(limit), config(), gainNode(), local(value), sync(), forgetOwner(),
- *   change(fn) — изменить состояние, server(name, args) — действие на сервере (null — считать в браузере).
+ *   change(fn) — изменить состояние, server(name, args) — действие на сервере (null — считать в браузере),
+ *   balance() — сколько Space Coins можно потратить, dress(outfit) — переодеть космонавта.
  * Событие ros:game-change — счёт изменился.
  */
 (function () {
@@ -43,6 +47,7 @@
   var syncing = false;
   var again = false;
   var serverReady = true;   // false — в базе ещё нет функции sync_game
+  var wardrobeReady = true;   // false — в базе ещё нет функций гардероба (supabase/update-wardrobe.sql)
 
   /* ---------- Даты ---------- */
 
@@ -344,6 +349,7 @@
           return !sent.some(function (x) { return x.k === e.k && x.r === e.r && x.d === e.d; });
         });
         applyServer(user.id, res, left);
+        return pushWardrobe(user.id);
       });
     }).then(function () {
       syncing = false;
@@ -374,6 +380,7 @@
     (res.seen || []).forEach(function (key) { s.seen[key] = 1; });
     s.events = res.events || [];
     s.box = res.box || (before.owner === uid ? before.box : emptyBox());
+    keepWardrobe(s, before);
     left.forEach(function (e) {
       if (accept(s, e.k, e.r, e.d)) {
         s.pending.push(e);
@@ -386,6 +393,67 @@
     if (left.length) {
       scheduleSync();
     }
+  }
+
+  // Что из гардероба браузера ещё нужно отправить в аккаунт: покупки гостя — при первом входе, наряд —
+  // если его сменили здесь. Наряд, который в аккаунте уже есть, гостевой не заменяет.
+  function keepWardrobe(s, before) {
+    var mine = before.owner === s.owner;
+    var dress = (before.box.look || {}).astro;
+    if (before.owner && !mine) {
+      return;
+    }
+    if ((before.bought || []).length) {
+      s.bought = before.bought;
+    }
+    s.box.look = s.box.look || {};
+    if (dress && (mine && before.dress || !s.box.look.astro)) {
+      s.box.look.astro = dress;
+      s.dress = true;
+    }
+  }
+
+  // Сервер сам проверяет баланс и достижения: чего нельзя — того в ответе не будет.
+  function pushWardrobe(uid) {
+    var s = load();
+    if (!wardrobeReady || s.owner !== uid || s.pending.length || !(s.dress || (s.bought || []).length)) {
+      return null;
+    }
+    var sent = JSON.stringify(s.box.look.astro || {});
+    return window.ROS_CLOUD.rpc('save_wardrobe', { p_items: s.bought || [], p_outfit: s.box.look.astro || {} }).then(function (res) {
+      var now = load();
+      if (now.owner !== uid) {
+        return;
+      }
+      delete now.bought;
+      if (JSON.stringify(now.box.look.astro || {}) === sent) {
+        delete now.dress;
+      }
+      save(now);
+      applyServer(uid, res.state, now.pending);
+      if (now.dress) {
+        again = true;   // наряд сменили, пока шёл запрос
+      }
+    }, function (error) {
+      if (!error || error.code !== 'PGRST202') {
+        throw error;
+      }
+      wardrobeReady = false;   // не запущен supabase/update-wardrobe.sql: наряд пока хранится в браузере
+    });
+  }
+
+  function balance(state) {
+    var s = state || load();
+    return s.coins - (s.box.spent || 0) + (s.box.refund || 0);
+  }
+
+  function dress(outfit) {
+    change(function (s) {
+      s.box.look = s.box.look || {};
+      s.box.look.astro = outfit;
+      s.dress = true;
+    });
+    scheduleSync();
   }
 
   function change(fn) {
@@ -491,6 +559,9 @@
     if (e.k === 'level') {
       var l = cfg.levels[+e.r - 1];
       return l ? local(l.name) : e.r;
+    }
+    if (e.k === 'admin') {   // монеты, которые администратор выдал себе (supabase/update-admins.sql)
+      return window.ROS.t('admin.coinsEvent');
     }
     return cfg.events[e.k] ? local(cfg.events[e.k].name) : e.k;
   }
@@ -600,6 +671,8 @@
     sync: sync,
     forgetOwner: forgetOwner,
     change: change,
+    balance: balance,
+    dress: dress,
     server: server
   };
 })();

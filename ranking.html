@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="ranking.meta.title">Рейтинг и команды — Rovers of Solar System</title>
-  <meta name="description" data-i18n-attr="content:ranking.meta.description" content="Рейтинг по XP за неделю и за всё время и команды до 6 человек с общими заданиями. Видны только никнеймы.">
+  <meta name="description" data-i18n-attr="content:ranking.meta.description" content="Рейтинг по XP за неделю и за всё время и команды до 6 человек с общими заданиями. Видны только никнеймы и космонавты.">
   <meta name="theme-color" content="#0b1020">
   <script>/* Открыто как установленное приложение: своя оболочка (класс is-app, docs/PUBLISH.md). */
     (function (d) { if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) { d.documentElement.classList.add('is-app'); var v = d.querySelector('meta[name="viewport"]'); if (v) { v.content += ', viewport-fit=cover'; } } })(document);</script>
@@ -30,26 +30,27 @@
   <meta property="og:site_name" content="Rovers of Solar System">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Рейтинг и команды — Rovers of Solar System">
-  <meta property="og:description" content="Рейтинг по XP за неделю и за всё время и команды до 6 человек с общими заданиями. Видны только никнеймы.">
+  <meta property="og:description" content="Рейтинг по XP за неделю и за всё время и команды до 6 человек с общими заданиями. Видны только никнеймы и космонавты.">
   <meta property="og:url" content="https://tkvolt.github.io/Rovers-D-platinum/ranking.html">
   <meta property="og:image" content="https://tkvolt.github.io/Rovers-D-platinum/img/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261214-1">
-  <script src="i18n/ru.js?v=20261214-1" defer></script>
-  <script src="i18n/kk.js?v=20261214-1" defer></script>
-  <script src="i18n/en.js?v=20261214-1" defer></script>
-  <script src="js/main.js?v=20261214-1" defer></script>
-  <script src="data/glossary.js?v=20261214-1" defer></script>
-  <script src="js/glossary.js?v=20261214-1" defer></script>
-  <script src="js/config.js?v=20261214-1" defer></script>
-  <script src="js/cloud.js?v=20261214-1" defer></script>
-  <script src="js/name-filter.js?v=20261214-1" defer></script>
-  <script src="js/progress.js?v=20261214-1" defer></script>
-  <script src="js/gamification.js?v=20261214-1" defer></script>
-  <script src="js/ranking.js?v=20261214-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261214-3">
+  <script src="i18n/ru.js?v=20261214-3" defer></script>
+  <script src="i18n/kk.js?v=20261214-3" defer></script>
+  <script src="i18n/en.js?v=20261214-3" defer></script>
+  <script src="js/main.js?v=20261214-3" defer></script>
+  <script src="js/astronaut.js?v=20261214-3" defer></script>
+  <script src="data/glossary.js?v=20261214-3" defer></script>
+  <script src="js/glossary.js?v=20261214-3" defer></script>
+  <script src="js/config.js?v=20261214-3" defer></script>
+  <script src="js/cloud.js?v=20261214-3" defer></script>
+  <script src="js/name-filter.js?v=20261214-3" defer></script>
+  <script src="js/progress.js?v=20261214-3" defer></script>
+  <script src="js/gamification.js?v=20261214-3" defer></script>
+  <script src="js/ranking.js?v=20261214-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
@@ -104,7 +105,7 @@
       <div class="container">
         <p class="eyebrow" data-i18n="ranking.eyebrow">Вместе</p>
         <h1 id="page-title" class="page-title" data-i18n="ranking.title">Рейтинг и команды</h1>
-        <p class="section-lead" data-i18n="ranking.lead">Сравнивай XP и выполняй общие задания с командой. Другие видят только никнеймы.</p>
+        <p class="section-lead" data-i18n="ranking.lead">Сравнивай XP и выполняй общие задания с командой. Другие видят только никнейм, космонавта, уровень и XP.</p>
         <p class="notice" data-i18n="ranking.privacy">Не пиши в никнейме и названии команды своё имя, школу, класс, город или телефон.</p>
       </div>
     </section>
@@ -118,9 +119,10 @@
         <p id="rank-login" hidden><a class="btn btn-primary" href="account.html#login" data-i18n="ranking.login">Войти или зарегистрироваться</a></p>
         <div id="rank-app" class="rank-app" hidden>
           <p id="rank-status" class="col-status" role="status"></p>
+          <p class="notice" data-unranked hidden></p>
           <section class="card" aria-labelledby="rank-team-title">
             <h2 id="rank-team-title" data-i18n="ranking.teamTitle">Моя команда</h2>
-            <p data-i18n="ranking.teamLead">До 6 человек. Участники видят никнеймы и XP друг друга за неделю.</p>
+            <p data-i18n="ranking.teamLead">До 6 человек. Участники видят никнеймы, космонавтов и XP друг друга за неделю.</p>
             <div id="rank-team"></div>
             <div id="rank-team-forms">
               <form id="team-create" class="groups-form" novalidate>
@@ -170,10 +172,12 @@
       <li><a href="alien.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label" data-i18n="gameTerms.alienShort">Alien Planet</span></a></li>
       <li><a href="you.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label" data-i18n="nav.you">Ты на Луне и Марсе</span></a></li>
       <li><a href="ar.html" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label" data-i18n="nav.ar">Ровер в комнате</span></a></li>
+      <li><a class="app-tab-profile" href="account.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label" data-i18n="nav.account">Профиль</span></a></li>
       <li>
         <details class="app-more is-current">
           <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label" data-i18n="app.more.title">Ещё</span></summary>
           <ul class="app-more-list">
+            <li><a href="wardrobe.html"><span data-i18n="nav.wardrobe">Гардероб космонавта</span><small data-i18n="app.more.wardrobe">Наряди своего космонавта</small></a></li>
             <li><a href="collection.html"><span data-i18n="nav.collection">Коллекция</span><small data-i18n="app.more.collection">Карточки и Space Packs</small></a></li>
             <li><a href="ranking.html" aria-current="page"><span data-i18n="nav.ranking">Рейтинг и команды</span><small data-i18n="app.more.ranking">XP за неделю и за всё время</small></a></li>
             <li><a href="sources.html"><span data-i18n="nav.sources">Источники</span><small data-i18n="app.more.sources">Откуда факты</small></a></li>
@@ -197,6 +201,7 @@
           <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
           <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
           <li><a href="alien.html" data-i18n="nav.alien">Alien Planet Challenge</a></li>
+          <li><a href="wardrobe.html" data-i18n="nav.wardrobe">Гардероб космонавта</a></li>
           <li><a href="collection.html" data-i18n="nav.collection">Коллекция</a></li>
           <li><a href="ranking.html" aria-current="page" data-i18n="nav.ranking">Рейтинг и команды</a></li>
           <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>

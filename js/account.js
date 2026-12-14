@@ -277,6 +277,9 @@
     if (/database error saving new user/i.test(message)) {
       return 'nicknameRejected';
     }
+    if (message === 'blocked') {
+      return 'blocked';
+    }
     if (/mission_not_reportable/.test(message)) {
       return 'notReportable';
     }
@@ -386,6 +389,15 @@
     document.dispatchEvent(new CustomEvent('ros:authchange', { detail: { signedIn: signedIn } }));
   }
 
+  // Ссылка «Админка» и пояснение, почему человека нет в рейтингах. Доступ проверяет сервер, а не эта ссылка.
+  function loadStatus() {
+    var link = document.getElementById('acc-admin');
+    link.hidden = true;
+    CLOUD.showUnranked().then(function (state) {
+      link.hidden = !(signedIn && state.admin);
+    });
+  }
+
   function enterUser(user, isRecovery) {
     signedIn = true;
     announce();
@@ -399,6 +411,7 @@
     }
     render();
     renderGroups();
+    loadStatus();
     loadNickname(user).then(function () {
       if (!isRecovery) {
         renderUser();
@@ -425,6 +438,7 @@
     show('guest');
     render();
     renderGroups();
+    loadStatus();
   }
 
   // Ошибка из ссылки письма (например, ссылка устарела) приходит в адресе после #.
@@ -824,6 +838,9 @@
       place.scope = 'row';
       tr.appendChild(place);
       var nick = element('td', '', row.nickname + (row.is_me ? ' ' + t('accountPage.groups.you', '(ты)') : ''));
+      if (window.ROS_ASTRO) {
+        nick.prepend(window.ROS_ASTRO.iconNode(row.astro));
+      }
       tr.appendChild(nick);
       tr.appendChild(element('td', '', row.best_quiz_score === null || row.best_quiz_score === undefined ? '—' : row.best_quiz_score + '/10'));
       tr.appendChild(element('td', '', row.solved + '/24'));

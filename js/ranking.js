@@ -87,7 +87,12 @@
     var body = tb.appendChild(el('tbody'));
     list.forEach(function (row) {
       var line = el('tr', row.mine ? 'is-me' : '');
-      row.cells.forEach(function (text) { line.appendChild(el('td', '', text)); });
+      row.cells.forEach(function (text, i) {
+        var td = line.appendChild(el('td', '', text));
+        if (i === row.nick && window.ROS_ASTRO) {   // космонавт рядом с ником; украшение, поэтому скрыт от экранного диктора
+          td.prepend(window.ROS_ASTRO.iconNode(row.astro));
+        }
+      });
       body.appendChild(line);
     });
     wrap.appendChild(tb);
@@ -140,7 +145,7 @@
     teamBox.appendChild(el('h3', '', name));
     teamBox.appendChild(el('p', 'hint', t('ranking.members', { n: team.members.length, max: MAX })));
     teamBox.appendChild(table(t('ranking.membersCaption'), [t('ranking.nick'), t('gameTerms.xp')], team.members.map(function (m) {
-      return { mine: m.is_me, cells: [safeName(m.nickname, 'hidden') + (m.is_me ? ' ' + t('ranking.you') : ''), num(m.xp)] };
+      return { mine: m.is_me, nick: 0, astro: m.astro, cells: [safeName(m.nickname, 'hidden') + (m.is_me ? ' ' + t('ranking.you') : ''), m.xp === null ? '—' : num(m.xp)] };
     })));
     teamBox.appendChild(el('h3', 'xp-subtitle', t('ranking.tasksTitle')));
     teamBox.appendChild(teamTasks());
@@ -222,7 +227,7 @@
     people.innerHTML = '';
     people.appendChild(table(t('ranking.peopleTitle'), [t('ranking.place'), t('ranking.nick'), t('ranking.level'), t('gameTerms.xp')],
       rows.people.map(function (r) {
-        return { mine: r.is_me, cells: [num(r.place), safeName(r.nickname, 'hidden') + (r.is_me ? ' ' + t('ranking.you') : ''), levelOf(r.total_xp), num(r.xp)] };
+        return { mine: r.is_me, nick: 1, astro: r.astro, cells: [num(r.place), safeName(r.nickname, 'hidden') + (r.is_me ? ' ' + t('ranking.you') : ''), levelOf(r.total_xp), num(r.xp)] };
       })));
     document.querySelectorAll('[data-period]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.period === period));
@@ -307,6 +312,7 @@
       app.hidden = false;
       drawTeam();
       drawTeams();
+      CLOUD.showUnranked();
     }, function (error) {
       console.warn('[ranking]', error && error.message ? error.message : error);
       if (error && error.code === 'PGRST202') {

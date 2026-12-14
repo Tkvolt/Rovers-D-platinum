@@ -91,11 +91,6 @@
     return have;
   }
 
-  function balance(state) {
-    var s = state || G.state();
-    return s.coins - (s.box.spent || 0) + (s.box.refund || 0);
-  }
-
   function rarity(id) {
     return cfg.rarities.filter(function (r) { return r.id === id; })[0];
   }
@@ -139,7 +134,7 @@
         guarantee: pack.guarantee, total: list.length, left: left, event: event,
         // Сколько открытий осталось до гарантированного нового предмета.
         sure: Math.max(1, pack.guarantee - dry),
-        closed: pack.window === 'event' && !event, poor: balance(s) < pack.price
+        closed: pack.window === 'event' && !event, poor: G.balance(s) < pack.price
       };
     });
   }
@@ -228,7 +223,7 @@
     if (owned()[id]) {
       return Promise.resolve();
     }
-    if (balance() < price) {
+    if (G.balance() < price) {
       return fail('no_coins');
     }
     return G.server('buy_item', { p_item: id }).then(function (res) {
@@ -270,7 +265,13 @@
     });
     return G.server('set_look', { p_look: next }).then(function (res) {
       if (!res) {
-        G.change(function (state) { state.box.look = next; });
+        G.change(function (state) {
+          var astro = (state.box.look || {}).astro;   // наряд космонавта (js/astronaut.js) не трогаем
+          state.box.look = next;
+          if (astro) {
+            next.astro = astro;
+          }
+        });
       }
     });
   }
@@ -289,7 +290,7 @@
     list: function () { return items; },
     item: function (id) { return byId[id]; },
     owned: owned,
-    balance: balance,
+    balance: G.balance,
     rarity: rarity,
     packs: packs,
     open: open,

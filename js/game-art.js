@@ -4,7 +4,7 @@
  * «по мотивам» миссий: официальные знаки миссий и агентств не используются.
  *
  * window.ROS_ART: svg(item) — рисунок предмета; pack(id) — рисунок пака; portrait(look, level) — аватар
- * с рамкой для профиля. Возвращают разметку SVG; текст рисунка дают страницы (рисунки aria-hidden).
+ * с рамкой для профиля; patch(id) — эмблема без обёртки, для нашивки космонавта. Возвращают разметку SVG; текст рисунка дают страницы (рисунки aria-hidden).
  */
 (function () {
   'use strict';
@@ -162,5 +162,5 @@
     return wrap(c(50, 50, 42, '#26315c') + '<g transform="translate(10 10) scale(.8)">' + inner + '</g>' + (look.frame ? frames[look.frame.id] : c(50, 50, 44, 'none', line('#2a3766', 3))), 'art-portrait');
   }
 
-  window.ROS_ART = { svg: svg, pack: pack, portrait: portrait };
+  window.ROS_ART = { svg: svg, pack: pack, portrait: portrait, patch: function (id) { return patches[id]; } };
 })();
