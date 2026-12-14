@@ -291,6 +291,56 @@
     return new Date(n * 86400000).toISOString().slice(0, 10);
   }
 
+  /*
+   * Значки дней: семь планет Солнечной системы без Земли, по одной на день недели
+   * (понедельник — Меркурий … воскресенье — Нептун, по порядку от Солнца).
+   * Условные рисунки: размеры планет одинаковые, цвета близки к снимкам.
+   */
+  function planetIcon(weekday) {
+    var R = 12;
+    function disc(color, radius) {
+      return '<circle cx="20" cy="20" r="' + (radius || R) + '" fill="' + color + '"/>';
+    }
+    function dot(x, y, r, color) {
+      return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '"/>';
+    }
+    // Полоса облаков от y1 до y2 (от центра диска), края повторяют край планеты.
+    function band(y1, y2, color, radius) {
+      var rad = radius || R;
+      var a = Math.sqrt(rad * rad - y1 * y1).toFixed(2);
+      var b = Math.sqrt(rad * rad - y2 * y2).toFixed(2);
+      var arc = 'A' + rad + ' ' + rad + ' 0 0 1 ';
+      return '<path fill="' + color + '" d="M' + (20 - a) + ' ' + (20 + y1) + 'H' + (20 + +a) + arc + (20 + +b) + ' ' + (20 + y2) +
+        'H' + (20 - b) + arc + (20 - a) + ' ' + (20 + y1) + 'z"/>';
+    }
+    var art = [
+      // Вс — Нептун
+      disc('#4f86e8') + band(-5, -2, '#78a6f2') + band(4, 6, '#3f70cf') + '<ellipse cx="16.5" cy="21" rx="3" ry="1.5" fill="#2f57a8"/>',
+      // Пн — Меркурий
+      disc('#a9a39b') + dot(16, 15.5, 2.6, '#8a847d') + dot(24, 19, 1.8, '#8a847d') + dot(18, 24.5, 2, '#8a847d') + dot(25, 25.5, 1.3, '#c4beb6'),
+      // Вт — Венера
+      disc('#ecd39b') + band(-7, -4, '#f6e6bf') + band(-1, 2, '#dcbc7c') + band(5, 7.5, '#f6e6bf'),
+      // Ср — Марс
+      disc('#d2693c') + band(-12, -10, '#f7efe8') + '<path d="M11 19c3-3 6 1 9-1s5-2 8 0c-2 4-6 3-9 4s-6 0-8-3z" fill="#9c4526"/>' + dot(16, 26, 1.7, '#e48a5e'),
+      // Чт — Юпитер
+      disc('#e7cfae') + band(-8, -5.5, '#b98256') + band(-2.5, 0.5, '#c08a5e') + band(6, 8, '#b98256') +
+        '<ellipse cx="24" cy="23.4" rx="3" ry="1.9" fill="#c4502f"/>',
+      // Пт — Сатурн
+      '<g transform="rotate(-18 20 20)"><path d="M4 20a16 5 0 0 1 32 0" fill="none" stroke="#b79a66" stroke-width="2.6"/>' +
+        disc('#e9d19b', 9.5) + band(-5, -3, '#d3b377', 9.5) + band(1, 3, '#d3b377', 9.5) +
+        '<path d="M4 20a16 5 0 0 0 32 0" fill="none" stroke="#d9bd85" stroke-width="2.6"/></g>',
+      // Сб — Уран
+      disc('#9fe0e4') + band(-12, -8, '#c3f0f1') + band(6, 12, '#86cdd3')
+    ][weekday];
+    // Тень с правой стороны делает диск объёмным; у Сатурна диск меньше.
+    var rad = weekday === 5 ? 9.5 : R;
+    var edge = (rad * 0.72).toFixed(2);
+    var shade = '<path fill="#0b1020" fill-opacity="0.28" d="M' + (20 + +edge * 0.35).toFixed(2) + ' ' + (20 - rad * 0.94).toFixed(2) +
+      'A' + rad + ' ' + rad + ' 0 0 1 ' + (20 + +edge * 0.35).toFixed(2) + ' ' + (20 + rad * 0.94).toFixed(2) +
+      'A' + (rad * 1.35).toFixed(2) + ' ' + (rad * 1.35).toFixed(2) + ' 0 0 0 ' + (20 + +edge * 0.35).toFixed(2) + ' ' + (20 - rad * 0.94).toFixed(2) + 'z"/>';
+    return '<svg viewBox="' + (weekday === 5 ? '3 3 34 34' : '6 6 28 28') + '" focusable="false">' + art + (weekday === 5 ? '' : shade) + '</svg>';
+  }
+
   function renderStreak(container) {
     if (!container) {
       return;
@@ -316,8 +366,13 @@
       var list = el('ul', 'streak-week');
       for (var d = now - 6; d <= now; d++) {
         var li = el('li', (done(d) ? 'is-done' : '') + (d === now ? ' is-today' : ''));
-        li.appendChild(el('span', '', names[new Date(d * 86400000).getUTCDay()]));
-        var mark = el('span', 'streak-mark', done(d) ? '✓' : '');
+        var weekday = new Date(d * 86400000).getUTCDay();
+        li.appendChild(el('span', '', names[weekday]));
+        var mark = el('span', 'streak-mark');
+        mark.innerHTML = planetIcon(weekday);
+        if (done(d)) {
+          mark.appendChild(el('span', 'streak-check', '✓'));
+        }
         mark.setAttribute('aria-hidden', 'true');
         li.appendChild(mark);
         li.appendChild(el('span', 'visually-hidden', ' — ' + (done(d) ? t('daily.dayDone', 'засчитан') : t('daily.dayMissed', 'не засчитан'))));
