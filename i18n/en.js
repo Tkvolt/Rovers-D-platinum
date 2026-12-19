@@ -113,7 +113,9 @@ window.ROS_I18N.en = {
     "collection": "Collection",
     "alien": "Alien Planet Challenge",
     "ranking": "Ranking and teams",
-    "wardrobe": "Astronaut wardrobe"
+    "wardrobe": "Astronaut wardrobe",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use"
   },
   "common": {
     "confirmYes": "Yes",
@@ -729,7 +731,12 @@ window.ROS_I18N.en = {
         "network": "No connection to the server. Check your internet connection and try again.",
         "unknown": "Something went wrong. Please try again a bit later.",
         "blocked": "This account is blocked: you cannot make a mission public or change the nickname."
-      }
+      },
+      "agreeStart": "By signing up, you agree to the",
+      "agreeTerms": "Terms of Use",
+      "agreeAnd": "and the",
+      "agreePrivacy": "Privacy Policy",
+      "agreeEnd": "."
     },
     "resetConfirmCloud": "Delete progress and missions from your account? This cannot be undone.",
     "resetDoneCloud": "Progress has been deleted from your account. You can start again.",
@@ -1616,7 +1623,9 @@ window.ROS_I18N.en = {
       "feedback": "Write to the team",
       "collection": "Cards and Space Packs",
       "ranking": "XP this week and all time",
-      "wardrobe": "Dress your astronaut"
+      "wardrobe": "Dress your astronaut",
+      "privacy": "What data we store",
+      "terms": "What is and is not allowed"
     }
   },
   "youPage": {
@@ -2261,5 +2270,95 @@ window.ROS_I18N.en = {
       "bad_amount": "Enter a whole number from 1 to 10,000."
     },
     "stateBlocked": "not visible: the author is blocked"
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy — Rovers of Solar System",
+      "description": "What data Rovers of Solar System stores, why it is needed, who sees it and how to delete your account. Includes a section for parents."
+    },
+    "eyebrow": "Your data",
+    "title": "Privacy Policy",
+    "short": "In short: we only ask for an email and a nickname, we sell nothing and show no ads. If you don’t sign up, your data stays in your browser.",
+    "whatTitle": "What data we store",
+    "guest": "Without an account. Progress, settings and missions are kept only in your browser’s memory (localStorage). They are not sent to our server. The one exception is feedback: if you write it yourself, it goes to the team.",
+    "accountLead": "With an account, the server stores:",
+    "li1": "your email and nickname;",
+    "li2": "your password, scrambled so that nobody can read it, not even us;",
+    "li3": "progress: XP, achievements, quiz results, solved failures and day streaks;",
+    "li4": "Space Coins, your collection and your astronaut’s items;",
+    "li5": "constructor missions, game high scores, your team and friend groups;",
+    "li6": "reports on other people’s missions and feedback you have sent.",
+    "notAsked": "We do not ask for your real name, age, school, address or phone number. Please don’t put them in your nickname, titles or feedback.",
+    "whyTitle": "Why we need it",
+    "why1": "email — to log in, confirm your account and reset your password; we send no newsletters;",
+    "why2": "progress — so that it is the same on your phone and computer;",
+    "why3": "nickname and results — for high score tables, teams and groups.",
+    "seeTitle": "Who sees what",
+    "see1": "Other players see your nickname, astronaut and results in the high score table, your team and your groups. You appear in the overall XP ranking only if you turn it on yourself.",
+    "see2": "A mission is visible to everyone only if you turn on “Show to everyone”. Your nickname is not shown next to it.",
+    "see3": "Site administrators see nicknames, public missions and results, but not emails or passwords.",
+    "see4": "Only the project owner from our team can open the database itself, where emails are stored. This is needed to keep the site running.",
+    "whereTitle": "Where the data is stored",
+    "where": "Account data is stored in the Supabase cloud service, in a data centre in Frankfurt, Germany.",
+    "sell": "We do not sell data, do not give it to other people or companies for their own purposes, and do not use it for advertising. There are no ads on the site.",
+    "helpersLead": "The site runs with the help of a few services. Like any site on the internet, they technically see your connection address (IP):",
+    "h1": "Supabase — login, database and account emails, which a mail service delivers;",
+    "h2": "Cloudflare — delivers the pages, counts visits and, when you sign up, checks that the mail service exists. Only the part of the address after “@” is sent for this;",
+    "h3": "NASA — sends the Picture of the Day to the home page;",
+    "h4": "YouTube — only if you press play on a video hosted there.",
+    "statsTitle": "Visit statistics",
+    "stats": "To learn which pages are read most, we use Cloudflare Web Analytics. It counts visits without cookies, stores nothing in your browser and does not identify individual people. We only see totals.",
+    "deleteTitle": "How long data is kept and how to delete it",
+    "keep": "Data is kept for as long as the account exists.",
+    "del": "To delete everything, open your Profile and press “Delete my account and data”. Your email, nickname, progress, coins, items, missions and high scores are deleted at once. They cannot be restored.",
+    "delLeft": "Only the text of your feedback stays, no longer linked to you. Data saved in the browser itself is erased with the “Reset progress” button in your Profile or by clearing site data in the browser settings.",
+    "toProfile": "Open Profile",
+    "parentsTitle": "For parents",
+    "par1": "On this site your child reads about missions to the Moon and Mars, takes quizzes, builds a spacecraft and plays games. All of this works without signing up. There is no messaging between users, no advertising and nothing to buy with money. Other players may see your child’s nickname and results.",
+    "par2": "An account is needed to save progress and take part in rankings. Please create it together with your child: you can use your own email, and the nickname should not contain a real name.",
+    "par3": "To delete your child’s account, log in to it and press “Delete my account and data” in the Profile. If the password is forgotten, it can be changed by email: “Sign in” → “Forgot password?”.",
+    "contactTitle": "How to contact us",
+    "contact": "Write to the team using the Feedback form and choose the topic “Other”. The form does not ask for an email. If you need a reply, write in the message how to reach you — only the team will see it.",
+    "toFeedback": "Write to the team",
+    "date": "Updated on 19 December 2026. If the rules change, we will update this text and the date.",
+    "notLegal": "This document was prepared by the project team and is not legal advice."
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Use — Rovers of Solar System",
+      "description": "What is and is not allowed on Rovers of Solar System, what happens if you break the rules and why Space Coins are not worth real money."
+    },
+    "eyebrow": "Play fair",
+    "title": "Terms of Use",
+    "short": "In short: respect others, play fair and remember that this is an educational project by a school team.",
+    "useTitle": "How you can use the site",
+    "use": "The site is free. You can read, take quizzes and play without an account. An account is needed for rankings, teams and saving progress. If you are under 18, tell your parents that you are signing up.",
+    "banTitle": "What is not allowed",
+    "ban1": "insulting people;",
+    "ban2": "using indecent nicknames or names of missions, teams and groups;",
+    "ban3": "cheating to get XP, coins or high scores;",
+    "ban4": "pretending to be an administrator or the project team;",
+    "ban5": "trying to hack the site, someone else’s account or the database;",
+    "ban6": "posting other people’s personal data: name, phone, address or school.",
+    "resultTitle": "What happens if you break the rules",
+    "resultLead": "Administrators can:",
+    "res1": "replace the nickname with a neutral one;",
+    "res2": "hide a mission;",
+    "res3": "remove an unfair result from the rankings;",
+    "res4": "block the account: it disappears from the rankings and can no longer publish missions or change its nickname.",
+    "appeal": "If you see a mission that breaks the rules, press “Report” under it. If you think you were blocked by mistake, write to us through Feedback.",
+    "toFeedback": "Write to the team",
+    "nasaTitle": "We are not NASA",
+    "nasa": "Rovers of Solar System is an independent educational project by the school team D-Platinum. It is not an official site of NASA or any other space agency, and no agency has reviewed or endorsed it.",
+    "coinsTitle": "Space Coins and items",
+    "coins": "Space Coins and astronaut items are part of the game. They have no monetary value: they cannot be bought or sold for real money, exchanged or cashed out.",
+    "scienceTitle": "Scientific data",
+    "science": "Facts on the site have links to their sources. Models, calculations and reconstructions are labelled, and fictional planets are marked separately. We can make mistakes: if you notice one, tell us through Feedback.",
+    "toSources": "Open the sources",
+    "siteTitle": "How the site works",
+    "site": "We try to keep the site running all the time but cannot promise it: the project is made by school students. Sometimes login or rankings may be unavailable.",
+    "privacyNote": "What data we store and how to delete it is explained in the Privacy Policy.",
+    "toPrivacy": "Open the Privacy Policy",
+    "date": "Updated on 19 December 2026. If the rules change, we will update this text and the date."
   }
 };

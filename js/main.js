@@ -324,6 +324,30 @@
     window.addEventListener('pagehide', function () { more.open = false; });
   }
 
+  /* ---------- Статистика посещений ---------- */
+
+  // Cloudflare Web Analytics: без cookies и личных данных (privacy.html). Подключается, только когда в js/config.js
+  // вписан токен. Не считаются админка (data-stats="off" у <html>), локальный запуск и страница из письма:
+  // в её адресе после # лежит ключ входа.
+  function initStats() {
+    var host = window.location.hostname;
+    var secret = /access_token|refresh_token|token_hash/.test(window.location.hash + window.location.search);
+    if (document.documentElement.getAttribute('data-stats') === 'off' || secret || !/\./.test(host) || /^[\d.]+$/.test(host)) {
+      return;
+    }
+    window.addEventListener('load', function () {
+      var token = (window.ROS_CONFIG || {}).analyticsToken;
+      if (!/^[0-9a-f]{32}$/i.test(token || '') || navigator.onLine === false) {
+        return;
+      }
+      var script = document.createElement('script');
+      script.defer = true;
+      script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      script.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+      document.body.appendChild(script);
+    });
+  }
+
   /* ---------- Подтверждение действия ---------- */
 
   // Окно подтверждения на <dialog> вместо window.confirm(): системные окна браузера
@@ -524,6 +548,7 @@
   initNavigation();
   initLanguageSwitch();
   initAppMore();
+  initStats();
   registerOffline();
   openDetailsFromHash();
   window.addEventListener('hashchange', openDetailsFromHash);

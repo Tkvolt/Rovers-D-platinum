@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Список страниц для поисковиков (Google Search Console). Адреса — сайта на Cloudflare, без .html (так они открываются без переадресации). Новую страницу добавьте сюда; admin.html сюда не входит. -->
+<!-- Список страниц для поисковиков (Google Search Console). Адреса — сайта на Cloudflare, без .html (так они открываются без переадресации). Новую страницу добавьте сюда; Страницы с noindex (account, wardrobe, collection, ranking, admin) сюда не входят. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/about</loc></url>
-  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/account</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/alien</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/app</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/ar</loc></url>
-  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/collection</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/constructor</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/failures</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/feedback</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/game</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/quiz</loc></url>
-  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/ranking</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/rovers</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/sources</loc></url>
-  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/wardrobe</loc></url>
   <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/you</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/privacy</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/terms</loc></url>
 </urlset>

@@ -33,7 +33,7 @@ var DATA_WITH_IMAGES = ['data/vehicles.json', 'data/failures.json', 'data/quiz.j
 var PAGES = [
   './', 'index.html', 'failures.html', 'rovers.html', 'constructor.html', 'quiz.html',
   'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html', 'you.html', 'ar.html', 'collection.html',
-  'alien.html', 'ranking.html', 'wardrobe.html'
+  'alien.html', 'ranking.html', 'wardrobe.html', 'privacy.html', 'terms.html'
 ];
 var EXTRA = [
   'site.webmanifest', 'js/vendor/three.classic.min.js', 'js/vendor/supabase-2.119.2.min.js',

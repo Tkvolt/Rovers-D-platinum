@@ -553,6 +553,13 @@ main:focus { outline: none; }
 
 .notice p { margin: 0; color: var(--color-text-muted); }
 
+/* Политика конфиденциальности и правила (privacy.html, terms.html) */
+/* «конфиденциальности» — длинное слово: на телефоне заголовок меньше, чтобы оно не рвалось. */
+@media (max-width: 30rem) { .page-title.legal-title { font-size: 1.625rem; } }
+.legal h2 { margin-top: var(--space-6); scroll-margin-top: 6rem; }
+.legal .notice + h2 { margin-top: var(--space-5); }
+.legal li + li { margin-top: var(--space-1); }
+
 /* Источники */
 
 .source-list {
@@ -3494,7 +3501,8 @@ html.is-app .app-tabbar {
   right: max(var(--space-3), env(safe-area-inset-right, 0px));
   bottom: calc(100% + var(--space-2));
   width: min(18rem, calc(100vw - 2 * var(--space-3)));
-  overflow: hidden;
+  max-height: calc(100vh - 9rem);
+  overflow: hidden auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
