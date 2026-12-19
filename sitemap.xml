@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Список страниц для поисковиков (Google Search Console). Новую страницу добавьте сюда; admin.html сюда не входит. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/about.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/account.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/alien.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/app.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/ar.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/collection.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/constructor.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/failures.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/feedback.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/game.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/quiz.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/ranking.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/rovers.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/sources.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/wardrobe.html</loc></url>
+  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/you.html</loc></url>
+</urlset>
