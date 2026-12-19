@@ -81,12 +81,12 @@
 
   function link(item) {
     if (item.planet) {
-      return 'alien.html#' + item.planet.id;
+      return window.ROS.url('alien.html#' + item.planet.id);
     }
     if (item.type === 'card_failure') {
-      return 'failures.html#failure-' + item.data.id;
+      return window.ROS.url('failures.html#failure-' + item.data.id);
     }
-    return 'rovers.html#' + (item.data.site_card || 'vehicle-' + item.data.id);
+    return window.ROS.url('rovers.html#vehicle-' + item.data.id);
   }
 
   // Подпись открытой карточки: что это и чья картинка (фотография, снимок с орбиты, иллюстрация).
@@ -129,7 +129,7 @@
         li.appendChild(el('p', 'item-meta', t('collection.how.' + item.type)));
       }
       var a = el('a', '', t(open ? 'collection.more' : 'collection.go.' + item.type));
-      a.href = !open && item.type === 'card_mission' ? 'quiz.html' : link(item);
+      a.href = !open && item.type === 'card_mission' ? window.ROS.url('quiz.html') : link(item);
       a.setAttribute('aria-label', a.textContent + ': ' + G.local(item.name));
       li.appendChild(a);
       return li;

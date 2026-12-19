@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-built data-prefix="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="accountPage.meta.title">Профиль — Rovers of Solar System</title>
-  <meta name="description" data-i18n-attr="content:accountPage.meta.description" content="Твой уровень, достижения, задания и миссии: прогресс по викторине, расследованиям аварий, игре и конструктору.">
+  <script>(function(p,ids){var l='';try{l=localStorage.getItem('ros-lang')||''}catch(e){}var q=p||(l==='kk'||l==='en'?l+'/':''),m=/^#(?:vehicle|failure)-([\w-]+)$/.exec(location.hash);if(m&&ids[m[1]]){location.replace(q+'account/'+ids[m[1]]+location.search)}else if(q!==p){location.replace(q+'account'+location.search+location.hash)}})("",{})</script>
+  <title>Профиль — Rovers of Solar System</title>
+  <meta name="description" content="Твой уровень, достижения, задания и миссии: прогресс по викторине, расследованиям аварий, игре и конструктору.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://rovers-of-solar-system.d-platinum.workers.dev/account">
   <meta name="theme-color" content="#0b1020">
@@ -37,67 +38,65 @@
   <meta property="og:image" content="https://rovers-of-solar-system.d-platinum.workers.dev/img/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
+  <meta property="og:image:alt" content="Профиль — Rovers of Solar System">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261219-1">
-  <script src="i18n/ru.js?v=20261219-1" defer></script>
-  <script src="i18n/kk.js?v=20261219-1" defer></script>
-  <script src="i18n/en.js?v=20261219-1" defer></script>
-  <script src="js/main.js?v=20261219-1" defer></script>
-  <script src="js/astronaut.js?v=20261219-1" defer></script>
-  <script src="data/glossary.js?v=20261219-1" defer></script>
-  <script src="js/glossary.js?v=20261219-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261219-2">
+  <script src="i18n/ru.js?v=20261219-2" defer></script>
+  <script src="js/main.js?v=20261219-2" defer></script>
+  <script src="js/astronaut.js?v=20261219-2" defer></script>
+  <script src="data/glossary.js?v=20261219-2" defer></script>
+  <script src="js/glossary.js?v=20261219-2" defer></script>
   <script src="js/vendor/three.classic.min.js" defer></script>
-  <script src="js/body-globe.js?v=20261219-1" defer></script>
-  <script src="js/share-card.js?v=20261219-1" defer></script>
-  <script src="js/progress.js?v=20261219-1" defer></script>
-  <script src="js/name-filter.js?v=20261219-1" defer></script>
-  <script src="js/config.js?v=20261219-1" defer></script>
-  <script src="js/cloud.js?v=20261219-1" defer></script>
-  <script src="js/gamification.js?v=20261219-1" defer></script>
-  <script src="js/game-items.js?v=20261219-1" defer></script>
-  <script src="js/game-art.js?v=20261219-1" defer></script>
-  <script src="js/game-ui.js?v=20261219-1" defer></script>
-  <script src="js/account.js?v=20261219-1" defer></script>
+  <script src="js/body-globe.js?v=20261219-2" defer></script>
+  <script src="js/share-card.js?v=20261219-2" defer></script>
+  <script src="js/progress.js?v=20261219-2" defer></script>
+  <script src="js/name-filter.js?v=20261219-2" defer></script>
+  <script src="js/config.js?v=20261219-2" defer></script>
+  <script src="js/cloud.js?v=20261219-2" defer></script>
+  <script src="js/gamification.js?v=20261219-2" defer></script>
+  <script src="js/game-items.js?v=20261219-2" defer></script>
+  <script src="js/game-art.js?v=20261219-2" defer></script>
+  <script src="js/game-ui.js?v=20261219-2" defer></script>
+  <script src="js/account.js?v=20261219-2" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <a class="skip-link" href="#main">Перейти к основному содержанию</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">
+      <a class="logo" href="./">
         <span class="logo-mark" aria-hidden="true"></span>
         <span class="logo-text">Rovers of Solar System</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
         <span class="nav-toggle-icon" aria-hidden="true"></span>
-        <span data-i18n="nav.menu">Меню</span>
+        <span>Меню</span>
       </button>
-      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
         <ul class="nav-list">
-          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
-          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
-          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
-          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
-          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
-          <li><a href="alien.html" data-i18n="gameTerms.alienShort">Alien Planet</a></li>
-          <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
-          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
-          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
-          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
-          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
+          <li><a href="./">Главная</a></li>
+          <li><a href="failures">Аварии</a></li>
+          <li><a href="rovers">Роверы</a></li>
+          <li><a href="constructor">Конструктор</a></li>
+          <li><a href="quiz">Викторина</a></li>
+          <li><a href="game">Игра</a></li>
+          <li><a href="alien">Alien Planet</a></li>
+          <li><a href="you">Ты на Луне и Марсе</a></li>
+          <li><a href="sources">Источники</a></li>
+          <li><a href="about">О проекте</a></li>
+          <li><a href="feedback">Отзыв</a></li>
+          <li><a href="app">Приложение</a></li>
         </ul>
       </nav>
       <div class="header-auth">
-        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
-        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
-        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+        <a class="btn btn-ghost btn-small" href="account#login" data-auth="guest">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account#signup" data-auth="guest">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account" data-auth="user" hidden>Профиль</a>
       </div>
-      <a class="app-profile" href="account.html" aria-current="page" aria-label="Профиль" data-i18n-attr="aria-label:nav.account"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
-        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
-        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
-        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      <a class="app-profile" href="account" aria-current="page" aria-label="Профиль"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <div class="lang-switch" role="group" aria-label="Язык приложения">
+        <a class="lang-btn" href="account" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> — Русский</span></a>
+        <a class="lang-btn" href="kk/account" hreflang="kk" lang="kk" data-lang="kk">KZ<span class="visually-hidden"> — Қазақша</span></a>
+        <a class="lang-btn" href="en/account" hreflang="en" lang="en" data-lang="en">EN<span class="visually-hidden"> — English</span></a>
       </div>
     </div>
     <p id="lang-error" class="status-message" role="alert"></p>
@@ -106,98 +105,98 @@
   <main id="main" tabindex="-1">
     <section class="page-intro" aria-labelledby="page-title">
       <div class="container">
-        <p class="eyebrow" data-i18n="accountPage.eyebrow">Твой прогресс</p>
-        <h1 id="page-title" class="page-title" data-i18n="accountPage.title">Профиль</h1>
-        <p class="section-lead" id="acc-lead" data-i18n="accountPage.lead">Уровень, задания и достижения видны сразу. Войди — и прогресс будет храниться в аккаунте, а ещё откроются статистика, рейтинг с друзьями и твои миссии.</p>
-        <p id="acc-offline" class="notice" role="status" hidden data-i18n="accountPage.offline">Нет интернета. Вход, регистрация и облачный прогресс заработают, когда устройство подключится к сети. Всё, что ты делаешь без сети, сохраняется на этом устройстве.</p>
+        <p class="eyebrow">Твой прогресс</p>
+        <h1 id="page-title" class="page-title">Профиль</h1>
+        <p class="section-lead" id="acc-lead">Уровень, задания и достижения видны сразу. Войди — и прогресс будет храниться в аккаунте, а ещё откроются статистика, рейтинг с друзьями и твои миссии.</p>
+        <p id="acc-offline" class="notice" role="status" hidden>Нет интернета. Вход, регистрация и облачный прогресс заработают, когда устройство подключится к сети. Всё, что ты делаешь без сети, сохраняется на этом устройстве.</p>
       </div>
     </section>
 
     <section class="app-lang" aria-labelledby="app-lang-title">
       <div id="app-lang" class="container">
-        <h2 id="app-lang-title" data-i18n="lang.label">Язык приложения</h2>
+        <h2 id="app-lang-title">Язык приложения</h2>
       </div>
     </section>
 
     <section class="section section-tight" aria-labelledby="page-title">
       <div class="container acc-layout">
         <noscript>
-          <p class="notice" data-i18n="accountPage.noscript">Профиль работает на JavaScript: включите его, чтобы увидеть уровень, достижения и миссии.</p>
+          <p class="notice">Профиль работает на JavaScript: включите его, чтобы увидеть уровень, достижения и миссии.</p>
         </noscript>
         <div id="acc-app" class="acc-app">
           <section class="acc-card acc-auth-card" aria-labelledby="account-title">
-            <h2 id="account-title" data-i18n="accountPage.accountTitle">Вход и регистрация</h2>
+            <h2 id="account-title">Вход и регистрация</h2>
             <div id="acc-auth" class="acc-auth">
-              <p id="auth-off" class="hint" data-i18n="accountPage.auth.off">Вход сейчас недоступен. Уровень, задания и остальные разделы приложения работают как обычно.</p>
-              <p id="auth-loading" class="hint" data-i18n="accountPage.auth.loading" hidden>Проверяем вход…</p>
+              <p id="auth-off" class="hint">Вход сейчас недоступен. Уровень, задания и остальные разделы приложения работают как обычно.</p>
+              <p id="auth-loading" class="hint" hidden>Проверяем вход…</p>
 
               <div id="auth-guest" hidden>
-                <p data-i18n="accountPage.auth.guestLead">Войди или зарегистрируйся, чтобы прогресс хранился в аккаунте. Всё, что ты уже сделал в приложении на этом устройстве, перенесётся туда.</p>
-                <div class="auth-switch" role="group" aria-label="Вход или регистрация" data-i18n-attr="aria-label:accountPage.auth.switchLabel">
-                  <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" aria-pressed="true" data-i18n="accountPage.auth.tabLogin">Вход</button>
-                  <button type="button" class="btn btn-ghost btn-small" data-auth-view="signup" aria-pressed="false" data-i18n="accountPage.auth.tabSignup">Регистрация</button>
+                <p>Войди или зарегистрируйся, чтобы прогресс хранился в аккаунте. Всё, что ты уже сделал в приложении на этом устройстве, перенесётся туда.</p>
+                <div class="auth-switch" role="group" aria-label="Вход или регистрация">
+                  <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" aria-pressed="true">Вход</button>
+                  <button type="button" class="btn btn-ghost btn-small" data-auth-view="signup" aria-pressed="false">Регистрация</button>
                 </div>
 
                 <form id="auth-login" class="auth-form" novalidate>
                   <div class="field">
-                    <label for="login-email" data-i18n="accountPage.auth.email">Электронная почта</label>
+                    <label for="login-email">Электронная почта</label>
                     <input id="login-email" name="email" type="email" autocomplete="email" required>
                   </div>
                   <div class="field">
-                    <label for="login-password" data-i18n="accountPage.auth.password">Пароль</label>
+                    <label for="login-password">Пароль</label>
                     <input id="login-password" name="password" type="password" autocomplete="current-password" required>
                   </div>
                   <div class="auth-actions">
-                    <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.loginSubmit">Войти</button>
-                    <button type="button" class="btn btn-ghost btn-small" data-auth-view="forgot" data-i18n="accountPage.auth.forgot">Забыли пароль?</button>
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-auth-view="forgot">Забыли пароль?</button>
                   </div>
                 </form>
 
                 <form id="auth-signup" class="auth-form" novalidate hidden>
                   <div class="field">
-                    <label for="signup-nickname" data-i18n="accountPage.auth.nickname">Никнейм</label>
+                    <label for="signup-nickname">Никнейм</label>
                     <input id="signup-nickname" name="nickname" type="text" autocomplete="nickname" minlength="3" maxlength="40" required aria-describedby="signup-nickname-hint">
-                    <p id="signup-nickname-hint" class="hint" data-i18n="accountPage.auth.nicknameHint">3–40 символов: буквы, цифры, пробел и дефис. Не используй настоящее имя и фамилию. Никнейм видят участники твоих групп и команды, игроки в таблице рекордов игры и, если ты это включишь, все в общем рейтинге.</p>
+                    <p id="signup-nickname-hint" class="hint">3–40 символов: буквы, цифры, пробел и дефис. Не используй настоящее имя и фамилию. Никнейм видят участники твоих групп и команды, игроки в таблице рекордов игры и, если ты это включишь, все в общем рейтинге.</p>
                   </div>
                   <div class="field">
-                    <label for="signup-email" data-i18n="accountPage.auth.email">Электронная почта</label>
+                    <label for="signup-email">Электронная почта</label>
                     <input id="signup-email" name="email" type="email" autocomplete="email" required aria-describedby="signup-email-hint">
-                    <p id="signup-email-hint" class="hint" data-i18n="accountPage.auth.emailHint">Нужна настоящая почта: на неё придёт письмо со ссылкой. Пока не нажмёшь ссылку, войти не получится.</p>
+                    <p id="signup-email-hint" class="hint">Нужна настоящая почта: на неё придёт письмо со ссылкой. Пока не нажмёшь ссылку, войти не получится.</p>
                   </div>
                   <div class="field">
-                    <label for="signup-password" data-i18n="accountPage.auth.password">Пароль</label>
+                    <label for="signup-password">Пароль</label>
                     <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-password-hint">
-                    <p id="signup-password-hint" class="hint" data-i18n="accountPage.auth.passwordHint">Не короче 8 символов.</p>
+                    <p id="signup-password-hint" class="hint">Не короче 8 символов.</p>
                   </div>
-                  <p class="hint" data-i18n="accountPage.auth.privacy">Мы сохраняем только никнейм, почту для входа, прогресс, наряд космонавта и миссии. Возраст, школа, телефон и фамилия не нужны. Аккаунт и все данные можно удалить в любой момент. Администраторы сайта видят никнеймы, публичные миссии и результаты в рейтингах, но не твою почту.</p>
-                  <p class="hint auth-agree"><span data-i18n="accountPage.auth.agreeStart">Регистрируясь, ты соглашаешься с</span> <a href="terms.html" data-i18n="accountPage.auth.agreeTerms">Правилами использования</a> <span data-i18n="accountPage.auth.agreeAnd">и</span> <a href="privacy.html" data-i18n="accountPage.auth.agreePrivacy">Политикой конфиденциальности</a><span data-i18n="accountPage.auth.agreeEnd">.</span></p>
+                  <p class="hint">Мы сохраняем только никнейм, почту для входа, прогресс, наряд космонавта и миссии. Возраст, школа, телефон и фамилия не нужны. Аккаунт и все данные можно удалить в любой момент. Администраторы сайта видят никнеймы, публичные миссии и результаты в рейтингах, но не твою почту.</p>
+                  <p class="hint auth-agree"><span>Регистрируясь, ты соглашаешься с</span> <a href="terms">Правилами использования</a> <span>и</span> <a href="privacy">Политикой конфиденциальности</a><span>.</span></p>
                   <div class="auth-actions">
-                    <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.signupSubmit">Создать аккаунт</button>
+                    <button type="submit" class="btn btn-primary">Создать аккаунт</button>
                   </div>
                 </form>
 
                 <form id="auth-forgot" class="auth-form" novalidate hidden>
-                  <p data-i18n="accountPage.auth.forgotLead">Укажи почту аккаунта — пришлём ссылку для нового пароля.</p>
+                  <p>Укажи почту аккаунта — пришлём ссылку для нового пароля.</p>
                   <div class="field">
-                    <label for="forgot-email" data-i18n="accountPage.auth.email">Электронная почта</label>
+                    <label for="forgot-email">Электронная почта</label>
                     <input id="forgot-email" name="email" type="email" autocomplete="email" required>
                   </div>
                   <div class="auth-actions">
-                    <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.forgotSubmit">Отправить ссылку</button>
-                    <button type="button" class="btn btn-ghost btn-small" data-auth-view="login" data-i18n="accountPage.auth.backToLogin">Вернуться ко входу</button>
+                    <button type="submit" class="btn btn-primary">Отправить ссылку</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-auth-view="login">Вернуться ко входу</button>
                   </div>
                 </form>
               </div>
 
               <form id="auth-recovery" class="auth-form" novalidate hidden>
-                <p data-i18n="accountPage.auth.recoveryLead">Придумай новый пароль для аккаунта.</p>
+                <p>Придумай новый пароль для аккаунта.</p>
                 <div class="field">
-                  <label for="recovery-password" data-i18n="accountPage.auth.newPassword">Новый пароль</label>
+                  <label for="recovery-password">Новый пароль</label>
                   <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="recovery-password-hint">
-                  <p id="recovery-password-hint" class="hint" data-i18n="accountPage.auth.passwordHint">Не короче 8 символов.</p>
+                  <p id="recovery-password-hint" class="hint">Не короче 8 символов.</p>
                 </div>
                 <div class="auth-actions">
-                  <button type="submit" class="btn btn-primary" data-i18n="accountPage.auth.recoverySubmit">Сохранить пароль</button>
+                  <button type="submit" class="btn btn-primary">Сохранить пароль</button>
                 </div>
               </form>
 
@@ -205,12 +204,12 @@
                 <p id="auth-hello" class="acc-auth-hello"></p>
                 <p id="auth-sync" class="hint"></p>
                 <div class="auth-actions">
-                  <button type="button" id="auth-logout" class="btn btn-ghost" data-i18n="accountPage.auth.logout">Выйти</button>
+                  <button type="button" id="auth-logout" class="btn btn-ghost">Выйти</button>
                 </div>
                 <details class="acc-danger">
-                  <summary data-i18n="accountPage.auth.deleteTitle">Удалить аккаунт и мои данные</summary>
-                  <p data-i18n="accountPage.auth.deleteText">Будут удалены аккаунт, никнейм, прогресс и миссии, в том числе публичные. Отменить это нельзя.</p>
-                  <button type="button" id="auth-delete" class="btn btn-ghost" data-i18n="accountPage.auth.deleteSubmit">Удалить аккаунт навсегда</button>
+                  <summary>Удалить аккаунт и мои данные</summary>
+                  <p>Будут удалены аккаунт, никнейм, прогресс и миссии, в том числе публичные. Отменить это нельзя.</p>
+                  <button type="button" id="auth-delete" class="btn btn-ghost">Удалить аккаунт навсегда</button>
                 </details>
               </div>
 
@@ -220,11 +219,11 @@
           </section>
 
           <article class="acc-card acc-rank" aria-labelledby="level-title">
-            <h2 id="level-title" data-i18n="xp.title">Уровень</h2>
+            <h2 id="level-title">Уровень</h2>
             <div class="acc-hero">
               <div class="acc-astro">
                 <div id="acc-astro" class="wd-stage" role="img"></div>
-                <a class="btn btn-primary btn-small" href="wardrobe.html" data-i18n="wardrobe.open">Открыть гардероб</a>
+                <a class="btn btn-primary btn-small" href="wardrobe">Открыть гардероб</a>
               </div>
               <div id="acc-level"></div>
             </div>
@@ -232,55 +231,55 @@
           </article>
 
           <section class="acc-card acc-wide" aria-labelledby="tasks-title">
-            <h2 id="tasks-title" data-i18n="xp.tasksTitle">Задания</h2>
+            <h2 id="tasks-title">Задания</h2>
             <div id="acc-tasks" class="xp-periods"></div>
           </section>
 
           <section class="acc-card acc-wide" aria-labelledby="collection-title">
-            <h2 id="collection-title" data-i18n="collection.title">Коллекция</h2>
-            <p data-i18n="collection.profileText">Карточки, украшения и Space Packs.</p>
+            <h2 id="collection-title">Коллекция</h2>
+            <p>Карточки, украшения и Space Packs.</p>
             <div id="acc-portrait" class="col-portrait"></div>
             <div id="acc-collection"></div>
-            <p><a class="btn btn-primary btn-small" href="collection.html" data-i18n="collection.profileLink">Открыть коллекцию</a></p>
+            <p><a class="btn btn-primary btn-small" href="collection">Открыть коллекцию</a></p>
           </section>
 
           <section class="acc-card acc-wide" aria-labelledby="ranking-title">
-            <h2 id="ranking-title" data-i18n="ranking.title">Рейтинг и команды</h2>
-            <p data-i18n="accountPage.rankingText">Рейтинг по XP и команды до 6 человек с общими заданиями.</p>
-            <p><a class="btn btn-ghost btn-small" href="ranking.html" data-i18n="accountPage.rankingLink">Открыть рейтинг и команды</a></p>
+            <h2 id="ranking-title">Рейтинг и команды</h2>
+            <p>Рейтинг по XP и команды до 6 человек с общими заданиями.</p>
+            <p><a class="btn btn-ghost btn-small" href="ranking">Открыть рейтинг и команды</a></p>
             <p class="notice" data-unranked hidden></p>
-            <p id="acc-admin" hidden><a class="btn btn-primary btn-small" href="admin.html" data-i18n="admin.link">Админка</a></p>
+            <p id="acc-admin" hidden><a class="btn btn-primary btn-small" href="admin">Админка</a></p>
           </section>
 
           <section class="acc-card acc-wide" aria-labelledby="badges-title">
-            <h2 id="badges-title" data-i18n="xp.achTitle">Достижения</h2>
+            <h2 id="badges-title">Достижения</h2>
             <p id="acc-badges-count" class="hint"></p>
             <ul id="acc-badges" class="acc-badges"></ul>
           </section>
 
           <section class="acc-card" aria-labelledby="stats-title" data-member hidden>
-            <h2 id="stats-title" data-i18n="accountPage.statsTitle">Статистика</h2>
+            <h2 id="stats-title">Статистика</h2>
             <dl id="acc-stats" class="facts acc-stats"></dl>
           </section>
 
           <section class="acc-card" aria-labelledby="groups-title" data-member hidden>
-            <h2 id="groups-title" data-i18n="accountPage.groups.title">Рейтинг с друзьями</h2>
-            <p class="hint" data-i18n="accountPage.groups.intro">Создай группу и отправь код друзьям. Участники группы видят никнеймы, космонавтов, лучший результат викторины и число раскрытых аварий друг друга — и больше ничего.</p>
-            <p id="groups-guest" class="notice" data-i18n="accountPage.groups.guest">Рейтинг работает только с аккаунтом: войди или зарегистрируйся.</p>
+            <h2 id="groups-title">Рейтинг с друзьями</h2>
+            <p class="hint">Создай группу и отправь код друзьям. Участники группы видят никнеймы, космонавтов, лучший результат викторины и число раскрытых аварий друг друга — и больше ничего.</p>
+            <p id="groups-guest" class="notice">Рейтинг работает только с аккаунтом: войди или зарегистрируйся.</p>
             <p class="notice" data-unranked hidden></p>
             <div id="groups-app" hidden>
               <form id="groups-create" class="groups-form" novalidate>
-                <label for="groups-name" data-i18n="accountPage.groups.nameLabel">Название новой группы</label>
+                <label for="groups-name">Название новой группы</label>
                 <div class="groups-row">
                   <input id="groups-name" name="name" type="text" minlength="3" maxlength="40" required autocomplete="off">
-                  <button type="submit" class="btn btn-primary btn-small" data-i18n="accountPage.groups.create">Создать</button>
+                  <button type="submit" class="btn btn-primary btn-small">Создать</button>
                 </div>
               </form>
               <form id="groups-join" class="groups-form" novalidate>
-                <label for="groups-code" data-i18n="accountPage.groups.codeLabel">Код группы от друга</label>
+                <label for="groups-code">Код группы от друга</label>
                 <div class="groups-row">
                   <input id="groups-code" name="code" type="text" minlength="6" maxlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false">
-                  <button type="submit" class="btn btn-primary btn-small" data-i18n="accountPage.groups.join">Вступить</button>
+                  <button type="submit" class="btn btn-primary btn-small">Вступить</button>
                 </div>
               </form>
               <p id="groups-status" class="hint" role="status"></p>
@@ -289,8 +288,8 @@
           </section>
 
           <section class="acc-card" aria-labelledby="missions-title" data-member hidden>
-            <h2 id="missions-title" data-i18n="accountPage.missionsTitle">Мои миссии</h2>
-            <p id="acc-missions-empty" class="hint" hidden><span data-i18n="accountPage.missionsEmpty">Сохранённых миссий пока нет.</span> <a href="constructor.html" data-i18n="accountPage.toConstructor">Собрать миссию в конструкторе</a></p>
+            <h2 id="missions-title">Мои миссии</h2>
+            <p id="acc-missions-empty" class="hint" hidden><span>Сохранённых миссий пока нет.</span> <a href="constructor">Собрать миссию в конструкторе</a></p>
             <div class="acc-missions-layout">
               <ul id="acc-missions" class="acc-missions"></ul>
               <figure id="acc-globe-wrap" class="acc-globe" hidden>
@@ -301,38 +300,38 @@
           </section>
 
           <section class="acc-card" aria-labelledby="reset-title" data-member hidden>
-            <h2 id="reset-title" data-i18n="accountPage.resetTitle">Начать заново</h2>
-            <p class="hint" data-i18n="accountPage.resetHint">Удалит из аккаунта XP, достижения, результаты викторины, раскрытые аварии и сохранённые миссии. Аккаунт останется. Отменить это нельзя.</p>
-            <button type="button" id="acc-reset" class="btn btn-ghost" data-i18n="accountPage.reset">Сбросить прогресс</button>
+            <h2 id="reset-title">Начать заново</h2>
+            <p class="hint">Удалит из аккаунта XP, достижения, результаты викторины, раскрытые аварии и сохранённые миссии. Аккаунт останется. Отменить это нельзя.</p>
+            <button type="button" id="acc-reset" class="btn btn-ghost">Сбросить прогресс</button>
             <p id="acc-reset-status" class="acc-status" role="status"></p>
           </section>
         </div>
       </div>
     </section>
   </main>
-  <nav class="app-tabbar" aria-label="Разделы приложения" data-i18n-attr="aria-label:app.tabsLabel">
+  <nav class="app-tabbar" aria-label="Разделы приложения">
     <ul class="app-tabs">
-      <li><a href="failures.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="app-tab-label" data-i18n="nav.failures">Аварии</span></a></li>
-      <li><a href="rovers.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span class="app-tab-label" data-i18n="nav.rovers">Роверы</span></a></li>
-      <li><a href="constructor.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5-3.9L17 5.1 18.9 7l2.5-2.5a4 4 0 0 1-5.4 5L7.5 18a2.1 2.1 0 0 1-3-3L13 6.5"/><path d="M3 4l5 5M3 4l3-1 3 3"/></svg><span class="app-tab-label" data-i18n="nav.constructor">Конструктор</span></a></li>
-      <li><a href="quiz.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span class="app-tab-label" data-i18n="nav.quiz">Викторина</span></a></li>
-      <li><a href="game.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span class="app-tab-label" data-i18n="nav.game">Игра</span></a></li>
-      <li><a href="alien.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label" data-i18n="gameTerms.alienShort">Alien Planet</span></a></li>
-      <li><a href="you.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label" data-i18n="nav.you">Ты на Луне и Марсе</span></a></li>
-      <li><a href="ar.html" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label" data-i18n="nav.ar">Ровер в комнате</span></a></li>
-      <li><a class="app-tab-profile" href="account.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label" data-i18n="nav.account">Профиль</span></a></li>
+      <li><a href="failures"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="app-tab-label">Аварии</span></a></li>
+      <li><a href="rovers"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span class="app-tab-label">Роверы</span></a></li>
+      <li><a href="constructor"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5-3.9L17 5.1 18.9 7l2.5-2.5a4 4 0 0 1-5.4 5L7.5 18a2.1 2.1 0 0 1-3-3L13 6.5"/><path d="M3 4l5 5M3 4l3-1 3 3"/></svg><span class="app-tab-label">Конструктор</span></a></li>
+      <li><a href="quiz"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span class="app-tab-label">Викторина</span></a></li>
+      <li><a href="game"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span class="app-tab-label">Игра</span></a></li>
+      <li><a href="alien"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label">Alien Planet</span></a></li>
+      <li><a href="you"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label">Ты на Луне и Марсе</span></a></li>
+      <li><a href="ar" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label">Ровер в комнате</span></a></li>
+      <li><a class="app-tab-profile" href="account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label">Профиль</span></a></li>
       <li>
         <details class="app-more">
-          <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label" data-i18n="app.more.title">Ещё</span></summary>
+          <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label">Ещё</span></summary>
           <ul class="app-more-list">
-            <li><a href="wardrobe.html"><span data-i18n="nav.wardrobe">Гардероб космонавта</span><small data-i18n="app.more.wardrobe">Наряди своего космонавта</small></a></li>
-            <li><a href="collection.html"><span data-i18n="nav.collection">Коллекция</span><small data-i18n="app.more.collection">Карточки и Space Packs</small></a></li>
-            <li><a href="ranking.html"><span data-i18n="nav.ranking">Рейтинг и команды</span><small data-i18n="app.more.ranking">XP за неделю и за всё время</small></a></li>
-            <li><a href="sources.html"><span data-i18n="nav.sources">Источники</span><small data-i18n="app.more.sources">Откуда факты</small></a></li>
-            <li><a href="about.html"><span data-i18n="nav.about">О проекте</span><small data-i18n="app.more.about">Кто мы и зачем</small></a></li>
-            <li><a href="feedback.html"><span data-i18n="nav.feedback">Отзыв</span><small data-i18n="app.more.feedback">Напиши команде</small></a></li>
-            <li><a href="privacy.html"><span data-i18n="nav.privacy">Политика конфиденциальности</span><small data-i18n="app.more.privacy">Какие данные мы храним</small></a></li>
-            <li><a href="terms.html"><span data-i18n="nav.terms">Правила использования</span><small data-i18n="app.more.terms">Что можно и что нельзя</small></a></li>
+            <li><a href="wardrobe"><span>Гардероб космонавта</span><small>Наряди своего космонавта</small></a></li>
+            <li><a href="collection"><span>Коллекция</span><small>Карточки и Space Packs</small></a></li>
+            <li><a href="ranking"><span>Рейтинг и команды</span><small>XP за неделю и за всё время</small></a></li>
+            <li><a href="sources"><span>Источники</span><small>Откуда факты</small></a></li>
+            <li><a href="about"><span>О проекте</span><small>Кто мы и зачем</small></a></li>
+            <li><a href="feedback"><span>Отзыв</span><small>Напиши команде</small></a></li>
+            <li><a href="privacy"><span>Политика конфиденциальности</span><small>Какие данные мы храним</small></a></li>
+            <li><a href="terms"><span>Правила использования</span><small>Что можно и что нельзя</small></a></li>
           </ul>
         </details>
       </li>
@@ -341,29 +340,29 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+      <nav aria-label="Навигация в подвале">
         <ul class="footer-list">
-          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
-          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
-          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
-          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
-          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
-          <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
-          <li><a href="alien.html" data-i18n="nav.alien">Alien Planet Challenge</a></li>
-          <li><a href="wardrobe.html" data-i18n="nav.wardrobe">Гардероб космонавта</a></li>
-          <li><a href="collection.html" data-i18n="nav.collection">Коллекция</a></li>
-          <li><a href="ranking.html" data-i18n="nav.ranking">Рейтинг и команды</a></li>
-          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
-          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
-          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
-          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="privacy.html" data-i18n="nav.privacy">Политика конфиденциальности</a></li>
-          <li><a href="terms.html" data-i18n="nav.terms">Правила использования</a></li>
-          <li data-auth="user"><a href="account.html" aria-current="page" data-i18n="nav.account">Профиль</a></li>
+          <li><a href="./">Главная</a></li>
+          <li><a href="failures">Аварии</a></li>
+          <li><a href="rovers">Роверы</a></li>
+          <li><a href="constructor">Конструктор</a></li>
+          <li><a href="quiz">Викторина</a></li>
+          <li><a href="game">Игра</a></li>
+          <li><a href="you">Ты на Луне и Марсе</a></li>
+          <li><a href="alien">Alien Planet Challenge</a></li>
+          <li><a href="wardrobe">Гардероб космонавта</a></li>
+          <li><a href="collection">Коллекция</a></li>
+          <li><a href="ranking">Рейтинг и команды</a></li>
+          <li><a href="sources">Источники</a></li>
+          <li><a href="about">О проекте</a></li>
+          <li><a href="feedback">Отзыв</a></li>
+          <li><a href="app">Приложение</a></li>
+          <li><a href="privacy">Политика конфиденциальности</a></li>
+          <li><a href="terms">Правила использования</a></li>
+          <li data-auth="user"><a href="account" aria-current="page">Профиль</a></li>
         </ul>
       </nav>
-      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
+      <p class="footer-note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
     </div>
   </footer>
 </body>

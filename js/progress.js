@@ -9,7 +9,7 @@
  *   ros-solved-failures   — id раскрытых аварий (правильный ответ, не «Показать ответ») (js/failures.js)
  *   ros-badge-historian   — '1', если машина времени доведена до текущего года      (js/time-machine.js)
  *   ros-missions          — сохранённые миссии конструктора                          (js/constructor.js)
- *   ros-videos-watched    — id роликов, досмотренных хотя бы до 90 %                 (js/rovers.js)
+ *   ros-videos-watched    — id роликов, досмотренных хотя бы до 90 %                 (js/vehicle-page.js)
  *   ros-landing-game      — '1', если в игре «Семь минут ужаса» была мягкая посадка   (js/landing-game.js)
  *   ros-daily-days        — даты (ГГГГ-ММ-ДД), когда открыта авария дня или дан ответ на вопрос дня (js/daily.js)
  *   ros-game              — XP, уровни, достижения и задания (js/gamification.js)

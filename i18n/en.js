@@ -1325,7 +1325,7 @@ window.ROS_I18N.en = {
     "toCatalog": "To the vehicle catalog"
   },
   "quiz": {
-    "metaTitle": "Quiz — Rovers of Solar System",
+    "metaTitle": "Moon and Mars quiz — Rovers of Solar System",
     "metaDescription": "A quiz on the topic you choose — spacecraft, failures or mixed — about exploring the Moon and Mars, with explanations and links to the app's materials.",
     "eyebrow": "Check yourself",
     "title": "Quiz",
@@ -1895,7 +1895,7 @@ window.ROS_I18N.en = {
   },
   "alien": {
     "meta": {
-      "title": "Alien Planet Challenge — Rovers of Solar System",
+      "title": "Alien Planet Challenge: a mission to a fictional planet — Rovers of Solar System",
       "description": "Build a craft for a fictional planet: think about gravity, air, day length and temperature. The planets are made up, the formulas are real."
     },
     "eyebrow": "Game",
@@ -2360,5 +2360,26 @@ window.ROS_I18N.en = {
     "privacyNote": "What data we store and how to delete it is explained in the Privacy Policy.",
     "toPrivacy": "Open the Privacy Policy",
     "date": "Updated on 19 December 2026. If the rules change, we will update this text and the date."
+  },
+  "detailPage": {
+    "answer": "Show the official conclusion and the lesson",
+    "place": "Place on the globe",
+    "globeNote": "The globe is a 3D model based on a mosaic of NASA images. It loads when you scroll to it.",
+    "updated": "Data updated:",
+    "moreFailures": "Other accidents",
+    "moreVehicles": "Other spacecraft",
+    "vehicleTitle": "{name}: facts, photos and mission story",
+    "vehicleDescription": "Landing site, specifications, photos and sources.",
+    "failureDescription": "Timeline, clues, official conclusion and sources.",
+    "failureTitle": {
+      "crash": "{name}: why the mission crashed",
+      "lost_contact": "{name}: why contact was lost",
+      "missed": "{name}: why the mission missed its target",
+      "partial": "{name}: what went wrong at landing",
+      "crew_return": "{name}: what happened and how the crew returned",
+      "objective_failed": "{name}: why the mission failed its objective",
+      "stranded": "{name}: why the spacecraft never left for Mars",
+      "aborted": "{name}: why the mission was cut short"
+    }
   }
 };

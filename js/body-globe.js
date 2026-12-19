@@ -29,8 +29,8 @@
 
   var DEG = Math.PI / 180;
   var TEXTURES = {
-    moon: { map: 'img/textures/moon-lroc-color-2k.jpg', bump: 'img/textures/moon-lola-elevation-1k.jpg', fallback: 0x9a9a9a },
-    mars: { map: 'img/textures/mars-viking-1440.jpg', bump: null, fallback: 0xb5532c },
+    moon: { map: 'img/textures/moon-lroc-color-2k.webp', bump: 'img/textures/moon-lola-elevation-1k.jpg', fallback: 0x9a9a9a },
+    mars: { map: 'img/textures/mars-viking-1440.webp', bump: null, fallback: 0xb5532c },
     earth: { map: 'img/textures/earth-bluemarble-2048.jpg', bump: null, fallback: 0x2a5d9f }
   };
   var ORBIT_R = 1.3; // радиус «кольца космоса» в радиусах планеты

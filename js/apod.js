@@ -250,6 +250,11 @@
     }
     problem = item ? null : 'loading';
     draw();
+    // Запрос к NASA — только когда до фото долистали.
+    window.ROS.whenNear(box, ask, true);
+  }
+
+  function ask() {
     request().then(function (fresh) {
       item = fresh;
       problem = null;

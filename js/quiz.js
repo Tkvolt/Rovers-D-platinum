@@ -279,7 +279,7 @@
       return null;
     }
     var link = element('a', 'quiz-more', t('quiz.more', 'Прочитать подробнее'));
-    link.href = q.link;
+    link.href = window.ROS.url(q.link);
     return link;
   }
 

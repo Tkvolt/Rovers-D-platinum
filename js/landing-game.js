@@ -856,7 +856,7 @@
         p.appendChild(document.createTextNode(L(real.name) + ' — ' + L(real.text) + ' '));
       }
       var a = el('a', '', crashed ? L(UI.openReal) : L(UI.openCase));
-      a.href = 'failures.html#failure-' + real.id;
+      a.href = window.ROS.url('failures.html#failure-' + real.id);
       p.appendChild(a);
       return p;
     }
@@ -883,7 +883,7 @@
       var frag = document.createDocumentFragment();
       if (board && !board.hidden) {
         var toBoard = el('a', 'lg-board-link', L(UI.toBoard));
-        toBoard.href = '#lg-board';
+        toBoard.href = window.location.pathname + '#lg-board';
         var p = el('p');
         p.appendChild(toBoard);
         frag.appendChild(p);

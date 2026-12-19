@@ -72,7 +72,7 @@
       status.textContent = '';
       var p = element('span', '', t('constructorPage.public.loginToReport', 'Чтобы пожаловаться, войди в аккаунт:') + ' ');
       var a = element('a', '', t('nav.account', 'Профиль'));
-      a.href = 'account.html';
+      a.href = window.ROS.url('account.html');
       status.appendChild(p);
       status.appendChild(a);
       return;
@@ -121,7 +121,7 @@
       var row = element('div', 'acc-mission-actions');
       if (m.params && window.ROS_PROGRESS) {
         var open = element('a', 'btn btn-ghost btn-small', t('constructorPage.public.open', 'Открыть в конструкторе'));
-        open.href = 'constructor.html?mission=' + window.ROS_PROGRESS.encodeMission(m.params);
+        open.href = window.ROS.url('constructor.html') + '?mission=' + window.ROS_PROGRESS.encodeMission(m.params);
         row.appendChild(open);
       }
       if (m.mine) {

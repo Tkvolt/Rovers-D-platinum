@@ -135,9 +135,6 @@
   // Аварии (data/failures.json): год — год аварии; показываются только verified: true.
   function failureSource() {
     function solvedList() {
-      if (window.ROS_FAILURES && typeof window.ROS_FAILURES.solved === 'function') {
-        return window.ROS_FAILURES.solved();
-      }
       try {
         var value = JSON.parse(window.localStorage.getItem(SOLVED_KEY) || '[]');
         return Array.isArray(value) ? value : [];
@@ -149,11 +146,7 @@
       return solvedList().indexOf(item.id) !== -1;
     }
     function openInvestigation(item) {
-      if (window.ROS_FAILURES && window.ROS_FAILURES.canOpen(item.id)) {
-        window.ROS_FAILURES.open(item.id);
-      } else {
-        window.location.hash = 'failure-' + item.id;
-      }
+      window.location.href = window.ROS.url('failures.html#failure-' + item.id);
     }
     return {
       url: 'data/failures.json',
@@ -194,14 +187,13 @@
 
     var items = [];
     // Общая 3D-сцена (js/globe.js в режиме внешних отметок); без WebGL её нет.
-    var scene = window.ROS_GLOBE && window.ROS_GLOBE.ready && typeof window.ROS_GLOBE.setMarkers === 'function'
-      ? window.ROS_GLOBE : null;
+    // Она запускается позже этого скрипта и сообщает о готовности событием ros:globe-ready.
+    var scene = null;
     var year = MIN_YEAR;
     var shown = {};
     var labelTimers = [];
     var playTimer = null;
     var movedBack = false; // год уже был меньше текущего: значит, до конца шкалы дошли сами
-    var use3D = !!scene;
 
     /* Разметка: ползунок — в самой сцене (#tm-time, как на «Роверах»), остальное — под ней. */
     root.classList.add('tm');
@@ -229,10 +221,9 @@
         legend.appendChild(li);
       });
       below.appendChild(legend);
-      legend.hidden = !use3D;
+      legend.hidden = false;
     }
     var ringNote = i18n('p', 'hint tm-ring-note', 'timeMachine.ringNote', '');
-    ringNote.hidden = !use3D;
     below.appendChild(ringNote);
 
     var errorEl = i18n('p', 'notice notice-empty', 'timeMachine.loadError', 'Не удалось загрузить данные машины времени.');
@@ -635,9 +626,14 @@
     }
 
     document.addEventListener('ros:langchange', refreshAll);
-    // Авария раскрыта в каталоге (или в предпросмотре — только на время сеанса).
-    document.addEventListener('ros:failure-solved', refreshAll);
-    document.addEventListener('ros:preview-solved', refreshAll);
+    document.addEventListener('ros:globe-ready', function () {
+      scene = window.ROS_GLOBE.ready ? window.ROS_GLOBE : null;
+      if (legend) {
+        legend.hidden = !scene;
+      }
+      ringNote.hidden = !scene;
+      refreshMarkers();
+    });
 
     /* Запуск */
 

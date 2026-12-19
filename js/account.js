@@ -148,7 +148,7 @@
       row.appendChild(show);
       if (m.params) {
         var open = element('a', 'btn btn-ghost btn-small', t('accountPage.openInConstructor', 'Открыть в конструкторе'));
-        open.href = 'constructor.html?mission=' + PR.encodeMission(m.params);
+        open.href = window.ROS.url('constructor.html') + '?mission=' + PR.encodeMission(m.params);
         row.appendChild(open);
       }
       if (signedIn) {

@@ -1,0 +1,12 @@
+# Cloudflare: сколько браузер хранит файлы. Стили, скрипты и переводы меняют адрес вместе со штампом ?v=,
+# картинки и 3D-модели меняются только под новым именем.
+/css/*
+  Cache-Control: public, max-age=604800
+/js/*
+  Cache-Control: public, max-age=604800
+/i18n/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=2592000
+/models/*
+  Cache-Control: public, max-age=2592000

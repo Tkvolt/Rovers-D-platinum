@@ -861,7 +861,7 @@
     ]);
     if (!r.landed) {
       var link = element('a', '', t('constructorPage.why.failuresLink', 'Посмотреть разбор настоящих аварий'));
-      link.href = 'failures.html';
+      link.href = window.ROS.url('failures.html');
       var p = element('p');
       p.appendChild(link);
       landingWhy.appendChild(p);

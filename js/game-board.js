@@ -132,7 +132,7 @@
     }
     if (!CLOUD.hasSession()) {
       var link = el('a', '', t('gameBoard.signIn', 'Войди в профиль'));
-      link.href = 'account.html';
+      link.href = window.ROS.url('account.html');
       var p = el('p', 'hint');
       p.appendChild(link);
       p.appendChild(document.createTextNode(' ' + t('gameBoard.signInWhy', '— тогда результат можно отправить в таблицу под твоим ником.')));

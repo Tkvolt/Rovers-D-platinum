@@ -7,8 +7,8 @@
  *   Авария дня — из data/failures.json (только verified: true).
  *   Вопрос дня — из data/quiz.json (только draft: false).
  *
- * Открыть аварию дня (failures.html#failure-<id> в тот же день) — значит раскрыть её:
- * js/failures.js засчитывает расследование. Ответ на вопрос дня и открытие аварии дня
+ * Открыть аварию дня (страницу failures/<id> в тот же день) — значит раскрыть её:
+ * js/failure-page.js засчитывает расследование. Ответ на вопрос дня и открытие аварии дня
  * отмечают день в localStorage (ros-daily-days); 7 дней подряд — значок «Неделя без пропусков»
  * (js/progress.js). Ответ на вопрос дня запоминается до конца дня (ros-daily-question).
  *
@@ -149,7 +149,7 @@
           container.appendChild(el('p', 'card-hook', local(item.hook)));
         }
         var link = el('a', 'btn btn-primary btn-small', t('daily.failureOpen', 'Открыть расследование'));
-        link.href = 'failures.html#failure-' + item.id;
+        link.href = window.ROS.url('failures.html#failure-' + item.id);
         container.appendChild(link);
         container.appendChild(el('p', 'hint', t('daily.failureNote', 'Открой аварию дня — расследование засчитается как раскрытое. Завтра будет новая.')));
       }
@@ -226,7 +226,7 @@
           var more = el('p', 'hint');
           if (q.link) {
             var a = el('a', '', t('daily.more', 'Подробнее'));
-            a.href = q.link;
+            a.href = window.ROS.url(q.link);
             more.appendChild(a);
             more.appendChild(document.createTextNode(' · '));
           }
@@ -274,7 +274,7 @@
         container.appendChild(el('h3', 'daily-name', local(item.name)));
         container.appendChild(el('p', 'card-hook', local(item.hook)));
         var link = el('a', 'btn btn-ghost btn-small', t('daily.more', 'Подробнее'));
-        link.href = 'rovers.html#' + (item.site_card || ('vehicle-' + item.id));
+        link.href = window.ROS.url('rovers.html#vehicle-' + item.id);
         container.appendChild(link);
       }
       draw();
@@ -385,7 +385,7 @@
       var cloud = window.ROS_CLOUD;
       if (cloud && cloud.configured() && !cloud.hasSession()) {
         var login = el('a', '', t('daily.streakLogin', 'Войди, чтобы стрик сохранялся в аккаунте'));
-        login.href = 'account.html#login';
+        login.href = window.ROS.url('account.html#login');
         container.appendChild(login);
       }
     }

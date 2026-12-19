@@ -146,35 +146,35 @@
 
   /* ---------- Разметка терминов ---------- */
 
-  function present(id) {
-    return !!main.querySelector('.gloss-term[data-term="' + id + '"]');
-  }
-
-  function wrapFirst(term) {
-    var re = regexFor(term);
-    if (!re || present(term.id)) {
-      return;
-    }
-    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+  // Тексты, в которых можно отмечать термины. Список собирается один раз за проход, а не для каждого термина.
+  function textNodes() {
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
-        var parent = node.parentElement;
-        if (!parent || !node.nodeValue.trim() || parent.closest(SKIP) || !parent.closest(BLOCKS)) {
-          return NodeFilter.FILTER_REJECT;
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.nodeValue.trim() && node.parentElement.closest(BLOCKS) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
         }
         // Скрытые блоки (свёрнутые панели, неактивные шаги) не считаются.
-        if (parent.closest('[hidden], dialog:not([open]), details:not([open])')) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return re.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        return node.matches(SKIP) || node.matches('[hidden], dialog:not([open]), details:not([open])')
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
       }
     });
-    var node = walker.nextNode();
-    if (!node) {
+    var list = [];
+    while (walker.nextNode()) {
+      list.push(walker.currentNode);
+    }
+    return list;
+  }
+
+  function wrapFirst(term, nodes) {
+    var re = regexFor(term);
+    var index = re ? nodes.findIndex(function (text) { return re.test(text.nodeValue); }) : -1;
+    if (index === -1) {
       return;
     }
+    var node = nodes[index];
     var match = re.exec(node.nodeValue);
     var rest = node.splitText(match.index);
-    rest.splitText(match[0].length);
+    var tail = rest.splitText(match[0].length);
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'gloss-term';
@@ -187,6 +187,7 @@
     hint.textContent = ' — ' + t('glossary.what', 'что это?');
     button.appendChild(hint);
     rest.parentNode.replaceChild(button, rest);
+    nodes.splice(index, 1, node, tail);
   }
 
   var busy = false;
@@ -195,7 +196,14 @@
   function run() {
     busy = true;
     try {
-      terms.forEach(wrapFirst);
+      var done = {};
+      main.querySelectorAll('.gloss-term').forEach(function (button) { done[button.getAttribute('data-term')] = true; });
+      var nodes = textNodes();
+      terms.forEach(function (term) {
+        if (!done[term.id]) {
+          wrapFirst(term, nodes);
+        }
+      });
     } finally {
       busy = false;
     }

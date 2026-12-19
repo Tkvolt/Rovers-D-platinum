@@ -128,7 +128,7 @@
   function choose(p) {
     planet = p;
     result = null;
-    window.history.replaceState(null, '', '#' + p.id);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search + '#' + p.id);
     draw();
   }
 

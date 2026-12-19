@@ -23,7 +23,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "Eagle — посадочный модуль Apollo 11. По записи NSSDCA посадка на Луну состоялась 20 июля 1969 года.", "kk": "Eagle — Apollo 11 қону модулі. NSSDCA жазбасы бойынша Айға қону 1969 жылғы 20 шілдеде болды.", "en": "Eagle is the Apollo 11 lander. The NSSDCA record gives the Moon landing as 20 July 1969." },
-      "link": "rovers.html#vehicle-eagle",
+      "link": "rovers.html#vehicle-apollo-11",
       "source": { "title": "NSSDCA: Apollo 11 Lunar Module / EASEP (1969-059C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C" },
       "draft": false
     },
@@ -57,7 +57,7 @@
       ],
       "correct": 2,
       "explanation": { "ru": "Запись NSSDCA 2018-042A: посадка 26 ноября 2018 года на равнине Элизий.", "kk": "NSSDCA 2018-042A жазбасы: қону 2018 жылғы 26 қарашада, Элизий жазығында.", "en": "NSSDCA record 2018-042A: landing on 26 November 2018 in Elysium Planitia." },
-      "link": "rovers.html#vehicle-insightLander",
+      "link": "rovers.html#vehicle-insight",
       "source": { "title": "NSSDCA: InSight (2018-042A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A" },
       "draft": false
     },
@@ -91,7 +91,7 @@
       ],
       "correct": 2,
       "explanation": { "ru": "В каталоге Lunar Roving Vehicle (LRV-1) относится к Apollo 15, посадка 30 июля 1971 года.", "kk": "Каталогта Lunar Roving Vehicle (LRV-1) Apollo 15-ке жатады, қону 1971 жылғы 30 шілдеде.", "en": "The catalogue links Lunar Roving Vehicle (LRV-1) to Apollo 15, which landed on 30 July 1971." },
-      "link": "rovers.html#vehicle-lrv1",
+      "link": "rovers.html#vehicle-apollo-15",
       "source": { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" },
       "draft": false
     },
@@ -125,7 +125,7 @@
       ],
       "correct": 1,
       "explanation": { "ru": "В записи NSSDCA посадочная масса InSight — 360 кг. 1,8 кг — масса Ingenuity, 572 кг — масса посадочного аппарата Viking 1.", "kk": "NSSDCA жазбасында InSight қону массасы — 360 кг. 1,8 кг — Ingenuity, 572 кг — Viking 1 қону аппараты.", "en": "The NSSDCA record gives InSight's landed mass as 360 kg. About 1.8 kg is Ingenuity, and 572 kg is the Viking 1 lander." },
-      "link": "rovers.html#vehicle-insightLander",
+      "link": "rovers.html#vehicle-insight",
       "source": { "title": "NSSDCA: InSight (2018-042A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A" },
       "draft": false
     },
@@ -142,7 +142,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "Последняя связь — 15 декабря 2022 года. Миссию объявили завершённой 21 декабря 2022 года. 18 января 2024 года — дата последнего полёта Ingenuity.", "kk": "Соңғы байланыс — 2022 жылғы 15 желтоқсан. Миссия 2022 жылғы 21 желтоқсанда аяқталды деп жарияланды. 2024 жылғы 18 қаңтар — Ingenuity-дің соңғы ұшуы.", "en": "Last contact was 15 December 2022. The mission was declared over on 21 December 2022. 18 January 2024 is Ingenuity's last flight." },
-      "link": "rovers.html#vehicle-insightLander",
+      "link": "rovers.html#vehicle-insight",
       "source": { "title": "NSSDCA: InSight (2018-042A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A" },
       "draft": false
     },
@@ -227,7 +227,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "Apollo 12 сел в Океане Бурь примерно в 180 м от Surveyor 3. Астронавты дошли до аппарата и сняли с него около 10 кг деталей, в том числе телекамеру.", "kk": "Apollo 12 Дауылдар мұхитына Surveyor 3-тен шамамен 180 м жерге қонды. Астронавттар аппаратқа дейін жаяу барып, одан шамамен 10 кг бөлшекті, соның ішінде телекамераны алып кетті.", "en": "Apollo 12 landed in the Ocean of Storms about 180 m from Surveyor 3. The astronauts walked to the spacecraft and removed about 10 kg of its parts, including the TV camera." },
-      "link": "rovers.html#vehicle-surveyor3",
+      "link": "rovers.html#vehicle-surveyor-3",
       "source": { "title": "NSSDCA: Surveyor 3 (1967-035A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A" },
       "draft": false
     },
@@ -244,7 +244,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "Eagle доставил на поверхность комплект приборов EASEP, в том числе сейсмометр и детектор лунной пыли. Генератор SNAP-27 питал комплекс ALSEP миссии Apollo 12, а луноходы LRV появились начиная с Apollo 15.", "kk": "Eagle бетке EASEP аспаптар жиынтығын, соның ішінде сейсмометр мен ай шаңы детекторын жеткізді. SNAP-27 генераторы Apollo 12 миссиясының ALSEP кешенін қоректендірді, ал LRV ай автомобильдері Apollo 15-тен бастап пайда болды.", "en": "Eagle brought the EASEP instrument package to the surface, including a seismometer and a lunar dust detector. The SNAP-27 generator powered the Apollo 12 ALSEP, and the LRV rovers first appeared on Apollo 15." },
-      "link": "rovers.html#vehicle-eagle",
+      "link": "rovers.html#vehicle-apollo-11",
       "source": { "title": "NSSDCA: Apollo 11 Lunar Module / EASEP (1969-059C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C" },
       "draft": false
     },
@@ -261,7 +261,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "Шесть приборов ALSEP были подключены к центральной станции, которая получала питание от радиоизотопного генератора SNAP-27 и передавала данные на Землю. Приборы отключили 30 сентября 1977 года.", "kk": "ALSEP-тің алты аспабы орталық станцияға қосылған. Станция SNAP-27 радиоизотоптық генераторынан қоректеніп, деректерді Жерге жіберді. Аспаптар 1977 жылғы 30 қыркүйекте өшірілді.", "en": "The six ALSEP instruments were connected to a central station powered by the SNAP-27 radioisotope generator, which sent the data to Earth. The instruments were switched off on 30 September 1977." },
-      "link": "rovers.html#vehicle-alsep",
+      "link": "rovers.html#vehicle-apollo-12",
       "source": { "title": "NSSDCA: Apollo 12 Lunar Module / ALSEP (1969-099C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C" },
       "draft": false
     },
@@ -278,7 +278,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "LRV-1 — первый лунный автомобиль, им управляли сами астронавты. За три поездки он проехал 27,8 км и удалялся от лунного модуля на расстояние до 5,0 км.", "kk": "LRV-1 — алғашқы ай автомобилі, оны астронавттардың өздері басқарды. Үш сапарда ол 27,8 км жүріп өтіп, ай модулінен 5,0 км-ге дейін алыстады.", "en": "LRV-1 was the first lunar car, driven by the astronauts themselves. Over three traverses it covered 27.8 km and went up to 5.0 km from the lunar module." },
-      "link": "rovers.html#vehicle-lrv1",
+      "link": "rovers.html#vehicle-apollo-15",
       "source": { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" },
       "draft": false
     },
@@ -295,7 +295,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "По данным карточек LRV, каждый луноход питали две неперезаряжаемые серебряно-цинковые батареи по 36 В.", "kk": "LRV карточкаларының деректері бойынша әр ай автомобилін 36 В-тық қайта зарядталмайтын екі күміс-мырыш батареясы қоректендірді.", "en": "According to the LRV cards, each rover was powered by two non-rechargeable 36-volt silver-zinc batteries." },
-      "link": "rovers.html#vehicle-lrv2",
+      "link": "rovers.html#vehicle-apollo-16",
       "source": { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" },
       "draft": false
     },
@@ -312,7 +312,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "LRV-1 проехал 27,8 км, LRV-2 — 26,7 км, LRV-3 — 35,9 км. LRV-3 к тому же удалялся от лунного модуля дальше всех — до 7,6 км.", "kk": "LRV-1 27,8 км, LRV-2 — 26,7 км, LRV-3 — 35,9 км жүрді. Сонымен қатар LRV-3 ай модулінен бәрінен алыс — 7,6 км-ге дейін ұзады.", "en": "LRV-1 drove 27.8 km, LRV-2 26.7 km and LRV-3 35.9 km. LRV-3 also went farthest from the lunar module — up to 7.6 km." },
-      "link": "rovers.html#vehicle-lrv3",
+      "link": "rovers.html#vehicle-apollo-17",
       "source": { "title": "NSSDCA: Apollo Lunar Roving Vehicle (общая страница о луноходах LRV миссий Apollo 15, 16 и 17)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" },
       "draft": false
     },
@@ -431,7 +431,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "Viking 1 Lander нёс камеры, манипулятор, метеоштангу, биологический эксперимент и спектрометры. Все эксперименты работали штатно, кроме сейсмометра.", "kk": "Viking 1 Lander камераларды, манипуляторды, метеоштанганы, биологиялық экспериментті және спектрометрлерді алып жүрді. Сейсмометрден басқа эксперименттердің бәрі қалыпты жұмыс істеді.", "en": "Viking 1 Lander carried cameras, a sampling arm, a meteorology boom, a biology experiment and spectrometers. All experiments worked as planned except the seismometer." },
-      "link": "rovers.html#vehicle-viking1Lander",
+      "link": "rovers.html#vehicle-viking-1",
       "source": { "title": "NSSDCA: Viking 1 Lander (1975-075C)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C" },
       "draft": false
     },
@@ -499,7 +499,7 @@
       ],
       "correct": 0,
       "explanation": { "ru": "InSight — неподвижный посадочный аппарат на равнине Элизий. Его главные приборы — сейсмометр SEIS и тепловой зонд HP3, а задача миссии — изучить недра Марса.", "kk": "InSight — Элизий жазығындағы қозғалмайтын қону аппараты. Оның негізгі аспаптары — SEIS сейсмометрі және HP3 жылу зонды, ал миссияның міндеті — Марстың ішкі құрылысын зерттеу.", "en": "InSight was a stationary lander in Elysium Planitia. Its main instruments were the SEIS seismometer and the HP3 heat probe, and the mission's goal was to study the interior of Mars." },
-      "link": "rovers.html#vehicle-insightLander",
+      "link": "rovers.html#vehicle-insight",
       "source": { "title": "NSSDCA: InSight (2018-042A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A" },
       "draft": false
     },

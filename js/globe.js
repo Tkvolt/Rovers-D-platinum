@@ -28,13 +28,13 @@
  * Кнопки тел над сценой в этом режиме обслуживает сам скрипт. Отметки и кольца видны только
  * у выбранного тела: в общем виде их нет, под сценой — подсказка [data-overview-note].
  *
- * Подключается обычным скриптом (не ES-модулем) после js/vendor/three.classic.min.js:
+ * Подключается обычным скриптом (не ES-модулем), Three.js загружает сам:
  * браузеры запрещают загружать модули при открытии страницы с диска (file://).
  */
 (function () {
 'use strict';
 
-const THREE = window.THREE;
+let THREE = null;
 const DEG = Math.PI / 180;
 const stage = document.getElementById('globe-stage');
 const viewport = document.getElementById('globe-viewport');
@@ -67,21 +67,45 @@ function fallback() {
 
 /* ---------- Проверка поддержки WebGL ---------- */
 
+// Сцена запускается, когда человек начал пользоваться страницей и блок рядом с экраном (ROS.whenNear)
+// или нажал кнопку в легенде (ROS_GLOBE.start). Three.js загружается тогда же.
 let renderer = null;
-if (THREE) {
+let starting = null;
+let wantedBody = null; // тело, выбранное кнопкой, пока сцена ещё загружается («Аварии»)
+
+function boot() {
+  THREE = window.THREE;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (error) {
     renderer = null;
   }
-}
-
-if (!renderer || !stage) {
-  if (stage) {
+  if (renderer) {
+    init();
+  } else {
     fallback();
   }
-} else {
-  init();
+  document.dispatchEvent(new CustomEvent('ros:globe-ready'));
+}
+
+function start() {
+  if (!starting) {
+    starting = window.ROS.loadScript('js/vendor/three.classic.min.js').then(boot, boot);
+  }
+  return starting;
+}
+
+if (stage) {
+  window.ROS_GLOBE = { ready: false, start };
+  if (external) {
+    stage.addEventListener('click', (event) => {
+      const button = event.target.closest('.globe-body-btn');
+      if (button) {
+        wantedBody = button.dataset.body;
+      }
+    });
+  }
+  window.ROS.whenNear(stage, start);
 }
 
 function init() {
@@ -103,8 +127,8 @@ function init() {
   // Размеры и расстояния на сцене условные (это отмечено на странице).
   const BODIES = {
     earth: { radius: 1, position: new THREE.Vector3(-1.9, 0, 0), texture: 'img/textures/earth-bluemarble-2048.jpg', view: { lat: 20, lon: 40 } },
-    moon: { radius: 0.32, orbit: 2.05, texture: 'img/textures/moon-lroc-color-2k.jpg', bump: 'img/textures/moon-lola-elevation-1k.jpg', view: { lat: 5, lon: 0 } },
-    mars: { radius: 0.62, position: new THREE.Vector3(2.4, 0, 0), texture: 'img/textures/mars-viking-1440.jpg', view: { lat: 10, lon: -20 } },
+    moon: { radius: 0.32, orbit: 2.05, texture: 'img/textures/moon-lroc-color-2k.webp', bump: 'img/textures/moon-lola-elevation-1k.jpg', view: { lat: 5, lon: 0 } },
+    mars: { radius: 0.62, position: new THREE.Vector3(2.4, 0, 0), texture: 'img/textures/mars-viking-1440.webp', view: { lat: 10, lon: -20 } },
   };
 
   // На «Авариях» Земля повёрнута к Южной Америке и Тихому океану: там места падения Марса-96 и Фобос-Грунта.
@@ -133,7 +157,7 @@ function init() {
   }
 
   function resolveTexture(url) {
-    return (window.ROS_TEXTURES && window.ROS_TEXTURES[url]) || url;
+    return (window.ROS_TEXTURES && window.ROS_TEXTURES[url.replace('.webp', '.jpg')]) || url;
   }
 
   function loadTexture(url, material, slot, isColor) {
@@ -746,20 +770,16 @@ function init() {
 
       const actions = document.createElement('div');
       actions.className = 'globe-info-actions';
-      const details = document.createElement('button');
-      details.type = 'button';
+      const details = document.createElement('a');
+      details.href = card.querySelector('.vehicle-open').getAttribute('href');
       details.className = 'btn btn-primary btn-small';
       details.appendChild(span('roversPage.info.details'));
-      details.addEventListener('click', () => window.ROS_ROVERS && window.ROS_ROVERS.openDetails(id));
       const inList = document.createElement('button');
       inList.type = 'button';
       inList.className = 'btn btn-ghost btn-small';
       inList.appendChild(span('roversPage.info.inList'));
       inList.addEventListener('click', () => window.ROS_ROVERS && window.ROS_ROVERS.showInList(id));
-      // Подробная панель есть только у карточек из HTML; у карточек из данных всё видно в списке.
-      if (card.querySelector('.details-content')) {
-        actions.appendChild(details);
-      }
+      actions.appendChild(details);
       actions.appendChild(inList);
       entry.appendChild(actions);
       infoEl.appendChild(entry);
@@ -1267,7 +1287,7 @@ function init() {
   controlsEl.hidden = false;
   syncRotateButton();
   resize();
-  const initial = window.ROS_ROVERS ? window.ROS_ROVERS.currentBody() : 'overview';
+  const initial = window.ROS_ROVERS ? window.ROS_ROVERS.currentBody() : wantedBody || 'overview';
   setFocus(initial, { instant: true, force: true });
   requestRender();
 

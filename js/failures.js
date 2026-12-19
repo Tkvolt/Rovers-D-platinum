@@ -1,17 +1,16 @@
 /*
- * Rovers of Solar System — вкладка «Аварии»: каталог аварий и расследования (failures.html).
+ * Rovers of Solar System — вкладка «Аварии»: каталог аварий (failures.html).
  *
  * Данные: data/failures.json (формат — docs/SPEC.md, раздел 9.5).
  * 1. Карточки аварий и фильтры: тело, страна, этап, десятилетие.
- * 2. Расследование в <dialog>: хронология и улики → выбор причины → официальный вывод,
- *    урок для инженеров и источники. «Показать ответ» открывает вывод без выбора.
- * 3. Правильно раскрытые аварии запоминаются в localStorage (ключ ros-solved-failures),
- *    их подхватит страница прогресса. Ответ через «Показать ответ» не засчитывается.
+ * 2. «Расследовать» ведёт на страницу аварии failures/<id> (tools/build-pages.py, js/failure-page.js).
+ *    Старый адрес failures.html#failure-<id> переводит туда же.
+ * 3. Раскрытые аварии (ros-solved-failures) отмечены значком.
  *
+ * В собранном сайте карточки уже есть в HTML; скрипт перерисовывает их только при необходимости.
  * Непроверенные записи (verified: false) показывают только название: черновые причины
  * из draft_note на сайт не выводятся. В режиме предпросмотра (?preview=1, window.ROS.preview)
- * они показываются полностью с пометкой «Не проверено», а раскрытые аварии запоминаются
- * только до закрытия страницы и в прогресс не попадают.
+ * видна и краткая причина с пометкой «Не проверено»; страница аварии появится после проверки.
  */
 (function () {
   'use strict';
@@ -19,27 +18,20 @@
   var DATA_URL = 'data/failures.json';
   var SOLVED_KEY = 'ros-solved-failures';
   var PREVIEW = !!(window.ROS && window.ROS.preview);
-  var previewSolved = [];
 
   var form = document.getElementById('failure-filters');
   var list = document.getElementById('failure-list');
   var countOutput = document.getElementById('results-count');
   var emptyMessage = document.getElementById('no-results');
   var errorMessage = document.getElementById('failures-error');
-  var dialog = document.getElementById('failure-dialog');
-  if (!form || !list || !dialog) {
+  if (!form || !list) {
     return;
   }
   var countrySelect = form.querySelector('#country-filter');
   var phaseSelect = form.querySelector('#phase-filter');
   var decadeSelect = form.querySelector('#decade-filter');
-  var dialogTitle = dialog.querySelector('#failure-dialog-title');
-  var dialogBody = dialog.querySelector('.dialog-body');
-  var supportsDialog = typeof dialog.showModal === 'function';
 
   var failures = [];
-  // Состояние открытого расследования: сохраняется при смене языка.
-  var current = null;
 
   /* ---------- Тексты и языки ---------- */
 
@@ -63,19 +55,6 @@
     return value[lang()] || value.ru || '';
   }
 
-  function formatDate(iso) {
-    var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-    var dict = window.ROS_I18N && window.ROS_I18N[lang()];
-    var format = dict && dict.date;
-    if (!parts || !format || !format.months) {
-      return iso || '';
-    }
-    return format.pattern
-      .replace('{d}', String(parseInt(parts[3], 10)))
-      .replace('{month}', format.months[parseInt(parts[2], 10) - 1])
-      .replace('{y}', parts[1]);
-  }
-
   function element(tag, className, text) {
     var node = document.createElement(tag);
     if (className) {
@@ -89,7 +68,7 @@
 
   /* ---------- Раскрытые аварии ---------- */
 
-  function readStoredSolved() {
+  function readSolved() {
     try {
       var value = JSON.parse(window.localStorage.getItem(SOLVED_KEY) || '[]');
       return Array.isArray(value) ? value : [];
@@ -98,47 +77,10 @@
     }
   }
 
-  function readSolved() {
-    return readStoredSolved().concat(previewSolved);
-  }
-
-  function markSolved(id) {
-    var solved = readSolved();
-    if (solved.indexOf(id) !== -1) {
-      return;
-    }
-    if (PREVIEW) {
-      previewSolved.push(id);
-      document.dispatchEvent(new CustomEvent('ros:preview-solved', { detail: { id: id } }));
-      return;
-    }
-    solved = readStoredSolved();
-    solved.push(id);
-    try {
-      window.localStorage.setItem(SOLVED_KEY, JSON.stringify(solved));
-    } catch (error) {
-      /* Хранилище недоступно — прогресс просто не запомнится. */
-    }
-    document.dispatchEvent(new CustomEvent('ros:failure-solved', { detail: { id: id } }));
-  }
-
   /* ---------- Что можно показать ---------- */
 
   function isVerified(item) {
     return item.verified === true || PREVIEW;
-  }
-
-  function hasInvestigation(item) {
-    return isVerified(item) &&
-      Array.isArray(item.timeline) && item.timeline.length > 0 &&
-      Array.isArray(item.clues) && item.clues.length > 0 &&
-      Array.isArray(item.answer_options) && item.answer_options.length > 1 &&
-      typeof item.correct_option === 'number' &&
-      item.correct_option >= 0 && item.correct_option < item.answer_options.length;
-  }
-
-  function hasDetails(item) {
-    return isVerified(item) && (hasInvestigation(item) || local(item.short_cause) || local(item.official_conclusion));
   }
 
   function decadeOf(item) {
@@ -175,13 +117,6 @@
   }
 
   /* ---------- Карточки ---------- */
-
-  function fact(labelKey, labelFallback, value) {
-    var row = element('div');
-    row.appendChild(element('dt', '', t(labelKey, labelFallback)));
-    row.appendChild(element('dd', value ? '' : 'is-pending', value || t('failuresPage.pending', 'уточняется')));
-    return row;
-  }
 
   function renderCard(item, solved) {
     var li = element('li', 'failure-item');
@@ -230,22 +165,22 @@
       article.appendChild(element('p', 'card-hook', local(item.hook)));
     }
 
-    // Компактная карточка: страна и год; этап, хронология и причина — в расследовании (<dialog>).
+    // Компактная карточка: страна и год; этап, хронология и причина — на странице аварии.
     var meta = [local(item.country), isVerified(item) && item.year ? String(item.year) : ''].filter(Boolean).join(' · ');
     if (meta) {
       article.appendChild(element('p', 'failure-meta', meta));
     }
 
-    if (hasDetails(item)) {
-      var open = element('button', 'btn btn-primary btn-small failure-open');
-      open.type = 'button';
-      open.setAttribute('data-id', item.id);
-      open.appendChild(element('span', '', t(hasInvestigation(item) ? 'failuresPage.investigate' : 'failuresPage.details',
-        hasInvestigation(item) ? 'Расследовать' : 'Подробнее')));
-      var hidden = element('span', 'visually-hidden', ': ' + local(item.name));
-      open.appendChild(hidden);
+    if (item.verified === true) {
+      var open = element('a', 'btn btn-primary btn-small failure-open');
+      open.href = window.ROS.url('failures.html#failure-' + item.id);
+      open.appendChild(element('span', '', t('failuresPage.investigate', 'Расследовать')));
+      open.appendChild(element('span', 'visually-hidden', ': ' + local(item.name)));
       article.appendChild(open);
     } else {
+      if (PREVIEW && local(item.short_cause)) {
+        article.appendChild(element('p', '', local(item.short_cause)));
+      }
       article.appendChild(element('p', 'failure-pending', t('failuresPage.notVerified',
         'Сведения готовятся: команда проверяет причину по официальному отчёту.')));
     }
@@ -312,13 +247,12 @@
   function render() {
     var solved = readSolved();
     list.innerHTML = '';
-    var shown = 0;
-    failures.forEach(function (item) {
-      if (matches(item)) {
-        list.appendChild(renderCard(item, solved));
-        shown += 1;
-      }
-    });
+    var found = failures.filter(matches);
+    found.forEach(function (item) { list.appendChild(renderCard(item, solved)); });
+    showCount(found.length);
+  }
+
+  function showCount(shown) {
     emptyMessage.hidden = shown !== 0;
     countOutput.textContent = t('failuresPage.results.count', 'Показано аварий: {shown} из {total}')
       .replace('{shown}', String(shown))
@@ -374,268 +308,6 @@
     }, 0);
   });
 
-  /* ---------- Расследование ---------- */
-
-  function sectionTitle(key, fallback) {
-    return element('h3', '', t(key, fallback));
-  }
-
-  function renderSources(item, parent) {
-    if (!Array.isArray(item.sources) || !item.sources.length) {
-      return;
-    }
-    parent.appendChild(sectionTitle('failuresPage.sources', 'Источники'));
-    var ul = element('ul', 'source-links');
-    item.sources.forEach(function (source) {
-      if (!source || !source.url) {
-        return;
-      }
-      var li = element('li');
-      var link = element('a', 'ext-link', source.title || source.url);
-      link.href = source.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.appendChild(element('span', 'visually-hidden', t('common.newTab', ' (откроется в новой вкладке)')));
-      li.appendChild(link);
-      ul.appendChild(li);
-    });
-    parent.appendChild(ul);
-  }
-
-  function renderConclusion(item, parent) {
-    var box = element('section', 'investigation-result');
-    box.setAttribute('aria-label', t('failuresPage.conclusion', 'Официальный вывод'));
-    var gain = current && current.earned && window.ROS_GAME && window.ROS_GAME.gainNode();
-    if (gain) {
-      box.appendChild(gain);
-    }
-    if (local(item.official_conclusion)) {
-      box.appendChild(sectionTitle('failuresPage.conclusion', 'Официальный вывод'));
-      box.appendChild(element('p', '', local(item.official_conclusion)));
-    } else if (local(item.short_cause)) {
-      box.appendChild(sectionTitle('failuresPage.cause', 'Что пошло не так'));
-      box.appendChild(element('p', '', local(item.short_cause)));
-    }
-    if (local(item.lesson)) {
-      box.appendChild(sectionTitle('failuresPage.lesson', 'Урок для инженеров'));
-      // Урок, сформулированный командой проекта (lesson_type: project_conclusion), а не цитата отчёта.
-      if (item.lesson_type === 'project_conclusion') {
-        box.appendChild(element('p', 'lesson-origin', t('failuresPage.lessonProject', 'Вывод команды проекта на основе официальной причины')));
-      }
-      box.appendChild(element('p', '', local(item.lesson)));
-    }
-    renderSources(item, box);
-    parent.appendChild(box);
-  }
-
-  function renderInvestigation(item) {
-    var wrap = element('div', 'investigation');
-
-    var facts = element('dl', 'facts');
-    facts.appendChild(fact('failuresPage.label.body', 'Тело', t('failuresPage.body.' + item.body, item.body)));
-    facts.appendChild(fact('failuresPage.label.country', 'Страна', local(item.country)));
-    facts.appendChild(fact('failuresPage.label.year', 'Год', item.year ? String(item.year) : ''));
-    facts.appendChild(fact('failuresPage.label.phase', 'Этап', item.phase ? t('failuresPage.phase.' + item.phase, item.phase) : ''));
-    wrap.appendChild(facts);
-
-    if (!hasInvestigation(item)) {
-      renderConclusion(item, wrap);
-      return wrap;
-    }
-
-    wrap.appendChild(sectionTitle('failuresPage.timeline', 'Хронология событий'));
-    var timeline = element('ol', 'investigation-timeline');
-    item.timeline.forEach(function (event) {
-      var li = element('li');
-      if (event.date) {
-        var time = element('time', 'timeline-date', formatDate(event.date));
-        time.setAttribute('datetime', event.date);
-        li.appendChild(time);
-      }
-      li.appendChild(element('p', '', local(event.text)));
-      timeline.appendChild(li);
-    });
-    wrap.appendChild(timeline);
-
-    wrap.appendChild(sectionTitle('failuresPage.clues', 'Улики'));
-    var clues = element('ul', 'investigation-clues');
-    item.clues.forEach(function (clue) {
-      clues.appendChild(element('li', '', local(clue)));
-    });
-    wrap.appendChild(clues);
-
-    var answerForm = element('form', 'investigation-form');
-    var fieldset = element('fieldset');
-    fieldset.appendChild(element('legend', '', t('failuresPage.question', 'Какая версия причины верна?')));
-    // Версии перемешаны по дате и id аварии: порядок стабилен весь день, верная не всегда первая.
-    var order = window.ROS && window.ROS.seededOrder
-      ? window.ROS.seededOrder(item.answer_options.length, 'failure-' + item.id)
-      : item.answer_options.map(function (o, i) { return i; });
-    order.forEach(function (index) {
-      var option = item.answer_options[index];
-      var id = 'answer-' + item.id + '-' + index;
-      var row = element('div', 'answer-option');
-      var input = element('input');
-      input.type = 'radio';
-      input.name = 'answer';
-      input.id = id;
-      input.value = String(index);
-      input.disabled = current.answered;
-      input.checked = current.chosen === index;
-      var label = element('label', '', local(option));
-      label.setAttribute('for', id);
-      if (current.answered && index === item.correct_option) {
-        row.classList.add('is-correct');
-        label.appendChild(element('span', 'answer-mark', ' — ' + t('failuresPage.correctMark', 'верная версия')));
-      } else if (current.answered && index === current.chosen) {
-        row.classList.add('is-wrong');
-        label.appendChild(element('span', 'answer-mark', ' — ' + t('failuresPage.yourMark', 'твой выбор')));
-      }
-      row.appendChild(input);
-      row.appendChild(label);
-      fieldset.appendChild(row);
-    });
-    answerForm.appendChild(fieldset);
-
-    var feedback = element('p', 'investigation-feedback');
-    feedback.setAttribute('role', 'status');
-    if (current.answered) {
-      if (current.revealed) {
-        feedback.textContent = t('failuresPage.revealed', 'Ответ показан. Раскрытым это расследование не засчитывается.');
-      } else if (current.chosen === item.correct_option) {
-        feedback.textContent = t('failuresPage.right', 'Верно! Твоя версия совпадает с выводом комиссии.');
-      } else {
-        feedback.textContent = t('failuresPage.wrong', 'Не совсем. Сравни свою версию с выводом комиссии.');
-      }
-    }
-
-    if (!current.answered) {
-      var actions = element('div', 'investigation-actions');
-      var check = element('button', 'btn btn-primary btn-small', t('failuresPage.check', 'Проверить'));
-      check.type = 'submit';
-      var reveal = element('button', 'btn btn-ghost btn-small', t('failuresPage.reveal', 'Показать ответ'));
-      reveal.type = 'button';
-      reveal.addEventListener('click', function () {
-        current.answered = true;
-        current.revealed = true;
-        renderDialog({ focusResult: true });
-      });
-      actions.appendChild(check);
-      actions.appendChild(reveal);
-      answerForm.appendChild(actions);
-    }
-    answerForm.appendChild(feedback);
-
-    answerForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var checked = answerForm.querySelector('input[name="answer"]:checked');
-      if (!checked) {
-        feedback.textContent = t('failuresPage.chooseFirst', 'Сначала выбери одну из версий.');
-        return;
-      }
-      current.chosen = parseInt(checked.value, 10);
-      current.answered = true;
-      current.revealed = false;
-      if (current.chosen === item.correct_option) {
-        current.earned = !PREVIEW && readSolved().indexOf(item.id) === -1;
-        markSolved(item.id);
-      }
-      renderDialog({ focusResult: true });
-    });
-    wrap.appendChild(answerForm);
-
-    if (current.answered) {
-      renderConclusion(item, wrap);
-    }
-    return wrap;
-  }
-
-  function findFailure(id) {
-    for (var i = 0; i < failures.length; i += 1) {
-      if (failures[i].id === id) {
-        return failures[i];
-      }
-    }
-    return null;
-  }
-
-  function renderDialog(options) {
-    var item = current && findFailure(current.id);
-    if (!item) {
-      return;
-    }
-    dialogTitle.textContent = local(item.name);
-    dialogBody.innerHTML = '';
-    dialogBody.appendChild(renderInvestigation(item));
-    if (options && options.focusResult) {
-      var feedback = dialogBody.querySelector('.investigation-feedback');
-      if (feedback) {
-        feedback.setAttribute('tabindex', '-1');
-        feedback.focus();
-      }
-    }
-  }
-
-  function openInvestigation(id) {
-    var item = findFailure(id);
-    if (!item || !hasDetails(item)) {
-      return;
-    }
-    current = { id: id, answered: false, revealed: false, chosen: null };
-    renderDialog();
-    if (supportsDialog) {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
-    }
-    dialogBody.scrollTop = 0;
-  }
-
-  // Открыть расследование с другого модуля (значки аварий в машине времени).
-  window.ROS_FAILURES = {
-    open: openInvestigation,
-    canOpen: function (id) {
-      var item = findFailure(id);
-      return !!(item && hasDetails(item));
-    },
-    solved: readSolved
-  };
-
-  list.addEventListener('click', function (event) {
-    var opener = event.target.closest('.failure-open');
-    if (opener) {
-      openInvestigation(opener.getAttribute('data-id'));
-    }
-  });
-
-  dialog.querySelector('.dialog-close').addEventListener('click', function () {
-    if (supportsDialog) {
-      dialog.close();
-    } else {
-      dialog.removeAttribute('open');
-    }
-  });
-  dialog.addEventListener('click', function (event) {
-    if (event.target === dialog && supportsDialog) {
-      dialog.close();
-    }
-  });
-  dialog.addEventListener('close', function () {
-    var id = current && current.id;
-    current = null;
-    // Убираем #failure-… из адреса, чтобы та же ссылка снова открывала расследование.
-    if (/^#failure-/.test(window.location.hash) && window.history.replaceState) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-    dialogBody.innerHTML = '';
-    // Обновляем отметку «Раскрыто» и возвращаем фокус на карточку.
-    render();
-    var button = id && list.querySelector('.failure-open[data-id="' + id + '"]');
-    if (button) {
-      button.focus();
-    }
-  });
-
   /* ---------- Смена языка и запуск ---------- */
 
   document.addEventListener('ros:langchange', function () {
@@ -644,42 +316,14 @@
     }
     buildFilterOptions();
     render();
-    if (current) {
-      renderDialog();
-    }
   });
 
-  // Открыть расследование по адресу failures.html#failure-<id>.
+  // Старый адрес расследования failures.html#failure-<id> ведёт на страницу аварии.
   function applyHash() {
     var match = /^#failure-([a-z0-9-]+)$/.exec(window.location.hash);
-    if (!match) {
-      return;
-    }
-    // Авария дня (js/daily.js), открытая в тот же день, засчитывается как раскрытая.
-    var daily = window.ROS_DAILY && window.ROS_DAILY.pickFailure(failures);
-    if (daily && daily.id === match[1]) {
-      var wasSolved = readSolved().indexOf(daily.id) !== -1;
-      markSolved(daily.id);
-      window.ROS_DAILY.markDay();
-      if (!PREVIEW) {
-        document.dispatchEvent(new CustomEvent('ros:daily-failure', { detail: { id: daily.id } }));
-      }
-      if (!wasSolved) {
-        render();
-      }
-    }
-    var card = document.getElementById('failure-' + match[1]);
-    if (card) {
-      card.scrollIntoView({ block: 'center' });
-      var heading = card.querySelector('.failure-name');
-      if (heading) {
-        heading.focus({ preventScroll: true });
-      }
-    }
-    // Ссылка ведёт прямо в расследование; после закрытия фокус вернётся на кнопку карточки.
-    var target = findFailure(match[1]);
-    if (target && hasDetails(target) && !(current && current.id === target.id)) {
-      openInvestigation(target.id);
+    var target = match && failures.filter(function (item) { return item.id === match[1] && item.verified === true; })[0];
+    if (target) {
+      window.location.replace(window.ROS.url('failures.html#failure-' + target.id));
     }
   }
 
@@ -705,7 +349,12 @@
     quick.hidden = false;
     filtersMore.hidden = false;
     buildFilterOptions();
-    render();
+    // Карточки уже в HTML (собранный сайт): перерисовывать их нужно, только если есть раскрытые аварии.
+    if (!list.children.length || PREVIEW || readSolved().length) {
+      render();
+    } else {
+      showCount(failures.length);
+    }
     applyHash();
   }
 

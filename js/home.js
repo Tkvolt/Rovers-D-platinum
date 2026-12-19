@@ -2,7 +2,8 @@
  * Rovers of Solar System — главная страница (index.html).
  *
  * Глобус Марса на первом экране. Сначала показана статичная картинка (мозаика Viking).
- * После загрузки страницы, если браузер поддерживает WebGL и устройство не слабое,
+ * Когда человек начал пользоваться страницей (движение мыши, касание, прокрутка, клавиша),
+ * если браузер поддерживает WebGL и устройство не слабое,
  * лениво подгружаются Three.js и js/body-globe.js, а отметки берутся из
  * data/vehicles.json (круг — аппарат) и data/failures.json (ромб — авария).
  * Аварии без места на поверхности не отмечаются. Щелчок по отметке ведёт к карточке.
@@ -93,12 +94,12 @@
   Promise.all([getJson('data/failures.json'), getJson('data/vehicles.json')]).then(function (results) {
     (results[0].failures || []).forEach(function (f) {
       if (f.verified && pick(f.hook)) {
-        pool.failure.push({ kind: 'failure', name: f.name, hook: f.hook, href: 'failures.html#failure-' + f.id });
+        pool.failure.push({ kind: 'failure', name: f.name, hook: f.hook, href: window.ROS.url('failures.html#failure-' + f.id) });
       }
     });
     (results[1].vehicles || []).forEach(function (v) {
       if (v.verified && pick(v.hook)) {
-        pool.vehicle.push({ kind: 'vehicle', name: v.name, hook: v.hook, href: 'rovers.html#' + (v.site_card || ('vehicle-' + v.id)) });
+        pool.vehicle.push({ kind: 'vehicle', name: v.name, hook: v.hook, href: window.ROS.url('rovers.html#vehicle-' + v.id) });
       }
     });
     choose();
@@ -126,9 +127,6 @@
     return;
   }
   var spinBtn = document.getElementById('home-globe-spin');
-  // Версия файлов берётся из адреса этого скрипта (?v=…), чтобы не обновлять её вручную.
-  var self = document.currentScript;
-  var VERSION = (self && /[?&]v=([^&]+)/.exec(self.src) || [])[1] || '1';
 
   function t(key, fallback) {
     return (window.ROS && window.ROS.t(key)) || fallback || '';
@@ -166,16 +164,6 @@
     }
   }
 
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var script = document.createElement('script');
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
   function getJson(url) {
     return fetch(url).then(function (response) {
       if (!response.ok) {
@@ -194,14 +182,13 @@
       if (v.body !== 'mars' || !v.verified || typeof v.lat !== 'number') {
         return;
       }
-      var card = v.site_card || ('vehicle-' + v.id);
       list.push({
         id: 'v-' + v.id,
         lat: v.lat,
         lon: v.lon,
         kind: 'vehicle',
         label: pick(v.name) + ' — ' + t('home.globe.vehicle', 'аппарат на поверхности'),
-        onClick: function () { window.location.href = 'rovers.html#' + card; }
+        onClick: function () { window.location.href = window.ROS.url('rovers.html#vehicle-' + v.id); }
       });
     });
     data.failures.forEach(function (f) {
@@ -214,7 +201,7 @@
         lon: f.lon,
         kind: 'failure',
         label: pick(f.name) + ' — ' + t('home.globe.failure', 'место аварии'),
-        onClick: function () { window.location.href = 'failures.html#failure-' + f.id; }
+        onClick: function () { window.location.href = window.ROS.url('failures.html#failure-' + f.id); }
       });
     });
     return list;
@@ -227,14 +214,16 @@
   }
 
   function start() {
-    var base = 'v=' + VERSION;
+    if (!canUse3d()) {
+      return;
+    }
     Promise.all([
-      window.THREE ? Promise.resolve() : loadScript('js/vendor/three.classic.min.js'),
-      getJson('data/vehicles.json?' + base),
-      getJson('data/failures.json?' + base)
+      window.ROS.loadScript('js/vendor/three.classic.min.js'),
+      getJson('data/vehicles.json'),
+      getJson('data/failures.json')
     ]).then(function (results) {
       data = { vehicles: results[1].vehicles || [], failures: results[2].failures || [] };
-      return window.ROS_BodyGlobe ? null : loadScript('js/body-globe.js?' + base);
+      return window.ROS.loadScript('js/body-globe.js');
     }).then(function () {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var holder = document.createElement('div');
@@ -277,20 +266,9 @@
     }
   });
 
-  if (!canUse3d()) {
+  if (window.location.protocol === 'file:') {
     return;
   }
-  // Глобус не мешает первой отрисовке: грузится после загрузки страницы, в свободное время.
-  function later() {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(start, { timeout: 2000 });
-    } else {
-      window.setTimeout(start, 300);
-    }
-  }
-  if (document.readyState === 'complete') {
-    later();
-  } else {
-    window.addEventListener('load', later);
-  }
+  // Глобус не мешает странице открыться: он грузится, когда человек начал ею пользоваться.
+  window.ROS.whenNear(view, start);
 })();

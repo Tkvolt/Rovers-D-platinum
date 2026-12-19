@@ -133,7 +133,7 @@
     } else if (G.balance() < tried.price) {
       panel.appendChild(el('p', 'hint', t('wardrobe.poor', { price: coins(tried.price), left: coins(tried.price - G.balance()) })));
       var link = el('a', 'btn btn-small btn-primary', t('wardrobe.toTasks'));
-      link.href = 'account.html#tasks-title';
+      link.href = window.ROS.url('account.html#tasks-title');
       actions.appendChild(link);
     } else {
       var b = button(t('wardrobe.buy', { price: coins(tried.price) }), 'btn-primary', function () { ask(tried); });

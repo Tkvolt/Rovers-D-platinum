@@ -3,8 +3,10 @@
  *
  * Регистрируется из js/main.js как sw.js?v=<штамп версии>; новый штамп — новая версия.
  * Что сохраняется на устройстве:
- * - везде — «ядро» (кэш ros-core-<штамп>): все страницы, стили, скрипты и переводы, на которые они
+ * - везде — «ядро» (кэш ros-core-<штамп>): общие страницы на русском, стили, скрипты и переводы, на которые они
  *   ссылаются, и данные (data/*.json). Скачивается при установке новой версии;
+ * - если выбран казахский или английский — общие страницы этого языка (сообщение «cache-pages»);
+ *   в приложении — страницы на всех языках, включая страницы аппаратов и аварий;
  * - на сайте в браузере — ещё только те картинки, карты высот и 3D-модели, которые человек
  *   действительно открыл (кэш ros-media). Заранее сайт их не качает;
  * - в установленном приложении (is-app) — всё, кроме видео: когда страница загрузилась, js/main.js
@@ -35,6 +37,9 @@ var PAGES = [
   'game.html', 'feedback.html', 'sources.html', 'about.html', 'account.html', 'app.html', 'you.html', 'ar.html', 'collection.html',
   'alien.html', 'ranking.html', 'wardrobe.html', 'privacy.html', 'terms.html'
 ];
+// Страницы аппаратов и аварий (rovers/<id>.html, failures/<id>.html): список вписывает tools/build-pages.py.
+var RECORD_PAGES = ["rovers/surveyor-3.html", "rovers/apollo-11.html", "rovers/apollo-12.html", "rovers/apollo-15.html", "rovers/apollo-16.html", "rovers/apollo-17.html", "rovers/luna-9.html", "rovers/lunokhod-1.html", "rovers/lunokhod-2.html", "rovers/yutu.html", "rovers/yutu-2.html", "rovers/pragyan.html", "rovers/viking-1.html", "rovers/sojourner.html", "rovers/spirit.html", "rovers/opportunity.html", "rovers/insight.html", "rovers/ingenuity.html", "rovers/mars-3.html", "rovers/viking-2.html", "rovers/phoenix.html", "rovers/curiosity.html", "rovers/perseverance.html", "rovers/zhurong.html", "failures/ranger-6.html", "failures/surveyor-2.html", "failures/luna-15.html", "failures/apollo-13.html", "failures/beresheet.html", "failures/chandrayaan-2-vikram.html", "failures/hakuto-r-m1.html", "failures/luna-25.html", "failures/peregrine.html", "failures/im-1-odysseus.html", "failures/im-2-athena.html", "failures/hakuto-r-m2.html", "failures/mars-2.html", "failures/mars-6.html", "failures/phobos-1.html", "failures/phobos-2.html", "failures/mars-observer.html", "failures/mars-96.html", "failures/mars-climate-orbiter.html", "failures/mars-polar-lander.html", "failures/nozomi.html", "failures/beagle-2.html", "failures/phobos-grunt.html", "failures/schiaparelli.html"];
+var LANG_PREFIX = { ru: '', kk: 'kk/', en: 'en/' };
 var EXTRA = [
   'site.webmanifest', 'js/vendor/three.classic.min.js', 'js/vendor/supabase-2.119.2.min.js',
   'js/vendor/draco-1.5.6/draco_wasm_wrapper.js', 'js/vendor/draco-1.5.6/draco_decoder.wasm',
@@ -44,8 +49,8 @@ var EXTRA = [
 // Картинки, которые не упомянуты в HTML и данных: иконки и текстуры глобусов.
 var MEDIA_EXTRA = [
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
-  'img/textures/earth-bluemarble-2048.jpg', 'img/textures/mars-viking-1440.jpg',
-  'img/textures/moon-lola-elevation-1k.jpg', 'img/textures/moon-lroc-color-2k.jpg',
+  'img/textures/earth-bluemarble-2048.jpg', 'img/textures/mars-viking-1440.webp', 'img/textures/mars-viking-960.webp',
+  'img/textures/moon-lola-elevation-1k.jpg', 'img/textures/moon-lroc-color-2k.webp',
   // Карты высот для конструктора (по 2 МБ): без них нельзя выбрать место посадки без сети.
   'data/elevation/mars-mola-megdr-4ppd.img', 'data/elevation/moon-lola-ldem-4ppd.img'
 ];
@@ -77,6 +82,10 @@ function imagesInData(value, found) {
   if (typeof value === 'string') {
     if (IMAGE_PATH.test(value)) {
       found.push(value);
+      // У фото с подписью есть уменьшенная копия для карточек.
+      if (value.indexOf('img/photos/') === 0) {
+        found.push(value.replace('img/photos/', 'img/photos/small/'));
+      }
     }
   } else if (Array.isArray(value)) {
     value.forEach(function (item) { imagesInData(item, found); });
@@ -213,6 +222,51 @@ self.addEventListener('message', function (event) {
   }
 });
 
+// Страницы языка lang: основные — всем, страницы аппаратов и аварий на всех языках — приложению.
+function pagesFor(lang, app) {
+  return (app ? Object.keys(LANG_PREFIX) : [lang]).reduce(function (all, code) {
+    var prefix = LANG_PREFIX[code];
+    var list = (prefix ? PAGES.slice(1) : []).concat(app ? RECORD_PAGES : []);
+    return all.concat(list.map(function (page) { return prefix + page; }));
+  }, []);
+}
+
+// Вместе со страницей сохраняются её скрипты и словарь. Уже сохранённое пропускается.
+function savePages(list) {
+  return caches.open(CORE).then(function (cache) {
+    var queue = list.slice();
+    function saveAsset(url) {
+      return cache.match(url).then(function (hit) { return hit || cache.add(url); });
+    }
+    function next() {
+      var page = queue.shift();
+      if (!page) {
+        return Promise.resolve();
+      }
+      return cache.match(page).then(function (hit) {
+        return hit || fetch(page).then(function (response) {
+          if (!response.ok) {
+            return null;
+          }
+          return Promise.all([response.clone().text(), withoutRedirect(response)]).then(function (copy) {
+            return Promise.all(assetsOf(copy[0]).map(saveAsset)).then(function () { return cache.put(page, copy[1]); });
+          });
+        });
+      }).catch(function () {
+        return null;
+      }).then(next);
+    }
+    return Promise.all([next(), next(), next(), next()]);
+  });
+}
+
+self.addEventListener('message', function (event) {
+  var data = event.data;
+  if (data && data.type === 'cache-pages' && Object.prototype.hasOwnProperty.call(LANG_PREFIX, data.lang)) {
+    event.waitUntil(savePages(pagesFor(data.lang, data.app === true)).catch(function () { return null; }));
+  }
+});
+
 function saveCopy(cacheName, request, response) {
   if (response && response.ok && response.type === 'basic') {
     var copy = response.clone();
@@ -235,9 +289,12 @@ function fromCache(request) {
   }).then(function (hit) {
     return hit || caches.match(request, { ignoreSearch: true });
   }).then(function (hit) {
-    // Адрес страницы без .html (Cloudflare: /you) — сохранённая you.html.
+    // Адрес страницы без .html (/you, /kk/, /rovers/luna-9) — сохранённая you.html, kk/index.html, rovers/luna-9.html.
     var path = new URL(request.url).pathname;
-    return hit || (request.mode === 'navigate' && /\/[\w-]+$/.test(path) ? caches.match(path + '.html') : hit);
+    if (hit || request.mode !== 'navigate' || /\.\w+$/.test(path)) {
+      return hit;
+    }
+    return caches.match(path.slice(-1) === '/' ? path + 'index.html' : path + '.html');
   });
 }
 

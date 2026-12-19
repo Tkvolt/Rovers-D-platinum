@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-built data-prefix="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="alien.meta.title">Alien Planet Challenge — Rovers of Solar System</title>
-  <meta name="description" data-i18n-attr="content:alien.meta.description" content="Собери аппарат для вымышленной планеты: учти тяжесть, воздух, длину суток и температуру. Планеты придуманы, формулы настоящие.">
+  <script>(function(p,ids){var l='';try{l=localStorage.getItem('ros-lang')||''}catch(e){}var q=p||(l==='kk'||l==='en'?l+'/':''),m=/^#(?:vehicle|failure)-([\w-]+)$/.exec(location.hash);if(m&&ids[m[1]]){location.replace(q+'alien/'+ids[m[1]]+location.search)}else if(q!==p){location.replace(q+'alien'+location.search+location.hash)}})("",{})</script>
+  <title>Alien Planet Challenge: миссия на вымышленную планету — Rovers of Solar System</title>
+  <meta name="description" content="Собери аппарат для вымышленной планеты: учти тяжесть, воздух, длину суток и температуру. Планеты придуманы, формулы настоящие.">
   <link rel="canonical" href="https://rovers-of-solar-system.d-platinum.workers.dev/alien">
+  <link rel="alternate" hreflang="ru" href="https://rovers-of-solar-system.d-platinum.workers.dev/alien">
+  <link rel="alternate" hreflang="kk" href="https://rovers-of-solar-system.d-platinum.workers.dev/kk/alien">
+  <link rel="alternate" hreflang="en" href="https://rovers-of-solar-system.d-platinum.workers.dev/en/alien">
+  <link rel="alternate" hreflang="x-default" href="https://rovers-of-solar-system.d-platinum.workers.dev/alien">
   <meta name="theme-color" content="#0b1020">
   <script>/* Открыто как установленное приложение: своя оболочка (класс is-app, docs/PUBLISH.md). */
     (function (d) { if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) { d.documentElement.classList.add('is-app'); var v = d.querySelector('meta[name="viewport"]'); if (v) { v.content += ', viewport-fit=cover'; } } })(document);</script>
@@ -30,7 +35,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rovers of Solar System">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Alien Planet Challenge — Rovers of Solar System">
+  <meta property="og:title" content="Alien Planet Challenge: миссия на вымышленную планету — Rovers of Solar System">
   <meta property="og:description" content="Собери аппарат для вымышленной планеты: учти тяжесть, воздух, длину суток и температуру. Планеты придуманы, формулы настоящие.">
   <meta property="og:url" content="https://rovers-of-solar-system.d-platinum.workers.dev/alien">
   <meta property="og:image" content="https://rovers-of-solar-system.d-platinum.workers.dev/img/og/og-home.jpg">
@@ -38,64 +43,62 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261219-1">
-  <script src="i18n/ru.js?v=20261219-1" defer></script>
-  <script src="i18n/kk.js?v=20261219-1" defer></script>
-  <script src="i18n/en.js?v=20261219-1" defer></script>
-  <script src="js/main.js?v=20261219-1" defer></script>
-  <script src="js/astronaut.js?v=20261219-1" defer></script>
-  <script src="data/glossary.js?v=20261219-1" defer></script>
-  <script src="js/glossary.js?v=20261219-1" defer></script>
-  <script src="js/config.js?v=20261219-1" defer></script>
-  <script src="js/cloud.js?v=20261219-1" defer></script>
-  <script src="js/progress.js?v=20261219-1" defer></script>
-  <script src="js/physics.js?v=20261219-1" defer></script>
-  <script src="js/gamification.js?v=20261219-1" defer></script>
-  <script src="js/game-art.js?v=20261219-1" defer></script>
-  <script src="js/alien.js?v=20261219-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261219-2">
+  <script src="i18n/ru.js?v=20261219-2" defer></script>
+  <script src="js/main.js?v=20261219-2" defer></script>
+  <script src="js/astronaut.js?v=20261219-2" defer></script>
+  <script src="data/glossary.js?v=20261219-2" defer></script>
+  <script src="js/glossary.js?v=20261219-2" defer></script>
+  <script src="js/config.js?v=20261219-2" defer></script>
+  <script src="js/cloud.js?v=20261219-2" defer></script>
+  <script src="js/progress.js?v=20261219-2" defer></script>
+  <script src="js/physics.js?v=20261219-2" defer></script>
+  <script src="js/gamification.js?v=20261219-2" defer></script>
+  <script src="js/game-art.js?v=20261219-2" defer></script>
+  <script src="js/alien.js?v=20261219-2" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <a class="skip-link" href="#main">Перейти к основному содержанию</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">
+      <a class="logo" href="./">
         <span class="logo-mark" aria-hidden="true"></span>
         <span class="logo-text">Rovers of Solar System</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
         <span class="nav-toggle-icon" aria-hidden="true"></span>
-        <span data-i18n="nav.menu">Меню</span>
+        <span>Меню</span>
       </button>
 
-      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
         <ul class="nav-list">
-          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
-          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
-          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
-          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
-          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
-          <li><a href="alien.html" aria-current="page" data-i18n="gameTerms.alienShort">Alien Planet</a></li>
-          <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
-          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
-          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
-          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
-          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
+          <li><a href="./">Главная</a></li>
+          <li><a href="failures">Аварии</a></li>
+          <li><a href="rovers">Роверы</a></li>
+          <li><a href="constructor">Конструктор</a></li>
+          <li><a href="quiz">Викторина</a></li>
+          <li><a href="game">Игра</a></li>
+          <li><a href="alien" aria-current="page">Alien Planet</a></li>
+          <li><a href="you">Ты на Луне и Марсе</a></li>
+          <li><a href="sources">Источники</a></li>
+          <li><a href="about">О проекте</a></li>
+          <li><a href="feedback">Отзыв</a></li>
+          <li><a href="app">Приложение</a></li>
         </ul>
       </nav>
 
       <div class="header-auth">
-        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
-        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
-        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+        <a class="btn btn-ghost btn-small" href="account#login" data-auth="guest">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account#signup" data-auth="guest">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account" data-auth="user" hidden>Профиль</a>
       </div>
-      <a class="app-profile" href="account.html" aria-label="Профиль" data-i18n-attr="aria-label:nav.account"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
-        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
-        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
-        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      <a class="app-profile" href="account" aria-label="Профиль"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <div class="lang-switch" role="group" aria-label="Язык приложения">
+        <a class="lang-btn" href="alien" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> — Русский</span></a>
+        <a class="lang-btn" href="kk/alien" hreflang="kk" lang="kk" data-lang="kk">KZ<span class="visually-hidden"> — Қазақша</span></a>
+        <a class="lang-btn" href="en/alien" hreflang="en" lang="en" data-lang="en">EN<span class="visually-hidden"> — English</span></a>
       </div>
     </div>
     <p id="lang-error" class="status-message" role="alert"></p>
@@ -105,62 +108,62 @@
   <main id="main" tabindex="-1">
     <section class="page-intro" aria-labelledby="page-title">
       <div class="container">
-        <p class="eyebrow" data-i18n="alien.eyebrow">Игра</p>
-        <h1 id="page-title" class="page-title" data-i18n="gameTerms.alien">Alien Planet Challenge</h1>
+        <p class="eyebrow">Игра</p>
+        <h1 id="page-title" class="page-title">Alien Planet Challenge</h1>
         <p id="alien-lead" class="section-lead"></p>
-        <p class="notice"><strong class="fiction-mark" data-i18n="alien.mark">Вымышленная планета</strong> <span data-i18n="alien.note">Этих планет не существует: их придумала команда. Формулы — те же, что в конструкторе миссий; детали и числа аппарата условные.</span></p>
+        <p class="notice"><strong class="fiction-mark">Вымышленная планета</strong> <span>Этих планет не существует: их придумала команда. Формулы — те же, что в конструкторе миссий; детали и числа аппарата условные.</span></p>
       </div>
     </section>
 
     <section class="section section-tight" aria-labelledby="page-title">
       <div class="container">
         <noscript>
-          <p class="notice" data-i18n="alien.noscript">Испытание работает на JavaScript: включите его, чтобы собрать аппарат.</p>
+          <p class="notice">Испытание работает на JavaScript: включите его, чтобы собрать аппарат.</p>
         </noscript>
-        <p id="alien-loading" class="hint" role="status" data-i18n="alien.loading" data-app-fallback="alien-error">Загружаем планеты…</p>
-        <p id="alien-error" class="notice" role="alert" data-i18n="alien.error" hidden>Не удалось загрузить планеты. Обнови страницу.</p>
+        <p id="alien-loading" class="hint" role="status" data-app-fallback="alien-error">Загружаем планеты…</p>
+        <p id="alien-error" class="notice" role="alert" hidden>Не удалось загрузить планеты. Обнови страницу.</p>
         <div id="alien-app" hidden>
           <div id="alien-planets" class="alien-block"></div>
           <div id="alien-data" class="alien-block"></div>
           <div id="alien-build" class="alien-block"></div>
           <div id="alien-result" class="alien-block"></div>
           <details class="more-info">
-            <summary data-i18n="alien.formulaTitle">Как это посчитано</summary>
-            <p data-i18n="alien.formula">Плотность воздуха — по уравнению состояния идеального газа. Скорость под парашютом — когда сопротивление воздуха сравнялось с весом. Двигатели тормозят, только если их тяга больше веса. Срок работы считает та же функция, что в конструкторе миссий: свет, пыль, длина ночи, расход энергии. Это упрощённая модель: ветер, рельеф и форма аппарата не учтены, а коэффициенты подобрала команда.</p>
-            <p><span data-i18n="alien.source">Земля, Марс и Луна — справочные страницы NASA NSSDCA:</span>
+            <summary>Как это посчитано</summary>
+            <p>Плотность воздуха — по уравнению состояния идеального газа. Скорость под парашютом — когда сопротивление воздуха сравнялось с весом. Двигатели тормозят, только если их тяга больше веса. Срок работы считает та же функция, что в конструкторе миссий: свет, пыль, длина ночи, расход энергии. Это упрощённая модель: ветер, рельеф и форма аппарата не учтены, а коэффициенты подобрала команда.</p>
+            <p><span>Земля, Марс и Луна — справочные страницы NASA NSSDCA:</span>
               <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">Earth Fact Sheet (15 November 2024)</a>,
               <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" target="_blank" rel="noopener">Mars Fact Sheet (19 May 2025)</a>,
               <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet (11 January 2024)</a>.</p>
-            <p data-i18n="alien.sourceNote">Температура: Земля — средняя за сутки, Марс — место посадки Viking 1, Луна — экватор (там 95–390 К).</p>
+            <p>Температура: Земля — средняя за сутки, Марс — место посадки Viking 1, Луна — экватор (там 95–390 К).</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="app-tabbar" aria-label="Разделы приложения" data-i18n-attr="aria-label:app.tabsLabel">
+  <nav class="app-tabbar" aria-label="Разделы приложения">
     <ul class="app-tabs">
-      <li><a href="failures.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="app-tab-label" data-i18n="nav.failures">Аварии</span></a></li>
-      <li><a href="rovers.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span class="app-tab-label" data-i18n="nav.rovers">Роверы</span></a></li>
-      <li><a href="constructor.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5-3.9L17 5.1 18.9 7l2.5-2.5a4 4 0 0 1-5.4 5L7.5 18a2.1 2.1 0 0 1-3-3L13 6.5"/><path d="M3 4l5 5M3 4l3-1 3 3"/></svg><span class="app-tab-label" data-i18n="nav.constructor">Конструктор</span></a></li>
-      <li><a href="quiz.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span class="app-tab-label" data-i18n="nav.quiz">Викторина</span></a></li>
-      <li><a href="game.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span class="app-tab-label" data-i18n="nav.game">Игра</span></a></li>
-      <li><a href="alien.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label" data-i18n="gameTerms.alienShort">Alien Planet</span></a></li>
-      <li><a href="you.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label" data-i18n="nav.you">Ты на Луне и Марсе</span></a></li>
-      <li><a href="ar.html" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label" data-i18n="nav.ar">Ровер в комнате</span></a></li>
-      <li><a class="app-tab-profile" href="account.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label" data-i18n="nav.account">Профиль</span></a></li>
+      <li><a href="failures"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="app-tab-label">Аварии</span></a></li>
+      <li><a href="rovers"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span class="app-tab-label">Роверы</span></a></li>
+      <li><a href="constructor"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5-3.9L17 5.1 18.9 7l2.5-2.5a4 4 0 0 1-5.4 5L7.5 18a2.1 2.1 0 0 1-3-3L13 6.5"/><path d="M3 4l5 5M3 4l3-1 3 3"/></svg><span class="app-tab-label">Конструктор</span></a></li>
+      <li><a href="quiz"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span class="app-tab-label">Викторина</span></a></li>
+      <li><a href="game"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span class="app-tab-label">Игра</span></a></li>
+      <li><a href="alien" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label">Alien Planet</span></a></li>
+      <li><a href="you"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label">Ты на Луне и Марсе</span></a></li>
+      <li><a href="ar" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label">Ровер в комнате</span></a></li>
+      <li><a class="app-tab-profile" href="account"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label">Профиль</span></a></li>
       <li>
         <details class="app-more">
-          <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label" data-i18n="app.more.title">Ещё</span></summary>
+          <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label">Ещё</span></summary>
           <ul class="app-more-list">
-            <li><a href="wardrobe.html"><span data-i18n="nav.wardrobe">Гардероб космонавта</span><small data-i18n="app.more.wardrobe">Наряди своего космонавта</small></a></li>
-            <li><a href="collection.html"><span data-i18n="nav.collection">Коллекция</span><small data-i18n="app.more.collection">Карточки и Space Packs</small></a></li>
-            <li><a href="ranking.html"><span data-i18n="nav.ranking">Рейтинг и команды</span><small data-i18n="app.more.ranking">XP за неделю и за всё время</small></a></li>
-            <li><a href="sources.html"><span data-i18n="nav.sources">Источники</span><small data-i18n="app.more.sources">Откуда факты</small></a></li>
-            <li><a href="about.html"><span data-i18n="nav.about">О проекте</span><small data-i18n="app.more.about">Кто мы и зачем</small></a></li>
-            <li><a href="feedback.html"><span data-i18n="nav.feedback">Отзыв</span><small data-i18n="app.more.feedback">Напиши команде</small></a></li>
-            <li><a href="privacy.html"><span data-i18n="nav.privacy">Политика конфиденциальности</span><small data-i18n="app.more.privacy">Какие данные мы храним</small></a></li>
-            <li><a href="terms.html"><span data-i18n="nav.terms">Правила использования</span><small data-i18n="app.more.terms">Что можно и что нельзя</small></a></li>
+            <li><a href="wardrobe"><span>Гардероб космонавта</span><small>Наряди своего космонавта</small></a></li>
+            <li><a href="collection"><span>Коллекция</span><small>Карточки и Space Packs</small></a></li>
+            <li><a href="ranking"><span>Рейтинг и команды</span><small>XP за неделю и за всё время</small></a></li>
+            <li><a href="sources"><span>Источники</span><small>Откуда факты</small></a></li>
+            <li><a href="about"><span>О проекте</span><small>Кто мы и зачем</small></a></li>
+            <li><a href="feedback"><span>Отзыв</span><small>Напиши команде</small></a></li>
+            <li><a href="privacy"><span>Политика конфиденциальности</span><small>Какие данные мы храним</small></a></li>
+            <li><a href="terms"><span>Правила использования</span><small>Что можно и что нельзя</small></a></li>
           </ul>
         </details>
       </li>
@@ -169,29 +172,29 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+      <nav aria-label="Навигация в подвале">
         <ul class="footer-list">
-          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
-          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
-          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
-          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
-          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
-          <li><a href="you.html" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
-          <li><a href="alien.html" aria-current="page" data-i18n="nav.alien">Alien Planet Challenge</a></li>
-          <li><a href="wardrobe.html" data-i18n="nav.wardrobe">Гардероб космонавта</a></li>
-          <li><a href="collection.html" data-i18n="nav.collection">Коллекция</a></li>
-          <li><a href="ranking.html" data-i18n="nav.ranking">Рейтинг и команды</a></li>
-          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
-          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
-          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
-          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="privacy.html" data-i18n="nav.privacy">Политика конфиденциальности</a></li>
-          <li><a href="terms.html" data-i18n="nav.terms">Правила использования</a></li>
-          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+          <li><a href="./">Главная</a></li>
+          <li><a href="failures">Аварии</a></li>
+          <li><a href="rovers">Роверы</a></li>
+          <li><a href="constructor">Конструктор</a></li>
+          <li><a href="quiz">Викторина</a></li>
+          <li><a href="game">Игра</a></li>
+          <li><a href="you">Ты на Луне и Марсе</a></li>
+          <li><a href="alien" aria-current="page">Alien Planet Challenge</a></li>
+          <li><a href="wardrobe">Гардероб космонавта</a></li>
+          <li><a href="collection">Коллекция</a></li>
+          <li><a href="ranking">Рейтинг и команды</a></li>
+          <li><a href="sources">Источники</a></li>
+          <li><a href="about">О проекте</a></li>
+          <li><a href="feedback">Отзыв</a></li>
+          <li><a href="app">Приложение</a></li>
+          <li><a href="privacy">Политика конфиденциальности</a></li>
+          <li><a href="terms">Правила использования</a></li>
+          <li data-auth="user"><a href="account">Профиль</a></li>
         </ul>
       </nav>
-      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
+      <p class="footer-note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
     </div>
   </footer>
 </body>

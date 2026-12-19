@@ -1,7 +1,10 @@
 /*
  * Rovers of Solar System — общий скрипт страниц.
  * 1. Мобильное меню.
- * 2. Переключение языков (RU / KZ / EN) без перезагрузки страницы.
+ * 2. Языки. В собранном сайте (dist/, tools/build-pages.py; атрибут data-built у <html>) у каждого языка
+ *    свои страницы: /…, /kk/…, /en/…. Переключатель — ссылки на ту же страницу другого языка, выбор
+ *    запоминается (ros-lang). В исходниках и в админке язык меняется на месте, без перезагрузки.
+ *    Ссылки на страницы сайта из скриптов строит window.ROS.url('rovers.html#…').
  * 3. Режим предпросмотра для команды (?preview=1): window.ROS.preview = true и плашка
  *    вверху страницы. Скрипты страниц показывают непроверенные записи и черновики
  *    и ничего не записывают в прогресс. Параметр действует только на открытой странице
@@ -46,7 +49,11 @@
 
   // Словари подключаются файлами i18n/ru.js, i18n/kk.js, i18n/en.js.
   var dictionaries = window.ROS_I18N || {};
-  var currentLang = DEFAULT_LANG;
+  var ROOT = document.documentElement;
+  var BUILT = ROOT.hasAttribute('data-built');
+  // Начало адресов страниц этого языка: '' (русский), 'kk/' или 'en/'.
+  var PREFIX = ROOT.getAttribute('data-prefix') || '';
+  var currentLang = BUILT ? ROOT.lang : DEFAULT_LANG;
   var PREVIEW = new URLSearchParams(window.location.search).get('preview') === '1';
   // Штамп версии из адреса этого скрипта (js/main.js?v=…) — им же помечается sw.js.
   var SCRIPT_VERSION = (/[?&]v=([^&]+)/.exec((document.currentScript && document.currentScript.src) || '') || [])[1] || '';
@@ -220,8 +227,77 @@
     return order;
   }
 
+  // Адрес страницы сайта на текущем языке. 'failures.html#failure-luna-25' и 'rovers.html#vehicle-yutu'
+  // ведут на отдельные страницы failures/luna-25 и rovers/yutu. Другие адреса не меняются.
+  function siteUrl(path) {
+    var parts = /^([a-z]+)\.html(.*)$/.exec(path || '');
+    if (!parts) {
+      return path;
+    }
+    var record = /^#(?:failure|vehicle)-([a-z0-9-]+)$/.exec(parts[2]);
+    if (record) {
+      return PREFIX + parts[1] + '/' + record[1];
+    }
+    if (!BUILT) {
+      return path;
+    }
+    return (PREFIX + (parts[1] === 'index' ? '' : parts[1]) || './') + parts[2];
+  }
+
+  var scripts = {};
+
+  // Подключает скрипт сайта один раз; штамп версии добавляется сам (кроме библиотек js/vendor/).
+  function loadScript(src) {
+    if (!scripts[src]) {
+      scripts[src] = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = src + (SCRIPT_VERSION && src.indexOf('js/vendor/') !== 0 ? '?v=' + SCRIPT_VERSION : '');
+        script.onload = resolve;
+        script.onerror = function () { reject(new Error(src)); };
+        document.head.appendChild(script);
+      });
+    }
+    return scripts[src];
+  }
+
+  // Тяжёлые блоки (3D, видео) запускаются, когда человек начал пользоваться страницей
+  // и блок рядом с экраном: до этого они не мешают странице открыться.
+  // onlyNear — не ждать действий, достаточно близости к экрану.
+  var ACTIONS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  function whenNear(element, run, onlyNear) {
+    if (typeof IntersectionObserver !== 'function') {
+      run();
+      return;
+    }
+    var near = false;
+    var active = Boolean(onlyNear);
+    function check() {
+      if (near && active) {
+        observer.disconnect();
+        run();
+      }
+    }
+    function act() {
+      ACTIONS.forEach(function (type) { window.removeEventListener(type, act); });
+      active = true;
+      check();
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      near = entries[entries.length - 1].isIntersecting;
+      check();
+    }, { rootMargin: '300px' });
+    observer.observe(element);
+    if (active) {
+      return;
+    }
+    ACTIONS.forEach(function (type) { window.addEventListener(type, act, { passive: true }); });
+  }
+
   window.ROS = {
     preview: PREVIEW,
+    url: siteUrl,
+    loadScript: loadScript,
+    whenNear: whenNear,
     confirm: confirmAction,
     seededOrder: seededOrder,
     t: function (key) {
@@ -240,6 +316,17 @@
     var profileSlot = document.getElementById('app-lang');
     if (profileSlot && document.documentElement.classList.contains('is-app')) {
       profileSlot.appendChild(switcher);
+    }
+    if (BUILT) {
+      switcher.addEventListener('click', function (event) {
+        var link = event.target.closest('.lang-btn');
+        if (link) {
+          storeLang(link.getAttribute('data-lang'));
+          link.search = window.location.search;
+          link.hash = window.location.hash;
+        }
+      });
+      return;
     }
     switcher.addEventListener('click', function (event) {
       var button = event.target.closest('.lang-btn');
@@ -407,7 +494,7 @@
     if (document.getElementById('acc-auth')) {
       return false;
     }
-    window.location.replace('account.html' + hash);
+    window.location.replace(siteUrl('account.html') + hash);
     return true;
   }
 
@@ -423,10 +510,10 @@
     banner.setAttribute('role', 'note');
     var title = document.createElement('strong');
     title.setAttribute('data-i18n', 'preview.banner');
-    title.textContent = 'Режим предпросмотра: показаны непроверенные данные';
+    title.textContent = window.ROS.t('preview.banner') || 'Режим предпросмотра: показаны непроверенные данные';
     var note = document.createElement('span');
     note.setAttribute('data-i18n', 'preview.note');
-    note.textContent = 'Это вид для команды. Прогресс и значки в этом режиме не сохраняются.';
+    note.textContent = window.ROS.t('preview.note') || 'Это вид для команды. Прогресс и значки в этом режиме не сохраняются.';
     banner.appendChild(title);
     banner.appendChild(note);
     var skip = document.querySelector('.skip-link');
@@ -454,6 +541,15 @@
       navigator.serviceWorker.register('sw.js?v=' + encodeURIComponent(SCRIPT_VERSION)).catch(function () {
         /* без офлайн-режима сайт работает как обычно */
       });
+      // Основные страницы на выбранном языке сохраняются у всех, страницы аппаратов и аварий на всех языках —
+      // только в установленном приложении (sw.js, cache-pages).
+      navigator.serviceWorker.ready.then(function (registration) {
+        window.setTimeout(function () {
+          if (registration.active) {
+            registration.active.postMessage({ type: 'cache-pages', lang: currentLang, app: ROOT.classList.contains('is-app') });
+          }
+        }, 4000);
+      });
       // Картинки, карты высот и 3D-модели заранее докачивает только установленное приложение:
       // через несколько секунд после загрузки страницы, чтобы не отнимать у неё сеть; в режиме
       // экономии трафика — нет. На сайте в браузере сохраняется лишь то, что человек открыл.
@@ -477,7 +573,7 @@
     if (!standalone) {
       return;
     }
-    Array.prototype.forEach.call(document.querySelectorAll('a[href="app.html"]'), function (link) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="app"], a[href$="app.html"]'), function (link) {
       var item = link.closest('li');
       (item || link).remove();
     });

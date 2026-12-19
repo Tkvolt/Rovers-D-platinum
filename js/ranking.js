@@ -124,7 +124,7 @@
       var body = el('div', 'xp-task-body');
       var name = el(done ? 'span' : 'a', '', G.local(task.name));
       if (!done) {
-        name.href = task.link;
+        name.href = window.ROS.url(task.link);
       }
       body.appendChild(name);
       body.appendChild(el('span', 'xp-task-meta', (done ? t('xp.done') : t('xp.progress', { have: have, need: task.need })) +

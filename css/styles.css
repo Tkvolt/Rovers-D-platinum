@@ -154,9 +154,8 @@ main:focus { outline: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(11 16 32 / 0.92);
+  background: rgb(11 16 32 / 0.97);
   border-bottom: 1px solid var(--color-border);
-  backdrop-filter: blur(8px);
 }
 
 .header-inner {
@@ -216,7 +215,7 @@ main:focus { outline: none; }
 
 .nav-list a:hover { background: var(--color-surface); color: var(--color-text); }
 
-.nav-list a[aria-current="page"] {
+.nav-list a[aria-current] {
   color: var(--color-accent-strong);
   box-shadow: inset 0 -2px 0 var(--color-accent);
 }
@@ -246,6 +245,10 @@ main:focus { outline: none; }
 .lang-switch[hidden] { display: none; }
 
 .lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-width: 2.75rem;
   min-height: 2.25rem;
   padding: 0 var(--space-3);
@@ -262,7 +265,8 @@ main:focus { outline: none; }
 
 .lang-btn:hover { background: var(--color-surface); color: var(--color-text); }
 
-.lang-btn[aria-pressed="true"] {
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-current] {
   background: var(--color-accent);
   color: var(--color-accent-ink);
 }
@@ -334,6 +338,11 @@ main:focus { outline: none; }
 
   .nav-list a,
   .nav-soon { width: 100%; }
+}
+/* До загрузки main.js меню на телефоне уже свёрнуто, иначе оно мелькает открытым и сдвигает страницу. */
+@media (max-width: 74.99em) and (scripting: enabled) {
+  html:not(.js, .is-app) .nav-toggle { display: inline-flex; }
+  html:not(.js, .is-app) .site-nav { display: none; }
 }
 
 /* До 1200 px (меню свёрнуто): в строке только логотип и «Меню». «Войти» и «Регистрация»
@@ -1668,6 +1677,9 @@ html.is-app .app-profile > .astro-icon { width: 100%; height: 100%; }
   line-height: 1.5;
 }
 
+.badge[hidden],
+.compare-toggle[hidden] { display: none; }
+
 .badge-moon { border-color: #c9cfe3; }
 .badge-mars { border-color: #e07a4f; }
 
@@ -2390,48 +2402,33 @@ html.is-app .app-profile > .astro-icon { width: 100%; height: 100%; }
 
 .mission-about { color: var(--color-text-muted); }
 
-/* Диалог с подробной информацией */
-.vehicle-dialog {
-  width: min(48rem, calc(100% - 2 * var(--gutter)));
-  max-height: calc(100% - 2rem);
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg-alt);
-  color: var(--color-text);
-}
+/* Блоки ниже экрана браузер рассчитывает, только когда до них долистали: страница открывается быстрее. */
+.vehicle-item,
+.failure-item { content-visibility: auto; contain-intrinsic-size: auto 18rem; }
+.home-hero ~ .section { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
 
-.vehicle-dialog::backdrop { background: rgb(5 8 18 / 0.75); }
-
-.dialog-head {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
-  background: var(--color-bg-alt);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.dialog-head h2 { margin: 0; font-size: 1.25rem; }
-
-.dialog-body { padding: var(--space-4) var(--space-5) var(--space-6); }
-
-.dialog-body .vehicle-figure img {
-  aspect-ratio: auto;
-  max-height: 22rem;
-  object-fit: contain;
-  border-radius: var(--radius);
-}
-
-.dialog-body .vehicle-figure figcaption { padding-inline: 0; }
-
-/* Свёрнутые источники в подробной панели (js/rovers.js, arrangeDetails) */
-.dialog-sources { margin-block: var(--space-4); }
-.dialog-sources > summary { font-size: 1.05rem; }
+/* Страницы аппаратов и аварий: rovers/<id>, failures/<id> (tools/build-pages.py) */
+.detail { max-width: 48rem; }
+.detail h2 { margin: var(--space-6) 0 var(--space-3); font-size: 1.375rem; }
+.detail > :first-child { margin-top: 0; }
+.detail-back { margin: 0 0 var(--space-3); }
+.detail-back a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.detail-photo { margin-bottom: var(--space-5); }
+.detail-photo img { width: auto; max-width: 100%; height: auto; max-height: 30rem; margin: 0 auto; border-radius: var(--radius); }
+.detail .facts dd { max-width: 22rem; }
+.detail .vehicle-gallery { align-items: start; }
+.investigation:not(.is-ready) { display: none; }
+.detail-answer { margin-top: var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.detail-answer > summary { display: flex; align-items: center; min-height: 2.75rem; color: var(--color-link); font-weight: 700; cursor: pointer; }
+.detail-answer h2:first-of-type { margin-top: var(--space-3); }
+.video-list:empty { aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--color-surface); }
+.place-globe { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin: var(--space-4) auto; }
+.place-globe[hidden] { display: none; }
+.detail-more { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40em) { .detail-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.detail-more a { display: block; height: 100%; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); text-decoration: none; }
+.detail-more a:hover { border-color: var(--color-accent); }
+.detail-more strong { display: block; margin-bottom: var(--space-1); color: var(--color-link); }
 
 /* Сравнение */
 .compare-panel {
@@ -2499,7 +2496,7 @@ html.is-app .app-profile > .astro-icon { width: 100%; height: 100%; }
 }
 
 .footer-list a { color: var(--color-link); }
-.footer-list a[aria-current="page"] { color: var(--color-text); }
+.footer-list a[aria-current] { color: var(--color-text); }
 
 .footer-note {
   margin: 0;
@@ -2826,7 +2823,7 @@ html.is-app .app-profile > .astro-icon { width: 100%; height: 100%; }
 .scale-name { font-weight: 700; }
 .scale-value { color: var(--color-accent-strong, var(--color-accent)); font-weight: 700; }
 .scale-what { color: var(--color-text-muted); font-size: 0.85rem; }
-@media (max-width: 480px) { .scale-list { --scale-height: 11rem; grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 480px) { .scale-list { --scale-height: 11rem; grid-template-columns: repeat(3, minmax(0, 1fr)); } .scale-item { overflow-wrap: anywhere; } }
 
 /* Игра «Семь минут ужаса» (game.html, js/landing-game.js) */
 .lg-app { margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
@@ -2973,8 +2970,17 @@ html.is-app .app-profile > .astro-icon { width: 100%; height: 100%; }
   position: absolute;
   inset: 4%;
   border-radius: 50%;
-  background: url("../img/textures/mars-viking-1440.jpg") 35% center / 200% 100%;
-  box-shadow: inset -2.5rem -1.5rem 3rem rgb(0 0 0 / 0.65), 0 0 3rem rgb(224 122 79 / 0.25);
+  /* Тень и сияние — градиентами: размытый box-shadow такого размера долго рисуется на телефоне. */
+  background:
+    radial-gradient(circle at 38% 42%, transparent 48%, rgb(0 0 0 / 0.7) 88%),
+    url("../img/textures/mars-viking-960.webp") 35% center / 200% 100%;
+}
+.home-globe-static::before {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 80%, rgb(224 122 79 / 0.25) 80.5%, transparent);
+  content: "";
 }
 .home-globe-view.is-3d .home-globe-static { display: none; }
 .home-globe-3d { position: absolute; inset: 0; }

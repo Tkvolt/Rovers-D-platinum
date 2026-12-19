@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-built data-prefix="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="youPage.meta.title">Ты на Луне и Марсе — Rovers of Solar System</title>
-  <meta name="description" data-i18n-attr="content:youPage.meta.description" content="Сколько бы ты весил на Луне и Марсе, как высоко прыгнул бы, сколько тебе марсианских лет и сколько ехать до Марса на машине. Расчёт по данным NASA NSSDCA, только на твоём устройстве.">
+  <script>(function(p,ids){var l='';try{l=localStorage.getItem('ros-lang')||''}catch(e){}var q=p||(l==='kk'||l==='en'?l+'/':''),m=/^#(?:vehicle|failure)-([\w-]+)$/.exec(location.hash);if(m&&ids[m[1]]){location.replace(q+'you/'+ids[m[1]]+location.search)}else if(q!==p){location.replace(q+'you'+location.search+location.hash)}})("",{})</script>
+  <title>Ты на Луне и Марсе — Rovers of Solar System</title>
+  <meta name="description" content="Сколько бы ты весил на Луне и Марсе, как высоко прыгнул бы, сколько тебе марсианских лет и сколько ехать до Марса на машине. Расчёт по данным NASA NSSDCA, только на твоём устройстве.">
   <link rel="canonical" href="https://rovers-of-solar-system.d-platinum.workers.dev/you">
+  <link rel="alternate" hreflang="ru" href="https://rovers-of-solar-system.d-platinum.workers.dev/you">
+  <link rel="alternate" hreflang="kk" href="https://rovers-of-solar-system.d-platinum.workers.dev/kk/you">
+  <link rel="alternate" hreflang="en" href="https://rovers-of-solar-system.d-platinum.workers.dev/en/you">
+  <link rel="alternate" hreflang="x-default" href="https://rovers-of-solar-system.d-platinum.workers.dev/you">
   <meta name="theme-color" content="#0b1020">
   <script>/* Открыто как установленное приложение: своя оболочка (класс is-app, docs/PUBLISH.md). */
     (function (d) { if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) { d.documentElement.classList.add('is-app'); var v = d.querySelector('meta[name="viewport"]'); if (v) { v.content += ', viewport-fit=cover'; } } })(document);</script>
@@ -31,60 +36,58 @@
   <meta property="og:site_name" content="Rovers of Solar System">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Ты на Луне и Марсе — Rovers of Solar System">
-  <meta property="og:description" content="Твой вес, прыжок, возраст и дорога до Луны и Марса — расчёт по данным NASA NSSDCA.">
+  <meta property="og:description" content="Сколько бы ты весил на Луне и Марсе, как высоко прыгнул бы, сколько тебе марсианских лет и сколько ехать до Марса на машине. Расчёт по данным NASA NSSDCA, только на твоём устройстве.">
   <meta property="og:url" content="https://rovers-of-solar-system.d-platinum.workers.dev/you">
   <meta property="og:image" content="https://rovers-of-solar-system.d-platinum.workers.dev/img/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Превью приложения Rovers of Solar System: «Одни долетели. Другие разбились. Узнай почему.» и рисунок планеты">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261219-1">
-  <script src="i18n/ru.js?v=20261219-1" defer></script>
-  <script src="i18n/kk.js?v=20261219-1" defer></script>
-  <script src="i18n/en.js?v=20261219-1" defer></script>
-  <script src="js/config.js?v=20261219-1" defer></script>
-  <script src="js/main.js?v=20261219-1" defer></script>
-  <script src="js/astronaut.js?v=20261219-1" defer></script>
-  <script src="data/glossary.js?v=20261219-1" defer></script>
-  <script src="js/glossary.js?v=20261219-1" defer></script>
-  <script src="js/game-art.js?v=20261219-1" defer></script>
-  <script src="js/share-card.js?v=20261219-1" defer></script>
-  <script src="js/progress.js?v=20261219-1" defer></script>
-  <script src="js/gamification.js?v=20261219-1" defer></script>
-  <script src="js/you.js?v=20261219-1" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261219-2">
+  <script src="i18n/ru.js?v=20261219-2" defer></script>
+  <script src="js/config.js?v=20261219-2" defer></script>
+  <script src="js/main.js?v=20261219-2" defer></script>
+  <script src="js/astronaut.js?v=20261219-2" defer></script>
+  <script src="data/glossary.js?v=20261219-2" defer></script>
+  <script src="js/glossary.js?v=20261219-2" defer></script>
+  <script src="js/game-art.js?v=20261219-2" defer></script>
+  <script src="js/share-card.js?v=20261219-2" defer></script>
+  <script src="js/progress.js?v=20261219-2" defer></script>
+  <script src="js/gamification.js?v=20261219-2" defer></script>
+  <script src="js/you.js?v=20261219-2" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к основному содержанию</a>
+  <a class="skip-link" href="#main">Перейти к основному содержанию</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">Rovers of Solar System</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span><span data-i18n="nav.menu">Меню</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+      <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">Rovers of Solar System</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span><span>Меню</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
         <ul class="nav-list">
-          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
-          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
-          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
-          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
-          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
-          <li><a href="alien.html" data-i18n="gameTerms.alienShort">Alien Planet</a></li>
-          <li><a href="you.html" aria-current="page" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
-          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
-          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
-          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
-          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
+          <li><a href="./">Главная</a></li>
+          <li><a href="failures">Аварии</a></li>
+          <li><a href="rovers">Роверы</a></li>
+          <li><a href="constructor">Конструктор</a></li>
+          <li><a href="quiz">Викторина</a></li>
+          <li><a href="game">Игра</a></li>
+          <li><a href="alien">Alien Planet</a></li>
+          <li><a href="you" aria-current="page">Ты на Луне и Марсе</a></li>
+          <li><a href="sources">Источники</a></li>
+          <li><a href="about">О проекте</a></li>
+          <li><a href="feedback">Отзыв</a></li>
+          <li><a href="app">Приложение</a></li>
         </ul>
       </nav>
       <div class="header-auth">
-        <a class="btn btn-ghost btn-small" href="account.html#login" data-auth="guest" data-i18n="header.login">Войти</a>
-        <a class="btn btn-primary btn-small header-signup" href="account.html#signup" data-auth="guest" data-i18n="header.signup">Регистрация</a>
-        <a class="btn btn-primary btn-small" href="account.html" data-auth="user" hidden data-i18n="header.profile">Профиль</a>
+        <a class="btn btn-ghost btn-small" href="account#login" data-auth="guest">Войти</a>
+        <a class="btn btn-primary btn-small header-signup" href="account#signup" data-auth="guest">Регистрация</a>
+        <a class="btn btn-primary btn-small" href="account" data-auth="user" hidden>Профиль</a>
       </div>
-      <a class="app-profile" href="account.html" aria-label="Профиль" data-i18n-attr="aria-label:nav.account"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-      <div class="lang-switch" role="group" aria-label="Язык приложения" data-i18n-attr="aria-label:lang.label" hidden>
-        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> — Русский</span></button>
-        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ<span class="visually-hidden"> — Қазақша</span></button>
-        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> — English</span></button>
+      <a class="app-profile" href="account" aria-label="Профиль"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <div class="lang-switch" role="group" aria-label="Язык приложения">
+        <a class="lang-btn" href="you" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> — Русский</span></a>
+        <a class="lang-btn" href="kk/you" hreflang="kk" lang="kk" data-lang="kk">KZ<span class="visually-hidden"> — Қазақша</span></a>
+        <a class="lang-btn" href="en/you" hreflang="en" lang="en" data-lang="en">EN<span class="visually-hidden"> — English</span></a>
       </div>
     </div>
     <p id="lang-error" class="status-message" role="alert"></p>
@@ -93,144 +96,144 @@
     <main id="main" tabindex="-1">
     <section class="page-intro" aria-labelledby="page-title">
       <div class="container">
-        <p class="eyebrow" data-i18n="youPage.eyebrow">Калькулятор</p>
-        <h1 id="page-title" class="page-title" data-i18n="youPage.title">Ты на Луне и Марсе</h1>
-        <p class="section-lead" data-i18n="youPage.lead">Введи свою массу и возраст — и узнай, что покажут весы на Луне и Марсе, как высоко ты прыгнешь, сколько тебе марсианских лет и сколько ехать до Марса на машине.</p>
+        <p class="eyebrow">Калькулятор</p>
+        <h1 id="page-title" class="page-title">Ты на Луне и Марсе</h1>
+        <p class="section-lead">Введи свою массу и возраст — и узнай, что покажут весы на Луне и Марсе, как высоко ты прыгнешь, сколько тебе марсианских лет и сколько ехать до Марса на машине.</p>
       </div>
     </section>
 
     <section class="section section-tight" aria-labelledby="you-form-title">
       <div class="container">
-        <h2 id="you-form-title" class="visually-hidden" data-i18n="youPage.form.title">Твои данные</h2>
+        <h2 id="you-form-title" class="visually-hidden">Твои данные</h2>
         <form id="you-form" class="you-form" novalidate>
           <div class="field">
-            <label for="you-mass" data-i18n="youPage.form.mass">Масса тела, кг</label>
+            <label for="you-mass">Масса тела, кг</label>
             <input id="you-mass" name="mass" type="number" inputmode="decimal" min="10" max="300" step="0.1" required value="40" aria-describedby="you-mass-hint">
-            <p id="you-mass-hint" class="hint" data-i18n="youPage.form.massHint">От 10 до 300 кг — то, что показывают обычные весы.</p>
+            <p id="you-mass-hint" class="hint">От 10 до 300 кг — то, что показывают обычные весы.</p>
           </div>
           <div class="field">
-            <label for="you-age" data-i18n="youPage.form.age">Возраст, лет</label>
+            <label for="you-age">Возраст, лет</label>
             <input id="you-age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" required value="12" aria-describedby="you-age-hint">
-            <p id="you-age-hint" class="hint" data-i18n="youPage.form.ageHint">Полных лет, от 1 до 120.</p>
+            <p id="you-age-hint" class="hint">Полных лет, от 1 до 120.</p>
           </div>
           <div class="field">
-            <label for="you-jump" data-i18n="youPage.form.jump">Высота прыжка на Земле, см (по желанию)</label>
+            <label for="you-jump">Высота прыжка на Земле, см (по желанию)</label>
             <input id="you-jump" name="jump" type="number" inputmode="decimal" min="1" max="150" step="1" value="40" aria-describedby="you-jump-hint">
-            <p id="you-jump-hint" class="hint" data-i18n="youPage.form.jumpHint">На сколько поднимаешься, когда прыгаешь вверх с места. Если не знаешь — оставь 40 см.</p>
+            <p id="you-jump-hint" class="hint">На сколько поднимаешься, когда прыгаешь вверх с места. Если не знаешь — оставь 40 см.</p>
           </div>
           <p id="you-error" class="you-error" role="alert"></p>
-          <p class="you-actions"><button class="btn btn-primary" type="submit" data-i18n="youPage.form.submit">Посчитать</button></p>
-          <p class="notice you-privacy" data-i18n="youPage.form.privacy">Числа никуда не отправляются и не сохраняются: всё считается только на твоём устройстве. Закроешь страницу — они исчезнут.</p>
+          <p class="you-actions"><button class="btn btn-primary" type="submit">Посчитать</button></p>
+          <p class="notice you-privacy">Числа никуда не отправляются и не сохраняются: всё считается только на твоём устройстве. Закроешь страницу — они исчезнут.</p>
         </form>
-        <noscript><p class="notice" data-i18n="youPage.noscript">Калькулятор работает на JavaScript: включи его, чтобы увидеть результаты.</p></noscript>
+        <noscript><p class="notice">Калькулятор работает на JavaScript: включи его, чтобы увидеть результаты.</p></noscript>
       </div>
     </section>
 
     <section class="section section-alt" aria-labelledby="you-weight-title">
       <div class="container">
-        <h2 id="you-weight-title" data-i18n="youPage.weight.title">Сколько ты весишь</h2>
-        <p class="section-lead" data-i18n="youPage.weight.lead">Масса — это сколько в тебе вещества, и она везде одна и та же. Меняется вес — сила, с которой тебя притягивает планета или Луна. Обычные весы на Земле измеряют эту силу и переводят её в килограммы, рассчитывая на земную силу тяжести. На Луне притяжение слабее, поэтому те же весы покажут меньше, хотя ты не похудел.</p>
+        <h2 id="you-weight-title">Сколько ты весишь</h2>
+        <p class="section-lead">Масса — это сколько в тебе вещества, и она везде одна и та же. Меняется вес — сила, с которой тебя притягивает планета или Луна. Обычные весы на Земле измеряют эту силу и переводят её в килограммы, рассчитывая на земную силу тяжести. На Луне притяжение слабее, поэтому те же весы покажут меньше, хотя ты не похудел.</p>
         <ul class="you-cards" aria-live="polite">
           <li class="you-card">
             <span class="you-icon you-icon-earth" aria-hidden="true"></span>
-            <h3 data-i18n="youPage.body.earth">Земля</h3>
+            <h3>Земля</h3>
             <p class="you-big"><output id="you-scale-earth">—</output></p>
-            <p class="you-big-label" data-i18n="youPage.weight.scales">покажут весы, настроенные на Земле</p>
+            <p class="you-big-label">покажут весы, настроенные на Земле</p>
             <dl class="you-facts">
-              <dt data-i18n="youPage.weight.mass">Масса</dt><dd><output id="you-mass-earth">—</output></dd>
-              <dt data-i18n="youPage.weight.force">Вес (сила тяжести)</dt><dd><output id="you-force-earth">—</output></dd>
-              <dt data-i18n="youPage.weight.g">Ускорение свободного падения</dt><dd><output id="you-g-earth">—</output></dd>
+              <dt>Масса</dt><dd><output id="you-mass-earth">—</output></dd>
+              <dt>Вес (сила тяжести)</dt><dd><output id="you-force-earth">—</output></dd>
+              <dt>Ускорение свободного падения</dt><dd><output id="you-g-earth">—</output></dd>
             </dl>
           </li>
           <li class="you-card">
             <span class="you-icon you-icon-moon" aria-hidden="true"></span>
-            <h3 data-i18n="youPage.body.moon">Луна</h3>
+            <h3>Луна</h3>
             <p class="you-big"><output id="you-scale-moon">—</output></p>
-            <p class="you-big-label" data-i18n="youPage.weight.scales">покажут весы, настроенные на Земле</p>
+            <p class="you-big-label">покажут весы, настроенные на Земле</p>
             <dl class="you-facts">
-              <dt data-i18n="youPage.weight.mass">Масса</dt><dd><output id="you-mass-moon">—</output></dd>
-              <dt data-i18n="youPage.weight.force">Вес (сила тяжести)</dt><dd><output id="you-force-moon">—</output></dd>
-              <dt data-i18n="youPage.weight.g">Ускорение свободного падения</dt><dd><output id="you-g-moon">—</output></dd>
+              <dt>Масса</dt><dd><output id="you-mass-moon">—</output></dd>
+              <dt>Вес (сила тяжести)</dt><dd><output id="you-force-moon">—</output></dd>
+              <dt>Ускорение свободного падения</dt><dd><output id="you-g-moon">—</output></dd>
             </dl>
           </li>
           <li class="you-card">
             <span class="you-icon you-icon-mars" aria-hidden="true"></span>
-            <h3 data-i18n="youPage.body.mars">Марс</h3>
+            <h3>Марс</h3>
             <p class="you-big"><output id="you-scale-mars">—</output></p>
-            <p class="you-big-label" data-i18n="youPage.weight.scales">покажут весы, настроенные на Земле</p>
+            <p class="you-big-label">покажут весы, настроенные на Земле</p>
             <dl class="you-facts">
-              <dt data-i18n="youPage.weight.mass">Масса</dt><dd><output id="you-mass-mars">—</output></dd>
-              <dt data-i18n="youPage.weight.force">Вес (сила тяжести)</dt><dd><output id="you-force-mars">—</output></dd>
-              <dt data-i18n="youPage.weight.g">Ускорение свободного падения</dt><dd><output id="you-g-mars">—</output></dd>
+              <dt>Масса</dt><dd><output id="you-mass-mars">—</output></dd>
+              <dt>Вес (сила тяжести)</dt><dd><output id="you-force-mars">—</output></dd>
+              <dt>Ускорение свободного падения</dt><dd><output id="you-g-mars">—</output></dd>
             </dl>
           </li>
         </ul>
-        <p class="hint" data-i18n="youPage.weight.why">Почему весы ошибутся: они делят измеренную силу на земное ускорение свободного падения (9,82 м/с²). Вес в ньютонах (Н) — это масса, умноженная на ускорение свободного падения там, где ты стоишь.</p>
+        <p class="hint">Почему весы ошибутся: они делят измеренную силу на земное ускорение свободного падения (9,82 м/с²). Вес в ньютонах (Н) — это масса, умноженная на ускорение свободного падения там, где ты стоишь.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="you-jump-title">
       <div class="container">
-        <h2 id="you-jump-title" data-i18n="youPage.jump.title">Как высоко ты прыгнешь</h2>
-        <p class="section-lead"><span class="badge" data-i18n="youPage.model">Упрощённая модель</span> <span data-i18n="youPage.jump.lead">Считаем, что ты отталкиваешься так же сильно, как на Земле. Тогда высота прыжка растёт во столько раз, во сколько слабее притяжение. Воздух, скафандр и неровный грунт не учитываются — настоящий прыжок в скафандре будет ниже.</span></p>
+        <h2 id="you-jump-title">Как высоко ты прыгнешь</h2>
+        <p class="section-lead"><span class="badge">Упрощённая модель</span> <span>Считаем, что ты отталкиваешься так же сильно, как на Земле. Тогда высота прыжка растёт во столько раз, во сколько слабее притяжение. Воздух, скафандр и неровный грунт не учитываются — настоящий прыжок в скафандре будет ниже.</span></p>
         <ul class="you-cards" aria-live="polite">
-          <li class="you-card"><span class="you-icon you-icon-earth" aria-hidden="true"></span><h3 data-i18n="youPage.body.earth">Земля</h3><p class="you-big"><output id="you-jump-earth">—</output></p></li>
-          <li class="you-card"><span class="you-icon you-icon-moon" aria-hidden="true"></span><h3 data-i18n="youPage.body.moon">Луна</h3><p class="you-big"><output id="you-jump-moon">—</output></p></li>
-          <li class="you-card"><span class="you-icon you-icon-mars" aria-hidden="true"></span><h3 data-i18n="youPage.body.mars">Марс</h3><p class="you-big"><output id="you-jump-mars">—</output></p></li>
+          <li class="you-card"><span class="you-icon you-icon-earth" aria-hidden="true"></span><h3>Земля</h3><p class="you-big"><output id="you-jump-earth">—</output></p></li>
+          <li class="you-card"><span class="you-icon you-icon-moon" aria-hidden="true"></span><h3>Луна</h3><p class="you-big"><output id="you-jump-moon">—</output></p></li>
+          <li class="you-card"><span class="you-icon you-icon-mars" aria-hidden="true"></span><h3>Марс</h3><p class="you-big"><output id="you-jump-mars">—</output></p></li>
         </ul>
       </div>
     </section>
 
     <section class="section section-alt" aria-labelledby="you-age-title">
       <div class="container">
-        <h2 id="you-age-title" data-i18n="youPage.age.title">Сколько тебе лет на Марсе</h2>
-        <p class="section-lead" data-i18n="youPage.age.lead">Марс обходит Солнце за 686,98 земных суток — почти за два наших года. А марсианские сутки, сол, длятся 24 часа 39,6 минуты. Возраст считаем от полных лет, поэтому результат примерный.</p>
+        <h2 id="you-age-title">Сколько тебе лет на Марсе</h2>
+        <p class="section-lead">Марс обходит Солнце за 686,98 земных суток — почти за два наших года. А марсианские сутки, сол, длятся 24 часа 39,6 минуты. Возраст считаем от полных лет, поэтому результат примерный.</p>
         <ul class="you-cards you-cards-2" aria-live="polite">
-          <li class="you-card"><span class="you-icon you-icon-mars" aria-hidden="true"></span><h3 data-i18n="youPage.age.years">Марсианских лет</h3><p class="you-big"><output id="you-mars-years">—</output></p></li>
-          <li class="you-card"><span class="you-icon you-icon-mars" aria-hidden="true"></span><h3 data-i18n="youPage.age.sols">Прожито солов</h3><p class="you-big"><output id="you-sols">—</output></p></li>
+          <li class="you-card"><span class="you-icon you-icon-mars" aria-hidden="true"></span><h3>Марсианских лет</h3><p class="you-big"><output id="you-mars-years">—</output></p></li>
+          <li class="you-card"><span class="you-icon you-icon-mars" aria-hidden="true"></span><h3>Прожито солов</h3><p class="you-big"><output id="you-sols">—</output></p></li>
         </ul>
       </div>
     </section>
 
     <section class="section" aria-labelledby="you-trip-title">
       <div class="container">
-        <h2 id="you-trip-title" data-i18n="youPage.trip.title">Сколько ехать и сколько идёт сигнал</h2>
-        <p class="section-lead" data-i18n="youPage.trip.lead">Представь, что до Луны и Марса проложили дорогу и ты едешь на машине без остановок со скоростью 100 км/ч. А радиосигнал летит со скоростью света — почти 300 000 км в секунду. Расстояние до Марса всё время меняется: обе планеты движутся вокруг Солнца с разной скоростью.</p>
+        <h2 id="you-trip-title">Сколько ехать и сколько идёт сигнал</h2>
+        <p class="section-lead">Представь, что до Луны и Марса проложили дорогу и ты едешь на машине без остановок со скоростью 100 км/ч. А радиосигнал летит со скоростью света — почти 300 000 км в секунду. Расстояние до Марса всё время меняется: обе планеты движутся вокруг Солнца с разной скоростью.</p>
         <ul class="you-cards" aria-live="polite">
           <li class="you-card">
             <span class="you-icon you-icon-moon" aria-hidden="true"></span>
-            <h3 data-i18n="youPage.trip.moon">Луна — в среднем</h3>
+            <h3>Луна — в среднем</h3>
             <dl class="you-facts">
-              <dt data-i18n="youPage.trip.distance">Расстояние</dt><dd><output id="you-d-moon">—</output></dd>
-              <dt data-i18n="youPage.trip.car">На машине 100 км/ч</dt><dd><output id="you-car-moon">—</output></dd>
-              <dt data-i18n="youPage.trip.signal">Сигнал</dt><dd><output id="you-sig-moon">—</output></dd>
+              <dt>Расстояние</dt><dd><output id="you-d-moon">—</output></dd>
+              <dt>На машине 100 км/ч</dt><dd><output id="you-car-moon">—</output></dd>
+              <dt>Сигнал</dt><dd><output id="you-sig-moon">—</output></dd>
             </dl>
-            <p class="hint" data-i18n="youPage.trip.moonNote">Орбита Луны вытянута: расстояние меняется примерно от 363 300 до 405 500 км.</p>
+            <p class="hint">Орбита Луны вытянута: расстояние меняется примерно от 363 300 до 405 500 км.</p>
           </li>
           <li class="you-card">
             <span class="you-icon you-icon-mars" aria-hidden="true"></span>
-            <h3 data-i18n="youPage.trip.marsMin">Марс — ближе всего</h3>
+            <h3>Марс — ближе всего</h3>
             <dl class="you-facts">
-              <dt data-i18n="youPage.trip.distance">Расстояние</dt><dd><output id="you-d-marsmin">—</output></dd>
-              <dt data-i18n="youPage.trip.car">На машине 100 км/ч</dt><dd><output id="you-car-marsmin">—</output></dd>
-              <dt data-i18n="youPage.trip.signal">Сигнал</dt><dd><output id="you-sig-marsmin">—</output></dd>
+              <dt>Расстояние</dt><dd><output id="you-d-marsmin">—</output></dd>
+              <dt>На машине 100 км/ч</dt><dd><output id="you-car-marsmin">—</output></dd>
+              <dt>Сигнал</dt><dd><output id="you-sig-marsmin">—</output></dd>
             </dl>
           </li>
           <li class="you-card">
             <span class="you-icon you-icon-mars" aria-hidden="true"></span>
-            <h3 data-i18n="youPage.trip.marsMax">Марс — дальше всего</h3>
+            <h3>Марс — дальше всего</h3>
             <dl class="you-facts">
-              <dt data-i18n="youPage.trip.distance">Расстояние</dt><dd><output id="you-d-marsmax">—</output></dd>
-              <dt data-i18n="youPage.trip.car">На машине 100 км/ч</dt><dd><output id="you-car-marsmax">—</output></dd>
-              <dt data-i18n="youPage.trip.signal">Сигнал</dt><dd><output id="you-sig-marsmax">—</output></dd>
+              <dt>Расстояние</dt><dd><output id="you-d-marsmax">—</output></dd>
+              <dt>На машине 100 км/ч</dt><dd><output id="you-car-marsmax">—</output></dd>
+              <dt>Сигнал</dt><dd><output id="you-sig-marsmax">—</output></dd>
             </dl>
           </li>
         </ul>
-        <p class="hint" data-i18n="youPage.trip.marsNote">Среднего расстояния между Землёй и Марсом в справочнике NASA NSSDCA нет, поэтому показываем самое близкое и самое далёкое. Настоящие аппараты летят не по прямой и гораздо быстрее машины: Perseverance добирался до Марса около семи месяцев.</p>
+        <p class="hint">Среднего расстояния между Землёй и Марсом в справочнике NASA NSSDCA нет, поэтому показываем самое близкое и самое далёкое. Настоящие аппараты летят не по прямой и гораздо быстрее машины: Perseverance добирался до Марса около семи месяцев.</p>
         <div id="you-share" class="you-share">
           <div class="you-check">
             <input id="you-share-mine" type="checkbox">
-            <label for="you-share-mine" data-i18n="youPage.share.mine">Показать на картинке мои числа (вес на весах и возраст на Марсе)</label>
+            <label for="you-share-mine">Показать на картинке мои числа (вес на весах и возраст на Марсе)</label>
           </div>
         </div>
       </div>
@@ -238,41 +241,41 @@
 
     <section class="section section-alt" aria-labelledby="you-sources-title">
       <div class="container measure">
-        <h2 id="you-sources-title" data-i18n="youPage.sources.title">Откуда числа</h2>
+        <h2 id="you-sources-title">Откуда числа</h2>
         <ol class="you-sources">
-          <li><span data-i18n="youPage.sources.earth">Ускорение свободного падения на Земле — 9,820 м/с² (среднее), продолжительность года — 365,242 суток:</span> <a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">NASA NSSDCA, Earth Fact Sheet (D. R. Williams, updated 15.11.2024)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
-          <li><span data-i18n="youPage.sources.moon">Ускорение свободного падения на Луне — 1,62 м/с², среднее расстояние (большая полуось орбиты) — 384 400 км, ближайшая и самая далёкая точки орбиты — 363 300 и 405 500 км:</span> <a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" rel="noopener" target="_blank">NASA NSSDCA, Moon Fact Sheet (D. R. Williams, updated 11.01.2024)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
-          <li><span data-i18n="youPage.sources.mars">Ускорение свободного падения на Марсе — 3,73 м/с² (среднее), год — 686,980 земных суток, солнечные сутки (сол) — 24,6597 ч, расстояние от Земли — от 54,6 до 401,4 млн км:</span> <a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" rel="noopener" target="_blank">NASA NSSDCA, Mars Fact Sheet (D. R. Williams, updated 19.05.2025)<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
-          <li><span data-i18n="youPage.sources.c">Скорость света в вакууме — 299 792 458 м/с (точное значение):</span> <a class="ext-link" href="https://physics.nist.gov/cgi-bin/cuu/Value?c" rel="noopener" target="_blank">NIST, CODATA 2022: speed of light in vacuum<span class="visually-hidden" data-i18n="common.newTab"> (откроется в новой вкладке)</span></a></li>
+          <li><span>Ускорение свободного падения на Земле — 9,820 м/с² (среднее), продолжительность года — 365,242 суток:</span> <a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">NASA NSSDCA, Earth Fact Sheet (D. R. Williams, updated 15.11.2024)<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+          <li><span>Ускорение свободного падения на Луне — 1,62 м/с², среднее расстояние (большая полуось орбиты) — 384 400 км, ближайшая и самая далёкая точки орбиты — 363 300 и 405 500 км:</span> <a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" rel="noopener" target="_blank">NASA NSSDCA, Moon Fact Sheet (D. R. Williams, updated 11.01.2024)<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+          <li><span>Ускорение свободного падения на Марсе — 3,73 м/с² (среднее), год — 686,980 земных суток, солнечные сутки (сол) — 24,6597 ч, расстояние от Земли — от 54,6 до 401,4 млн км:</span> <a class="ext-link" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" rel="noopener" target="_blank">NASA NSSDCA, Mars Fact Sheet (D. R. Williams, updated 19.05.2025)<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+          <li><span>Скорость света в вакууме — 299 792 458 м/с (точное значение):</span> <a class="ext-link" href="https://physics.nist.gov/cgi-bin/cuu/Value?c" rel="noopener" target="_blank">NIST, CODATA 2022: speed of light in vacuum<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
         </ol>
-        <p class="hint" data-i18n="youPage.sources.note">Время в пути Perseverance — около семи месяцев (запуск 30 июля 2020 года, посадка 18 февраля 2021 года) — по карточке аппарата в разделе «Роверы».</p>
+        <p class="hint">Время в пути Perseverance — около семи месяцев (запуск 30 июля 2020 года, посадка 18 февраля 2021 года) — по карточке аппарата в разделе «Роверы».</p>
       </div>
     </section>
   </main>
 
-  <nav class="app-tabbar" aria-label="Разделы приложения" data-i18n-attr="aria-label:app.tabsLabel">
+  <nav class="app-tabbar" aria-label="Разделы приложения">
     <ul class="app-tabs">
-      <li><a href="failures.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="app-tab-label" data-i18n="nav.failures">Аварии</span></a></li>
-      <li><a href="rovers.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span class="app-tab-label" data-i18n="nav.rovers">Роверы</span></a></li>
-      <li><a href="constructor.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5-3.9L17 5.1 18.9 7l2.5-2.5a4 4 0 0 1-5.4 5L7.5 18a2.1 2.1 0 0 1-3-3L13 6.5"/><path d="M3 4l5 5M3 4l3-1 3 3"/></svg><span class="app-tab-label" data-i18n="nav.constructor">Конструктор</span></a></li>
-      <li><a href="quiz.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span class="app-tab-label" data-i18n="nav.quiz">Викторина</span></a></li>
-      <li><a href="game.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span class="app-tab-label" data-i18n="nav.game">Игра</span></a></li>
-      <li><a href="alien.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label" data-i18n="gameTerms.alienShort">Alien Planet</span></a></li>
-      <li><a href="you.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label" data-i18n="nav.you">Ты на Луне и Марсе</span></a></li>
-      <li><a href="ar.html" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label" data-i18n="nav.ar">Ровер в комнате</span></a></li>
-      <li><a class="app-tab-profile" href="account.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label" data-i18n="nav.account">Профиль</span></a></li>
+      <li><a href="failures"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="app-tab-label">Аварии</span></a></li>
+      <li><a href="rovers"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 7V4h3"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span class="app-tab-label">Роверы</span></a></li>
+      <li><a href="constructor"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5-3.9L17 5.1 18.9 7l2.5-2.5a4 4 0 0 1-5.4 5L7.5 18a2.1 2.1 0 0 1-3-3L13 6.5"/><path d="M3 4l5 5M3 4l3-1 3 3"/></svg><span class="app-tab-label">Конструктор</span></a></li>
+      <li><a href="quiz"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span class="app-tab-label">Викторина</span></a></li>
+      <li><a href="game"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span class="app-tab-label">Игра</span></a></li>
+      <li><a href="alien"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M6.9 14.2c-3 1.9-4.9 3.7-4.4 4.6.8 1.4 7-.6 12-3.5s8.4-6.5 7.6-7.9c-.5-.9-2.7-.5-5.6.6"/></svg><span class="app-tab-label">Alien Planet</span></a></li>
+      <li><a href="you" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M6 8l6 2 6-2M12 14l-4 4M12 14l4 4"/><path d="M3 21.5c5-1.6 13-1.6 18 0"/></svg><span class="app-tab-label">Ты на Луне и Марсе</span></a></li>
+      <li><a href="ar" class="app-tab-ar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6.5 15.5 9 8.5l2.5 7M7.4 13h3.2M13.5 15.5v-7h2a2 2 0 0 1 0 4h-2M15.6 12.5l1.9 3"/></svg><span class="app-tab-label">Ровер в комнате</span></a></li>
+      <li><a class="app-tab-profile" href="account"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="app-tab-label">Профиль</span></a></li>
       <li>
         <details class="app-more">
-          <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label" data-i18n="app.more.title">Ещё</span></summary>
+          <summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="app-tab-label">Ещё</span></summary>
           <ul class="app-more-list">
-            <li><a href="wardrobe.html"><span data-i18n="nav.wardrobe">Гардероб космонавта</span><small data-i18n="app.more.wardrobe">Наряди своего космонавта</small></a></li>
-            <li><a href="collection.html"><span data-i18n="nav.collection">Коллекция</span><small data-i18n="app.more.collection">Карточки и Space Packs</small></a></li>
-            <li><a href="ranking.html"><span data-i18n="nav.ranking">Рейтинг и команды</span><small data-i18n="app.more.ranking">XP за неделю и за всё время</small></a></li>
-            <li><a href="sources.html"><span data-i18n="nav.sources">Источники</span><small data-i18n="app.more.sources">Откуда факты</small></a></li>
-            <li><a href="about.html"><span data-i18n="nav.about">О проекте</span><small data-i18n="app.more.about">Кто мы и зачем</small></a></li>
-            <li><a href="feedback.html"><span data-i18n="nav.feedback">Отзыв</span><small data-i18n="app.more.feedback">Напиши команде</small></a></li>
-            <li><a href="privacy.html"><span data-i18n="nav.privacy">Политика конфиденциальности</span><small data-i18n="app.more.privacy">Какие данные мы храним</small></a></li>
-            <li><a href="terms.html"><span data-i18n="nav.terms">Правила использования</span><small data-i18n="app.more.terms">Что можно и что нельзя</small></a></li>
+            <li><a href="wardrobe"><span>Гардероб космонавта</span><small>Наряди своего космонавта</small></a></li>
+            <li><a href="collection"><span>Коллекция</span><small>Карточки и Space Packs</small></a></li>
+            <li><a href="ranking"><span>Рейтинг и команды</span><small>XP за неделю и за всё время</small></a></li>
+            <li><a href="sources"><span>Источники</span><small>Откуда факты</small></a></li>
+            <li><a href="about"><span>О проекте</span><small>Кто мы и зачем</small></a></li>
+            <li><a href="feedback"><span>Отзыв</span><small>Напиши команде</small></a></li>
+            <li><a href="privacy"><span>Политика конфиденциальности</span><small>Какие данные мы храним</small></a></li>
+            <li><a href="terms"><span>Правила использования</span><small>Что можно и что нельзя</small></a></li>
           </ul>
         </details>
       </li>
@@ -281,29 +284,29 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <nav aria-label="Навигация в подвале" data-i18n-attr="aria-label:footer.navLabel">
+      <nav aria-label="Навигация в подвале">
         <ul class="footer-list">
-          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a href="failures.html" data-i18n="nav.failures">Аварии</a></li>
-          <li><a href="rovers.html" data-i18n="nav.rovers">Роверы</a></li>
-          <li><a href="constructor.html" data-i18n="nav.constructor">Конструктор</a></li>
-          <li><a href="quiz.html" data-i18n="nav.quiz">Викторина</a></li>
-          <li><a href="game.html" data-i18n="nav.game">Игра</a></li>
-          <li><a href="you.html" aria-current="page" data-i18n="nav.you">Ты на Луне и Марсе</a></li>
-          <li><a href="alien.html" data-i18n="nav.alien">Alien Planet Challenge</a></li>
-          <li><a href="wardrobe.html" data-i18n="nav.wardrobe">Гардероб космонавта</a></li>
-          <li><a href="collection.html" data-i18n="nav.collection">Коллекция</a></li>
-          <li><a href="ranking.html" data-i18n="nav.ranking">Рейтинг и команды</a></li>
-          <li><a href="sources.html" data-i18n="nav.sources">Источники</a></li>
-          <li><a href="about.html" data-i18n="nav.about">О проекте</a></li>
-          <li><a href="feedback.html" data-i18n="nav.feedback">Отзыв</a></li>
-          <li><a href="app.html" data-i18n="nav.app">Приложение</a></li>
-          <li><a href="privacy.html" data-i18n="nav.privacy">Политика конфиденциальности</a></li>
-          <li><a href="terms.html" data-i18n="nav.terms">Правила использования</a></li>
-          <li data-auth="user"><a href="account.html" data-i18n="nav.account">Профиль</a></li>
+          <li><a href="./">Главная</a></li>
+          <li><a href="failures">Аварии</a></li>
+          <li><a href="rovers">Роверы</a></li>
+          <li><a href="constructor">Конструктор</a></li>
+          <li><a href="quiz">Викторина</a></li>
+          <li><a href="game">Игра</a></li>
+          <li><a href="you" aria-current="page">Ты на Луне и Марсе</a></li>
+          <li><a href="alien">Alien Planet Challenge</a></li>
+          <li><a href="wardrobe">Гардероб космонавта</a></li>
+          <li><a href="collection">Коллекция</a></li>
+          <li><a href="ranking">Рейтинг и команды</a></li>
+          <li><a href="sources">Источники</a></li>
+          <li><a href="about">О проекте</a></li>
+          <li><a href="feedback">Отзыв</a></li>
+          <li><a href="app">Приложение</a></li>
+          <li><a href="privacy">Политика конфиденциальности</a></li>
+          <li><a href="terms">Правила использования</a></li>
+          <li data-auth="user"><a href="account">Профиль</a></li>
         </ul>
       </nav>
-      <p class="footer-note" data-i18n="footer.note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
+      <p class="footer-note">Rovers of Solar System — образовательный проект, созданный в рамках NASA Space Apps Challenge и представленный на World Space Olympiad: Inventors.</p>
     </div>
   </footer>
 </body>

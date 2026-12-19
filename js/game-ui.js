@@ -98,7 +98,7 @@
       var body = el('div', 'xp-task-body');
       var name = task.done ? el('span', '', task.name) : el('a', '', task.name);
       if (!task.done) {
-        name.href = task.link;
+        name.href = window.ROS.url(task.link);
       }
       body.appendChild(name);
       body.appendChild(el('span', 'xp-task-meta', (task.done ? t('xp.done') : t('xp.progress', { have: task.have, need: task.need })) + ' · ' + reward(task)));
@@ -115,7 +115,7 @@
     var left = el('div');
     levelView(left);
     var link = el('a', '', t('xp.openProfile'));
-    link.href = 'account.html';
+    link.href = window.ROS.url('account.html');
     left.appendChild(link);
     grid.appendChild(left);
     grid.appendChild(taskList(G.tasks().daily));

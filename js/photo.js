@@ -52,6 +52,11 @@
   function figure(photo, className) {
     var fig = element('figure', 'ros-photo' + (className ? ' ' + className : ''));
     var img = document.createElement('img');
+    // Уменьшенная копия (640 px) для карточек; имя — то же, в папке img/photos/small/.
+    if (photo.width > 640) {
+      img.sizes = '(max-width: 48em) 6.5rem, (max-width: 64em) 45vw, 24rem';
+      img.srcset = photo.file.replace('img/photos/', 'img/photos/small/') + ' 640w, ' + photo.file + ' ' + photo.width + 'w';
+    }
     img.src = photo.file;
     img.width = photo.width;
     img.height = photo.height;
