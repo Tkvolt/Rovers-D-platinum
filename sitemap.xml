@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Список страниц для поисковиков (Google Search Console). Новую страницу добавьте сюда; admin.html сюда не входит. -->
+<!-- Список страниц для поисковиков (Google Search Console). Адреса — сайта на Cloudflare, без .html (так они открываются без переадресации). Новую страницу добавьте сюда; admin.html сюда не входит. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/about.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/account.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/alien.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/app.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/ar.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/collection.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/constructor.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/failures.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/feedback.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/game.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/quiz.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/ranking.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/rovers.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/sources.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/wardrobe.html</loc></url>
-  <url><loc>https://tkvolt.github.io/Rovers-D-platinum/you.html</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/about</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/account</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/alien</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/app</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/ar</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/collection</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/constructor</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/failures</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/feedback</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/game</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/quiz</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/ranking</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/rovers</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/sources</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/wardrobe</loc></url>
+  <url><loc>https://rovers-of-solar-system.d-platinum.workers.dev/you</loc></url>
 </urlset>

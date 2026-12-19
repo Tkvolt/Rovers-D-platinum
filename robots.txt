@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rovers-of-solar-system.d-platinum.workers.dev/sitemap.xml
