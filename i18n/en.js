@@ -1769,7 +1769,6 @@ window.ROS_I18N.en = {
     "loading": "Loading the photo…",
     "noImage": "The picture does not open right now.",
     "video": "This is a video — open it",
-    "limit": "The NASA request limit is used up for now. A new photo will appear later.",
     "offline": "No internet: a new photo will appear when the device is back online.",
     "error": "The NASA server is not responding right now. Check back later.",
     "old": "This is the last saved photo.",

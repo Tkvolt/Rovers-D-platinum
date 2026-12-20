@@ -1,13 +1,14 @@
 /*
  * Rovers of Solar System — «Фото дня» на главной (NASA Astronomy Picture of the Day).
  *
- * Данные — https://api.nasa.gov/planetary/apod, ключ nasaApiKey в js/config.js (он публичный).
- * Без ключа используется DEMO_KEY: у него маленький общий лимит запросов.
- * Ответ сохраняется в localStorage (ros-apod) и за день запрашивается один раз. Если API не ответил,
- * показывается последнее сохранённое фото с пометкой, а если его нет — короткая заглушка.
+ * Данные — официальная лента APOD на сайте NASA Science (RSS, без ключа). Прежний адрес
+ * api.nasa.gov/planetary/apod с переездом APOD на science.nasa.gov в декабре 2026 отвечал ошибкой 503.
+ * Ответ сохраняется в localStorage (ros-apod). Новое фото выходит около 05:05 UTC; пока его нет, лента
+ * запрашивается не чаще раза в час. Если NASA не отвечает, показывается последнее сохранённое фото
+ * с пометкой, а если его нет — короткая заглушка.
  * Повторная попытка после ошибки — не раньше чем через 10 минут (ros-apod-retry).
  *
- * Подпись: поле copyright есть — «© Имя», нет — «NASA / APOD». Текст APOD только на английском:
+ * Подпись — автор из ленты. Знак © не ставится у снимков космических агентств. Текст APOD только на английском:
  * на русской и казахской версии рядом стоит пометка «Оригинал на английском», перевод не делается.
  * Картинка берётся с сервера NASA, копия на сайте не хранится.
  */
@@ -19,16 +20,19 @@
     return;
   }
 
-  var API = 'https://api.nasa.gov/planetary/apod';
+  var FEED = 'https://science.nasa.gov/feed/apod-basic/';
+  var SITE = 'https://science.nasa.gov/apod/';
   var STORE = 'ros-apod';
   var RETRY = 'ros-apod-retry';
   var RETRY_MS = 10 * 60 * 1000;
+  var FRESH_MS = 60 * 60 * 1000;
+  var RELEASE_MS = (5 * 60 + 10) * 60 * 1000;   // с запасом после 05:05 UTC
   var TIMEOUT_MS = 15000;
   var SHORT_SENTENCES = 3;
   var SHORT_CHARS = 340;
 
   var item = null;
-  var problem = null;   // null | 'loading' | 'offline' | 'limit' | 'error'
+  var problem = null;   // null | 'loading' | 'offline' | 'error'
   var full = false;
 
   function t(key, fallback) {
@@ -58,9 +62,9 @@
     return null;
   }
 
-  function today() {
-    var d = new Date();
-    return [d.getFullYear(), ('0' + (d.getMonth() + 1)).slice(-2), ('0' + d.getDate()).slice(-2)].join('-');
+  // Дата фото, которое уже должно было выйти.
+  function expectedDate() {
+    return new Date(Date.now() - RELEASE_MS).toISOString().slice(0, 10);
   }
 
   function httpsUrl(value) {
@@ -68,20 +72,45 @@
     return /^https:\/\/[^\s]+$/.test(url) ? url : '';
   }
 
-  // Оставляем только нужные поля и только ожидаемые типы.
-  function clean(data) {
-    if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.date) || !data.title) {
-      return null;
-    }
-    return {
-      date: data.date,
-      title: String(data.title).trim(),
-      text: String(data.explanation || '').replace(/\s+/g, ' ').trim(),
-      type: data.media_type === 'image' ? 'image' : data.media_type === 'video' ? 'video' : 'other',
-      url: httpsUrl(data.url),
-      thumb: httpsUrl(data.thumbnail_url),
-      author: String(data.copyright || '').replace(/\s+/g, ' ').trim()
-    };
+  // Текст без разметки: ссылки и теги из ленты на страницу не попадают.
+  function plain(markup) {
+    return new DOMParser().parseFromString(markup, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  // Оригиналы бывают по 5–25 МБ, поэтому берётся уменьшенная копия с того же сервера NASA.
+  function smaller(url) {
+    return url.indexOf('https://assets.science.nasa.gov/content/dam/') === 0
+      ? url.replace('/content/dam/', '/dynamicimage/assets/').split('?')[0] + '?w=900&h=900&fit=clip'
+      : url;
+  }
+
+  // Самая новая запись ленты: только нужные поля.
+  function parse(xml) {
+    var feed = new DOMParser().parseFromString(xml, 'application/xml');
+    var latest = null;
+    Array.prototype.forEach.call(feed.getElementsByTagName('item'), function (entry) {
+      function field(name) {
+        var node = entry.getElementsByTagName(name)[0];
+        return node ? node.textContent.trim() : '';
+      }
+      var time = Date.parse(field('pubDate'));
+      var title = plain(field('title'));
+      if (!time || !title || (latest && latest.time >= time)) {
+        return;
+      }
+      latest = {
+        time: time,
+        date: new Date(time).toISOString().slice(0, 10),
+        title: title,
+        text: plain(field('apod:explanation').replace(/<br\s*\/?>/g, ' '))
+          .replace(/^Explanation:\s*/, '').replace(/\s*Tomorrow's picture:.*$/, ''),
+        type: /<(?:video|iframe)\b/i.test(field('content:encoded')) ? 'video' : 'image',
+        image: smaller(httpsUrl(field('apod:hdurl'))),
+        page: httpsUrl(field('link')) || SITE,
+        author: plain(field('apod:copyright') || field('apod:credit'))
+      };
+    });
+    return latest;
   }
 
   // Две-три первые фразы, не длиннее SHORT_CHARS (но хотя бы одна).
@@ -95,10 +124,6 @@
       out += parts[i];
     }
     return out.trim();
-  }
-
-  function pageUrl(date) {
-    return 'https://apod.nasa.gov/apod/ap' + date.slice(2).replace(/-/g, '') + '.html';
   }
 
   function dateText(date) {
@@ -119,13 +144,12 @@
   }
 
   function media() {
-    var src = item.type === 'image' ? item.url : item.type === 'video' ? item.thumb : '';
-    if (!src) {
+    if (!item.image) {
       return null;
     }
-    var link = outLink(item.type === 'video' ? (item.url || pageUrl(item.date)) : pageUrl(item.date), '', 'apod-media');
+    var link = outLink(item.page, '', 'apod-media');
     var img = el('img');
-    img.src = src;
+    img.src = item.image;
     img.alt = item.title;
     img.lang = 'en';
     img.loading = 'lazy';
@@ -141,9 +165,15 @@
     return link;
   }
 
+  function credit() {
+    if (!item.author) {
+      return 'NASA / APOD';
+    }
+    return (/\b(?:NASA|ESA|ESO|JAXA|CC BY)\b/.test(item.author) ? '' : '© ') + item.author;
+  }
+
   function note() {
     var text = {
-      limit: t('apod.limit', 'Лимит запросов к NASA на сейчас исчерпан. Новое фото появится позже.'),
       offline: t('apod.offline', 'Нет интернета: новое фото появится, когда устройство подключится к сети.'),
       error: t('apod.error', 'Сервер NASA сейчас не отвечает. Загляни позже.')
     }[problem];
@@ -156,7 +186,7 @@
     if (!item) {
       box.appendChild(el('h3', 'daily-name', t('apod.emptyTitle', 'Снимок космоса от NASA')));
       box.appendChild(problem === 'loading' ? el('p', 'hint', t('apod.loading', 'Загружаем фото…')) : note());
-      box.appendChild(outLink('https://apod.nasa.gov/apod/astropix.html', t('apod.site', 'Открыть сайт APOD')));
+      box.appendChild(outLink(SITE, t('apod.site', 'Открыть сайт APOD')));
       return;
     }
     var picture = media();
@@ -167,7 +197,7 @@
     var title = el('h3', 'daily-name', item.title);
     title.lang = 'en';
     body.appendChild(title);
-    body.appendChild(el('p', 'apod-credit', dateText(item.date) + ' · ' + (item.author ? '© ' + item.author : 'NASA / APOD')));
+    body.appendChild(el('p', 'apod-credit', dateText(item.date) + ' · ' + credit()));
     if (item.text) {
       if ((document.documentElement.lang || 'ru') !== 'en') {
         body.appendChild(el('p', 'hint', t('apod.english', 'Оригинал на английском')));
@@ -192,7 +222,7 @@
       }
     }
     var source = el('p', 'apod-source');
-    source.appendChild(outLink(pageUrl(item.date), t('apod.original', 'Оригинал на сайте APOD')));
+    source.appendChild(outLink(item.page, t('apod.original', 'Оригинал на сайте APOD')));
     body.appendChild(source);
     var warn = note();
     if (warn) {
@@ -202,23 +232,22 @@
   }
 
   function request() {
-    var key = (window.ROS_CONFIG && window.ROS_CONFIG.nasaApiKey) || 'DEMO_KEY';
     var abort = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = window.setTimeout(function () {
       if (abort) {
         abort.abort();
       }
     }, TIMEOUT_MS);
-    return fetch(API + '?thumbs=true&api_key=' + encodeURIComponent(key), {
+    return fetch(FEED, {
       credentials: 'omit', referrerPolicy: 'no-referrer', signal: abort ? abort.signal : undefined
     }).then(function (response) {
       if (!response.ok) {
-        throw new Error(response.status === 429 ? 'limit' : 'HTTP ' + response.status);
+        throw new Error('HTTP ' + response.status);
       }
-      return response.json();
-    }).then(function (data) {
+      return response.text();
+    }).then(function (xml) {
       window.clearTimeout(timer);
-      var fresh = clean(data);
+      var fresh = parse(xml);
       if (!fresh) {
         throw new Error('неожиданный ответ');
       }
@@ -231,8 +260,8 @@
 
   function load() {
     var saved = store(STORE);
-    item = saved && saved.item && saved.item.date ? saved.item : null;
-    if (item && saved.day === today()) {
+    item = saved && saved.item && saved.item.page ? saved.item : null;
+    if (item && (item.date >= expectedDate() || (saved.at <= Date.now() && Date.now() - saved.at < FRESH_MS))) {
       problem = null;
       draw();
       return;
@@ -244,7 +273,7 @@
     }
     var retry = store(RETRY);
     if (retry && Date.now() - retry.at < RETRY_MS && Date.now() >= retry.at) {
-      problem = retry.why === 'limit' ? 'limit' : 'error';
+      problem = 'error';
       draw();
       return;
     }
@@ -258,12 +287,12 @@
     request().then(function (fresh) {
       item = fresh;
       problem = null;
-      store(STORE, { day: today(), item: fresh });
+      store(STORE, { at: Date.now(), item: fresh });
       draw();
-    }, function (error) {
-      problem = error && error.message === 'limit' ? 'limit' : navigator.onLine === false ? 'offline' : 'error';
+    }, function () {
+      problem = navigator.onLine === false ? 'offline' : 'error';
       if (problem !== 'offline') {
-        store(RETRY, { at: Date.now(), why: problem });
+        store(RETRY, { at: Date.now() });
       }
       draw();
     });
